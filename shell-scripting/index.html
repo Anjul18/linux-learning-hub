@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shell Scripting | TuxTrail</title>
+<style>
+body { font-family: Arial; background: #f4f6f9; color: #222; line-height: 1.7; margin: 0; }
+header { background: #172554; color: white; padding: 25px 8%; }
+.container { max-width: 950px; margin: auto; padding: 35px 20px; }
+.lesson { background: white; padding: 25px; margin-bottom: 20px; border-radius: 10px; }
+h2 { color: #1e40af; }
+pre { background: #111827; color: #4ade80; padding: 15px; overflow-x: auto; }
+a { color: #1e40af; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐧 TuxTrail</h1>
+<p>Shell Scripting</p>
+</header>
+
+<div class="container">
+
+<h1>Linux Shell Scripting Tutorial</h1>
+
+<div class="lesson">
+<h2>1. Introduction to Shell Scripting</h2>
+<p>Shell scripting automates Linux tasks using shell commands.</p>
+<pre>
+#!/bin/bash
+echo "Welcome to TuxTrail"
+</pre>
+</div>
+
+<div class="lesson">
+<h2>2. Variables</h2>
+<pre>
+#!/bin/bash
+name="Anjul"
+echo "Welcome $name"
+</pre>
+</div>
+
+<div class="lesson">
+<h2>3. User Input</h2>
+<pre>
+#!/bin/bash
+echo "Enter your name:"
+read name
+echo "Hello $name"
+</pre>
+</div>
+
+<div class="lesson">
+<h2>4. Conditional Statements</h2>
+<pre>
+#!/bin/bash
+
+read -p "Enter a number: " num
+
+if [ "$num" -gt 10 ]; then
+    echo "Greater than 10"
+else
+    echo "10 or less"
+fi
+</pre>
+</div>
+
+<div class="lesson">
+<h2>5. Loops</h2>
+<pre>
+#!/bin/bash
+
+for i in {1..5}
+do
+    echo "$i"
+done
+</pre>
+</div>
+
+<div class="lesson">
+<h2>6. While Loop</h2>
+<pre>
+#!/bin/bash
+
+i=1
+
+while [ "$i" -le 5 ]
+do
+    echo "$i"
+    ((i++))
+done
+</pre>
+</div>
+
+<div class="lesson">
+<h2>7. Functions</h2>
+<pre>
+#!/bin/bash
+
+greet() {
+    echo "Welcome to TuxTrail"
+}
+
+greet
+</pre>
+</div>
+
+<div class="lesson">
+<h2>8. Script Execution</h2>
+<pre>
+vim script.sh
+chmod +x script.sh
+./script.sh
+</pre>
+</div>
+
+<p><a href="../index.html">← Back to Home</a></p>
+
+</div>
+</body>
+</html>
