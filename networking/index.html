@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Networking | TuxTrail</title>
+<style>
+body { font-family: Arial; background: #f4f6f9; color: #222; line-height: 1.7; margin: 0; }
+header { background: #172554; color: white; padding: 25px 8%; }
+.container { max-width: 950px; margin: auto; padding: 35px 20px; }
+.lesson { background: white; padding: 25px; margin-bottom: 20px; border-radius: 10px; }
+h2 { color: #1e40af; }
+pre { background: #111827; color: #4ade80; padding: 15px; overflow-x: auto; }
+a { color: #1e40af; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐧 TuxTrail</h1>
+<p>Linux Networking</p>
+</header>
+
+<div class="container">
+
+<h1>Linux Networking Tutorial</h1>
+
+<div class="lesson">
+<h2>1. Network Information</h2>
+<pre>
+ip addr
+ip link
+hostname
+hostnamectl
+ip route
+</pre>
+</div>
+
+<div class="lesson">
+<h2>2. IP Configuration</h2>
+<pre>
+ip addr show
+ip addr add 192.168.1.10/24 dev eth0
+ip link set eth0 up
+ip route
+</pre>
+</div>
+
+<div class="lesson">
+<h2>3. Connectivity Testing</h2>
+<pre>
+ping 8.8.8.8
+traceroute google.com
+tracepath google.com
+ss -tulnp
+</pre>
+</div>
+
+<div class="lesson">
+<h2>4. DNS Management</h2>
+<pre>
+cat /etc/resolv.conf
+getent hosts google.com
+nslookup google.com
+dig google.com
+</pre>
+</div>
+
+<div class="lesson">
+<h2>5. SSH Management</h2>
+<pre>
+ssh user@192.168.1.10
+systemctl status sshd
+systemctl enable sshd
+systemctl start sshd
+</pre>
+</div>
+
+<div class="lesson">
+<h2>6. Network Troubleshooting</h2>
+<pre>
+ip addr
+ip route
+ping 8.8.8.8
+ss -tulnp
+nmcli device status
+nmcli connection show
+</pre>
+</div>
+
+<p><a href="../index.html">← Back to Home</a></p>
+
+</div>
+</body>
+</html>
