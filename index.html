@@ -1,202 +1,867 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TuxTrail | Learn Linux From Zero</title>
+<title>TuxTrail | Master Linux Step by Step</title>
 
-    <meta name="description" content="Learn Linux from scratch with beginner-friendly tutorials, Linux commands, practical labs, networking and shell scripting.">
+<meta name="description" content="Learn Linux from beginner to advanced with practical tutorials, commands, storage, networking, shell scripting and Linux administration.">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #222;
-            line-height: 1.6;
-        }
+/* GLOBAL */
 
-        header {
-            background: #172554;
-            color: white;
-            padding: 25px 8%;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header h1 {
-            font-size: 30px;
-        }
+:root {
+    --background: #f5f7fc;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --header: #101b35;
+}
 
-        nav {
-            margin-top: 15px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    transition: 0.3s;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 20px;
-        }
+a {
+    text-decoration: none;
+}
 
-        .hero {
-            background: #1e40af;
-            color: white;
-            text-align: center;
-            padding: 80px 20px;
-        }
+/* NAVBAR */
 
-        .hero h2 {
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
+header {
+    background: var(--header);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
 
-        .button {
-            display: inline-block;
-            background: white;
-            color: #1e40af;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-        }
+.logo span {
+    color: #60a5fa;
+}
 
-        .container {
-            padding: 50px 8%;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
-        .container h2 {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+nav a {
+    color: #dbeafe;
+    font-size: 14px;
+}
 
-        .courses {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
+nav a:hover {
+    color: #60a5fa;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px #ddd;
-        }
+.theme-button {
+    border: 1px solid #64748b;
+    background: transparent;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
 
-        .card h3 {
-            color: #1e40af;
-            margin-bottom: 10px;
-        }
+/* HERO */
 
-        .card a {
-            display: inline-block;
-            margin-top: 15px;
-            color: #1e40af;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.hero {
+    background: linear-gradient(135deg, #101b35, #1e40af);
+    color: white;
+    padding: 95px 20px;
+    text-align: center;
+}
 
-        footer {
-            background: #172554;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+.hero-tag {
+    display: inline-block;
+    background: #ffffff20;
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #60a5fa;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 18px;
+    max-width: 650px;
+    margin: 20px auto 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    display: inline-block;
+    background: white;
+    color: #1e40af;
+    padding: 13px 25px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.secondary-button {
+    display: inline-block;
+    border: 1px solid #ffffff80;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 7px;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+}
+
+/* STATS */
+
+.stats {
+    max-width: 1100px;
+    margin: -35px auto 0;
+    position: relative;
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h2 {
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* SEARCH */
+
+.search-box {
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+}
+
+/* COURSE CARDS */
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #00000012;
+    border-color: var(--primary);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.level {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 15px;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.card-link {
+    display: block;
+    color: var(--primary);
+    font-weight: bold;
+    margin-top: 17px;
+    font-size: 14px;
+}
+
+.no-results {
+    display: none;
+    color: var(--muted);
+    padding: 20px;
+}
+
+/* LEARNING PATH */
+
+.path-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.path {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.path:last-child {
+    border-bottom: none;
+}
+
+.path-number {
+    min-width: 42px;
+    height: 42px;
+    background: #dbeafe;
+    color: #1e40af;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.path p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-box {
+    background: linear-gradient(135deg, #172554, #1e40af);
+    color: white;
+    padding: 45px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.about-box p {
+    max-width: 750px;
+    margin: 15px auto;
+    color: #dbeafe;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--header);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer a {
+    color: #60a5fa;
+}
+
+/* DARK MODE */
+
+body.dark {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #334155;
+}
+
+body.dark .card {
+    background: #1e293b;
+}
+
+body.dark .level {
+    background: #1e3a8a;
+    color: #bfdbfe;
+}
+
+body.dark .path-number {
+    background: #1e3a8a;
+    color: #bfdbfe;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .courses {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+}
+
+@media(max-width:600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .courses {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        margin: 15px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .container {
+        padding: 50px 18px;
+    }
+
+    .about-box {
+        padding: 30px 20px;
+    }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
-    <header>
-        <h1>🐧 TuxTrail</h1>
+<!-- NAVIGATION -->
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#courses">Courses</a>
-            <a href="#about">About</a>
-        </nav>
-    </header>
+<header>
 
-    <section class="hero" id="home">
-        <h2>Learn Linux From Zero</h2>
+    <a href="index.html" class="logo">
+        🐧 Tux<span>Trail</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#learning-path">Learning Path</a>
+        <a href="#about">About</a>
+
+        <button class="theme-button" onclick="toggleTheme()">
+            🌙 Theme
+        </button>
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-tag">
+        YOUR LINUX LEARNING JOURNEY STARTS HERE
+    </div>
+
+    <h1>
+        Master Linux From <span>Zero to Advanced</span>
+    </h1>
+
+    <p>
+        Learn Linux administration through detailed tutorials,
+        practical commands, real-world scenarios and hands-on labs.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="fundamentals/introduction.html" class="primary-button">
+            Start Learning →
+        </a>
+
+        <a href="#courses" class="secondary-button">
+            Explore Courses
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>14+</h2>
+        <p>Planned Learning Modules</p>
+    </div>
+
+    <div class="stat">
+        <h2>Beginner → Advanced</h2>
+        <p>Learning Levels</p>
+    </div>
+
+    <div class="stat">
+        <h2>Hands-on</h2>
+        <p>Practical Learning</p>
+    </div>
+
+</section>
+
+
+<!-- COURSES -->
+
+<section class="container" id="courses">
+
+    <div class="section-heading">
+
+        <h2>Explore Learning Modules</h2>
 
         <p>
-            Your journey from Linux beginner
-            to Linux administrator starts here.
+            Choose a topic and start developing your Linux skills.
         </p>
 
-        <a href="fundamentals/introduction.html" class="button">
-            Start Learning
-        </a>
-    </section>
+    </div>
 
-    <section class="container" id="courses">
+    <div class="search-box">
 
-        <h2>Explore Linux Tutorials</h2>
+        <input
+            type="text"
+            id="courseSearch"
+            placeholder="🔍 Search Linux topics..."
+            onkeyup="searchCourses()"
+        >
 
-        <div class="courses">
+    </div>
 
-            <div class="card">
-                <h3>Linux Basics</h3>
-                <p>Understand Linux fundamentals, distributions, terminal and filesystem.</p>
-                <a href="fundamentals/introduction.html">Explore →</a>
-            </div>
 
-            <div class="card">
-                <h3>Linux Commands</h3>
-                <p>Learn essential commands such as ls, cd, grep, find, sed and awk.</p>
-                <a href="commands/index.html">Explore →</a>
-            </div>
+    <div class="courses" id="courseList">
 
-            <div class="card">
-                <h3>User Management</h3>
-                <p>Learn users, groups, permissions, sudo and access control.</p>
-                <a href="user-management/index.html">Explore →</a>
-            </div>
 
-            <div class="card">
-                <h3>Storage Management</h3>
-                <p>Understand partitions, filesystems, LVM and disk management.</p>
-                <a href="storage/index.html">Explore →</a>
-            </div>
+        <div class="card">
 
-            <div class="card">
-                <h3>Networking</h3>
-                <p>Learn IP addresses, DNS, SSH, routing and network troubleshooting.</p>
-                <a href="networking/index.html">Explore →</a>
-            </div>
+            <div class="card-icon">🐧</div>
 
-            <div class="card">
-                <h3>Shell Scripting</h3>
-                <p>Start automating Linux administration tasks using Bash.</p>
-                <a href="shell-scripting/index.html">Explore →</a>
+            <h3>Linux Fundamentals</h3>
+
+            <p>
+                Understand Linux architecture, kernel,
+                distributions and essential concepts.
+            </p>
+
+            <span class="level">Beginner</span>
+
+            <a href="fundamentals/introduction.html" class="card-link">
+                Start Learning →
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">⌨️</div>
+
+            <h3>Linux Commands</h3>
+
+            <p>
+                Learn essential commands including ls, grep,
+                find, sed, awk and many more.
+            </p>
+
+            <span class="level">Beginner to Advanced</span>
+
+            <a href="commands/index.html" class="card-link">
+                Explore →
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">👤</div>
+
+            <h3>User Management</h3>
+
+            <p>
+                Manage users, groups, permissions,
+                sudo and access control lists.
+            </p>
+
+            <span class="level">Intermediate</span>
+
+            <a href="user-management/index.html" class="card-link">
+                Explore →
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">💾</div>
+
+            <h3>Storage Management</h3>
+
+            <p>
+                Learn disk management, partitions,
+                filesystems, LVM and swap.
+            </p>
+
+            <span class="level">Intermediate</span>
+
+            <a href="storage/index.html" class="card-link">
+                Explore →
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🌐</div>
+
+            <h3>Networking</h3>
+
+            <p>
+                Understand IP addressing, DNS, DHCP,
+                SSH, routing and troubleshooting.
+            </p>
+
+            <span class="level">Intermediate</span>
+
+            <a href="networking/index.html" class="card-link">
+                Explore →
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">⚙️</div>
+
+            <h3>Shell Scripting</h3>
+
+            <p>
+                Learn Bash scripting, variables,
+                loops, conditions and automation.
+            </p>
+
+            <span class="level">Intermediate to Advanced</span>
+
+            <a href="shell-scripting/index.html" class="card-link">
+                Explore →
+            </a>
+
+        </div>
+
+
+    </div>
+
+    <p class="no-results" id="noResults">
+        No matching courses found. Try another search.
+    </p>
+
+</section>
+
+
+<!-- LEARNING PATH -->
+
+<section class="container" id="learning-path">
+
+    <div class="section-heading">
+
+        <h2>Your Linux Learning Path</h2>
+
+        <p>
+            Follow these stages to build your Linux knowledge.
+        </p>
+
+    </div>
+
+    <div class="path-section">
+
+
+        <div class="path">
+
+            <div class="path-number">01</div>
+
+            <div>
+                <h3>Beginner Level</h3>
+
+                <p>
+                    Linux introduction, terminal,
+                    basic commands and file management.
+                </p>
             </div>
 
         </div>
-    </section>
 
-    <section class="container" id="about">
+
+        <div class="path">
+
+            <div class="path-number">02</div>
+
+            <div>
+                <h3>Intermediate Level</h3>
+
+                <p>
+                    User management, permissions,
+                    storage, networking and process management.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="path">
+
+            <div class="path-number">03</div>
+
+            <div>
+                <h3>Advanced Level</h3>
+
+                <p>
+                    Shell scripting, automation,
+                    Linux security and server administration.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="path">
+
+            <div class="path-number">04</div>
+
+            <div>
+                <h3>Real-World Practice</h3>
+
+                <p>
+                    Complete practical labs, troubleshoot
+                    Linux problems and prepare for interviews.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="container" id="about">
+
+    <div class="about-box">
 
         <h2>About TuxTrail</h2>
 
-        <p style="text-align:center;">
-            TuxTrail is a Linux learning platform designed
-            to make Linux education simple, practical
-            and accessible to everyone.
-
-            Learn concepts, practise commands and develop
-            real-world Linux administration skills.
+        <p>
+            TuxTrail is a learning platform built to make
+            Linux education simple, structured and practical.
         </p>
 
-    </section>
+        <p>
+            Our goal is to help learners understand Linux
+            concepts, practise administration commands
+            and develop skills useful in real-world IT environments.
+        </p>
 
-    <footer>
-        <p>© 2026
+        <a href="fundamentals/introduction.html" class="primary-button">
+            Begin Your Journey →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>🐧 TuxTrail</h3>
+
+    <p>Learn Linux. Build Skills. Explore Technology.</p>
+
+    <p>© 2026 TuxTrail. All rights reserved.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// SEARCH COURSES
+
+function searchCourses() {
+
+    const input = document.getElementById("courseSearch");
+    const filter = input.value.toLowerCase();
+
+    const cards = document.querySelectorAll(".card");
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        if (text.includes(filter)) {
+
+            card.style.display = "";
+
+            visibleCount++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+
+// DARK MODE
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    localStorage.setItem("tuxtrail-theme", isDark ? "dark" : "light");
+
+    document.querySelector(".theme-button").innerText =
+        isDark ? "☀️ Theme" : "🌙 Theme";
+
+}
+
+
+// LOAD SAVED THEME
+
+if (localStorage.getItem("tuxtrail-theme") === "dark") {
+
+    document.body.classList.add("dark");
+
+    document.querySelector(".theme-button").innerText = "☀️ Theme";
+
+}
+
+</script>
+
+</body>
+</html>
