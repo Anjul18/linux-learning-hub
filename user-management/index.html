@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | TuxTrail</title>
+
+    <style>
+        body { font-family: Arial; background: #f4f6f9; color: #222; line-height: 1.7; margin: 0; }
+        header { background: #172554; color: white; padding: 25px 8%; }
+        .container { max-width: 950px; margin: auto; padding: 35px 20px; }
+        .lesson { background: white; padding: 25px; margin-bottom: 20px; border-radius: 10px; }
+        h2 { color: #1e40af; }
+        pre { background: #111827; color: #4ade80; padding: 15px; overflow-x: auto; }
+        a { color: #1e40af; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 TuxTrail</h1>
+    <p>User and Permission Management</p>
+</header>
+
+<div class="container">
+
+<h1>Linux User Management Tutorial</h1>
+
+<div class="lesson">
+<h2>1. User Management</h2>
+<p>Linux supports multiple users. Administrators manage accounts and permissions.</p>
+<pre>
+useradd user1
+passwd user1
+id user1
+whoami
+getent passwd user1
+</pre>
+</div>
+
+<div class="lesson">
+<h2>2. Group Management</h2>
+<pre>
+groupadd developers
+groupadd admins
+usermod -aG developers user1
+groups user1
+getent group developers
+groupdel developers
+</pre>
+</div>
+
+<div class="lesson">
+<h2>3. User Modification</h2>
+<pre>
+usermod -l newname oldname
+usermod -s /bin/bash user1
+usermod -d /home/newhome -m user1
+usermod -L user1
+usermod -U user1
+</pre>
+</div>
+
+<div class="lesson">
+<h2>4. File Permissions</h2>
+<p>Linux uses read, write and execute permissions.</p>
+<pre>
+chmod 755 file.txt
+chmod 644 file.txt
+chmod u+x script.sh
+chmod g-w file.txt
+chown user1 file.txt
+chgrp developers file.txt
+</pre>
+</div>
+
+<div class="lesson">
+<h2>5. Special Permissions</h2>
+<pre>
+chmod u+s file
+chmod g+s directory
+chmod +t directory
+</pre>
+<p>SUID, SGID and Sticky Bit provide special permission behaviour.</p>
+</div>
+
+<div class="lesson">
+<h2>6. ACL Management</h2>
+<pre>
+getfacl file.txt
+setfacl -m u:user1:rwx file.txt
+setfacl -m g:developers:rw file.txt
+setfacl -x u:user1 file.txt
+setfacl -b file.txt
+</pre>
+</div>
+
+<p><a href="../index.html">← Back to Home</a></p>
+
+</div>
+</body>
+</html>
