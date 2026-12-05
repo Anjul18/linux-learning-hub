@@ -447,14 +447,15 @@ body.dark .path-number {
     <nav>
         <a href="#home">Home</a>
         <a href="#courses">Courses</a>
+        <a href="fundamentals/index.html">Fundamentals</a>
         <a href="#learning-path">Learning Path</a>
         <a href="#about">About</a>
         <a href="dashboard.html">Dashboard</a>
-        
-        <button class="theme-button" onclick="toggleTheme()">
-            🌙 Theme
-        </button>
     </nav>
+
+    <button class="theme-button" onclick="toggleTheme()">
+        🌙 Theme
+    </button>
 
 </header>
 
@@ -478,7 +479,7 @@ body.dark .path-number {
 
     <div class="hero-buttons">
 
-        <a href="fundamentals/introduction.html" class="primary-button">
+        <a href="fundamentals/index.html" class="primary-button">
             Start Learning →
         </a>
 
@@ -538,9 +539,7 @@ body.dark .path-number {
 
     </div>
 
-
     <div class="courses" id="courseList">
-
 
         <div class="card">
 
@@ -555,12 +554,11 @@ body.dark .path-number {
 
             <span class="level">Beginner</span>
 
-            <a href="fundamentals/introduction.html" class="card-link">
+            <a href="fundamentals/index.html" class="card-link">
                 Start Learning →
             </a>
 
         </div>
-
 
         <div class="card">
 
@@ -581,7 +579,6 @@ body.dark .path-number {
 
         </div>
 
-
         <div class="card">
 
             <div class="card-icon">👤</div>
@@ -600,7 +597,6 @@ body.dark .path-number {
             </a>
 
         </div>
-
 
         <div class="card">
 
@@ -621,7 +617,6 @@ body.dark .path-number {
 
         </div>
 
-
         <div class="card">
 
             <div class="card-icon">🌐</div>
@@ -641,7 +636,6 @@ body.dark .path-number {
 
         </div>
 
-
         <div class="card">
 
             <div class="card-icon">⚙️</div>
@@ -660,7 +654,6 @@ body.dark .path-number {
             </a>
 
         </div>
-
 
     </div>
 
@@ -687,7 +680,6 @@ body.dark .path-number {
 
     <div class="path-section">
 
-
         <div class="path">
 
             <div class="path-number">01</div>
@@ -702,7 +694,6 @@ body.dark .path-number {
             </div>
 
         </div>
-
 
         <div class="path">
 
@@ -719,7 +710,6 @@ body.dark .path-number {
 
         </div>
 
-
         <div class="path">
 
             <div class="path-number">03</div>
@@ -734,7 +724,6 @@ body.dark .path-number {
             </div>
 
         </div>
-
 
         <div class="path">
 
@@ -775,7 +764,7 @@ body.dark .path-number {
             and develop skills useful in real-world IT environments.
         </p>
 
-        <a href="fundamentals/introduction.html" class="primary-button">
+        <a href="fundamentals/index.html" class="primary-button">
             Begin Your Journey →
         </a>
 
@@ -808,7 +797,7 @@ function searchCourses() {
     const input = document.getElementById("courseSearch");
     const filter = input.value.toLowerCase();
 
-    const cards = document.querySelectorAll(".card");
+    const cards = document.querySelectorAll("#courseList .card");
 
     let visibleCount = 0;
 
