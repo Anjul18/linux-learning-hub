@@ -196,6 +196,148 @@ footer {
 <h1>Introduction to Linux</h1>
 
 <p>
+ <!-- LINUX FILE SYSTEM HIERARCHY -->
+
+<div class="lesson" id="filesystem">
+
+<h2>6. Linux File System Hierarchy</h2>
+
+<p>
+Linux uses a hierarchical file system structure.
+All files and directories start from the root directory,
+represented by a forward slash (/).
+</p>
+
+<h3>Important Linux Directories</h3>
+
+<table>
+<tr>
+<th>Directory</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>/</td>
+<td>Root directory. Starting point of the Linux filesystem.</td>
+</tr>
+
+<tr>
+<td>/root</td>
+<td>Home directory of the root user.</td>
+</tr>
+
+<tr>
+<td>/home</td>
+<td>Contains normal users' home directories.</td>
+</tr>
+
+<tr>
+<td>/etc</td>
+<td>Contains system configuration files.</td>
+</tr>
+
+<tr>
+<td>/var</td>
+<td>Stores variable data such as logs and cache.</td>
+</tr>
+
+<tr>
+<td>/tmp</td>
+<td>Stores temporary files.</td>
+</tr>
+
+<tr>
+<td>/boot</td>
+<td>Contains files required for the boot process.</td>
+</tr>
+
+<tr>
+<td>/bin</td>
+<td>Contains essential user commands.</td>
+</tr>
+
+<tr>
+<td>/sbin</td>
+<td>Contains essential system administration commands.</td>
+</tr>
+
+<tr>
+<td>/dev</td>
+<td>Contains device files.</td>
+</tr>
+
+<tr>
+<td>/proc</td>
+<td>Virtual filesystem providing process and kernel information.</td>
+</tr>
+
+<tr>
+<td>/sys</td>
+<td>Provides information about devices and the kernel.</td>
+</tr>
+
+<tr>
+<td>/mnt</td>
+<td>Commonly used as a temporary mount point.</td>
+</tr>
+
+<tr>
+<td>/media</td>
+<td>Commonly used for removable media mount points.</td>
+</tr>
+
+<tr>
+<td>/opt</td>
+<td>Used for optional application software.</td>
+</tr>
+
+<tr>
+<td>/usr</td>
+<td>Contains user applications, libraries and shared resources.</td>
+</tr>
+
+</table>
+
+<h3>Useful Commands</h3>
+
+<pre>
+# Display filesystem hierarchy
+ls /
+
+# Display directory details
+ls -l /
+
+# Check current directory
+pwd
+
+# Display disk usage
+df -h
+
+# Display mounted filesystems
+findmnt
+</pre>
+
+<h3>Practical Example</h3>
+
+<p>
+Suppose you want to check Linux system logs.
+Most traditional system log files are stored inside
+the /var/log directory.
+</p>
+
+<pre>
+cd /var/log
+ls -l
+</pre>
+
+<div class="note">
+<b>Important Interview Point:</b>
+The root directory (/) and root user's home directory (/root)
+are different. The root directory is the starting point
+of the entire filesystem hierarchy.
+</div>
+
+</div>
 Welcome to the first lesson of Linux Fundamentals.
 In this lesson, you will understand what Linux is,
 how it works, its architecture, distributions,
