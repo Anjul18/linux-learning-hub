@@ -1,106 +1,268 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Storage Management | TuxTrail</title>
-<style>
-body { font-family: Arial; background: #f4f6f9; color: #222; line-height: 1.7; margin: 0; }
-header { background: #172554; color: white; padding: 25px 8%; }
-.container { max-width: 950px; margin: auto; padding: 35px 20px; }
-.lesson { background: white; padding: 25px; margin-bottom: 20px; border-radius: 10px; }
-h2 { color: #1e40af; }
-pre { background: #111827; color: #4ade80; padding: 15px; overflow-x: auto; }
-a { color: #1e40af; }
-</style>
-</head>
-<body>
+\<!DOCTYPE html>
 
-<header>
-<h1>🐧 TuxTrail</h1>
-<p>Linux Storage Management</p>
-</header>
+\<html lang="en"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>Storage Management | TuxTrail\</title>
 
-<div class="container">
+\<style> \* { box-sizing: border-box; }  body {     font-family: Arial, sans-serif;     background: #f4f6f9;     color: #222;     line-height: 1.7;     margin: 0; }  header {     background: #172554;     color: white;     padding: 25px 8%; }  header h1 { margin: 0; }  .container {     max-width: 1000px;     margin: auto;     padding: 35px 20px; }  .lesson {     background: white;     padding: 25px;     margin-bottom: 22px;     border-radius: 10px;     box-shadow: 0 2px 8px #00000010; }  h2 { color: #1e40af; }  h3 { color: #334155; }  pre {     background: #111827;     color: #4ade80;     padding: 18px;     overflow-x: auto;     border-radius: 7px; }  .note {     background: #eff6ff;     border-left: 4px solid #2563eb;     padding: 12px;     margin: 15px 0; }  .warning {     background: #fff7ed;     border-left: 4px solid #ea580c;     padding: 12px;     margin: 15px 0; }  a { color: #1e40af; }  footer {     text-align: center;     padding: 20px;     background: #172554;     color: white; } \</style>
 
-<h1>Storage Management Tutorial</h1>
+\</head>
 
-<div class="lesson">
-<h2>1. Disk Management</h2>
-<pre>
+\<body>
+
+\<header>
+\<h1>🐧 TuxTrail\</h1>
+\<p>Linux Storage Management Course\</p>
+\</header>
+
+\<div class="container">
+
+\<h1>Linux Storage Management\</h1>
+
+\<p>
+Storage management in Linux involves managing disks, partitions,
+filesystems, mounting, swap space and Logical Volume Management (LVM).
+It is an important skill for Linux system administrators.
+\</p>
+
+\<div class="lesson">
+\<h2>1. Introduction to Disk Management\</h2>
+
+\<p>A disk is a physical or virtual storage device used to store operating system files, applications and user data.\</p>
+
+\<h3>Common Linux disk names\</h3>
+
+\<ul>
+\<li>/dev/sda - First SATA/SCSI disk\</li>
+\<li>/dev/sdb - Second SATA/SCSI disk\</li>
+\<li>/dev/nvme0n1 - NVMe disk\</li>
+\<li>/dev/vda - Virtual disk\</li>
+\</ul>
+
+\<h3>Important commands\</h3>
+
+\<pre>
 lsblk
 fdisk -l
 blkid
 df -h
 du -sh /home
-</pre>
-</div>
+findmnt
+\</pre>
 
-<div class="lesson">
-<h2>2. Partition Management</h2>
-<pre>
-fdisk /dev/sdb
-parted /dev/sdb
+\<p>\<b>Explanation:\</b>\</p>
+\<ul>
+\<li>lsblk: Displays block devices.\</li>
+\<li>fdisk -l: Displays partition information.\</li>
+\<li>blkid: Displays filesystem UUID and type.\</li>
+\<li>df -h: Shows available filesystem space.\</li>
+\<li>du -sh: Displays directory storage usage.\</li>
+\<li>findmnt: Displays mounted filesystems.\</li>
+\</ul>
+\</div>
+
+\<div class="lesson">
+\<h2>2. MBR vs GPT\</h2>
+
+\<p>MBR and GPT are partition table formats used to organize disk partitions.\</p>
+
+\<h3>MBR (Master Boot Record)\</h3>
+\<ul>
+\<li>Supports disks up to approximately 2 TB with standard 512-byte sectors.\</li>
+\<li>Supports up to four primary partitions.\</li>
+\<li>Can use extended and logical partitions.\</li>
+\</ul>
+
+\<h3>GPT (GUID Partition Table)\</h3>
+\<ul>
+\<li>Supports very large disks.\</li>
+\<li>Commonly supports 128 partitions in standard Linux and Windows configurations.\</li>
+\<li>Stores backup partition table information.\</li>
+\<li>Works with UEFI boot systems.\</li>
+\</ul>
+
+\<div class="note">
+GPT is generally preferred for modern systems because it supports larger disks and more flexible partitioning.
+\</div>
+\</div>
+
+\<div class="lesson">
+\<h2>3. Partition Management\</h2>
+
+\<p>Partitioning divides a physical disk into separate logical storage areas.\</p>
+
+\<h3>Important commands\</h3>
+
+\<pre>
 lsblk
 fdisk -l
-</pre>
-</div>
+fdisk /dev/sdb
+parted /dev/sdb
+\</pre>
 
-<div class="lesson">
-<h2>3. Filesystem Management</h2>
-<pre>
-mkfs.xfs /dev/sdb1
-mkfs.ext4 /dev/sdb1
-blkid
-mount /dev/sdb1 /data
-umount /data
-</pre>
-</div>
+\<h3>Common fdisk options\</h3>
 
-<div class="lesson">
-<h2>4. Permanent Mounting</h2>
-<p>Permanent mounts are configured using /etc/fstab.</p>
-<pre>
-blkid
-vi /etc/fstab
-mount -a
-df -h
-</pre>
-</div>
+\<ul> \<li>p - Print partition table\</li> \<li>n - Create a partition\</li> \<li>d - Delete a partition\</li> \<li>t - Change partition type\</li> \<li>w - Write changes and exit\</li> \<li>q - Exit without saving changes\</li> \</ul>
 
-<div class="lesson">
-<h2>5. LVM Management</h2>
-<pre>
-pvcreate /dev/sdb
-vgcreate myvg /dev/sdb
-lvcreate -L 5G -n mylv myvg
-mkfs.xfs /dev/myvg/mylv
-</pre>
-</div>
+\<div class="warning"> Always verify the target disk before modifying partitions. Partition changes can destroy existing data. \</div> \</div>
 
-<div class="lesson">
-<h2>6. LVM Extension</h2>
-<pre>
-pvdisplay
-vgdisplay
-lvdisplay
-vgextend myvg /dev/sdc
-lvextend -r -L +2G /dev/myvg/mylv
-</pre>
-</div>
+\<div class="lesson"> \<h2>4. Filesystem Management\</h2>
 
-<div class="lesson">
-<h2>7. Swap Management</h2>
-<pre>
-mkswap /dev/sdb2
-swapon /dev/sdb2
-swapon --show
-swapoff /dev/sdb2
-</pre>
-</div>
+\<p>A filesystem determines how data is organized and stored on a partition.\</p>
 
-<p><a href="../index.html">← Back to Home</a></p>
+\<h3>Common Linux filesystems\</h3>
 
-</div>
-</body>
-</html>
+\<ul>
+\<li>EXT4 - Popular general-purpose Linux filesystem.\</li>
+\<li>XFS - High-performance filesystem, commonly used in RHEL.\</li>
+\<li>Btrfs - Supports snapshots and advanced storage features.\</li>
+\<li>VFAT - Commonly used for compatibility with removable media.\</li>
+\</ul>
+
+\<h3>Filesystem commands\</h3>
+
+\<pre> mkfs.xfs /dev/sdb1 mkfs.ext4 /dev/sdb1 blkid file -s /dev/sdb1 \</pre>
+
+\<p>\<b>mkfs\</b> creates a filesystem on a partition.\</p>
+
+\<div class="warning"> Formatting a partition can erase its existing data. Never run mkfs on a partition containing data you need. \</div> \</div>
+
+\<div class="lesson"> \<h2>5. Mounting and Unmounting\</h2>
+
+\<p>Mounting makes a filesystem accessible through a directory called a mount point.\</p>
+
+\<h3>Commands\</h3>
+
+\<pre> mkdir /data mount /dev/sdb1 /data df -h findmnt umount /data \</pre>
+
+\<p>\<b>Explanation:\</b>\</p> \<ul> \<li>mkdir: Creates a mount-point directory.\</li> \<li>mount: Attaches a filesystem.\</li> \<li>df -h: Checks mounted filesystem capacity.\</li> \<li>umount: Detaches a filesystem.\</li> \</ul> \</div>
+
+\<div class="lesson"> \<h2>6. Permanent Mounting (/etc/fstab)\</h2>
+
+\<p>The /etc/fstab file stores filesystem mounting configurations that are used during system boot.\</p>
+
+\<h3>Steps\</h3>
+
+\<pre> blkid vi /etc/fstab mount -a df -h \</pre>
+
+\<h3>Example fstab entry\</h3>
+
+\<pre> UUID=your-filesystem-uuid /data xfs defaults 0 0 \</pre>
+
+\<div class="note"> Using UUID is generally safer than using device names because device names can change between boots. \</div>
+
+\<div class="warning"> Always validate /etc/fstab with mount -a before rebooting. An incorrect entry can cause boot problems. \</div> \</div>
+
+\<div class="lesson"> \<h2>7. Swap Management\</h2>
+
+\<p>Swap is disk space used as an extension of RAM when memory pressure increases.\</p>
+
+\<h3>Commands\</h3>
+
+\<pre> mkswap /dev/sdb2 swapon /dev/sdb2 swapon --show free -h swapoff /dev/sdb2 \</pre>
+
+\<p>To enable swap permanently, configure an appropriate entry in /etc/fstab.\</p>
+
+\<pre> UUID=your-swap-uuid none swap defaults 0 0 \</pre>
+
+\</div>
+
+\<div class="lesson"> \<h2>8. Introduction to LVM\</h2>
+
+\<p>Logical Volume Manager (LVM) provides flexible storage management in Linux.\</p>
+
+\<p>LVM allows administrators to increase or manage storage more flexibly than traditional fixed partitions.\</p>
+
+\<h3>LVM Architecture\</h3>
+
+\<ul> \<li>PV - Physical Volume\</li> \<li>VG - Volume Group\</li> \<li>LV - Logical Volume\</li> \</ul>
+
+\<p>Working structure:\</p>
+
+\<pre> Physical Disk      |      v Physical Volume (PV)      |      v Volume Group (VG)      |      v Logical Volume (LV)      |      v Filesystem      |      v Mount Point \</pre>
+
+\</div>
+
+\<div class="lesson"> \<h2>9. Physical Volume Management\</h2>
+
+\<p>A Physical Volume is a disk or partition initialized for LVM use.\</p>
+
+\<pre> pvcreate /dev/sdb pvdisplay pvs pvscan pvremove /dev/sdb \</pre>
+
+\<ul> \<li>pvcreate: Initializes a PV.\</li> \<li>pvdisplay: Displays detailed PV information.\</li> \<li>pvs: Displays a summary of PVs.\</li> \<li>pvscan: Scans available PVs.\</li> \<li>pvremove: Removes LVM metadata.\</li> \</ul> \</div>
+
+\<div class="lesson"> \<h2>10. Volume Group Management\</h2>
+
+\<p>A Volume Group combines one or more Physical Volumes into a storage pool.\</p>
+
+\<pre> vgcreate myvg /dev/sdb vgdisplay vgs vgextend myvg /dev/sdc vgreduce myvg /dev/sdc vgremove myvg \</pre>
+
+\</div>
+
+\<div class="lesson"> \<h2>11. Logical Volume Management\</h2>
+
+\<p>A Logical Volume is a virtual block device created from a Volume Group.\</p>
+
+\<pre> lvcreate -L 5G -n mylv myvg lvdisplay lvs mkfs.xfs /dev/myvg/mylv mkdir /data mount /dev/myvg/mylv /data \</pre>
+
+\</div>
+
+\<div class="lesson"> \<h2>12. Extending LVM\</h2>
+
+\<p>Extending increases the available capacity of a Logical Volume.\</p>
+
+\<h3>Useful commands\</h3>
+
+\<pre> pvdisplay vgdisplay lvdisplay  vgextend myvg /dev/sdc  lvextend -L +2G /dev/myvg/mylv  xfs_growfs /data  resize2fs /dev/myvg/mylv \</pre>
+
+\<div class="note"> The -r option with lvextend can automatically resize supported filesystems. \</div>
+
+\<pre> lvextend -r -L +2G /dev/myvg/mylv \</pre>
+
+\<p>XFS can grow but cannot be shrunk. EXT4 supports shrinking when properly unmounted.\</p> \</div>
+
+\<div class="lesson"> \<h2>13. Reducing LVM\</h2>
+
+\<p>Reducing an LV decreases its allocated storage size. This requires extra care because filesystem support differs.\</p>
+
+\<div class="warning"> Never reduce an XFS logical volume. XFS does not support shrinking. Reducing a filesystem without following its requirements can cause data loss. \</div>
+
+\<p>For EXT4, the filesystem must be checked, unmounted and shrunk before reducing the LV.\</p> \</div>
+
+\<div class="lesson"> \<h2>14. Removing LVM Components\</h2>
+
+\<p>Common removal commands:\</p>
+
+\<pre> umount /data lvremove /dev/myvg/mylv vgremove myvg pvremove /dev/sdb \</pre>
+
+\<div class="warning"> Only remove LVM components after confirming they contain no data you need and are not being used by other logical volumes. \</div> \</div>
+
+\<div class="lesson"> \<h2>15. Troubleshooting Storage\</h2>
+
+\<h3>Useful diagnostic commands\</h3>
+
+\<pre> lsblk -f df -h df -i du -sh /var blkid findmnt mount -a pvs vgs lvs dmesg journalctl -xe \</pre>
+
+\<h3>Common problems\</h3>
+
+\<ul> \<li>Disk space full: Check df -h.\</li> \<li>Inodes exhausted: Check df -i.\</li> \<li>Mount failure: Check mount options and filesystem details.\</li> \<li>LVM space shortage: Check pvs, vgs and lvs.\</li> \<li>Filesystem errors: Investigate logs and use the appropriate filesystem-checking tools.\</li> \</ul> \</div>
+
+\<div class="lesson"> \<h2>16. Practical Labs\</h2>
+
+\<h3>Beginner Labs\</h3> \<ol> \<li>Identify available disks using lsblk.\</li> \<li>Display partition information.\</li> \<li>Create a partition on an empty test disk.\</li> \<li>Create an XFS filesystem.\</li> \<li>Mount and unmount a filesystem.\</li> \<li>Configure permanent mounting.\</li> \</ol>
+
+\<h3>Intermediate Labs\</h3> \<ol> \<li>Create a swap partition.\</li> \<li>Create Physical Volumes.\</li> \<li>Create a Volume Group.\</li> \<li>Create a Logical Volume.\</li> \<li>Extend an existing Logical Volume.\</li> \<li>Configure permanent LVM mounting.\</li> \</ol>
+
+\<h3>Advanced Labs\</h3> \<ol> \<li>Investigate a full filesystem.\</li> \<li>Troubleshoot an incorrect fstab entry.\</li> \<li>Extend a Volume Group using another disk.\</li> \<li>Move allocated extents using pvmove in a controlled lab.\</li> \<li>Investigate an LVM allocation problem.\</li> \</ol>
+
+\<div class="warning"> Perform storage labs using disposable virtual disks in a test VM. Never experiment on your primary operating-system disk. \</div> \</div>
+
+\<div class="lesson"> \<h2>17. Interview Questions\</h2>
+
+\<ol> \<li>What is the difference between MBR and GPT?\</li> \<li>What is the difference between XFS and EXT4?\</li> \<li>What is LVM?\</li> \<li>Explain PV, VG and LV.\</li> \<li>What is the purpose of /etc/fstab?\</li> \<li>What is the difference between mount and umount?\</li> \<li>What is swap space?\</li> \<li>What is the purpose of pvcreate?\</li> \<li>How do you extend an LV?\</li> \<li>Can XFS be reduced?\</li> \<li>What is the difference between df and du?\</li> \<li>What is the purpose of UUID?\</li> \</ol> \</div>
+
+\<p>\<a href="../index.html">← Back to TuxTrail Home\</a>\</p>
+
+\</div>
+
+\<footer> \<p>© 2026 TuxTrail | Learn Linux Step by Step 🐧\</p> \</footer>
+
+\</body> \</html>
