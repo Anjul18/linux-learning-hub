@@ -2,216 +2,202 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Linux Fundamentals | TuxTrail</title>
+<title>Linux Fundamentals | TuxTrail</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #222;
-            line-height: 1.7;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        header {
-            background: #172554;
-            color: white;
-            padding: 30px 8%;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
 
-        nav {
-            background: #1e3a8a;
-            padding: 15px 8%;
-        }
+header {
+    background: #172554;
+    color: white;
+    padding: 30px 8%;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 20px;
-        }
+nav {
+    background: #1e3a8a;
+    padding: 15px 8%;
+}
 
-        nav a:hover {
-            text-decoration: underline;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 35px 20px;
-        }
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
 
-        .intro {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
+.intro {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px #ddd;
-        }
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ddd;
+    transition: 0.3s;
+}
 
-        .card h3 {
-            color: #1e40af;
-        }
+.card:hover {
+    transform: translateY(-5px);
+}
 
-        .card a {
-            display: inline-block;
-            background: #1e40af;
-            color: white;
-            padding: 10px 18px;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+.card h3 {
+    color: #1e40af;
+}
 
-        .card a:hover {
-            background: #172554;
-        }
+.card p {
+    min-height: 75px;
+}
 
-        .badge {
-            color: #15803d;
-            font-weight: bold;
-        }
+.card a {
+    display: inline-block;
+    background: #1e40af;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+}
 
-        footer {
-            background: #172554;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+.card a:hover {
+    background: #172554;
+}
 
+.badge {
+    color: #15803d;
+    font-weight: bold;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>🐧 TuxTrail</h1>
-        <p>Linux Fundamentals Learning Center</p>
-    </header>
+<header>
+    <h1>🐧 TuxTrail</h1>
+    <p>Linux Fundamentals Learning Center</p>
+</header>
 
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="index.html">Fundamentals</a>
-    </nav>
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="index.html">Fundamentals</a>
+</nav>
 
-    <div class="container">
+<div class="container">
 
-        <section class="intro">
-            <h1>Linux Fundamentals</h1>
+<section class="intro">
 
-            <p>
-                Welcome to the Linux Fundamentals learning section.
-                Start from the basics and gradually develop the knowledge
-                required to become a Linux System Administrator.
-            </p>
+    <h1>Linux Fundamentals</h1>
 
-            <p>
-                Complete each lesson, practise the commands and
-                attempt the knowledge tests.
-            </p>
-        </section>
+    <p>
+        Welcome to Linux Fundamentals.
+        Learn Linux from the beginning with detailed explanations,
+        practical examples and hands-on exercises.
+    </p>
 
-        <h2>Available Lessons</h2>
+    <p>
+        Complete all six lessons to build a strong Linux foundation.
+    </p>
 
-        <div class="grid">
+</section>
 
-            <div class="card">
-                <h3>01. Introduction to Linux</h3>
+<h2>Available Lessons</h2>
 
-                <p>
-                    Understand Linux, its history, kernel, architecture,
-                    distributions and basic commands.
-                </p>
+<div class="grid">
 
-                <span class="badge">Available</span>
-                <br><br>
-
-                <a href="introduction.html">Start Learning</a>
-            </div>
-
-            <div class="card">
-                <h3>02. Linux Installation</h3>
-
-                <p>
-                    Learn about Linux installation, VMware,
-                    virtual machines and initial configuration.
-                </p>
-
-                <span class="badge">Coming Next</span>
-            </div>
-
-            <div class="card">
-                <h3>03. Linux Architecture</h3>
-
-                <p>
-                    Understand the kernel, shell, system libraries
-                    and how Linux components communicate.
-                </p>
-
-                <span class="badge">Coming Soon</span>
-            </div>
-
-            <div class="card">
-                <h3>04. Linux Distributions</h3>
-
-                <p>
-                    Explore RHEL, SUSE, Debian, Ubuntu,
-                    Fedora and other distributions.
-                </p>
-
-                <span class="badge">Coming Soon</span>
-            </div>
-
-            <div class="card">
-                <h3>05. Filesystem Hierarchy</h3>
-
-                <p>
-                    Understand Linux directories, their purposes
-                    and filesystem organization.
-                </p>
-
-                <span class="badge">Coming Soon</span>
-            </div>
-
-            <div class="card">
-                <h3>06. Linux Boot Process</h3>
-
-                <p>
-                    Learn BIOS, UEFI, GRUB2, kernel initialization
-                    and systemd.
-                </p>
-
-                <span class="badge">Coming Soon</span>
-            </div>
-
-        </div>
-
+    <div class="card">
+        <h3>01. Introduction to Linux</h3>
+        <p>Learn Linux history, kernel, features, architecture and basic commands.</p>
+        <span class="badge">Available</span>
         <br><br>
-
-        <a href="../index.html">← Back to Homepage</a>
-
+        <a href="introduction.html">Start Learning →</a>
     </div>
 
-    <footer>
-        <p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
-    </footer>
+    <div class="card">
+        <h3>02. Linux Installation</h3>
+        <p>Learn VMware, virtual machines, ISO files, Linux installation and initial configuration.</p>
+        <span class="badge">Lesson 2</span>
+        <br><br>
+        <a href="installation.html">Start Learning →</a>
+    </div>
+
+    <div class="card">
+        <h3>03. Linux Architecture</h3>
+        <p>Understand hardware, kernel, shell, system libraries and user applications.</p>
+        <span class="badge">Lesson 3</span>
+        <br><br>
+        <a href="architecture.html">Start Learning →</a>
+    </div>
+
+    <div class="card">
+        <h3>04. Linux Distributions</h3>
+        <p>Explore RHEL, SUSE, Debian, Ubuntu, Fedora and their differences.</p>
+        <span class="badge">Lesson 4</span>
+        <br><br>
+        <a href="distributions.html">Start Learning →</a>
+    </div>
+
+    <div class="card">
+        <h3>05. Filesystem Hierarchy</h3>
+        <p>Understand /etc, /var, /home, /boot, /root, /usr and other directories.</p>
+        <span class="badge">Lesson 5</span>
+        <br><br>
+        <a href="filesystem.html">Start Learning →</a>
+    </div>
+
+    <div class="card">
+        <h3>06. Linux Boot Process</h3>
+        <p>Learn BIOS, UEFI, GRUB2, kernel initialization and systemd.</p>
+        <span class="badge">Lesson 6</span>
+        <br><br>
+        <a href="boot-process.html">Start Learning →</a>
+    </div>
+
+</div>
+
+<br><br>
+
+<a href="../index.html">← Back to Homepage</a>
+
+</div>
+
+<footer>
+    <p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
+</footer>
 
 </body>
 </html>
