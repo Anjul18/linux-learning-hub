@@ -3,98 +3,137 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Introduction to Linux | TuxTrail</title>
 
-    <meta name="description"
-    content="Learn what Linux is, how it works, its history, architecture and distributions.">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+            line-height: 1.7;
+            margin: 0;
+        }
 
-    <link rel="stylesheet" href="../css/style.css">
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        h2 {
+            color: #1e40af;
+        }
+
+        pre {
+            background: #111827;
+            color: #4ade80;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        a {
+            color: #1e40af;
+        }
+    </style>
+
 </head>
 
 <body>
 
 <header>
     <h1>🐧 TuxTrail</h1>
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../index.html">Learn Linux</a>
-    </nav>
+    <p>Linux Fundamentals</p>
 </header>
 
 <div class="container">
 
-    <div class="card">
+    <h1>Introduction to Linux</h1>
 
-        <h1>Introduction to Linux</h1>
-
+    <div class="lesson">
         <h2>1. What is Linux?</h2>
 
         <p>
-        Linux is an open-source, Unix-like operating
-        system kernel. Linux-based operating systems
-        are commonly called Linux distributions.
+            Linux is an open-source, Unix-like operating system
+            based on the Linux kernel. It is widely used in
+            servers, cloud computing, networking and cybersecurity.
         </p>
+    </div>
 
-        <h2>2. History of Linux</h2>
+    <div class="lesson">
+        <h2>2. What is an Operating System?</h2>
 
         <p>
-        Linux was created by Linus Torvalds in 1991.
-        It developed into one of the most widely used
-        operating system kernels.
+            An operating system acts as an interface between
+            computer hardware and users. It manages memory,
+            processes, files and hardware resources.
         </p>
+    </div>
 
-        <h2>3. Why Learn Linux?</h2>
+    <div class="lesson">
+        <h2>3. Linux Distributions</h2>
 
-        <ul>
-            <li>Server administration</li>
-            <li>Cloud computing</li>
-            <li>DevOps</li>
-            <li>Cybersecurity</li>
-            <li>Automation</li>
-        </ul>
-
-        <h2>4. Linux Distributions</h2>
+        <p>Popular Linux distributions include:</p>
 
         <ul>
-            <li>Red Hat Enterprise Linux</li>
+            <li>Red Hat Enterprise Linux (RHEL)</li>
             <li>Ubuntu</li>
             <li>Debian</li>
             <li>Kali Linux</li>
             <li>openSUSE</li>
+            <li>Fedora</li>
         </ul>
-
-        <h2>5. Basic Linux Commands</h2>
-
-        <h3>Check current directory</h3>
-        <pre><code>pwd</code></pre>
-
-        <h3>List files</h3>
-        <pre><code>ls -l</code></pre>
-
-        <h3>Check current user</h3>
-        <pre><code>whoami</code></pre>
-
-        <h2>6. Practice Questions</h2>
-
-        <ol>
-            <li>What is Linux?</li>
-            <li>Who created Linux?</li>
-            <li>What is a Linux distribution?</li>
-            <li>Name four Linux distributions.</li>
-            <li>What is the purpose of the pwd command?</li>
-        </ol>
-
     </div>
 
-</div>
+    <div class="lesson">
+        <h2>4. Basic Linux Commands</h2>
 
-<footer>
-    <p>© 2026 TuxTrail | Learn Linux Step by Step</p>
-</footer>
+        <p>Here are some commands to get started:</p>
+
+        <pre>
+pwd       # Show current directory
+ls        # List files
+cd        # Change directory
+mkdir     # Create directory
+touch     # Create file
+whoami    # Show current user
+uname -a  # Display system information
+        </pre>
+    </div>
+
+    <div class="lesson">
+        <h2>5. Why Learn Linux?</h2>
+
+        <ul>
+            <li>Server administration</li>
+            <li>Cloud computing</li>
+            <li>DevOps engineering</li>
+            <li>Networking</li>
+            <li>Cybersecurity</li>
+        </ul>
+    </div>
+
+    <p>
+        <a href="../index.html">← Back to Home</a>
+    </p>
+
+</div>
 
 </body>
 </html>
