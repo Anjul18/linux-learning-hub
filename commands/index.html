@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Linux Commands | TuxTrail</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1e40af;
+        }
+
+        pre {
+            background: #111827;
+            color: #4ade80;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        a {
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 TuxTrail</h1>
+    <p>Linux Commands</p>
+</header>
+
+<div class="container">
+
+    <h1>Linux Commands Tutorial</h1>
+
+    <div class="lesson">
+        <h2>1. Navigation Commands</h2>
+        <p>These commands help you navigate through directories.</p>
+
+        <pre>
+pwd
+ls
+ls -l
+ls -a
+cd /home
+cd ..
+        </pre>
+    </div>
+
+    <div class="lesson">
+        <h2>2. File Management</h2>
+        <p>Commands used to create, copy, move and delete files.</p>
+
+        <pre>
+touch file.txt
+mkdir myfolder
+cp file.txt backup.txt
+mv file.txt myfolder/
+rm file.txt
+rmdir myfolder
+        </pre>
+    </div>
+
+    <div class="lesson">
+        <h2>3. Text Processing</h2>
+        <p>Useful commands for searching and modifying text.</p>
+
+        <pre>
+cat file.txt
+head file.txt
+tail file.txt
+grep "Linux" file.txt
+sed 's/Linux/Unix/g' file.txt
+sort file.txt
+wc -l file.txt
+        </pre>
+    </div>
+
+    <div class="lesson">
+        <h2>4. System Information</h2>
+
+        <pre>
+uname -a
+hostname
+whoami
+uptime
+free -h
+df -h
+lsblk
+        </pre>
+    </div>
+
+    <div class="lesson">
+        <h2>5. Archive and Compression</h2>
+
+        <pre>
+tar -cvf backup.tar folder/
+tar -xvf backup.tar
+gzip file.txt
+gunzip file.txt.gz
+zip archive.zip file.txt
+unzip archive.zip
+        </pre>
+    </div>
+
+    <div class="lesson">
+        <h2>6. Find and Search</h2>
+
+        <pre>
+find /home -name file.txt
+find /var -type d
+which ls
+whereis bash
+        </pre>
+    </div>
+
+    <p>
+        <a href="../index.html">← Back to Home</a>
+    </p>
+
+</div>
+
+</body>
+</html>
