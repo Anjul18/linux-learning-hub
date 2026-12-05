@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storage Management | TuxTrail</title>
+<style>
+body { font-family: Arial; background: #f4f6f9; color: #222; line-height: 1.7; margin: 0; }
+header { background: #172554; color: white; padding: 25px 8%; }
+.container { max-width: 950px; margin: auto; padding: 35px 20px; }
+.lesson { background: white; padding: 25px; margin-bottom: 20px; border-radius: 10px; }
+h2 { color: #1e40af; }
+pre { background: #111827; color: #4ade80; padding: 15px; overflow-x: auto; }
+a { color: #1e40af; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐧 TuxTrail</h1>
+<p>Linux Storage Management</p>
+</header>
+
+<div class="container">
+
+<h1>Storage Management Tutorial</h1>
+
+<div class="lesson">
+<h2>1. Disk Management</h2>
+<pre>
+lsblk
+fdisk -l
+blkid
+df -h
+du -sh /home
+</pre>
+</div>
+
+<div class="lesson">
+<h2>2. Partition Management</h2>
+<pre>
+fdisk /dev/sdb
+parted /dev/sdb
+lsblk
+fdisk -l
+</pre>
+</div>
+
+<div class="lesson">
+<h2>3. Filesystem Management</h2>
+<pre>
+mkfs.xfs /dev/sdb1
+mkfs.ext4 /dev/sdb1
+blkid
+mount /dev/sdb1 /data
+umount /data
+</pre>
+</div>
+
+<div class="lesson">
+<h2>4. Permanent Mounting</h2>
+<p>Permanent mounts are configured using /etc/fstab.</p>
+<pre>
+blkid
+vi /etc/fstab
+mount -a
+df -h
+</pre>
+</div>
+
+<div class="lesson">
+<h2>5. LVM Management</h2>
+<pre>
+pvcreate /dev/sdb
+vgcreate myvg /dev/sdb
+lvcreate -L 5G -n mylv myvg
+mkfs.xfs /dev/myvg/mylv
+</pre>
+</div>
+
+<div class="lesson">
+<h2>6. LVM Extension</h2>
+<pre>
+pvdisplay
+vgdisplay
+lvdisplay
+vgextend myvg /dev/sdc
+lvextend -r -L +2G /dev/myvg/mylv
+</pre>
+</div>
+
+<div class="lesson">
+<h2>7. Swap Management</h2>
+<pre>
+mkswap /dev/sdb2
+swapon /dev/sdb2
+swapon --show
+swapoff /dev/sdb2
+</pre>
+</div>
+
+<p><a href="../index.html">← Back to Home</a></p>
+
+</div>
+</body>
+</html>
