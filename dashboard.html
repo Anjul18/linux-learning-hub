@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Learning Dashboard | TuxTrail</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* LAYOUT */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #111c33;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.sidebar h4 {
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin: 25px 10px 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    padding: 11px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #1e3a8a;
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 40px;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+}
+
+.home-link {
+    background: #1e40af;
+    color: white;
+    padding: 10px 16px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    padding: 35px;
+    border-radius: 13px;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #dbeafe;
+    max-width: 650px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.stat-card h2 {
+    color: #60a5fa;
+    font-size: 28px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* SECTION */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+}
+
+.section-heading p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* SEARCH */
+
+.search {
+    margin-bottom: 25px;
+}
+
+.search input {
+    width: 100%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 14px;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search input:focus {
+    border-color: #3b82f6;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* COURSE GRID */
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.course {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 23px;
+    border-radius: 11px;
+    transition: 0.2s;
+}
+
+.course:hover {
+    transform: translateY(-4px);
+    border-color: #3b82f6;
+}
+
+.course-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.course h3 {
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+
+.course p {
+    color: #94a3b8;
+    font-size: 13px;
+    min-height: 58px;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.beginner {
+    background: #064e3b;
+    color: #a7f3d0;
+}
+
+.intermediate {
+    background: #713f12;
+    color: #fde68a;
+}
+
+.advanced {
+    background: #581c87;
+    color: #e9d5ff;
+}
+
+.coming {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.course a {
+    display: block;
+    color: #60a5fa;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.course a:hover {
+    color: white;
+}
+
+.course button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.course button:disabled {
+    background: #334155;
+    color: #94a3b8;
+    cursor: default;
+}
+
+.course.completed {
+    border-color: #22c55e;
+}
+
+.no-results {
+    display: none;
+    color: #94a3b8;
+    padding: 20px 0;
+}
+
+/* PROGRESS */
+
+.progress-section {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.progress-bar {
+    background: #334155;
+    height: 10px;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #3b82f6;
+    width: 0%;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.progress-section p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    color: #64748b;
+    text-align: center;
+    padding: 35px 10px;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px) {
+
+    .courses {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 22px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .courses {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        🐧 Tux<span>Trail</span>
+    </div>
+
+    <h4>Navigation</h4>
+
+    <a href="index.html">🏠 Homepage</a>
+    <a href="dashboard.html" class="active">📚 Dashboard</a>
+
+    <h4>Learning Modules</h4>
+
+    <a href="fundamentals/introduction.html">🐧 Linux Fundamentals</a>
+    <a href="commands/index.html">⌨️ Linux Commands</a>
+    <a href="user-management/index.html">👤 User Management</a>
+    <a href="storage/index.html">💾 Storage Management</a>
+    <a href="networking/index.html">🌐 Networking</a>
+    <a href="shell-scripting/index.html">⚙️ Shell Scripting</a>
+
+    <h4>Coming Soon</h4>
+
+    <a href="#courses">📁 File Management</a>
+    <a href="#courses">🔄 Process Management</a>
+    <a href="#courses">📦 Package Management</a>
+    <a href="#courses">🔐 Linux Security</a>
+    <a href="#courses">🖥️ Server Administration</a>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h1>Learning Dashboard</h1>
+
+        <a href="index.html" class="home-link">
+            ← Back to Homepage
+        </a>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+
+        <h2>Welcome to TuxTrail! 🐧</h2>
+
+        <p>
+            Your Linux learning journey starts here.
+            Explore modules, practise commands and
+            develop practical Linux administration skills.
+        </p>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <h2 id="totalCourses">14</h2>
+
+            <p>Planned Modules</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2 id="completedCourses">0</h2>
+
+            <p>Completed Modules</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2 id="progressPercent">0%</h2>
+
+            <p>Learning Progress</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- COURSE SECTION -->
+
+    <section id="courses">
+
+        <div class="section-heading">
+
+            <h2>Explore Linux Modules</h2>
+
+            <p>
+                Select a learning module to explore its lessons.
+            </p>
+
+        </div>
+
+
+        <div class="search">
+
+            <input
+                type="text"
+                id="courseSearch"
+                placeholder="🔍 Search modules..."
+                oninput="filterCourses()"
+            >
+
+        </div>
+
+
+        <div class="filters">
+
+            <button class="active" onclick="setFilter('all', this)">
+                All
+            </button>
+
+            <button onclick="setFilter('beginner', this)">
+                Beginner
+            </button>
+
+            <button onclick="setFilter('intermediate', this)">
+                Intermediate
+            </button>
+
+            <button onclick="setFilter('advanced', this)">
+                Advanced
+            </button>
+
+        </div>
+
+
+        <div class="courses" id="courseList">
+
+
+            <div class="course" data-level="beginner">
+
+                <div class="course-icon">🐧</div>
+
+                <h3>Linux Fundamentals</h3>
+
+                <p>
+                    Learn Linux architecture, kernel,
+                    distributions and essential concepts.
+                </p>
+
+                <span class="badge beginner">Beginner</span>
+
+                <a href="fundamentals/introduction.html">
+                    Start Learning →
+                </a>
+
+                <button onclick="markComplete(this, 'fundamentals')">
+                    Mark Completed
+                </button>
+
+            </div>
+
+
+            <div class="course" data-level="beginner">
+
+                <div class="course-icon">⌨️</div>
+
+                <h3>Linux Commands</h3>
+
+                <p>
+                    Learn ls, grep, find, sed, awk
+                    and essential command-line tools.
+                </p>
+
+                <span class="badge beginner">Beginner</span>
+
+                <a href="commands/index.html">
+                    Explore →
+                </a>
+
+                <button disabled>
+                    Coming Soon
+                </button>
+
+            </div>
+
+
+            <div class="course" data-level="intermediate">
+
+                <div class="course-icon">👤</div>
+
+                <h3>User Management</h3>
+
+                <p>
+                    Understand users, groups, permissions,
+                    sudo and ACL.
+                </p>
+
+                <span class="badge intermediate">Intermediate</span>
+
+                <a href="user-management/index.html">
+                    Explore →
+                </a>
+
+                <button disabled>
+                    Coming Soon
+                </button>
+
+            </div>
+
+
+            <div class="course" data-level="intermediate">
+
+                <div class="course-icon">💾</div>
+
+                <h3>Storage Management</h3>
+
+                <p>
+                    Learn partitions, filesystems,
+                    LVM, swap and disk management.
+                </p>
+
+                <span class="badge intermediate">Intermediate</span>
+
+                <a href="storage/index.html">
+                    Start Learning →
+                </a>
+
+                <button onclick="markComplete(this, 'storage')">
+                    Mark Completed
+                </button>
+
+            </div>
+
+
+            <div class="course" data-level="intermediate">
+
+                <div class="course-icon">🌐</div>
+
+                <h3>Networking</h3>
+
+                <p>
+                    Learn IP addressing, DNS, DHCP,
+                    routing and network troubleshooting.
+                </p>
+
+                <span class="badge intermediate">Intermediate</span>
+
+                <a href="networking/index.html">
+                    Start Learning →
+                </a>
+
+                <button onclick="markComplete(this, 'networking')">
+                    Mark Completed
+                </button>
+
+            </div>
+
+
+            <div class="course" data-level="intermediate">
+
+                <div class="course-icon">📁</div>
+
+                <h3>File Management</h3>
+
+                <p>
+                    Manage files, directories, links,
+                    archives and text processing.
+                </p>
+
+                <span class="badge intermediate">Intermediate</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="intermediate">
+
+                <div class="course-icon">🔄</div>
+
+                <h3>Process Management</h3>
+
+                <p>
+                    Understand processes, signals,
+                    jobs, services and systemd.
+                </p>
+
+                <span class="badge intermediate">Intermediate</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="intermediate">
+
+                <div class="course-icon">📦</div>
+
+                <h3>Package Management</h3>
+
+                <p>
+                    Learn RPM, DNF, repositories
+                    and software installation.
+                </p>
+
+                <span class="badge intermediate">Intermediate</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="intermediate">
+
+                <div class="course-icon">⚙️</div>
+
+                <h3>Shell Scripting</h3>
+
+                <p>
+                    Learn variables, conditions,
+                    loops, functions and Bash scripts.
+                </p>
+
+                <span class="badge intermediate">Intermediate</span>
+
+                <a href="shell-scripting/index.html">
+                    Explore →
+                </a>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="advanced">
+
+                <div class="course-icon">🤖</div>
+
+                <h3>Automation</h3>
+
+                <p>
+                    Automate administration tasks
+                    using cron, Anacron and scripts.
+                </p>
+
+                <span class="badge advanced">Advanced</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="advanced">
+
+                <div class="course-icon">🔐</div>
+
+                <h3>Linux Security</h3>
+
+                <p>
+                    Study SELinux, firewalld,
+                    SSH security and system hardening.
+                </p>
+
+                <span class="badge advanced">Advanced</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="advanced">
+
+                <div class="course-icon">🖥️</div>
+
+                <h3>Server Administration</h3>
+
+                <p>
+                    Learn web servers, DNS,
+                    DHCP and server configuration.
+                </p>
+
+                <span class="badge advanced">Advanced</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="advanced">
+
+                <div class="course-icon">🛠️</div>
+
+                <h3>Troubleshooting</h3>
+
+                <p>
+                    Solve real-world Linux
+                    administration problems.
+                </p>
+
+                <span class="badge advanced">Advanced</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+            <div class="course" data-level="advanced">
+
+                <div class="course-icon">🎯</div>
+
+                <h3>Interview Preparation</h3>
+
+                <p>
+                    Prepare with Linux interview
+                    questions and practical scenarios.
+                </p>
+
+                <span class="badge advanced">Advanced</span>
+
+                <button disabled>Coming Soon</button>
+
+            </div>
+
+
+        </div>
+
+        <p class="no-results" id="noResults">
+            No matching modules found.
+        </p>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+
+    <section class="progress-section">
+
+        <h2>Your Learning Progress</h2>
+
+        <p id="progressText">
+            You haven't marked any modules as completed yet.
+        </p>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill" id="progressFill"></div>
+
+        </div>
+
+        <p>
+            Progress is saved in this browser using local storage.
+        </p>
+
+    </section>
+
+
+    <footer>
+
+        <p>🐧 TuxTrail | Learn Linux. Build Skills.</p>
+
+        <p>© 2026 TuxTrail</p>
+
+    </footer>
+
+</main>
+
+</div>
+
+
+<script>
+
+// SEARCH AND FILTER
+
+let currentFilter = "all";
+
+function filterCourses() {
+
+    const search = document
+        .getElementById("courseSearch")
+        .value.toLowerCase();
+
+    const courses = document.querySelectorAll(".course");
+
+    let visible = 0;
+
+    courses.forEach(course => {
+
+        const text = course.innerText.toLowerCase();
+
+        const level = course.dataset.level;
+
+        const matchesSearch = text.includes(search);
+
+        const matchesFilter =
+            currentFilter === "all" || level === currentFilter;
+
+        if (matchesSearch && matchesFilter) {
+
+            course.style.display = "";
+
+            visible++;
+
+        } else {
+
+            course.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        visible === 0 ? "block" : "none";
+
+}
+
+
+function setFilter(level, button) {
+
+    currentFilter = level;
+
+    document.querySelectorAll(".filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    filterCourses();
+
+}
+
+
+// PROGRESS TRACKING
+
+function getCompleted() {
+
+    return JSON.parse(
+        localStorage.getItem("tuxtrail-completed") || "[]"
+    );
+
+}
+
+
+function markComplete(button, module) {
+
+    let completed = getCompleted();
+
+    if (!completed.includes(module)) {
+
+        completed.push(module);
+
+    }
+
+    localStorage.setItem(
+        "tuxtrail-completed",
+        JSON.stringify(completed)
+    );
+
+    updateProgress();
+
+}
+
+
+function updateProgress() {
+
+    const completed = getCompleted();
+
+    const total = 14;
+
+    const percentage = Math.round(
+        (completed.length / total) * 100
+    );
+
+    document.getElementById("completedCourses").innerText =
+        completed.length;
+
+    document.getElementById("progressPercent").innerText =
+        percentage + "%";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").innerText =
+        completed.length + " of " + total +
+        " modules marked as completed.";
+
+    document.querySelectorAll(".course").forEach(course => {
+
+        const button = course.querySelector("button");
+
+        const moduleLink = course.querySelector("a");
+
+        if (!button || !moduleLink) return;
+
+        const module = moduleLink.getAttribute("href");
+
+        let key = "";
+
+        if (module.includes("fundamentals")) key = "fundamentals";
+        if (module.includes("storage")) key = "storage";
+        if (module.includes("networking")) key = "networking";
+
+        if (key && completed.includes(key)) {
+
+            course.classList.add("completed");
+
+            button.innerText = "✓ Completed";
+
+        }
+
+    });
+
+}
+
+
+// INITIALIZE
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
