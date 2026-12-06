@@ -1,90 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Linux Log Management | TuxTrail</title>
 
-<meta name="description" content="Learn Linux log management, journalctl, rsyslog, logrotate, system logs, authentication logs and practical troubleshooting.">
+<meta name="description" content="Master Linux log management with practical examples of journalctl, rsyslog, logrotate, auditd, authentication logs, troubleshooting and system monitoring.">
 
 <style>
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, sans-serif;
     background: #f4f6f9;
-    color: #222;
-    line-height: 1.7;
+    color: #1e293b;
+    line-height: 1.75;
 }
 
 header {
-    background: #111827;
+    background: linear-gradient(135deg, #111827, #1e3a8a);
     color: white;
-    padding: 25px 8%;
+    padding: 35px 8%;
 }
 
 header h1 {
-    font-size: 30px;
+    font-size: 32px;
 }
 
 header p {
     color: #cbd5e1;
+    margin-top: 7px;
 }
 
 nav {
-    background: #1e293b;
-    padding: 12px 8%;
+    background: #172554;
+    padding: 14px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-right: 20px;
+    margin-right: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #93c5fd;
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: 30px auto;
     padding: 20px;
 }
 
 .hero {
-    background: #172554;
+    background: linear-gradient(135deg, #172554, #1d4ed8);
     color: white;
-    padding: 35px;
-    border-radius: 12px;
+    padding: 40px;
+    border-radius: 14px;
     margin-bottom: 25px;
 }
 
 .hero h2 {
-    margin-bottom: 10px;
+    color: white;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #dbeafe;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.hero-tags span {
+    background: rgba(255,255,255,0.15);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
 }
 
 .card {
     background: white;
-    padding: 25px;
-    margin-bottom: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    scroll-margin-top: 85px;
 }
 
 h2 {
     color: #1d4ed8;
-    margin-bottom: 15px;
+    margin-bottom: 17px;
+    font-size: 23px;
 }
 
 h3 {
     color: #334155;
-    margin: 18px 0 10px;
+    margin: 22px 0 10px;
+    font-size: 18px;
+}
+
+h4 {
+    color: #475569;
+    margin: 15px 0 8px;
+}
+
+p {
+    margin-bottom: 12px;
 }
 
 ul, ol {
     margin-left: 25px;
+    margin-bottom: 15px;
 }
 
 li {
@@ -96,27 +141,33 @@ code {
     color: #b91c1c;
     padding: 3px 6px;
     border-radius: 4px;
+    font-size: 0.92em;
 }
 
 pre {
-    background: #111827;
-    color: #e5e7eb;
-    padding: 18px;
-    border-radius: 8px;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 19px;
+    border-radius: 9px;
     overflow-x: auto;
-    margin: 12px 0;
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    border-left: 4px solid #3b82f6;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 15px 0;
+    margin: 17px 0;
+    overflow: hidden;
 }
 
 th, td {
-    border: 1px solid #ddd;
-    padding: 11px;
+    border: 1px solid #e2e8f0;
+    padding: 12px;
     text-align: left;
+    vertical-align: top;
 }
 
 th {
@@ -124,102 +175,392 @@ th {
     color: white;
 }
 
-.topic {
-    background: #eff6ff;
-    padding: 17px;
-    margin: 15px 0;
-    border-left: 4px solid #2563eb;
-    border-radius: 5px;
+tr:nth-child(even) {
+    background: #f8fafc;
 }
 
 .note {
     background: #fff7ed;
-    padding: 15px;
+    padding: 17px;
     border-left: 4px solid #ea580c;
-    margin: 15px 0;
+    margin: 17px 0;
+    border-radius: 6px;
+}
+
+.success {
+    background: #ecfdf5;
+    padding: 17px;
+    border-left: 4px solid #16a34a;
+    margin: 17px 0;
+    border-radius: 6px;
+}
+
+.info {
+    background: #eff6ff;
+    padding: 17px;
+    border-left: 4px solid #2563eb;
+    margin: 17px 0;
+    border-radius: 6px;
+}
+
+.topic {
+    background: #f8fafc;
+    padding: 20px;
+    margin: 17px 0;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 7px;
+}
+
+.toc {
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.toc h2 {
+    margin-bottom: 15px;
+}
+
+.toc ol {
+    columns: 2;
+}
+
+.toc a {
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+.badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 30px;
     background: #111827;
     color: white;
-    margin-top: 40px;
+    margin-top: 45px;
 }
 
-@media(max-width:600px) {
-    header, nav {
-        padding: 18px;
+footer p {
+    margin: 0;
+}
+
+@media(max-width:700px) {
+
+    header {
+        padding: 25px 6%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        padding: 12px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 9px;
     }
 
     .container {
         padding: 12px;
     }
 
-    table {
-        font-size: 13px;
+    .card {
+        padding: 19px;
     }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .toc ol {
+        columns: 1;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+    }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
     <h1>TuxTrail | Linux Log Management</h1>
-    <p>Monitor, analyze and troubleshoot Linux system logs.</p>
+
+    <p>
+        Learn how Linux records system activities, monitors events
+        and investigates system problems.
+    </p>
+
 </header>
 
 <nav>
+
     <a href="../index.html">Home</a>
     <a href="../fundamentals/index.html">Fundamentals</a>
     <a href="../commands/index.html">Commands</a>
+    <a href="../system-administration/index.html">System Administration</a>
+
 </nav>
 
 <div class="container">
 
+<!-- HERO -->
+
 <section class="hero">
+
     <h2>Linux Log Management</h2>
+
     <p>
-        Logs provide information about system activities, authentication,
-        application events, services, errors and security incidents.
-        Linux administrators use logs to monitor systems and troubleshoot problems.
+        Log management is an essential responsibility of a Linux
+        administrator. Logs help administrators understand what
+        happened on a system, when it happened and which service
+        or component was involved.
     </p>
+
+    <div class="hero-tags">
+        <span>Beginner to Advanced</span>
+        <span>System Administration</span>
+        <span>Practical Commands</span>
+        <span>Troubleshooting</span>
+    </div>
+
 </section>
 
-<section class="card">
-    <h2>1. What Is Log Management?</h2>
+
+<!-- TABLE OF CONTENTS -->
+
+<div class="toc">
+
+    <h2>Topics Covered</h2>
+
+    <ol>
+        <li><a href="#introduction">Introduction to Log Management</a></li>
+        <li><a href="#architecture">Linux Logging Architecture</a></li>
+        <li><a href="#directory">Linux Log Directory</a></li>
+        <li><a href="#reading">Reading Log Files</a></li>
+        <li><a href="#grep">Searching Logs Using grep</a></li>
+        <li><a href="#journalctl">journalctl</a></li>
+        <li><a href="#priority">Log Priority Levels</a></li>
+        <li><a href="#rsyslog">rsyslog</a></li>
+        <li><a href="#logger">logger Command</a></li>
+        <li><a href="#logrotate">logrotate</a></li>
+        <li><a href="#authentication">Authentication Logs</a></li>
+        <li><a href="#kernel">Kernel Logs</a></li>
+        <li><a href="#audit">Linux Audit System</a></li>
+        <li><a href="#persistent">Persistent Journal</a></li>
+        <li><a href="#permissions">Log Permissions and Security</a></li>
+        <li><a href="#remote">Remote Logging</a></li>
+        <li><a href="#distribution">Distribution Differences</a></li>
+        <li><a href="#troubleshooting">Troubleshooting Scenarios</a></li>
+        <li><a href="#cheatsheet">Command Cheat Sheet</a></li>
+        <li><a href="#interview">Interview Questions</a></li>
+        <li><a href="#labs">Practical Labs</a></li>
+    </ol>
+
+</div>
+
+
+<!-- 1 -->
+
+<section class="card" id="introduction">
+
+    <span class="badge">Fundamentals</span>
+
+    <h2>1. Introduction to Log Management</h2>
+
+    <p>
+        A log is a record of an event that occurs inside a Linux
+        operating system, application or service.
+    </p>
 
     <p>
         Log management is the process of collecting, storing,
-        monitoring, analyzing and maintaining system log information.
+        monitoring, analyzing, protecting and maintaining these records.
     </p>
 
     <h3>Why Are Logs Important?</h3>
 
     <ul>
-        <li>Identify system errors.</li>
+        <li>Identify operating system errors.</li>
         <li>Investigate failed login attempts.</li>
-        <li>Monitor service activities.</li>
+        <li>Monitor system services.</li>
         <li>Identify application failures.</li>
         <li>Investigate security incidents.</li>
-        <li>Monitor system boot activities.</li>
-        <li>Understand historical system events.</li>
+        <li>Monitor hardware and kernel events.</li>
+        <li>Analyze previous system activities.</li>
+        <li>Understand unexpected reboots or shutdowns.</li>
     </ul>
+
+    <h3>Types of Linux Logs</h3>
+
+    <table>
+
+        <tr>
+            <th>Log Type</th>
+            <th>Description</th>
+        </tr>
+
+        <tr>
+            <td>System Logs</td>
+            <td>General operating system events.</td>
+        </tr>
+
+        <tr>
+            <td>Authentication Logs</td>
+            <td>Login attempts and authentication events.</td>
+        </tr>
+
+        <tr>
+            <td>Application Logs</td>
+            <td>Events generated by applications.</td>
+        </tr>
+
+        <tr>
+            <td>Kernel Logs</td>
+            <td>Hardware, driver and kernel events.</td>
+        </tr>
+
+        <tr>
+            <td>Audit Logs</td>
+            <td>Security-related activities recorded by the audit system.</td>
+        </tr>
+
+        <tr>
+            <td>Boot Logs</td>
+            <td>Events related to system startup.</td>
+        </tr>
+
+    </table>
+
 </section>
 
-<section class="card">
-    <h2>2. Linux Log Directory</h2>
+
+<!-- 2 -->
+
+<section class="card" id="architecture">
+
+    <h2>2. Linux Logging Architecture</h2>
 
     <p>
-        Most traditional Linux system log files are stored inside:
+        Linux uses different components to generate, collect,
+        process and store log messages.
+    </p>
+
+    <h3>Important Logging Components</h3>
+
+    <table>
+
+        <tr>
+            <th>Component</th>
+            <th>Function</th>
+        </tr>
+
+        <tr>
+            <td>Applications</td>
+            <td>Generate application-related events.</td>
+        </tr>
+
+        <tr>
+            <td>Kernel</td>
+            <td>Generates kernel and hardware messages.</td>
+        </tr>
+
+        <tr>
+            <td>systemd-journald</td>
+            <td>Collects and stores journal events.</td>
+        </tr>
+
+        <tr>
+            <td>rsyslog</td>
+            <td>Processes, filters, stores and forwards syslog messages.</td>
+        </tr>
+
+        <tr>
+            <td>logrotate</td>
+            <td>Manages log file rotation and retention.</td>
+        </tr>
+
+        <tr>
+            <td>auditd</td>
+            <td>Records security audit events.</td>
+        </tr>
+
+    </table>
+
+    <h3>Basic Logging Flow</h3>
+
+    <pre>
+Applications / Services / Kernel
+              |
+              v
+       Logging Sources
+              |
+       +------+------+
+       |             |
+       v             v
+ systemd-journald   rsyslog
+       |             |
+       v             v
+ System Journal   Log Files
+       |             |
+       +------+------+
+              |
+              v
+       Administrator
+              |
+              v
+       Troubleshooting
+    </pre>
+
+    <div class="info">
+        This is a simplified conceptual diagram. The actual logging
+        path depends on distribution, service configuration and
+        whether journal forwarding is enabled.
+    </div>
+
+</section>
+
+
+<!-- 3 -->
+
+<section class="card" id="directory">
+
+    <h2>3. Linux Log Directory</h2>
+
+    <p>
+        Traditional Linux log files are commonly stored inside:
     </p>
 
     <pre>
 /var/log
     </pre>
 
-    <h3>Explore Log Files</h3>
+    <h3>Explore the Log Directory</h3>
 
     <pre>
 cd /var/log
@@ -236,6 +577,7 @@ find /var/log -type f
     <h3>Important Log Files</h3>
 
     <table>
+
         <tr>
             <th>Log File</th>
             <th>Purpose</th>
@@ -243,12 +585,22 @@ find /var/log -type f
 
         <tr>
             <td>/var/log/messages</td>
-            <td>General system messages on RHEL-family systems.</td>
+            <td>General system messages on commonly configured RHEL-family systems.</td>
         </tr>
 
         <tr>
             <td>/var/log/secure</td>
-            <td>Authentication and security-related events on RHEL-family systems.</td>
+            <td>Authentication and security events on commonly configured RHEL-family systems.</td>
+        </tr>
+
+        <tr>
+            <td>/var/log/syslog</td>
+            <td>General system messages on commonly configured Debian/Ubuntu systems.</td>
+        </tr>
+
+        <tr>
+            <td>/var/log/auth.log</td>
+            <td>Authentication events on commonly configured Debian/Ubuntu systems.</td>
         </tr>
 
         <tr>
@@ -258,17 +610,12 @@ find /var/log -type f
 
         <tr>
             <td>/var/log/cron</td>
-            <td>Cron-related events on systems configured to use this file.</td>
-        </tr>
-
-        <tr>
-            <td>/var/log/dmesg</td>
-            <td>Saved kernel ring buffer messages, where available.</td>
+            <td>Cron-related events, where configured.</td>
         </tr>
 
         <tr>
             <td>/var/log/audit/audit.log</td>
-            <td>Security audit events when auditd is configured.</td>
+            <td>Audit events when the Linux Audit system is configured.</td>
         </tr>
 
         <tr>
@@ -278,65 +625,108 @@ find /var/log -type f
 
         <tr>
             <td>/var/log/btmp</td>
-            <td>Binary record of failed login attempts.</td>
+            <td>Binary database of failed login attempts.</td>
         </tr>
 
         <tr>
             <td>/var/log/lastlog</td>
             <td>Last login information for users.</td>
         </tr>
+
     </table>
 
     <div class="note">
-        <strong>Important:</strong> Log filenames and availability depend
-        on distribution and logging configuration. Modern Linux systems
-        may store many events in the systemd journal instead of traditional files.
+        Log filenames are distribution-dependent. Some systems
+        primarily use the systemd journal, and traditional text
+        log files may not be enabled.
     </div>
+
 </section>
 
-<section class="card">
-    <h2>3. Commands for Reading Log Files</h2>
+
+<!-- 4 -->
+
+<section class="card" id="reading">
+
+    <h2>4. Reading Log Files</h2>
 
     <h3>cat</h3>
+
+    <p>Displays file contents.</p>
+
     <pre>
 cat /var/log/messages
     </pre>
 
     <h3>less</h3>
+
+    <p>Allows you to navigate through large log files.</p>
+
     <pre>
 less /var/log/messages
     </pre>
 
     <h3>head</h3>
+
+    <p>Displays the beginning of a file.</p>
+
     <pre>
 head /var/log/messages
+
 head -n 20 /var/log/messages
     </pre>
 
     <h3>tail</h3>
+
+    <p>Displays the last lines of a file.</p>
+
     <pre>
 tail /var/log/messages
+
 tail -n 50 /var/log/messages
     </pre>
 
     <h3>Real-Time Monitoring</h3>
+
     <pre>
 tail -f /var/log/messages
+
 tail -F /var/log/messages
     </pre>
 
-    <p>
-        <code>-f</code> follows a file as new data is written.
-        <code>-F</code> can also follow a file across rotation or recreation.
-    </p>
+    <table>
+
+        <tr>
+            <th>Option</th>
+            <th>Meaning</th>
+        </tr>
+
+        <tr>
+            <td>-f</td>
+            <td>Follow new data written to the file.</td>
+        </tr>
+
+        <tr>
+            <td>-F</td>
+            <td>Follow by filename and retry if the file is recreated or rotated.</td>
+        </tr>
+
+    </table>
+
 </section>
 
-<section class="card">
-    <h2>4. Searching Logs Using grep</h2>
+
+<!-- 5 -->
+
+<section class="card" id="grep">
+
+    <h2>5. Searching Logs Using grep</h2>
 
     <p>
-        grep searches for specific patterns inside log files.
+        grep searches for matching text or patterns inside log files.
     </p>
+
+    <h3>Basic Examples</h3>
 
     <pre>
 grep "error" /var/log/messages
@@ -345,13 +735,21 @@ grep -i "failed" /var/log/messages
 
 grep -n "warning" /var/log/messages
 
-grep -i "authentication failure" /var/log/secure
-
-grep -E "error|failed|critical" /var/log/messages
-
 grep -c "error" /var/log/messages
 
 grep -v "INFO" /var/log/messages
+    </pre>
+
+    <h3>Search Multiple Patterns</h3>
+
+    <pre>
+grep -E "error|failed|critical" /var/log/messages
+    </pre>
+
+    <h3>Search Recursively</h3>
+
+    <pre>
+grep -r "error" /var/log/
     </pre>
 
     <h3>Combine Commands</h3>
@@ -359,14 +757,40 @@ grep -v "INFO" /var/log/messages
     <pre>
 tail -f /var/log/messages | grep -i "error"
 
-journalctl -f | grep -i "failed"
-
 grep -i "error" /var/log/messages | tail -20
+
+journalctl -f | grep -i "failed"
     </pre>
+
+    <h3>Useful grep Options</h3>
+
+    <table>
+
+        <tr>
+            <th>Option</th>
+            <th>Purpose</th>
+        </tr>
+
+        <tr><td>-i</td><td>Ignore case.</td></tr>
+        <tr><td>-n</td><td>Display line numbers.</td></tr>
+        <tr><td>-v</td><td>Invert the match.</td></tr>
+        <tr><td>-c</td><td>Count matching lines.</td></tr>
+        <tr><td>-r</td><td>Search recursively.</td></tr>
+        <tr><td>-E</td><td>Use extended regular expressions.</td></tr>
+        <tr><td>-A 5</td><td>Display five lines after a match.</td></tr>
+        <tr><td>-B 5</td><td>Display five lines before a match.</td></tr>
+        <tr><td>-C 5</td><td>Display five surrounding lines.</td></tr>
+
+    </table>
+
 </section>
 
-<section class="card">
-    <h2>5. journalctl Command</h2>
+
+<!-- 6 -->
+
+<section class="card" id="journalctl">
+
+    <h2>6. journalctl Command</h2>
 
     <p>
         journalctl is used to query and display logs collected by
@@ -393,26 +817,29 @@ journalctl --list-boots
 journalctl --disk-usage
     </pre>
 
-    <h3>Understanding Important Options</h3>
+    <h3>Important Options</h3>
 
     <table>
+
         <tr>
             <th>Option</th>
             <th>Purpose</th>
         </tr>
 
-        <tr><td>-n</td><td>Display recent log entries.</td></tr>
+        <tr><td>-n</td><td>Display recent entries.</td></tr>
         <tr><td>-f</td><td>Follow logs in real time.</td></tr>
         <tr><td>-r</td><td>Display entries in reverse order.</td></tr>
-        <tr><td>-b</td><td>Show logs from a boot.</td></tr>
-        <tr><td>-k</td><td>Show kernel messages.</td></tr>
+        <tr><td>-b</td><td>Display logs from a boot.</td></tr>
+        <tr><td>-k</td><td>Display kernel messages.</td></tr>
         <tr><td>-p</td><td>Filter by priority.</td></tr>
-        <tr><td>-u</td><td>Filter logs by systemd unit.</td></tr>
-        <tr><td>--since</td><td>Show entries after a specified time.</td></tr>
-        <tr><td>--until</td><td>Show entries before a specified time.</td></tr>
+        <tr><td>-u</td><td>Filter by systemd unit.</td></tr>
+        <tr><td>--since</td><td>Display entries after a time.</td></tr>
+        <tr><td>--until</td><td>Display entries before a time.</td></tr>
+        <tr><td>-o</td><td>Change output format.</td></tr>
+
     </table>
 
-    <h3>Filter by Service</h3>
+    <h3>Filter Logs by Service</h3>
 
     <pre>
 journalctl -u sshd
@@ -422,9 +849,18 @@ journalctl -u sshd -f
 journalctl -u NetworkManager
 
 journalctl -u crond
+
+journalctl -u nginx
     </pre>
 
-    <h3>Filter by Time</h3>
+    <div class="note">
+        Service names differ between distributions. For example,
+        the SSH service may be named <code>sshd</code> or
+        <code>ssh</code>. Check the installed unit name before
+        using the command.
+    </div>
+
+    <h3>Filter Logs by Time</h3>
 
     <pre>
 journalctl --since today
@@ -438,7 +874,7 @@ journalctl --since "2026-12-06 10:00:00"
 journalctl --since today --until now
     </pre>
 
-    <h3>Filter by Priority</h3>
+    <h3>Filter Logs by Priority</h3>
 
     <pre>
 journalctl -p err
@@ -447,16 +883,45 @@ journalctl -p warning
 
 journalctl -p crit
     </pre>
+
+    <h3>Display Logs in JSON Format</h3>
+
+    <pre>
+journalctl -o json
+
+journalctl -o json-pretty
+    </pre>
+
+    <h3>Display Logs of a Specific Process</h3>
+
+    <pre>
+journalctl _PID=1234
+    </pre>
+
+    <p>
+        Replace <code>1234</code> with the actual process ID.
+    </p>
+
 </section>
 
-<section class="card">
-    <h2>6. Linux Log Priority Levels</h2>
+
+<!-- 7 -->
+
+<section class="card" id="priority">
+
+    <h2>7. Linux Log Priority Levels</h2>
+
+    <p>
+        Syslog and systemd journal messages use priority levels
+        to indicate the severity of an event.
+    </p>
 
     <table>
+
         <tr>
             <th>Priority</th>
             <th>Number</th>
-            <th>Meaning</th>
+            <th>Description</th>
         </tr>
 
         <tr><td>Emergency</td><td>0</td><td>System is unusable.</td></tr>
@@ -467,18 +932,29 @@ journalctl -p crit
         <tr><td>Notice</td><td>5</td><td>Normal but significant event.</td></tr>
         <tr><td>Informational</td><td>6</td><td>Informational message.</td></tr>
         <tr><td>Debug</td><td>7</td><td>Debugging information.</td></tr>
+
     </table>
+
+    <div class="info">
+        A lower numerical priority represents a more severe event.
+        For example, priority 0 is more severe than priority 6.
+    </div>
+
 </section>
 
-<section class="card">
-    <h2>7. rsyslog</h2>
+
+<!-- 8 -->
+
+<section class="card" id="rsyslog">
+
+    <h2>8. rsyslog</h2>
 
     <p>
-        rsyslog is a logging service that collects, processes,
-        filters and forwards log messages.
+        rsyslog is a logging service used to collect, filter,
+        process, store and forward log messages.
     </p>
 
-    <h3>Check Service Status</h3>
+    <h3>Check rsyslog Status</h3>
 
     <pre>
 systemctl status rsyslog
@@ -490,29 +966,27 @@ systemctl stop rsyslog
 systemctl restart rsyslog
 
 systemctl enable rsyslog
+
+systemctl is-enabled rsyslog
     </pre>
 
-    <h3>Configuration File</h3>
+    <h3>Configuration Files</h3>
 
     <pre>
 /etc/rsyslog.conf
-    </pre>
 
-    <p>
-        Additional configuration files may be located in:
-    </p>
-
-    <pre>
 /etc/rsyslog.d/
     </pre>
 
-    <h3>Understand Common Facility Names</h3>
+    <h3>Common Facilities</h3>
 
     <table>
+
         <tr>
             <th>Facility</th>
             <th>Purpose</th>
         </tr>
+
         <tr><td>auth</td><td>Authentication messages.</td></tr>
         <tr><td>authpriv</td><td>Private authentication messages.</td></tr>
         <tr><td>cron</td><td>Scheduled task messages.</td></tr>
@@ -520,23 +994,70 @@ systemctl enable rsyslog
         <tr><td>mail</td><td>Mail-related messages.</td></tr>
         <tr><td>user</td><td>User-level messages.</td></tr>
         <tr><td>daemon</td><td>System daemon messages.</td></tr>
+        <tr><td>local0-local7</td><td>Locally defined facilities.</td></tr>
+
     </table>
+
+    <h3>Understand Syslog Selectors</h3>
+
+    <p>
+        A traditional rsyslog rule can contain a facility,
+        priority and destination.
+    </p>
+
+    <pre>
+authpriv.*       /var/log/authentication.log
+
+cron.*           /var/log/cron.log
+
+*.warning        /var/log/warnings.log
+
+*.err            /var/log/errors.log
+    </pre>
+
+    <p>
+        The asterisk represents all priorities or facilities,
+        depending on its position in the selector.
+    </p>
+
+    <h3>Validate Configuration</h3>
+
+    <pre>
+rsyslogd -N1
+
+systemctl restart rsyslog
+
+systemctl status rsyslog
+    </pre>
+
+    <div class="note">
+        Always validate configuration before restarting the logging
+        service on a production system.
+    </div>
+
 </section>
 
-<section class="card">
-    <h2>8. logger Command</h2>
+
+<!-- 9 -->
+
+<section class="card" id="logger">
+
+    <h2>9. logger Command</h2>
 
     <p>
         logger sends messages to the system logging service.
-        It is useful for testing logging configurations.
+        Administrators use it to test logging configurations
+        and generate application messages.
     </p>
+
+    <h3>Basic Examples</h3>
 
     <pre>
 logger "TuxTrail log testing"
 
-logger -p user.warning "Test warning message"
-
 logger -t TuxTrail "Application started"
+
+logger -p user.warning "Test warning message"
 
 logger -p user.err "Application error"
     </pre>
@@ -546,15 +1067,41 @@ logger -p user.err "Application error"
     <pre>
 journalctl -t TuxTrail
     </pre>
-</section>
 
-<section class="card">
-    <h2>9. logrotate</h2>
+    <h3>Generate a Message with a Tag</h3>
+
+    <pre>
+logger -t MyApplication "Service started successfully"
+    </pre>
 
     <p>
-        logrotate manages log file rotation, compression,
+        The tag helps administrators identify which application
+        generated the message.
+    </p>
+
+</section>
+
+
+<!-- 10 -->
+
+<section class="card" id="logrotate">
+
+    <h2>10. logrotate</h2>
+
+    <p>
+        Logrotate manages log file rotation, compression,
         retention and removal according to configured policies.
     </p>
+
+    <h3>Why Is Log Rotation Required?</h3>
+
+    <ul>
+        <li>Prevents individual log files from growing indefinitely.</li>
+        <li>Helps manage disk space.</li>
+        <li>Maintains historical logs.</li>
+        <li>Compresses older log files.</li>
+        <li>Automatically manages log retention.</li>
+    </ul>
 
     <h3>Configuration Locations</h3>
 
@@ -571,28 +1118,35 @@ logrotate --version
 
 logrotate -d /etc/logrotate.conf
 
-logrotate -f /etc/logrotate.conf
-
 logrotate -v /etc/logrotate.conf
+
+logrotate -f /etc/logrotate.conf
     </pre>
 
-    <h3>Common Configuration Directives</h3>
+    <h3>Common Directives</h3>
 
     <table>
+
         <tr>
             <th>Directive</th>
             <th>Purpose</th>
         </tr>
+
         <tr><td>daily</td><td>Rotate daily.</td></tr>
         <tr><td>weekly</td><td>Rotate weekly.</td></tr>
         <tr><td>monthly</td><td>Rotate monthly.</td></tr>
         <tr><td>rotate 7</td><td>Keep seven rotated versions.</td></tr>
         <tr><td>compress</td><td>Compress rotated logs.</td></tr>
         <tr><td>delaycompress</td><td>Delay compression until the next rotation.</td></tr>
-        <tr><td>missingok</td><td>Do not report an error if the log is missing.</td></tr>
+        <tr><td>missingok</td><td>Ignore missing log files.</td></tr>
         <tr><td>notifempty</td><td>Do not rotate empty files.</td></tr>
-        <tr><td>copytruncate</td><td>Copy the log and truncate the original.</td></tr>
+        <tr><td>copytruncate</td><td>Copy the file and truncate the original.</td></tr>
         <tr><td>create</td><td>Create a new log file after rotation.</td></tr>
+        <tr><td>size</td><td>Rotate based on file size.</td></tr>
+        <tr><td>maxsize</td><td>Set a maximum size threshold.</td></tr>
+        <tr><td>dateext</td><td>Use dates in rotated filenames.</td></tr>
+        <tr><td>sharedscripts</td><td>Run scripts once for the matching group of logs.</td></tr>
+
     </table>
 
     <h3>Example Configuration</h3>
@@ -602,24 +1156,52 @@ logrotate -v /etc/logrotate.conf
     weekly
     rotate 4
     compress
+    delaycompress
     missingok
     notifempty
     create 0640 root root
 }
     </pre>
 
+    <h3>Understand the Configuration</h3>
+
+    <ul>
+        <li><code>weekly</code> rotates the log weekly.</li>
+        <li><code>rotate 4</code> retains four rotated versions.</li>
+        <li><code>compress</code> compresses rotated logs.</li>
+        <li><code>delaycompress</code> delays compression by one rotation cycle.</li>
+        <li><code>missingok</code> ignores a missing log file.</li>
+        <li><code>notifempty</code> skips empty files.</li>
+        <li><code>create</code> creates a replacement log file with the specified mode and ownership.</li>
+    </ul>
+
+    <h3>Check the Timer or Scheduled Service</h3>
+
+    <pre>
+systemctl status logrotate.timer
+
+systemctl list-timers
+    </pre>
+
     <div class="note">
-        Use <code>logrotate -d</code> to test a configuration
-        without making changes. Forced rotation can affect active
-        log files, so use it carefully.
+        <strong>Important:</strong> <code>logrotate -d</code>
+        performs a debug run without changing log files.
+        The <code>-f</code> option forces rotation and can affect
+        active logging, so do not use it casually on production systems.
     </div>
+
 </section>
 
-<section class="card">
-    <h2>10. Authentication and Login Logs</h2>
+
+<!-- 11 -->
+
+<section class="card" id="authentication">
+
+    <h2>11. Authentication and Login Logs</h2>
 
     <p>
-        Linux records login history and authentication-related events.
+        Authentication logs help administrators investigate
+        login activity, authentication failures and access-related events.
     </p>
 
     <h3>Important Commands</h3>
@@ -639,27 +1221,76 @@ id
 
 journalctl -u sshd
 
-grep -i "failed" /var/log/secure
+journalctl -u ssh
     </pre>
 
-    <p>
-        On Debian and Ubuntu, authentication events are commonly
-        available in <code>/var/log/auth.log</code>.
-    </p>
+    <h3>Important Login Databases</h3>
 
-    <p>
-        On RHEL-family systems, authentication events are commonly
-        available in <code>/var/log/secure</code>.
-    </p>
+    <table>
+
+        <tr>
+            <th>File</th>
+            <th>Purpose</th>
+        </tr>
+
+        <tr>
+            <td>/var/log/wtmp</td>
+            <td>Login and logout history.</td>
+        </tr>
+
+        <tr>
+            <td>/var/log/btmp</td>
+            <td>Failed login history.</td>
+        </tr>
+
+        <tr>
+            <td>/var/log/lastlog</td>
+            <td>Last login information for users.</td>
+        </tr>
+
+    </table>
+
+    <h3>Distribution-Specific Authentication Logs</h3>
+
+    <pre>
+# RHEL-family systems
+/var/log/secure
+
+# Debian and Ubuntu systems
+/var/log/auth.log
+    </pre>
+
+    <h3>Find Failed Authentication Events</h3>
+
+    <pre>
+grep -i "failed" /var/log/secure
+
+grep -i "failed" /var/log/auth.log
+
+journalctl -p warning
+    </pre>
+
+    <div class="note">
+        The traditional authentication files may not exist on
+        every system. Use journalctl when the relevant events
+        are stored in the systemd journal.
+    </div>
+
 </section>
 
-<section class="card">
-    <h2>11. Kernel Logs</h2>
+
+<!-- 12 -->
+
+<section class="card" id="kernel">
+
+    <h2>12. Kernel Logs</h2>
 
     <p>
         Kernel logs contain information about hardware,
-        drivers, devices and kernel-related events.
+        device drivers, memory, storage devices and kernel events.
     </p>
+
+    <h3>dmesg Commands</h3>
 
     <pre>
 dmesg
@@ -670,30 +1301,94 @@ dmesg -l err
 
 dmesg -l warn
 
+dmesg | less
+    </pre>
+
+    <h3>Using journalctl</h3>
+
+    <pre>
 journalctl -k
 
 journalctl -k -b
+
+journalctl -k -p err
     </pre>
+
+    <h3>When Are Kernel Logs Useful?</h3>
+
+    <ul>
+        <li>Investigating hardware detection problems.</li>
+        <li>Checking storage device errors.</li>
+        <li>Investigating driver issues.</li>
+        <li>Understanding kernel warnings.</li>
+        <li>Investigating unexpected hardware-related failures.</li>
+    </ul>
+
 </section>
 
-<section class="card">
-    <h2>12. Audit Logs</h2>
+
+<!-- 13 -->
+
+<section class="card" id="audit">
+
+    <h2>13. Linux Audit System</h2>
 
     <p>
-        Linux Audit provides security auditing capabilities
-        for monitoring selected system activities.
+        Linux Audit provides a framework for recording security-related
+        activities and system events according to configured audit rules.
     </p>
 
-    <h3>Important Commands</h3>
+    <h3>Important Components</h3>
+
+    <table>
+
+        <tr>
+            <th>Component</th>
+            <th>Purpose</th>
+        </tr>
+
+        <tr>
+            <td>auditd</td>
+            <td>Audit daemon responsible for recording audit events.</td>
+        </tr>
+
+        <tr>
+            <td>auditctl</td>
+            <td>Manage active audit rules.</td>
+        </tr>
+
+        <tr>
+            <td>ausearch</td>
+            <td>Search audit records.</td>
+        </tr>
+
+        <tr>
+            <td>aureport</td>
+            <td>Generate audit reports.</td>
+        </tr>
+
+    </table>
+
+    <h3>Check auditd Status</h3>
 
     <pre>
 systemctl status auditd
 
-systemctl start auditd
+systemctl is-enabled auditd
+    </pre>
 
-systemctl enable auditd
+    <h3>Audit Log Location</h3>
 
+    <pre>
+/var/log/audit/audit.log
+    </pre>
+
+    <h3>Search Audit Events</h3>
+
+    <pre>
 ausearch -m USER_LOGIN
+
+ausearch -m USER_AUTH
 
 ausearch -m AVC
 
@@ -702,49 +1397,317 @@ aureport
 aureport --auth
     </pre>
 
-    <h3>Audit Log Location</h3>
+    <h3>Check Existing Audit Rules</h3>
 
     <pre>
-/var/log/audit/audit.log
+auditctl -l
     </pre>
+
+    <div class="info">
+        Audit records depend on the active rules and system configuration.
+        The absence of a particular event in the audit log does not
+        necessarily mean that the activity never occurred.
+    </div>
+
 </section>
 
-<section class="card">
-    <h2>13. Distribution Differences</h2>
+
+<!-- 14 -->
+
+<section class="card" id="persistent">
+
+    <h2>14. Persistent systemd Journal</h2>
+
+    <p>
+        systemd-journald can store logs in volatile or persistent storage.
+    </p>
+
+    <h3>Common Journal Locations</h3>
+
+    <pre>
+/run/log/journal/
+
+/var/log/journal/
+    </pre>
 
     <table>
+
+        <tr>
+            <th>Location</th>
+            <th>Storage Type</th>
+        </tr>
+
+        <tr>
+            <td>/run/log/journal/</td>
+            <td>Volatile storage, normally lost after reboot.</td>
+        </tr>
+
+        <tr>
+            <td>/var/log/journal/</td>
+            <td>Persistent storage across reboots.</td>
+        </tr>
+
+    </table>
+
+    <h3>Check Journal Storage Configuration</h3>
+
+    <pre>
+cat /etc/systemd/journald.conf
+    </pre>
+
+    <h3>Storage Options</h3>
+
+    <table>
+
+        <tr>
+            <th>Option</th>
+            <th>Meaning</th>
+        </tr>
+
+        <tr>
+            <td>Storage=auto</td>
+            <td>Uses persistent storage if the persistent journal directory exists; otherwise uses volatile storage.</td>
+        </tr>
+
+        <tr>
+            <td>Storage=persistent</td>
+            <td>Stores journal data persistently when supported.</td>
+        </tr>
+
+        <tr>
+            <td>Storage=volatile</td>
+            <td>Stores journal data under the runtime directory.</td>
+        </tr>
+
+        <tr>
+            <td>Storage=none</td>
+            <td>Does not store journal data.</td>
+        </tr>
+
+    </table>
+
+    <h3>Journal Maintenance</h3>
+
+    <pre>
+journalctl --disk-usage
+
+journalctl --vacuum-time=7d
+
+journalctl --vacuum-size=500M
+    </pre>
+
+    <div class="note">
+        Journal vacuum commands delete archived journal files.
+        Use them carefully because historical logs may be needed
+        for troubleshooting or security investigations.
+    </div>
+
+</section>
+
+
+<!-- 15 -->
+
+<section class="card" id="permissions">
+
+    <h2>15. Log Permissions and Security</h2>
+
+    <p>
+        Log files can contain sensitive information, including
+        usernames, system details and authentication-related events.
+        Access must be controlled.
+    </p>
+
+    <h3>Check Log File Permissions</h3>
+
+    <pre>
+ls -l /var/log
+
+ls -l /var/log/secure
+
+ls -ld /var/log
+    </pre>
+
+    <h3>Understand File Permissions</h3>
+
+    <pre>
+-rw-------  root root  secure
+
+-rw-r-----  root root  messages
+    </pre>
+
+    <p>
+        Actual permissions vary by distribution and configuration.
+    </p>
+
+    <h3>Important Security Practices</h3>
+
+    <ul>
+        <li>Restrict access to sensitive log files.</li>
+        <li>Avoid making log files world-readable.</li>
+        <li>Use appropriate ownership and permissions.</li>
+        <li>Protect remote log transmission.</li>
+        <li>Maintain suitable log retention policies.</li>
+        <li>Monitor available disk space.</li>
+        <li>Protect audit logs against unauthorized changes.</li>
+    </ul>
+
+    <div class="note">
+        Do not change permissions on system log directories
+        without understanding the distribution's logging configuration.
+        Incorrect permissions can prevent services from writing logs.
+    </div>
+
+</section>
+
+
+<!-- 16 -->
+
+<section class="card" id="remote">
+
+    <h2>16. Remote Logging</h2>
+
+    <p>
+        Remote logging allows one Linux machine to send its log
+        messages to another machine that collects and stores them.
+    </p>
+
+    <h3>Why Use Remote Logging?</h3>
+
+    <ul>
+        <li>Centralized log management.</li>
+        <li>Monitoring multiple Linux servers.</li>
+        <li>Maintaining logs outside the source machine.</li>
+        <li>Improving incident investigation.</li>
+        <li>Supporting centralized administration.</li>
+    </ul>
+
+    <h3>Example Architecture</h3>
+
+    <pre>
+Linux Server 1 ----+
+                   |
+Linux Server 2 ----+----> Central Log Server
+                   |
+Linux Server 3 ----+
+                            |
+                            v
+                      Log Storage
+                            |
+                            v
+                     Administrator
+    </pre>
+
+    <h3>Common Syslog Transport Methods</h3>
+
+    <table>
+
+        <tr>
+            <th>Transport</th>
+            <th>Description</th>
+        </tr>
+
+        <tr>
+            <td>UDP</td>
+            <td>Connectionless transport; messages may be lost.</td>
+        </tr>
+
+        <tr>
+            <td>TCP</td>
+            <td>Connection-oriented transport.</td>
+        </tr>
+
+        <tr>
+            <td>TLS</td>
+            <td>Provides encrypted transport when properly configured.</td>
+        </tr>
+
+    </table>
+
+    <div class="info">
+        For production environments, consider encrypted transport,
+        access controls, time synchronization, retention policies
+        and monitoring of the central logging server.
+    </div>
+
+</section>
+
+
+<!-- 17 -->
+
+<section class="card" id="distribution">
+
+    <h2>17. Distribution Differences</h2>
+
+    <table>
+
         <tr>
             <th>Distribution</th>
-            <th>Common Log Location</th>
+            <th>Common Log Files</th>
         </tr>
 
         <tr>
             <td>RHEL / Rocky / AlmaLinux</td>
-            <td>/var/log/messages, /var/log/secure</td>
+            <td>/var/log/messages and /var/log/secure</td>
         </tr>
 
         <tr>
             <td>SUSE Linux</td>
-            <td>/var/log/messages, systemd journal</td>
+            <td>/var/log/messages and systemd journal, depending on configuration</td>
         </tr>
 
         <tr>
             <td>Ubuntu / Debian</td>
-            <td>/var/log/syslog, /var/log/auth.log</td>
+            <td>/var/log/syslog and /var/log/auth.log, where configured</td>
         </tr>
+
+    </table>
+
+    <h3>Service Name Differences</h3>
+
+    <table>
+
+        <tr>
+            <th>Purpose</th>
+            <th>Common RHEL Name</th>
+            <th>Common Debian Name</th>
+        </tr>
+
+        <tr>
+            <td>SSH</td>
+            <td>sshd</td>
+            <td>ssh</td>
+        </tr>
+
+        <tr>
+            <td>Cron</td>
+            <td>crond</td>
+            <td>cron</td>
+        </tr>
+
     </table>
 
     <p>
-        systemd-based distributions can also use journalctl
-        regardless of whether traditional text log files are configured.
+        The systemd journal is available on many modern Linux
+        distributions regardless of the traditional log file layout.
     </p>
+
 </section>
 
-<section class="card">
-    <h2>14. Practical Troubleshooting Scenarios</h2>
+
+<!-- 18 -->
+
+<section class="card" id="troubleshooting">
+
+    <h2>18. Real-World Troubleshooting Scenarios</h2>
 
     <div class="topic">
+
         <h3>Scenario 1: SSH Service Is Not Working</h3>
+
+        <p>
+            Check the service status and inspect its recent logs.
+        </p>
+
         <pre>
 systemctl status sshd
 
@@ -752,10 +1715,13 @@ journalctl -u sshd -n 50
 
 journalctl -u sshd --since today
         </pre>
+
     </div>
 
     <div class="topic">
-        <h3>Scenario 2: System Disk Space Is Increasing</h3>
+
+        <h3>Scenario 2: Disk Space Is Increasing</h3>
+
         <pre>
 df -h
 
@@ -765,108 +1731,287 @@ du -ah /var/log | sort -h | tail -20
 
 journalctl --disk-usage
         </pre>
+
+        <p>
+            Identify which files or journal data are consuming
+            the most storage before deciding on cleanup.
+        </p>
+
     </div>
 
     <div class="topic">
+
         <h3>Scenario 3: Find Recent Errors</h3>
+
         <pre>
 journalctl -p err -b
 
 grep -i "error" /var/log/messages | tail -20
         </pre>
+
     </div>
 
     <div class="topic">
+
         <h3>Scenario 4: Investigate Previous Boot</h3>
+
         <pre>
 journalctl --list-boots
 
 journalctl -b -1
         </pre>
+
     </div>
 
     <div class="topic">
+
         <h3>Scenario 5: Monitor Logs Continuously</h3>
+
         <pre>
 journalctl -f
 
 tail -f /var/log/messages
         </pre>
+
     </div>
+
+    <div class="topic">
+
+        <h3>Scenario 6: rsyslog Is Not Working</h3>
+
+        <pre>
+systemctl status rsyslog
+
+rsyslogd -N1
+
+journalctl -u rsyslog -n 50
+        </pre>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Scenario 7: Logs Are Missing After Reboot</h3>
+
+        <pre>
+journalctl --list-boots
+
+journalctl --disk-usage
+
+ls -ld /var/log/journal
+
+cat /etc/systemd/journald.conf
+        </pre>
+
+        <p>
+            Check whether persistent journal storage is configured
+            and whether the journal directory exists.
+        </p>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Scenario 8: logrotate Is Not Rotating Logs</h3>
+
+        <pre>
+logrotate -d /etc/logrotate.conf
+
+systemctl status logrotate.timer
+
+systemctl list-timers
+        </pre>
+
+        <p>
+            Check the configuration, timer and rotation state
+            before making changes.
+        </p>
+
+    </div>
+
 </section>
 
-<section class="card">
-    <h2>15. Important Log Management Commands Cheat Sheet</h2>
+
+<!-- 19 -->
+
+<section class="card" id="cheatsheet">
+
+    <h2>19. Log Management Command Cheat Sheet</h2>
 
     <table>
+
         <tr>
             <th>Command</th>
             <th>Purpose</th>
         </tr>
 
-        <tr><td>journalctl</td><td>View systemd journal logs.</td></tr>
-        <tr><td>journalctl -f</td><td>Monitor logs live.</td></tr>
-        <tr><td>journalctl -b</td><td>Current boot logs.</td></tr>
-        <tr><td>journalctl -u</td><td>Service-specific logs.</td></tr>
-        <tr><td>tail -f</td><td>Follow log files.</td></tr>
-        <tr><td>grep</td><td>Search log content.</td></tr>
-        <tr><td>logger</td><td>Send messages to logging service.</td></tr>
-        <tr><td>logrotate</td><td>Manage log rotation.</td></tr>
-        <tr><td>dmesg</td><td>View kernel messages.</td></tr>
-        <tr><td>last</td><td>View login history.</td></tr>
-        <tr><td>lastb</td><td>View failed login history.</td></tr>
-        <tr><td>lastlog</td><td>View last login information.</td></tr>
+        <tr><td>ls /var/log</td><td>List log files.</td></tr>
+        <tr><td>less file</td><td>Read a log file.</td></tr>
+        <tr><td>tail -f file</td><td>Monitor a file in real time.</td></tr>
+        <tr><td>grep error file</td><td>Search for errors.</td></tr>
+        <tr><td>journalctl</td><td>Display systemd journal logs.</td></tr>
+        <tr><td>journalctl -f</td><td>Follow journal logs.</td></tr>
+        <tr><td>journalctl -b</td><td>Display current boot logs.</td></tr>
+        <tr><td>journalctl -b -1</td><td>Display previous boot logs.</td></tr>
+        <tr><td>journalctl -u</td><td>Filter by service.</td></tr>
+        <tr><td>journalctl -p err</td><td>Display error-level messages.</td></tr>
+        <tr><td>journalctl --disk-usage</td><td>Check journal storage usage.</td></tr>
+        <tr><td>logger</td><td>Send a test log message.</td></tr>
+        <tr><td>rsyslogd -N1</td><td>Validate rsyslog configuration.</td></tr>
+        <tr><td>logrotate -d</td><td>Debug logrotate configuration.</td></tr>
+        <tr><td>dmesg</td><td>Display kernel messages.</td></tr>
+        <tr><td>last</td><td>Display login history.</td></tr>
+        <tr><td>lastb</td><td>Display failed login history.</td></tr>
+        <tr><td>lastlog</td><td>Display last login information.</td></tr>
         <tr><td>ausearch</td><td>Search audit events.</td></tr>
         <tr><td>aureport</td><td>Generate audit reports.</td></tr>
-        <tr><td>rsyslog</td><td>System logging service.</td></tr>
+        <tr><td>auditctl -l</td><td>Display active audit rules.</td></tr>
+
     </table>
+
 </section>
 
-<section class="card">
-    <h2>16. Interview Questions</h2>
+
+<!-- 20 -->
+
+<section class="card" id="interview">
+
+    <h2>20. Linux Log Management Interview Questions</h2>
+
+    <h3>Basic Questions</h3>
 
     <ol>
         <li>What is Linux log management?</li>
-        <li>Where are Linux logs stored?</li>
+        <li>Why are logs important?</li>
+        <li>Where are Linux log files stored?</li>
+        <li>What is the difference between system logs and application logs?</li>
+        <li>What is the purpose of /var/log?</li>
         <li>What is the difference between /var/log/messages and /var/log/secure?</li>
-        <li>What is journalctl?</li>
-        <li>How do you check logs from the previous boot?</li>
-        <li>What is rsyslog?</li>
+        <li>What is the purpose of journalctl?</li>
         <li>What is the purpose of the logger command?</li>
+    </ol>
+
+    <h3>Intermediate Questions</h3>
+
+    <ol start="9">
+        <li>What is rsyslog?</li>
         <li>What is logrotate?</li>
-        <li>Explain the difference between -f and -F in tail.</li>
-        <li>How do you monitor logs in real time?</li>
+        <li>Explain log rotation.</li>
+        <li>What is the difference between tail -f and tail -F?</li>
+        <li>How do you check logs from the previous boot?</li>
+        <li>How do you display logs of a particular service?</li>
         <li>What are syslog priority levels?</li>
-        <li>How do you find service-specific logs?</li>
+        <li>What is the difference between volatile and persistent journals?</li>
+    </ol>
+
+    <h3>Advanced Questions</h3>
+
+    <ol start="17">
         <li>What is the purpose of auditd?</li>
+        <li>What is the difference between rsyslog and systemd-journald?</li>
+        <li>How does remote logging work?</li>
+        <li>How do you troubleshoot a service that is not generating logs?</li>
         <li>How do you investigate a failed SSH service?</li>
         <li>How do you identify large log files?</li>
+        <li>How do you configure persistent journal storage?</li>
+        <li>How do you troubleshoot a logrotate configuration?</li>
     </ol>
+
 </section>
 
-<section class="card">
-    <h2>17. Practical Lab Exercises</h2>
+
+<!-- 21 -->
+
+<section class="card" id="labs">
+
+    <h2>21. Practical Log Management Labs</h2>
+
+    <p>
+        Perform these exercises on your Linux virtual machine.
+        Use a test environment and avoid changing production logging settings.
+    </p>
+
+    <h3>Level 1: Basic Practice</h3>
 
     <ol>
         <li>Explore the /var/log directory.</li>
-        <li>Find the 20 most recent lines of system logs.</li>
+        <li>List all log files.</li>
+        <li>Find the 20 largest log files.</li>
+        <li>Display the last 30 lines of a log file.</li>
+        <li>Search for the word error in a log file.</li>
         <li>Monitor a log file in real time.</li>
-        <li>Search for error messages.</li>
-        <li>Generate a test message using logger.</li>
-        <li>Display logs of the SSH service.</li>
-        <li>Display logs from the previous boot.</li>
-        <li>Check journal disk usage.</li>
-        <li>Inspect the rsyslog service.</li>
-        <li>Study the logrotate configuration.</li>
-        <li>Find the largest log files.</li>
-        <li>Investigate a service failure using journalctl.</li>
     </ol>
+
+    <h3>Level 2: Intermediate Practice</h3>
+
+    <ol start="7">
+        <li>Display the last 50 system journal entries.</li>
+        <li>Display logs from the previous boot.</li>
+        <li>Find logs generated by SSH.</li>
+        <li>Filter journal entries by warning priority.</li>
+        <li>Generate a test message using logger.</li>
+        <li>Check the status of rsyslog.</li>
+    </ol>
+
+    <h3>Level 3: Advanced Practice</h3>
+
+    <ol start="13">
+        <li>Inspect the logrotate configuration.</li>
+        <li>Validate the rsyslog configuration.</li>
+        <li>Check systemd journal disk usage.</li>
+        <li>Investigate an application failure using logs.</li>
+        <li>Inspect the audit log location.</li>
+        <li>Investigate why logs are missing after reboot.</li>
+        <li>Study the configuration required for persistent journals.</li>
+        <li>Explain how centralized remote logging works.</li>
+    </ol>
+
+    <div class="success">
+        <strong>Learning goal:</strong>
+        By completing these labs, you should be able to locate,
+        read, filter, monitor and troubleshoot Linux logs
+        independently.
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="card">
+
+    <h2>Final Revision</h2>
+
+    <p>
+        Linux log management is one of the most important skills
+        for a Linux system administrator.
+    </p>
+
+    <p>
+        You should understand the difference between traditional
+        log files, systemd journal, rsyslog, logrotate and auditd.
+        You should also be comfortable using journalctl, grep,
+        tail, logger, ausearch and other troubleshooting commands.
+    </p>
+
+    <div class="info">
+        <strong>Administrator's approach:</strong>
+        When a service fails, first check its status, inspect its
+        logs, identify the error, investigate the cause and then
+        verify that the service is working correctly.
+    </div>
+
 </section>
 
 </div>
 
+
 <footer>
+
     <p>© 2026 TuxTrail | Learn Linux. Practice. Master.</p>
+
+    <p>Linux System Administration Learning Platform</p>
+
 </footer>
 
 </body>
