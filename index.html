@@ -5,13 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TuxTrail | Master Linux Step by Step</title>
+<title>TuxTrail | Complete Linux Learning Platform</title>
 
-<meta name="description" content="Learn Linux from beginner to advanced with practical tutorials, commands, storage, networking, shell scripting and Linux administration.">
+<meta name="description" content="Master Linux from beginner to advanced. Learn Linux administration, commands, networking, storage, security, automation and DevOps through tutorials and practical labs.">
 
 <style>
-
-/* GLOBAL */
 
 * {
     margin: 0;
@@ -68,7 +66,8 @@ header {
 nav {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 nav a {
@@ -94,7 +93,7 @@ nav a:hover {
 .hero {
     background: linear-gradient(135deg, #101b35, #1e40af);
     color: white;
-    padding: 95px 20px;
+    padding: 100px 20px;
     text-align: center;
 }
 
@@ -109,7 +108,7 @@ nav a:hover {
 
 .hero h1 {
     font-size: 48px;
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
     line-height: 1.2;
 }
@@ -121,7 +120,7 @@ nav a:hover {
 .hero p {
     color: #dbeafe;
     font-size: 18px;
-    max-width: 650px;
+    max-width: 700px;
     margin: 20px auto 30px;
 }
 
@@ -185,7 +184,7 @@ nav a:hover {
 /* MAIN CONTAINER */
 
 .container {
-    max-width: 1150px;
+    max-width: 1250px;
     margin: auto;
     padding: 75px 25px;
 }
@@ -237,6 +236,8 @@ nav a:hover {
     border-radius: 12px;
     padding: 25px;
     transition: 0.3s;
+    display: flex;
+    flex-direction: column;
 }
 
 .card:hover {
@@ -258,11 +259,12 @@ nav a:hover {
 .card p {
     color: var(--muted);
     font-size: 14px;
-    min-height: 65px;
+    flex-grow: 1;
 }
 
 .level {
     display: inline-block;
+    width: fit-content;
     font-size: 11px;
     padding: 4px 10px;
     border-radius: 20px;
@@ -283,6 +285,16 @@ nav a:hover {
     display: none;
     color: var(--muted);
     padding: 20px;
+    text-align: center;
+}
+
+/* CATEGORY LABEL */
+
+.category-label {
+    margin: 45px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    font-size: 23px;
 }
 
 /* LEARNING PATH */
@@ -320,6 +332,45 @@ nav a:hover {
 .path p {
     color: var(--muted);
     font-size: 14px;
+}
+
+/* PRACTICE CENTER */
+
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.practice-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.practice-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.practice-card .card-icon {
+    font-size: 40px;
+}
+
+.practice-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.practice-card a {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: bold;
+    margin-top: 18px;
 }
 
 /* ABOUT */
@@ -361,7 +412,8 @@ body.dark {
     --border: #334155;
 }
 
-body.dark .card {
+body.dark .card,
+body.dark .practice-card {
     background: #1e293b;
 }
 
@@ -377,9 +429,10 @@ body.dark .path-number {
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
+@media(max-width:900px) {
 
-    .courses {
+    .courses,
+    .practice-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -398,7 +451,6 @@ body.dark .path-number {
 
     nav {
         gap: 14px;
-        flex-wrap: wrap;
         justify-content: center;
     }
 
@@ -410,7 +462,8 @@ body.dark .path-number {
         font-size: 32px;
     }
 
-    .courses {
+    .courses,
+    .practice-grid {
         grid-template-columns: 1fr;
     }
 
@@ -431,7 +484,6 @@ body.dark .path-number {
 }
 
 </style>
-
 </head>
 
 <body>
@@ -447,7 +499,7 @@ body.dark .path-number {
     <nav>
         <a href="#home">Home</a>
         <a href="#courses">Courses</a>
-        <a href="fundamentals/index.html">Fundamentals</a>
+        <a href="#practice">Practice Center</a>
         <a href="#learning-path">Learning Path</a>
         <a href="#about">About</a>
         <a href="dashboard.html">Dashboard</a>
@@ -460,12 +512,12 @@ body.dark .path-number {
 </header>
 
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <section class="hero" id="home">
 
     <div class="hero-tag">
-        YOUR LINUX LEARNING JOURNEY STARTS HERE
+        COMPLETE LINUX LEARNING PLATFORM
     </div>
 
     <h1>
@@ -474,17 +526,17 @@ body.dark .path-number {
 
     <p>
         Learn Linux administration through detailed tutorials,
-        practical commands, real-world scenarios and hands-on labs.
+        short notes, command references, MCQs and practical labs.
     </p>
 
     <div class="hero-buttons">
 
-        <a href="fundamentals/index.html" class="primary-button">
+        <a href="#courses" class="primary-button">
             Start Learning →
         </a>
 
-        <a href="#courses" class="secondary-button">
-            Explore Courses
+        <a href="#practice" class="secondary-button">
+            Practice Now
         </a>
 
     </div>
@@ -497,18 +549,18 @@ body.dark .path-number {
 <section class="stats">
 
     <div class="stat">
-        <h2>14+</h2>
-        <p>Planned Learning Modules</p>
+        <h2>30+</h2>
+        <p>Learning Modules</p>
     </div>
 
     <div class="stat">
-        <h2>Beginner → Advanced</h2>
-        <p>Learning Levels</p>
+        <h2>1000+</h2>
+        <p>Planned Practice Questions</p>
     </div>
 
     <div class="stat">
-        <h2>Hands-on</h2>
-        <p>Practical Learning</p>
+        <h2>3 Levels</h2>
+        <p>Beginner to Advanced</p>
     </div>
 
 </section>
@@ -523,7 +575,7 @@ body.dark .path-number {
         <h2>Explore Learning Modules</h2>
 
         <p>
-            Choose a topic and start developing your Linux skills.
+            Learn Linux step by step, from basic commands to advanced administration.
         </p>
 
     </div>
@@ -533,133 +585,333 @@ body.dark .path-number {
         <input
             type="text"
             id="courseSearch"
-            placeholder="🔍 Search Linux topics..."
-            onkeyup="searchCourses()"
+            placeholder="🔍 Search modules, commands or topics..."
         >
 
     </div>
 
+
+    <h3 class="category-label">🐧 Linux Fundamentals</h3>
+
     <div class="courses" id="courseList">
 
         <div class="card">
-
             <div class="card-icon">🐧</div>
-
             <h3>Linux Fundamentals</h3>
-
-            <p>
-                Understand Linux architecture, kernel,
-                distributions and essential concepts.
-            </p>
-
+            <p>Introduction, Linux history, distributions, architecture and kernel.</p>
             <span class="level">Beginner</span>
-
-            <a href="fundamentals/index.html" class="card-link">
-                Start Learning →
-            </a>
-
+            <a href="fundamentals/index.html" class="card-link">Start Learning →</a>
         </div>
 
         <div class="card">
-
             <div class="card-icon">⌨️</div>
+            <h3>Linux Basic Commands</h3>
+            <p>Essential terminal commands, navigation and file operations.</p>
+            <span class="level">Beginner</span>
+            <a href="commands/index.html" class="card-link">Explore →</a>
+        </div>
 
-            <h3>Linux Commands</h3>
-
-            <p>
-                Learn essential commands including ls, grep,
-                find, sed, awk and many more.
-            </p>
-
+        <div class="card">
+            <div class="card-icon">📁</div>
+            <h3>File Management</h3>
+            <p>grep, sed, awk, find, locate and text processing.</p>
             <span class="level">Beginner to Advanced</span>
-
-            <a href="commands/index.html" class="card-link">
-                Explore →
-            </a>
-
+            <a href="file-management/index.html" class="card-link">Explore →</a>
         </div>
 
-        <div class="card">
+    </div>
 
+
+    <h3 class="category-label">👨‍💻 System Administration</h3>
+
+    <div class="courses">
+
+        <div class="card">
             <div class="card-icon">👤</div>
-
             <h3>User Management</h3>
-
-            <p>
-                Manage users, groups, permissions,
-                sudo and access control lists.
-            </p>
-
+            <p>Users, passwords, groups and account administration.</p>
             <span class="level">Intermediate</span>
-
-            <a href="user-management/index.html" class="card-link">
-                Explore →
-            </a>
-
+            <a href="user-management/index.html" class="card-link">Explore →</a>
         </div>
 
         <div class="card">
-
-            <div class="card-icon">💾</div>
-
-            <h3>Storage Management</h3>
-
-            <p>
-                Learn disk management, partitions,
-                filesystems, LVM and swap.
-            </p>
-
+            <div class="card-icon">🔐</div>
+            <h3>Permissions & ACL</h3>
+            <p>chmod, chown, SUID, SGID, sticky bit and ACL.</p>
             <span class="level">Intermediate</span>
-
-            <a href="storage/index.html" class="card-link">
-                Explore →
-            </a>
-
+            <a href="permissions/index.html" class="card-link">Explore →</a>
         </div>
 
         <div class="card">
-
-            <div class="card-icon">🌐</div>
-
-            <h3>Networking</h3>
-
-            <p>
-                Understand IP addressing, DNS, DHCP,
-                SSH, routing and troubleshooting.
-            </p>
-
-            <span class="level">Intermediate</span>
-
-            <a href="networking/index.html" class="card-link">
-                Explore →
-            </a>
-
-        </div>
-
-        <div class="card">
-
             <div class="card-icon">⚙️</div>
+            <h3>Process Management</h3>
+            <p>ps, top, kill, signals, jobs and process priorities.</p>
+            <span class="level">Intermediate</span>
+            <a href="process-management/index.html" class="card-link">Explore →</a>
+        </div>
 
+        <div class="card">
+            <div class="card-icon">🔧</div>
+            <h3>Service Management</h3>
+            <p>systemd, systemctl, services, daemons and targets.</p>
+            <span class="level">Intermediate</span>
+            <a href="service-management/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Package Management</h3>
+            <p>RPM, DNF, YUM, repositories and package installation.</p>
+            <span class="level">Intermediate</span>
+            <a href="package-management/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>Log Management</h3>
+            <p>journalctl, rsyslog, logrotate and system logs.</p>
+            <span class="level">Intermediate</span>
+            <a href="log-management/index.html" class="card-link">Explore →</a>
+        </div>
+
+    </div>
+
+
+    <h3 class="category-label">💾 Storage & Backup</h3>
+
+    <div class="courses">
+
+        <div class="card">
+            <div class="card-icon">💾</div>
+            <h3>Storage Management</h3>
+            <p>Disk partitions, filesystems, mounting and disk administration.</p>
+            <span class="level">Intermediate</span>
+            <a href="storage/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📀</div>
+            <h3>LVM Management</h3>
+            <p>PV, VG, LV, snapshots, extensions and troubleshooting.</p>
+            <span class="level">Advanced</span>
+            <a href="lvm/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>RAID Management</h3>
+            <p>RAID levels, software RAID and storage redundancy.</p>
+            <span class="level">Advanced</span>
+            <a href="raid/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💿</div>
+            <h3>Backup & Recovery</h3>
+            <p>tar, compression, rsync and recovery techniques.</p>
+            <span class="level">Advanced</span>
+            <a href="backup-recovery/index.html" class="card-link">Explore →</a>
+        </div>
+
+    </div>
+
+
+    <h3 class="category-label">🌐 Networking & Security</h3>
+
+    <div class="courses">
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Linux Networking</h3>
+            <p>IP addressing, DNS, DHCP, routing and configuration.</p>
+            <span class="level">Intermediate</span>
+            <a href="networking/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>Network Administration</h3>
+            <p>nmcli, NetworkManager, ip, ss and troubleshooting.</p>
+            <span class="level">Advanced</span>
+            <a href="network-administration/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔑</div>
+            <h3>SSH & Remote Administration</h3>
+            <p>SSH, SCP, SFTP, remote access and rsync.</p>
+            <span class="level">Intermediate</span>
+            <a href="remote-administration/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Linux Security</h3>
+            <p>SELinux, sudo, AppArmor and security policies.</p>
+            <span class="level">Advanced</span>
+            <a href="security/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔥</div>
+            <h3>Firewall Management</h3>
+            <p>firewalld, zones, services and firewall configuration.</p>
+            <span class="level">Advanced</span>
+            <a href="firewall/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📂</div>
+            <h3>NFS & Samba</h3>
+            <p>Network file sharing and shared storage administration.</p>
+            <span class="level">Advanced</span>
+            <a href="nfs-samba/index.html" class="card-link">Explore →</a>
+        </div>
+
+    </div>
+
+
+    <h3 class="category-label">🚀 Automation & Advanced Linux</h3>
+
+    <div class="courses">
+
+        <div class="card">
+            <div class="card-icon">⏰</div>
+            <h3>Job Scheduling</h3>
+            <p>Cron, crontab, anacron and automated task scheduling.</p>
+            <span class="level">Intermediate</span>
+            <a href="job-scheduling/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📜</div>
             <h3>Shell Scripting</h3>
+            <p>Bash variables, loops, conditions, functions and arrays.</p>
+            <span class="level">Advanced</span>
+            <a href="shell-scripting/index.html" class="card-link">Explore →</a>
+        </div>
 
-            <p>
-                Learn Bash scripting, variables,
-                loops, conditions and automation.
-            </p>
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Boot Management</h3>
+            <p>BIOS, UEFI, GRUB, boot process and recovery.</p>
+            <span class="level">Advanced</span>
+            <a href="boot-management/index.html" class="card-link">Explore →</a>
+        </div>
 
-            <span class="level">Intermediate to Advanced</span>
+        <div class="card">
+            <div class="card-icon">🐍</div>
+            <h3>Python for Linux</h3>
+            <p>Python basics, file operations and administration scripts.</p>
+            <span class="level">Intermediate</span>
+            <a href="python-linux/index.html" class="card-link">Explore →</a>
+        </div>
 
-            <a href="shell-scripting/index.html" class="card-link">
-                Explore →
-            </a>
+        <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>Linux Automation</h3>
+            <p>Automate administration using scripts and tools.</p>
+            <span class="level">Advanced</span>
+            <a href="automation/index.html" class="card-link">Explore →</a>
+        </div>
 
+        <div class="card">
+            <div class="card-icon">🧰</div>
+            <h3>Linux Troubleshooting</h3>
+            <p>Diagnose boot, storage, networking and service problems.</p>
+            <span class="level">Advanced</span>
+            <a href="troubleshooting/index.html" class="card-link">Explore →</a>
+        </div>
+
+    </div>
+
+
+    <h3 class="category-label">☁️ DevOps & Cloud Technologies</h3>
+
+    <div class="courses">
+
+        <div class="card">
+            <div class="card-icon">🐳</div>
+            <h3>Docker Fundamentals</h3>
+            <p>Containers, images, volumes and container management.</p>
+            <span class="level">Advanced</span>
+            <a href="docker/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☸️</div>
+            <h3>Kubernetes Basics</h3>
+            <p>Pods, deployments, services and container orchestration.</p>
+            <span class="level">Advanced</span>
+            <a href="kubernetes/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔗</div>
+            <h3>Ansible</h3>
+            <p>Playbooks, inventories, roles and configuration management.</p>
+            <span class="level">Advanced</span>
+            <a href="ansible/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☁️</div>
+            <h3>Linux Cloud Administration</h3>
+            <p>Linux servers, cloud infrastructure and server administration.</p>
+            <span class="level">Advanced</span>
+            <a href="cloud/index.html" class="card-link">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>Linux Server Administration</h3>
+            <p>Server configuration, maintenance and administration.</p>
+            <span class="level">Advanced</span>
+            <a href="server-administration/index.html" class="card-link">Explore →</a>
         </div>
 
     </div>
 
     <p class="no-results" id="noResults">
-        No matching courses found. Try another search.
+        No matching modules found. Try another search.
     </p>
+
+</section>
+
+
+<!-- PRACTICE CENTER -->
+
+<section class="container" id="practice">
+
+    <div class="section-heading">
+        <h2>Linux Practice Center</h2>
+        <p>Test your knowledge and improve your practical Linux skills.</p>
+    </div>
+
+    <div class="practice-grid">
+
+        <div class="practice-card">
+            <div class="card-icon">🧠</div>
+            <h3>MCQ Practice</h3>
+            <p>Topic-wise Linux questions with answers and explanations.</p>
+            <a href="mcqs/index.html">Start Practicing →</a>
+        </div>
+
+        <div class="practice-card">
+            <div class="card-icon">🔧</div>
+            <h3>Practical Labs</h3>
+            <p>Learn Linux through real-world administration exercises.</p>
+            <a href="practical-labs/index.html">Explore Labs →</a>
+        </div>
+
+        <div class="practice-card">
+            <div class="card-icon">💼</div>
+            <h3>Interview Preparation</h3>
+            <p>Prepare for Linux administrator and support engineer interviews.</p>
+            <a href="interview-questions/index.html">Prepare Now →</a>
+        </div>
+
+    </div>
 
 </section>
 
@@ -672,72 +924,50 @@ body.dark .path-number {
 
         <h2>Your Linux Learning Path</h2>
 
-        <p>
-            Follow these stages to build your Linux knowledge.
-        </p>
+        <p>Follow these stages to build your Linux knowledge.</p>
 
     </div>
 
     <div class="path-section">
 
         <div class="path">
-
             <div class="path-number">01</div>
-
             <div>
                 <h3>Beginner Level</h3>
-
-                <p>
-                    Linux introduction, terminal,
-                    basic commands and file management.
-                </p>
+                <p>Linux introduction, terminal, basic commands and file management.</p>
             </div>
-
         </div>
 
         <div class="path">
-
             <div class="path-number">02</div>
-
             <div>
                 <h3>Intermediate Level</h3>
-
-                <p>
-                    User management, permissions,
-                    storage, networking and process management.
-                </p>
+                <p>User management, permissions, storage, networking and processes.</p>
             </div>
-
         </div>
 
         <div class="path">
-
             <div class="path-number">03</div>
-
             <div>
                 <h3>Advanced Level</h3>
-
-                <p>
-                    Shell scripting, automation,
-                    Linux security and server administration.
-                </p>
+                <p>Shell scripting, automation, security and server administration.</p>
             </div>
-
         </div>
 
         <div class="path">
-
             <div class="path-number">04</div>
+            <div>
+                <h3>DevOps & Cloud</h3>
+                <p>Docker, Kubernetes, Ansible and cloud administration fundamentals.</p>
+            </div>
+        </div>
 
+        <div class="path">
+            <div class="path-number">05</div>
             <div>
                 <h3>Real-World Practice</h3>
-
-                <p>
-                    Complete practical labs, troubleshoot
-                    Linux problems and prepare for interviews.
-                </p>
+                <p>Complete labs, solve troubleshooting problems and prepare for interviews.</p>
             </div>
-
         </div>
 
     </div>
@@ -754,14 +984,14 @@ body.dark .path-number {
         <h2>About TuxTrail</h2>
 
         <p>
-            TuxTrail is a learning platform built to make
+            TuxTrail is a learning platform designed to make
             Linux education simple, structured and practical.
         </p>
 
         <p>
-            Our goal is to help learners understand Linux
-            concepts, practise administration commands
-            and develop skills useful in real-world IT environments.
+            Learn Linux administration, practise commands,
+            understand system management and develop skills
+            useful in real-world IT environments.
         </p>
 
         <a href="fundamentals/index.html" class="primary-button">
@@ -790,14 +1020,14 @@ body.dark .path-number {
 
 <script>
 
-// SEARCH COURSES
+// COURSE SEARCH
 
 function searchCourses() {
 
     const input = document.getElementById("courseSearch");
     const filter = input.value.toLowerCase();
 
-    const cards = document.querySelectorAll("#courseList .card");
+    const cards = document.querySelectorAll(".courses .card");
 
     let visibleCount = 0;
 
@@ -806,15 +1036,25 @@ function searchCourses() {
         const text = card.innerText.toLowerCase();
 
         if (text.includes(filter)) {
-
             card.style.display = "";
-
             visibleCount++;
-
         } else {
-
             card.style.display = "none";
+        }
 
+    });
+
+    document.querySelectorAll(".category-label").forEach(label => {
+
+        const nextGrid = label.nextElementSibling;
+
+        if (nextGrid && nextGrid.classList.contains("courses")) {
+
+            const hasVisibleCards = Array.from(
+                nextGrid.querySelectorAll(".card")
+            ).some(card => card.style.display !== "none");
+
+            label.style.display = hasVisibleCards ? "" : "none";
         }
 
     });
@@ -823,6 +1063,11 @@ function searchCourses() {
         visibleCount === 0 ? "block" : "none";
 
 }
+
+document.getElementById("courseSearch").addEventListener(
+    "input",
+    searchCourses
+);
 
 
 // DARK MODE
@@ -833,7 +1078,10 @@ function toggleTheme() {
 
     const isDark = document.body.classList.contains("dark");
 
-    localStorage.setItem("tuxtrail-theme", isDark ? "dark" : "light");
+    localStorage.setItem(
+        "tuxtrail-theme",
+        isDark ? "dark" : "light"
+    );
 
     document.querySelector(".theme-button").innerText =
         isDark ? "☀️ Theme" : "🌙 Theme";
