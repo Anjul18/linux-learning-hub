@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Service Management | TuxTrail</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #142b4a;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    color: #dce7f5;
+}
+
+nav {
+    background: #1d426b;
+    padding: 12px 8%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #174a7c;
+    border-bottom: 2px solid #e5edf5;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #245b8f;
+    margin-top: 25px;
+}
+
+code {
+    background: #eef2f7;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: #b42318;
+}
+
+pre {
+    background: #172334;
+    color: #e7edf5;
+    padding: 16px;
+    border-radius: 7px;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #eaf1f8;
+    color: #173d63;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.note {
+    background: #eaf4ff;
+    border-left: 4px solid #2878bd;
+    padding: 13px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #fff4e5;
+    border-left: 4px solid #e69b24;
+    padding: 13px;
+    margin: 15px 0;
+}
+
+.lab {
+    background: #f0f8f2;
+    border-left: 4px solid #32965b;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+button {
+    background: #174a7c;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #0e3154;
+}
+
+.answer {
+    display: none;
+    background: #f1f5f9;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+footer {
+    background: #142b4a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width: 700px) {
+    header, nav {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Linux Service Management</h1>
+    <p>Learn how Linux services work and how to manage them using systemd.</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../user-management/index.html">User Management</a>
+    <a href="../process-management/index.html">Process Management</a>
+</nav>
+
+<div class="container">
+
+<!-- INTRODUCTION -->
+<section>
+<h2>1. Introduction to Service Management</h2>
+
+<p>
+A service is a background program that provides functionality to the
+operating system or other applications.
+</p>
+
+<p>
+Services commonly run without direct user interaction. They can start
+automatically during system boot or be started manually when required.
+</p>
+
+<h3>Examples of Linux Services</h3>
+
+<ul>
+<li>SSH service - Remote system administration.</li>
+<li>NetworkManager - Network connection management.</li>
+<li>Chronyd - Time synchronization.</li>
+<li>Firewalld - Firewall management.</li>
+<li>Crond - Scheduled task management.</li>
+<li>Apache HTTP Server - Web server functionality.</li>
+<li>Postfix - Mail transfer service.</li>
+</ul>
+
+<h3>Why is Service Management Important?</h3>
+
+<ul>
+<li>Start and stop system services.</li>
+<li>Automatically start services during boot.</li>
+<li>Monitor service health.</li>
+<li>Investigate service failures.</li>
+<li>Manage system resources.</li>
+<li>Configure system startup behavior.</li>
+</ul>
+</section>
+
+<!-- SYSTEMD -->
+<section>
+<h2>2. Understanding systemd</h2>
+
+<p>
+<strong>systemd</strong> is a system and service manager used by many
+modern Linux distributions.
+</p>
+
+<p>
+It is responsible for initializing the system, managing services,
+handling dependencies and coordinating system startup.
+</p>
+
+<h3>Responsibilities of systemd</h3>
+
+<ul>
+<li>Starts system services during boot.</li>
+<li>Manages service dependencies.</li>
+<li>Monitors service states.</li>
+<li>Supports parallel service startup.</li>
+<li>Manages system targets.</li>
+<li>Collects logs through journald.</li>
+<li>Supports automatic service restart policies.</li>
+</ul>
+
+<h3>What is PID 1?</h3>
+
+<p>
+On a typical systemd-based Linux installation, systemd runs as PID 1.
+It is the first userspace process started by the Linux kernel.
+</p>
+
+<pre><code>ps -p 1 -o pid,comm,args</code></pre>
+
+<h3>Check systemd version</h3>
+
+<pre><code>systemctl --version</code></pre>
+
+<h3>Check system status</h3>
+
+<pre><code>systemctl status</code></pre>
+
+<div class="note">
+<strong>Remember:</strong> systemd is the service manager, while
+systemctl is the command-line utility used to communicate with it.
+</div>
+</section>
+
+<!-- SYSTEMCTL -->
+<section>
+<h2>3. The systemctl Command</h2>
+
+<p>
+The <code>systemctl</code> command is used to control and inspect services
+and other systemd units.
+</p>
+
+<h3>Basic Syntax</h3>
+
+<pre><code>systemctl [OPTIONS] COMMAND UNIT</code></pre>
+
+<h3>Important systemctl Commands</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td><code>systemctl status sshd</code></td>
+<td>Check service status.</td>
+</tr>
+<tr>
+<td><code>systemctl start sshd</code></td>
+<td>Start a service.</td>
+</tr>
+<tr>
+<td><code>systemctl stop sshd</code></td>
+<td>Stop a service.</td>
+</tr>
+<tr>
+<td><code>systemctl restart sshd</code></td>
+<td>Restart a service.</td>
+</tr>
+<tr>
+<td><code>systemctl reload sshd</code></td>
+<td>Ask a service to reload its configuration, if supported.</td>
+</tr>
+<tr>
+<td><code>systemctl enable sshd</code></td>
+<td>Enable automatic startup at boot.</td>
+</tr>
+<tr>
+<td><code>systemctl disable sshd</code></td>
+<td>Disable automatic startup at boot.</td>
+</tr>
+<tr>
+<td><code>systemctl is-active sshd</code></td>
+<td>Check whether a service is active.</td>
+</tr>
+<tr>
+<td><code>systemctl is-enabled sshd</code></td>
+<td>Check whether a service is enabled.</td>
+</tr>
+<tr>
+<td><code>systemctl list-units</code></td>
+<td>List loaded units.</td>
+</tr>
+</table>
+
+<div class="note">
+The service name can differ between distributions. For example, the SSH
+service is commonly called <code>sshd</code> on RHEL and SUSE, and
+<code>ssh</code> on Debian and Ubuntu.
+</div>
+</section>
+
+<!-- START STOP -->
+<section>
+<h2>4. Starting, Stopping and Restarting Services</h2>
+
+<h3>Start a service</h3>
+
+<pre><code>sudo systemctl start sshd</code></pre>
+
+<p>Starts the SSH service immediately.</p>
+
+<h3>Stop a service</h3>
+
+<pre><code>sudo systemctl stop sshd</code></pre>
+
+<p>Stops the service.</p>
+
+<h3>Restart a service</h3>
+
+<pre><code>sudo systemctl restart sshd</code></pre>
+
+<p>Stops and starts the service again.</p>
+
+<h3>Reload a service</h3>
+
+<pre><code>sudo systemctl reload sshd</code></pre>
+
+<p>
+Requests the service to reload its configuration without a full restart,
+provided the service supports reload.
+</p>
+
+<h3>Reload or restart</h3>
+
+<pre><code>sudo systemctl reload-or-restart sshd</code></pre>
+
+<p>
+Reloads the service if supported; otherwise, restarts it.
+</p>
+
+<div class="warning">
+Restarting a service may interrupt active connections or applications.
+Be especially careful when managing SSH on a remote server.
+</div>
+</section>
+
+<!-- ENABLE DISABLE -->
+<section>
+<h2>5. Enable and Disable Services</h2>
+
+<p>
+Starting a service and enabling a service are two different operations.
+</p>
+
+<h3>Enable a service</h3>
+
+<pre><code>sudo systemctl enable sshd</code></pre>
+
+<p>Configures the service to start automatically during boot.</p>
+
+<h3>Disable a service</h3>
+
+<pre><code>sudo systemctl disable sshd</code></pre>
+
+<p>Removes its automatic startup configuration.</p>
+
+<h3>Enable and start together</h3>
+
+<pre><code>sudo systemctl enable --now sshd</code></pre>
+
+<h3>Disable and stop together</h3>
+
+<pre><code>sudo systemctl disable --now sshd</code></pre>
+
+<h3>Check whether enabled</h3>
+
+<pre><code>systemctl is-enabled sshd</code></pre>
+
+<h3>Check whether active</h3>
+
+<pre><code>systemctl is-active sshd</code></pre>
+
+<h3>Difference between enable and start</h3>
+
+<table>
+<tr>
+<th>start</th>
+<th>enable</th>
+</tr>
+<tr>
+<td>Starts the service immediately.</td>
+<td>Configures automatic startup at boot.</td>
+</tr>
+<tr>
+<td>Does not automatically enable boot startup.</td>
+<td>Does not necessarily start the service immediately.</td>
+</tr>
+</table>
+
+<div class="note">
+A service can be active but disabled, or enabled but inactive.
+These are separate states.
+</div>
+</section>
+
+<!-- SERVICE STATUS -->
+<section>
+<h2>6. Checking Service Status</h2>
+
+<h3>Check a service</h3>
+
+<pre><code>systemctl status sshd</code></pre>
+
+<h3>Check whether service is active</h3>
+
+<pre><code>systemctl is-active sshd</code></pre>
+
+<h3>Check whether service is enabled</h3>
+
+<pre><code>systemctl is-enabled sshd</code></pre>
+
+<h3>List active services</h3>
+
+<pre><code>systemctl list-units --type=service</code></pre>
+
+<h3>List all loaded service units</h3>
+
+<pre><code>systemctl list-units --type=service --all</code></pre>
+
+<h3>List failed units</h3>
+
+<pre><code>systemctl --failed</code></pre>
+
+<h3>List installed service unit files</h3>
+
+<pre><code>systemctl list-unit-files --type=service</code></pre>
+
+<h3>Check a service's configuration</h3>
+
+<pre><code>systemctl cat sshd</code></pre>
+
+</section>
+
+<!-- SYSTEMD UNITS -->
+<section>
+<h2>7. Understanding systemd Units</h2>
+
+<p>
+systemd manages different types of resources called units.
+Each unit is represented by a configuration file.
+</p>
+
+<table>
+<tr>
+<th>Unit Type</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td><code>.service</code></td>
+<td>Manages services and processes.</td>
+</tr>
+<tr>
+<td><code>.socket</code></td>
+<td>Manages communication sockets.</td>
+</tr>
+<tr>
+<td><code>.target</code></td>
+<td>Groups units to represent system states.</td>
+</tr>
+<tr>
+<td><code>.mount</code></td>
+<td>Manages filesystem mount points.</td>
+</tr>
+<tr>
+<td><code>.automount</code></td>
+<td>Manages automatic mounting.</td>
+</tr>
+<tr>
+<td><code>.timer</code></td>
+<td>Schedules activation of units.</td>
+</tr>
+<tr>
+<td><code>.path</code></td>
+<td>Activates units when filesystem paths change.</td>
+</tr>
+<tr>
+<td><code>.device</code></td>
+<td>Represents devices managed by systemd.</td>
+</tr>
+<tr>
+<td><code>.swap</code></td>
+<td>Manages swap devices and files.</td>
+</tr>
+<tr>
+<td><code>.slice</code></td>
+<td>Groups processes for resource management.</td>
+</tr>
+<tr>
+<td><code>.scope</code></td>
+<td>Manages externally created process groups.</td>
+</tr>
+</table>
+
+<h3>List service units</h3>
+
+<pre><code>systemctl list-units --type=service</code></pre>
+
+<h3>List timer units</h3>
+
+<pre><code>systemctl list-timers</code></pre>
+
+<h3>List socket units</h3>
+
+<pre><code>systemctl list-units --type=socket</code></pre>
+</section>
+
+<!-- UNIT FILES -->
+<section>
+<h2>8. Understanding Service Unit Files</h2>
+
+<p>
+A systemd service unit file describes how a service should start,
+stop and behave.
+</p>
+
+<h3>Common unit file locations</h3>
+
+<table>
+<tr>
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td><code>/usr/lib/systemd/system/</code></td>
+<td>Vendor-provided unit files on many RHEL-based systems.</td>
+</tr>
+<tr>
+<td><code>/lib/systemd/system/</code></td>
+<td>Package-provided unit files on some distributions.</td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/</code></td>
+<td>Administrator-managed units and configuration overrides.</td>
+</tr>
+</table>
+
+<h3>Display a service unit file</h3>
+
+<pre><code>systemctl cat sshd</code></pre>
+
+<h3>Important sections</h3>
+
+<table>
+<tr>
+<th>Section</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>[Unit]</td>
+<td>Description and dependencies.</td>
+</tr>
+<tr>
+<td>[Service]</td>
+<td>Defines how the service runs.</td>
+</tr>
+<tr>
+<td>[Install]</td>
+<td>Defines installation and enablement relationships.</td>
+</tr>
+</table>
+
+<h3>Important directives</h3>
+
+<table>
+<tr>
+<th>Directive</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Describes the service.</td>
+</tr>
+<tr>
+<td>After</td>
+<td>Specifies ordering after another unit.</td>
+</tr>
+<tr>
+<td>Requires</td>
+<td>Defines a required dependency.</td>
+</tr>
+<tr>
+<td>Wants</td>
+<td>Defines a weaker dependency relationship.</td>
+</tr>
+<tr>
+<td>ExecStart</td>
+<td>Command used to start the service.</td>
+</tr>
+<tr>
+<td>ExecStop</td>
+<td>Command used to stop the service, if specified.</td>
+</tr>
+<tr>
+<td>Restart</td>
+<td>Defines restart behavior.</td>
+</tr>
+<tr>
+<td>User</td>
+<td>User under which the service process runs.</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Group under which the service process runs.</td>
+</tr>
+<tr>
+<td>WantedBy</td>
+<td>Defines the target relationship used for enablement.</td>
+</tr>
+</table>
+
+<div class="note">
+<strong>Important difference:</strong> After controls ordering. Requires
+and Wants describe dependency relationships. They do not mean the same thing.
+</div>
+</section>
+
+<!-- TARGETS -->
+<section>
+<h2>9. Understanding systemd Targets</h2>
+
+<p>
+A target is a systemd unit that groups other units together to represent
+a particular system state.
+</p>
+
+<h3>Common systemd targets</h3>
+
+<table>
+<tr>
+<th>Target</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td><code>poweroff.target</code></td>
+<td>Shuts down the system.</td>
+</tr>
+<tr>
+<td><code>rescue.target</code></td>
+<td>Provides a basic rescue environment.</td>
+</tr>
+<tr>
+<td><code>multi-user.target</code></td>
+<td>Multi-user, non-graphical operating mode.</td>
+</tr>
+<tr>
+<td><code>graphical.target</code></td>
+<td>Graphical login environment.</td>
+</tr>
+<tr>
+<td><code>reboot.target</code></td>
+<td>Reboots the system.</td>
+</tr>
+<tr>
+<td><code>emergency.target</code></td>
+<td>Provides a minimal emergency environment.</td>
+</tr>
+<tr>
+<td><code>default.target</code></td>
+<td>Alias for the default boot target.</td>
+</tr>
+</table>
+
+<h3>Check current default target</h3>
+
+<pre><code>systemctl get-default</code></pre>
+
+<h3>Change default target</h3>
+
+<pre><code>sudo systemctl set-default multi-user.target</code></pre>
+
+<h3>Set graphical target as default</h3>
+
+<pre><code>sudo systemctl set-default graphical.target</code></pre>
+
+<h3>Switch target immediately</h3>
+
+<pre><code>sudo systemctl isolate multi-user.target</code></pre>
+
+<h3>Switch to graphical target</h3>
+
+<pre><code>sudo systemctl isolate graphical.target</code></pre>
+
+<div class="warning">
+Changing targets can close graphical sessions or interrupt running applications.
+Practice in a virtual machine and understand the consequences before using
+isolate on a working system.
+</div>
+</section>
+
+<!-- RUNLEVEL -->
+<section>
+<h2>10. Runlevels and systemd Targets</h2>
+
+<p>
+Older Linux distributions commonly used SysVinit runlevels.
+Modern systemd systems use targets instead.
+</p>
+
+<table>
+<tr>
+<th>Traditional Runlevel</th>
+<th>systemd Target</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td>0</td>
+<td>poweroff.target</td>
+<td>Shutdown</td>
+</tr>
+<tr>
+<td>1</td>
+<td>rescue.target</td>
+<td>Single-user rescue mode</td>
+</tr>
+<tr>
+<td>2</td>
+<td>multi-user.target</td>
+<td>Distribution-dependent multi-user mode</td>
+</tr>
+<tr>
+<td>3</td>
+<td>multi-user.target</td>
+<td>Non-graphical multi-user mode</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Often unused or custom</td>
+<td>Custom mode</td>
+</tr>
+<tr>
+<td>5</td>
+<td>graphical.target</td>
+<td>Graphical multi-user mode</td>
+</tr>
+<tr>
+<td>6</td>
+<td>reboot.target</td>
+<td>Reboot</td>
+</tr>
+</table>
+
+<h3>Check current target</h3>
+
+<pre><code>systemctl get-default</code></pre>
+
+<h3>Check target information</h3>
+
+<pre><code>systemctl list-units --type=target</code></pre>
+
+<div class="note">
+Runlevel mappings are compatibility conventions. Modern systemd administration
+should use target names rather than assuming every distribution behaves
+exactly like traditional SysVinit.
+</div>
+</section>
+
+<!-- DAEMON RELOAD -->
+<section>
+<h2>11. Understanding daemon-reload</h2>
+
+<p>
+When a systemd unit file is created or modified, systemd may need to reload
+its unit configuration.
+</p>
+
+<h3>Command</h3>
+
+<pre><code>sudo systemctl daemon-reload</code></pre>
+
+<p>This makes systemd reread unit files and rebuild its configuration view.</p>
+
+<h3>Important difference</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td><code>systemctl reload service</code></td>
+<td>Requests the service to reload its own configuration.</td>
+</tr>
+<tr>
+<td><code>systemctl daemon-reload</code></td>
+<td>Reloads systemd's unit configuration.</td>
+</tr>
+<tr>
+<td><code>systemctl restart service</code></td>
+<td>Restarts the service process.</td>
+</tr>
+</table>
+
+<div class="note">
+Editing a unit file generally requires <code>daemon-reload</code>.
+Editing an application's own configuration may instead require that
+application's reload or restart command.
+</div>
+</section>
+
+<!-- JOURNALCTL -->
+<section>
+<h2>12. Log Management Using journalctl</h2>
+
+<p>
+<code>journald</code> is the systemd logging service.
+It collects and stores log messages from the kernel, services and applications.
+</p>
+
+<p>
+The <code>journalctl</code> command is used to view and filter these logs.
+</p>
+
+<h3>Display all available journal entries</h3>
+
+<pre><code>journalctl</code></pre>
+
+<h3>Display latest logs</h3>
+
+<pre><code>journalctl -e</code></pre>
+
+<h3>Follow logs in real time</h3>
+
+<pre><code>journalctl -f</code></pre>
+
+<h3>Display logs for a specific service</h3>
+
+<pre><code>journalctl -u sshd</code></pre>
+
+<h3>Display logs since current boot</h3>
+
+<pre><code>journalctl -b</code></pre>
+
+<h3>Display logs from previous boot</h3>
+
+<pre><code>journalctl -b -1</code></pre>
+
+<h3>Display logs from the last hour</h3>
+
+<pre><code>journalctl --since "1 hour ago"</code></pre>
+
+<h3>Display logs within a time range</h3>
+
+<pre><code>journalctl --since "2026-12-06 10:00:00" \
+--until "2026-12-06 12:00:00"</code></pre>
+
+<h3>Display only error messages</h3>
+
+<pre><code>journalctl -p err</code></pre>
+
+<h3>Display service logs with recent entries</h3>
+
+<pre><code>journalctl -u sshd -n 50</code></pre>
+
+<h3>Display logs in reverse order</h3>
+
+<pre><code>journalctl -r</code></pre>
+
+<table>
+<tr>
+<th>Priority</th>
+<th>Meaning</th>
+</tr>
+<tr><td>0</td><td>Emergency</td></tr>
+<tr><td>1</td><td>Alert</td></tr>
+<tr><td>2</td><td>Critical</td></tr>
+<tr><td>3</td><td>Error</td></tr>
+<tr><td>4</td><td>Warning</td></tr>
+<tr><td>5</td><td>Notice</td></tr>
+<tr><td>6</td><td>Informational</td></tr>
+<tr><td>7</td><td>Debug</td></tr>
+</table>
+
+</section>
+
+<!-- DEPENDENCIES -->
+<section>
+<h2>13. Service Dependencies</h2>
+
+<p>
+Services may depend on other services or system resources.
+systemd manages these relationships during startup and shutdown.
+</p>
+
+<h3>View service dependencies</h3>
+
+<pre><code>systemctl list-dependencies sshd</code></pre>
+
+<h3>View reverse dependencies</h3>
+
+<pre><code>systemctl list-dependencies --reverse sshd</code></pre>
+
+<h3>Important dependency directives</h3>
+
+<table>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td>Requires</td>
+<td>Creates a required dependency relationship.</td>
+</tr>
+<tr>
+<td>Wants</td>
+<td>Creates a weaker dependency relationship.</td>
+</tr>
+<tr>
+<td>After</td>
+<td>Controls startup ordering.</td>
+</tr>
+<tr>
+<td>Before</td>
+<td>Controls ordering before another unit.</td>
+</tr>
+<tr>
+<td>Conflicts</td>
+<td>Defines units that cannot be active together under the specified relationship.</td>
+</tr>
+</table>
+
+<div class="note">
+Dependencies and ordering are different concepts. For example,
+After=network.target does not itself require network.target to be started.
+</div>
+</section>
+
+<!-- MASK -->
+<section>
+<h2>14. Masking and Unmasking Services</h2>
+
+<p>
+Masking prevents a service from being started manually or automatically
+through normal systemd activation.
+</p>
+
+<h3>Mask a service</h3>
+
+<pre><code>sudo systemctl mask service-name</code></pre>
+
+<h3>Unmask a service</h3>
+
+<pre><code>sudo systemctl unmask service-name</code></pre>
+
+<h3>Check whether a service is masked</h3>
+
+<pre><code>systemctl status service-name</code></pre>
+
+<h3>Difference between disable and mask</h3>
+
+<table>
+<tr>
+<th>Disable</th>
+<th>Mask</th>
+</tr>
+<tr>
+<td>Removes automatic enablement links.</td>
+<td>Prevents normal activation of the unit.</td>
+</tr>
+<tr>
+<td>The service can still be started manually.</td>
+<td>The service cannot normally be started until unmasked.</td>
+</tr>
+</table>
+
+<div class="warning">
+Do not mask important system services just for experimentation.
+Use a test VM and understand service dependencies first.
+</div>
+</section>
+
+<!-- CUSTOM SERVICE -->
+<section>
+<h2>15. Understanding a Custom systemd Service</h2>
+
+<p>
+Administrators can create custom systemd service units to manage their
+own applications and scripts.
+</p>
+
+<h3>Example unit file</h3>
+
+<p>
+The following is an illustrative example of a service that runs a script.
+It assumes the script already exists and is executable.
+</p>
+
+<pre><code>[Unit]
+Description=My Custom Linux Service
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/my-script.sh
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+<h3>Important Type values</h3>
+
+<table>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td>simple</td>
+<td>Service process is started directly.</td>
+</tr>
+<tr>
+<td>exec</td>
+<td>Service startup is considered successful after the executable has been invoked.</td>
+</tr>
+<tr>
+<td>forking</td>
+<td>Service process forks and the original process exits.</td>
+</tr>
+<tr>
+<td>oneshot</td>
+<td>Runs a short-lived command or task.</td>
+</tr>
+<tr>
+<td>notify</td>
+<td>Service sends a readiness notification to systemd.</td>
+</tr>
+<tr>
+<td>idle</td>
+<td>Delays execution until other jobs have been dispatched.</td>
+</tr>
+</table>
+
+<div class="note">
+The appropriate Type depends on how the application starts and reports
+readiness. Do not use forking unless the program actually forks into
+the background.
+</div>
+</section>
+
+<!-- FAILED -->
+<section>
+<h2>16. Troubleshooting Failed Services</h2>
+
+<h3>Problem 1: Service failed to start</h3>
+
+<p><strong>Step 1: Check status</strong></p>
+
+<pre><code>systemctl status service-name</code></pre>
+
+<p><strong>Step 2: Check service logs</strong></p>
+
+<pre><code>journalctl -u service-name -n 100</code></pre>
+
+<p><strong>Step 3: Check failed units</strong></p>
+
+<pre><code>systemctl --failed</code></pre>
+
+<h3>Problem 2: Service is enabled but inactive</h3>
+
+<pre><code>systemctl is-enabled service-name
+systemctl is-active service-name</code></pre>
+
+<p>
+Enablement controls boot startup. It does not guarantee that a service
+is currently running.
+</p>
+
+<h3>Problem 3: Configuration error</h3>
+
+<pre><code>systemctl cat service-name
+systemd-analyze verify /path/to/service.service</code></pre>
+
+<p>
+Check the unit file for invalid syntax, incorrect paths and configuration errors.
+</p>
+
+<h3>Problem 4: Service repeatedly fails</h3>
+
+<pre><code>systemctl status service-name
+journalctl -u service-name -b</code></pre>
+
+<p>
+Investigate application errors, permissions, dependencies, resource limits
+and restart behavior.
+</p>
+
+<h3>Problem 5: Changes to a unit file are not reflected</h3>
+
+<pre><code>sudo systemctl daemon-reload
+systemctl cat service-name</code></pre>
+
+<p>
+Reload systemd's unit configuration after changing the unit file.
+</p>
+
+<h3>Problem 6: Check whether a service is listening on a port</h3>
+
+<pre><code>sudo ss -tulpn</code></pre>
+
+<p>
+This displays listening TCP and UDP sockets and associated process information
+where available.
+</p>
+
+</section>
+
+<!-- PRACTICAL -->
+<section>
+<h2>17. Practical Service Management Labs</h2>
+
+<div class="lab">
+<h3>Lab 1: Check systemd version</h3>
+<p>Display the installed systemd version.</p>
+<pre><code>systemctl --version</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 2: Check SSH service status</h3>
+<p>Display the current SSH service status.</p>
+<pre><code>systemctl status sshd</code></pre>
+<p>On Debian or Ubuntu, the service may be named ssh.</p>
+</div>
+
+<div class="lab">
+<h3>Lab 3: List active services</h3>
+<p>Display currently loaded active service units.</p>
+<pre><code>systemctl list-units --type=service</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 4: Enable a service</h3>
+<p>Configure SSH to start automatically at boot.</p>
+<pre><code>sudo systemctl enable sshd</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 5: Enable and start together</h3>
+<pre><code>sudo systemctl enable --now sshd</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 6: Check failed services</h3>
+<pre><code>systemctl --failed</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 7: View service logs</h3>
+<pre><code>journalctl -u sshd -n 50</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 8: Follow logs in real time</h3>
+<pre><code>journalctl -u sshd -f</code></pre>
+<p>Press Ctrl+C to exit.</p>
+</div>
+
+<div class="lab">
+<h3>Lab 9: Check default target</h3>
+<pre><code>systemctl get-default</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 10: View service dependencies</h3>
+<pre><code>systemctl list-dependencies sshd</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 11: List timer units</h3>
+<pre><code>systemctl list-timers</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 12: Inspect a service unit file</h3>
+<pre><code>systemctl cat sshd</code></pre>
+</div>
+
+<div class="warning">
+Perform practical exercises in your Linux virtual machine.
+Do not disable, stop or mask critical production services.
+</div>
+</section>
+
+<!-- INTERVIEW -->
+<section>
+<h2>18. Linux Service Management Interview Questions</h2>
+
+<div>
+<p><strong>Q1. What is a Linux service?</strong></p>
+<button onclick="toggleAnswer('a1')">Show Answer</button>
+<div class="answer" id="a1">A background program that provides functionality to the operating system or applications.</div>
+</div>
+
+<div>
+<p><strong>Q2. What is systemd?</strong></p>
+<button onclick="toggleAnswer('a2')">Show Answer</button>
+<div class="answer" id="a2">systemd is a system and service manager used by many modern Linux distributions.</div>
+</div>
+
+<div>
+<p><strong>Q3. What is systemctl?</strong></p>
+<button onclick="toggleAnswer('a3')">Show Answer</button>
+<div class="answer" id="a3">A command-line utility used to manage systemd units and services.</div>
+</div>
+
+<div>
+<p><strong>Q4. What is the difference between start and enable?</strong></p>
+<button onclick="toggleAnswer('a4')">Show Answer</button>
+<div class="answer" id="a4">start runs a service immediately. enable configures it to start automatically during boot.</div>
+</div>
+
+<div>
+<p><strong>Q5. What is the difference between restart and reload?</strong></p>
+<button onclick="toggleAnswer('a5')">Show Answer</button>
+<div class="answer" id="a5">restart restarts the service process. reload asks the service to reread its configuration if supported.</div>
+</div>
+
+<div>
+<p><strong>Q6. What is journalctl?</strong></p>
+<button onclick="toggleAnswer('a6')">Show Answer</button>
+<div class="answer" id="a6">A command used to view and filter systemd journal logs.</div>
+</div>
+
+<div>
+<p><strong>Q7. What is daemon-reload?</strong></p>
+<button onclick="toggleAnswer('a7')">Show Answer</button>
+<div class="answer" id="a7">It makes systemd reread unit files and reload its unit configuration.</div>
+</div>
+
+<div>
+<p><strong>Q8. What is a systemd target?</strong></p>
+<button onclick="toggleAnswer('a8')">Show Answer</button>
+<div class="answer" id="a8">A unit that groups other units to represent a particular system state.</div>
+</div>
+
+<div>
+<p><strong>Q9. What is the default target?</strong></p>
+<button onclick="toggleAnswer('a9')">Show Answer</button>
+<div class="answer" id="a9">It is the target selected as the default system startup state.</div>
+</div>
+
+<div>
+<p><strong>Q10. What is a unit file?</strong></p>
+<button onclick="toggleAnswer('a10')">Show Answer</button>
+<div class="answer" id="a10">A configuration file describing a systemd-managed resource.</div>
+</div>
+
+<div>
+<p><strong>Q11. What is the difference between disable and mask?</strong></p>
+<button onclick="toggleAnswer('a11')">Show Answer</button>
+<div class="answer" id="a11">disable removes automatic enablement. mask prevents normal activation until the unit is unmasked.</div>
+</div>
+
+<div>
+<p><strong>Q12. What is journald?</strong></p>
+<button onclick="toggleAnswer('a12')">Show Answer</button>
+<div class="answer" id="a12">The systemd logging service that collects and stores journal messages.</div>
+</div>
+
+<div>
+<p><strong>Q13. How do you check failed services?</strong></p>
+<button onclick="toggleAnswer('a13')">Show Answer</button>
+<div class="answer" id="a13">Use systemctl --failed.</div>
+</div>
+
+<div>
+<p><strong>Q14. What does After= do in a unit file?</strong></p>
+<button onclick="toggleAnswer('a14')">Show Answer</button>
+<div class="answer" id="a14">It controls the startup ordering of units. It does not independently create a dependency.</div>
+</div>
+
+<div>
+<p><strong>Q15. What is multi-user.target?</strong></p>
+<button onclick="toggleAnswer('a15')">Show Answer</button>
+<div class="answer" id="a15">A systemd target representing a multi-user, non-graphical operating state.</div>
+</div>
+
+</section>
+
+<!-- MCQ -->
+<section>
+<h2>19. Service Management MCQs</h2>
+
+<div>
+<p><strong>1. Which command manages systemd services?</strong></p>
+<p>A. chmod<br>B. systemctl<br>C. fdisk<br>D. grep</p>
+<button onclick="toggleAnswer('m1')">Show Answer</button>
+<div class="answer" id="m1">Correct Answer: B. systemctl</div>
+</div>
+
+<div>
+<p><strong>2. Which command displays service logs?</strong></p>
+<p>A. journalctl<br>B. lsblk<br>C. useradd<br>D. touch</p>
+<button onclick="toggleAnswer('m2')">Show Answer</button>
+<div class="answer" id="m2">Correct Answer: A. journalctl</div>
+</div>
+
+<div>
+<p><strong>3. Which command enables automatic startup?</strong></p>
+<p>A. systemctl stop<br>B. systemctl enable<br>C. systemctl reload<br>D. systemctl status</p>
+<button onclick="toggleAnswer('m3')">Show Answer</button>
+<div class="answer" id="m3">Correct Answer: B. systemctl enable</div>
+</div>
+
+<div>
+<p><strong>4. Which command reloads systemd unit configuration?</strong></p>
+<p>A. daemon-reload<br>B. service-reload<br>C. journal-reload<br>D. system-reload</p>
+<button onclick="toggleAnswer('m4')">Show Answer</button>
+<div class="answer" id="m4">Correct Answer: A. systemctl daemon-reload</div>
+</div>
+
+<div>
+<p><strong>5. Which target represents a graphical system state?</strong></p>
+<p>A. poweroff.target<br>B. rescue.target<br>C. graphical.target<br>D. reboot.target</p>
+<button onclick="toggleAnswer('m5')">Show Answer</button>
+<div class="answer" id="m5">Correct Answer: C. graphical.target</div>
+</div>
+
+<div>
+<p><strong>6. Which command lists failed units?</strong></p>
+<p>A. systemctl --failed<br>B. systemctl --active<br>C. journalctl --failed<br>D. systemctl --error</p>
+<button onclick="toggleAnswer('m6')">Show Answer</button>
+<div class="answer" id="m6">Correct Answer: A. systemctl --failed</div>
+</div>
+
+<div>
+<p><strong>7. Which unit file section contains ExecStart?</strong></p>
+<p>A. [Unit]<br>B. [Service]<br>C. [Install]<br>D. [Target]</p>
+<button onclick="toggleAnswer('m7')">Show Answer</button>
+<div class="answer" id="m7">Correct Answer: B. [Service]</div>
+</div>
+
+<div>
+<p><strong>8. Which command follows logs in real time?</strong></p>
+<p>A. journalctl -f<br>B. journalctl -b<br>C. journalctl -r<br>D. journalctl -p</p>
+<button onclick="toggleAnswer('m8')">Show Answer</button>
+<div class="answer" id="m8">Correct Answer: A. journalctl -f</div>
+</div>
+
+<div>
+<p><strong>9. Which directive controls unit startup ordering?</strong></p>
+<p>A. User<br>B. ExecStart<br>C. After<br>D. Description</p>
+<button onclick="toggleAnswer('m9')">Show Answer</button>
+<div class="answer" id="m9">Correct Answer: C. After</div>
+</div>
+
+<div>
+<p><strong>10. Which command checks the default target?</strong></p>
+<p>A. systemctl get-default<br>B. systemctl default-list<br>C. journalctl target<br>D. systemctl show-default</p>
+<button onclick="toggleAnswer('m10')">Show Answer</button>
+<div class="answer" id="m10">Correct Answer: A. systemctl get-default</div>
+</div>
+
+</section>
+
+<!-- QUICK REVISION -->
+<section>
+<h2>20. Quick Revision Cheat Sheet</h2>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr><td>systemctl status</td><td>Check system or unit status.</td></tr>
+<tr><td>systemctl start</td><td>Start a service.</td></tr>
+<tr><td>systemctl stop</td><td>Stop a service.</td></tr>
+<tr><td>systemctl restart</td><td>Restart a service.</td></tr>
+<tr><td>systemctl reload</td><td>Reload service configuration.</td></tr>
+<tr><td>systemctl enable</td><td>Enable boot startup.</td></tr>
+<tr><td>systemctl disable</td><td>Disable boot startup.</td></tr>
+<tr><td>systemctl mask</td><td>Prevent normal activation.</td></tr>
+<tr><td>systemctl unmask</td><td>Remove masking.</td></tr>
+<tr><td>systemctl --failed</td><td>List failed units.</td></tr>
+<tr><td>systemctl daemon-reload</td><td>Reload unit configuration.</td></tr>
+<tr><td>systemctl get-default</td><td>Show default target.</td></tr>
+<tr><td>systemctl set-default</td><td>Set default target.</td></tr>
+<tr><td>systemctl list-timers</td><td>List timer units.</td></tr>
+<tr><td>systemctl cat</td><td>Display unit file content.</td></tr>
+<tr><td>journalctl -u</td><td>Show logs for a unit.</td></tr>
+<tr><td>journalctl -b</td><td>Show current boot logs.</td></tr>
+<tr><td>journalctl -f</td><td>Follow logs live.</td></tr>
+<tr><td>journalctl -p err</td><td>Show error-priority logs.</td></tr>
+</table>
+
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 TuxTrail | Learn Linux Step by Step</p>
+<p>Practice. Understand. Administer.</p>
+</footer>
+
+<script>
+function toggleAnswer(id) {
+    const answer = document.getElementById(id);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
