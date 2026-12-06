@@ -1,0 +1,1545 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Installation | TuxTrail</title>
+
+<meta name="description" content="Learn Linux installation step by step, including VMware, VirtualBox, Ubuntu, RHEL, partitioning, boot configuration and post-installation setup.">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.8;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    margin: 0;
+    color: #38bdf8;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #111827, #1e40af);
+    color: white;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: #1e40af;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #0369a1;
+    margin-top: 25px;
+}
+
+code {
+    background: #e5e7eb;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #111827;
+    color: #38bdf8;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.note {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left: 5px solid #f97316;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.success {
+    background: #ecfdf5;
+    border-left: 5px solid #10b981;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #1e40af;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+.lab {
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.question {
+    background: #f8fafc;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.answer {
+    display: none;
+    background: #ecfdf5;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    header {
+        gap: 15px;
+    }
+
+    header a {
+        margin-left: 0;
+        margin-right: 12px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h2>TuxTrail 🐧</h2>
+
+<nav>
+<a href="../index.html">Home</a>
+<a href="index.html">Fundamentals</a>
+<a href="introduction.html">Introduction</a>
+</nav>
+
+</header>
+
+
+<div class="hero">
+
+<h1>Linux Installation</h1>
+
+<p>
+Learn how to install Linux from scratch, configure virtual machines,
+understand disk partitioning, install distributions and perform
+essential post-installation configurations.
+</p>
+
+</div>
+
+
+<div class="container">
+
+
+<section id="overview">
+
+<h2>1. Introduction to Linux Installation</h2>
+
+<p>
+Linux installation is the process of setting up a Linux operating
+system on a physical computer or virtual machine.
+</p>
+
+<p>
+During installation, the system copies essential operating system
+files, configures storage, installs a bootloader, creates user
+accounts and prepares the environment for use.
+</p>
+
+<h3>Why Do We Install Linux?</h3>
+
+<ul>
+<li>To learn Linux administration.</li>
+<li>To manage servers and infrastructure.</li>
+<li>To host websites and applications.</li>
+<li>To work with networking and security.</li>
+<li>To build cloud and DevOps environments.</li>
+<li>To practice shell scripting and automation.</li>
+</ul>
+
+<h3>Types of Linux Installation</h3>
+
+<table>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>Physical Installation</td>
+<td>Installing Linux directly on computer hardware.</td>
+</tr>
+
+<tr>
+<td>Virtual Machine</td>
+<td>Running Linux inside software such as VMware.</td>
+</tr>
+
+<tr>
+<td>Dual Boot</td>
+<td>Installing Linux alongside another operating system.</td>
+</tr>
+
+<tr>
+<td>Cloud Installation</td>
+<td>Deploying Linux on cloud infrastructure.</td>
+</tr>
+
+<tr>
+<td>WSL</td>
+<td>Running a Linux environment inside Windows.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<section id="distributions">
+
+<h2>2. Linux Distributions</h2>
+
+<p>
+A Linux distribution is a complete operating system built using
+the Linux kernel along with utilities, software packages and
+system management tools.
+</p>
+
+<h3>Popular Linux Distributions</h3>
+
+<table>
+
+<tr>
+<th>Distribution</th>
+<th>Package Manager</th>
+<th>Common Usage</th>
+</tr>
+
+<tr>
+<td>Ubuntu</td>
+<td>APT</td>
+<td>Desktop, servers and development</td>
+</tr>
+
+<tr>
+<td>Red Hat Enterprise Linux</td>
+<td>DNF</td>
+<td>Enterprise servers</td>
+</tr>
+
+<tr>
+<td>Rocky Linux</td>
+<td>DNF</td>
+<td>Enterprise environments</td>
+</tr>
+
+<tr>
+<td>AlmaLinux</td>
+<td>DNF</td>
+<td>Server environments</td>
+</tr>
+
+<tr>
+<td>Debian</td>
+<td>APT</td>
+<td>Servers and desktops</td>
+</tr>
+
+<tr>
+<td>Fedora</td>
+<td>DNF</td>
+<td>Development and testing</td>
+</tr>
+
+<tr>
+<td>openSUSE</td>
+<td>Zypper</td>
+<td>Desktop and enterprise environments</td>
+</tr>
+
+<tr>
+<td>Kali Linux</td>
+<td>APT</td>
+<td>Security education and testing</td>
+</tr>
+
+</table>
+
+<div class="note">
+<strong>Important:</strong> Linux distributions may use different
+package managers, configuration tools and default settings.
+However, many fundamental Linux commands are shared.
+</div>
+
+</section>
+
+
+<section id="requirements">
+
+<h2>3. System Requirements</h2>
+
+<p>
+Before installing Linux, check whether your computer has sufficient
+hardware resources.
+</p>
+
+<h3>Basic Virtual Machine Requirements</h3>
+
+<table>
+<tr>
+<th>Component</th>
+<th>Suggested Learning Setup</th>
+</tr>
+
+<tr>
+<td>Processor</td>
+<td>64-bit processor with virtualization support</td>
+</tr>
+
+<tr>
+<td>RAM</td>
+<td>8 GB host RAM recommended for comfortable VM usage</td>
+</tr>
+
+<tr>
+<td>Virtual Machine RAM</td>
+<td>2–4 GB depending on distribution</td>
+</tr>
+
+<tr>
+<td>Storage</td>
+<td>25–40 GB virtual disk for a learning VM</td>
+</tr>
+
+<tr>
+<td>Architecture</td>
+<td>x86_64 for common PC installations</td>
+</tr>
+
+</table>
+
+<h3>Important BIOS/UEFI Settings</h3>
+
+<ul>
+<li>Intel VT-x: Intel virtualization technology.</li>
+<li>AMD-V: AMD virtualization technology.</li>
+<li>UEFI: Modern firmware interface.</li>
+<li>Secure Boot: Helps verify trusted boot components.</li>
+</ul>
+
+<div class="note">
+Virtualization settings may already be enabled. Check your system
+firmware settings if your virtualization software reports that
+hardware virtualization is unavailable.
+</div>
+
+</section>
+
+
+<section id="iso">
+
+<h2>4. Understanding ISO Images</h2>
+
+<p>
+An ISO image is a file containing a complete copy of the contents
+of an installation disc.
+</p>
+
+<p>
+Linux distributions provide ISO files that can be used to install
+the operating system.
+</p>
+
+<h3>Common ISO Types</h3>
+
+<ul>
+<li><strong>DVD ISO:</strong> Contains installation packages and files.</li>
+<li><strong>Boot ISO:</strong> Starts installation and downloads packages from repositories.</li>
+<li><strong>Live ISO:</strong> Allows users to try a Linux environment before installing.</li>
+<li><strong>Minimal ISO:</strong> Provides a smaller installation environment.</li>
+</ul>
+
+<h3>How to Prepare an ISO</h3>
+
+<ol>
+<li>Visit the official website of your chosen distribution.</li>
+<li>Select the appropriate version.</li>
+<li>Download its ISO image.</li>
+<li>Verify the checksum when provided.</li>
+<li>Attach the ISO to your virtual machine or create bootable installation media.</li>
+</ol>
+
+<h3>Checksum Verification</h3>
+
+<p>
+A checksum helps verify that a downloaded file matches the
+published file integrity value.
+</p>
+
+<pre>
+sha256sum linux.iso
+</pre>
+
+<div class="note">
+Compare the output with the SHA-256 checksum published by the
+official distribution website.
+</div>
+
+</section>
+
+
+<section id="virtualization">
+
+<h2>5. Understanding Virtualization</h2>
+
+<p>
+Virtualization allows multiple operating systems to run on a
+single physical computer using virtual hardware.
+</p>
+
+<h3>Important Terms</h3>
+
+<table>
+
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>Host OS</td>
+<td>Operating system running on the physical computer.</td>
+</tr>
+
+<tr>
+<td>Guest OS</td>
+<td>Operating system running inside a virtual machine.</td>
+</tr>
+
+<tr>
+<td>Hypervisor</td>
+<td>Software or platform responsible for managing virtual machines.</td>
+</tr>
+
+<tr>
+<td>Virtual Disk</td>
+<td>A file or storage volume presented as a disk to the VM.</td>
+</tr>
+
+<tr>
+<td>Snapshot</td>
+<td>A saved state of a virtual machine at a particular point.</td>
+</tr>
+
+<tr>
+<td>Virtual Network</td>
+<td>A software-defined network connecting virtual machines.</td>
+</tr>
+
+</table>
+
+<h3>Popular Virtualization Software</h3>
+
+<ul>
+<li>VMware Workstation</li>
+<li>Oracle VirtualBox</li>
+<li>Microsoft Hyper-V</li>
+<li>KVM</li>
+</ul>
+
+<h3>Benefits of Virtualization</h3>
+
+<ul>
+<li>Run multiple operating systems.</li>
+<li>Practice server administration safely.</li>
+<li>Create networking labs.</li>
+<li>Test software without changing the host OS.</li>
+<li>Take snapshots before major changes.</li>
+</ul>
+
+</section>
+
+
+<section id="vmware">
+
+<h2>6. Installing Linux Using VMware</h2>
+
+<p>
+VMware Workstation is virtualization software that allows you
+to create and operate virtual machines.
+</p>
+
+<h3>Installation Procedure</h3>
+
+<ol>
+
+<li>Install VMware Workstation on your computer.</li>
+
+<li>Download the Linux distribution ISO file.</li>
+
+<li>Open VMware Workstation.</li>
+
+<li>Select Create a New Virtual Machine.</li>
+
+<li>Select the typical configuration option.</li>
+
+<li>Choose the Linux installer ISO file.</li>
+
+<li>Select the appropriate Linux operating system and version.</li>
+
+<li>Provide a virtual machine name.</li>
+
+<li>Choose a location for storing VM files.</li>
+
+<li>Allocate virtual disk capacity.</li>
+
+<li>Configure virtual memory and processor resources.</li>
+
+<li>Finish the configuration and power on the VM.</li>
+
+<li>Follow the Linux installation wizard.</li>
+
+</ol>
+
+<h3>VMware Virtual Machine Files</h3>
+
+<table>
+
+<tr>
+<th>File Extension</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>.vmx</td>
+<td>Virtual machine configuration file.</td>
+</tr>
+
+<tr>
+<td>.vmdk</td>
+<td>Virtual machine virtual disk.</td>
+</tr>
+
+<tr>
+<td>.nvram</td>
+<td>Stores virtual firmware information.</td>
+</tr>
+
+<tr>
+<td>.vmsd</td>
+<td>Snapshot metadata.</td>
+</tr>
+
+<tr>
+<td>.vmss</td>
+<td>Suspended virtual machine state.</td>
+</tr>
+
+<tr>
+<td>.vmsn</td>
+<td>Virtual machine snapshot state.</td>
+</tr>
+
+</table>
+
+<div class="warning">
+Do not manually delete virtual disk files while a VM is using
+them. Doing so can damage the virtual machine or cause data loss.
+</div>
+
+</section>
+
+
+<section id="virtualbox">
+
+<h2>7. Installing Linux Using VirtualBox</h2>
+
+<p>
+Oracle VirtualBox is another popular virtualization platform.
+It allows users to create virtual machines on supported host systems.
+</p>
+
+<h3>Installation Procedure</h3>
+
+<ol>
+<li>Install Oracle VirtualBox.</li>
+<li>Download a Linux ISO image.</li>
+<li>Open VirtualBox.</li>
+<li>Click New.</li>
+<li>Enter the virtual machine name.</li>
+<li>Select the Linux ISO image.</li>
+<li>Choose the appropriate operating system type.</li>
+<li>Allocate memory and processors.</li>
+<li>Create a virtual hard disk.</li>
+<li>Review the configuration.</li>
+<li>Start the virtual machine.</li>
+<li>Complete the Linux installation wizard.</li>
+</ol>
+
+<h3>VirtualBox Network Modes</h3>
+
+<table>
+
+<tr>
+<th>Mode</th>
+<th>Explanation</th>
+</tr>
+
+<tr>
+<td>NAT</td>
+<td>VM accesses external networks through the host's network connection.</td>
+</tr>
+
+<tr>
+<td>Bridged Adapter</td>
+<td>VM connects to the physical network as a separate device.</td>
+</tr>
+
+<tr>
+<td>Host-only Adapter</td>
+<td>Creates communication between the host and virtual machines.</td>
+</tr>
+
+<tr>
+<td>Internal Network</td>
+<td>Allows communication between selected VMs on an isolated network.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<section id="partitioning">
+
+<h2>8. Disk Partitioning During Installation</h2>
+
+<p>
+Disk partitioning divides a physical or virtual disk into
+separate logical storage areas.
+</p>
+
+<h3>Why Is Partitioning Required?</h3>
+
+<ul>
+<li>Organize operating system files.</li>
+<li>Separate user data from system files.</li>
+<li>Provide swap space when configured.</li>
+<li>Support different filesystem types.</li>
+<li>Make storage administration easier.</li>
+</ul>
+
+<h3>Important Linux Partitions</h3>
+
+<table>
+
+<tr>
+<th>Mount Point</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>/</td>
+<td>Root filesystem containing the main directory structure.</td>
+</tr>
+
+<tr>
+<td>/boot</td>
+<td>Contains boot-related files.</td>
+</tr>
+
+<tr>
+<td>/boot/efi</td>
+<td>EFI System Partition mount point on many UEFI installations.</td>
+</tr>
+
+<tr>
+<td>/home</td>
+<td>Contains users' personal directories.</td>
+</tr>
+
+<tr>
+<td>/var</td>
+<td>Contains variable data such as logs and application data.</td>
+</tr>
+
+<tr>
+<td>/tmp</td>
+<td>Contains temporary files.</td>
+</tr>
+
+<tr>
+<td>swap</td>
+<td>Provides disk-backed memory support.</td>
+</tr>
+
+</table>
+
+<h3>Partition Table Types</h3>
+
+<table>
+
+<tr>
+<th>MBR</th>
+<th>GPT</th>
+</tr>
+
+<tr>
+<td>Older partitioning scheme.</td>
+<td>Modern partitioning scheme.</td>
+</tr>
+
+<tr>
+<td>Typically supports four primary partition entries.</td>
+<td>Supports many partitions, depending on implementation.</td>
+</tr>
+
+<tr>
+<td>Commonly associated with legacy BIOS boot.</td>
+<td>Commonly associated with UEFI boot.</td>
+</tr>
+
+<tr>
+<td>Limited disk size support.</td>
+<td>Supports much larger disks.</td>
+</tr>
+
+</table>
+
+<div class="note">
+<strong>Important:</strong> GPT is generally preferred for modern
+systems. The boot mode and partition scheme should be configured
+consistently.
+</div>
+
+<h3>Filesystem Types</h3>
+
+<table>
+
+<tr>
+<th>Filesystem</th>
+<th>Common Usage</th>
+</tr>
+
+<tr>
+<td>ext4</td>
+<td>General-purpose Linux filesystem.</td>
+</tr>
+
+<tr>
+<td>XFS</td>
+<td>Enterprise Linux environments and large filesystems.</td>
+</tr>
+
+<tr>
+<td>Btrfs</td>
+<td>Supports snapshots and advanced storage features.</td>
+</tr>
+
+<tr>
+<td>FAT32</td>
+<td>Commonly used for EFI System Partitions.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<section id="boot">
+
+<h2>9. Linux Boot Process</h2>
+
+<p>
+The Linux boot process consists of several stages that prepare
+the operating system and start its services.
+</p>
+
+<h3>Main Boot Stages</h3>
+
+<ol>
+
+<li>
+<strong>BIOS/UEFI:</strong>
+Initializes hardware and identifies a bootable device.
+</li>
+
+<li>
+<strong>Bootloader:</strong>
+Loads the Linux kernel and initial RAM filesystem.
+</li>
+
+<li>
+<strong>Kernel Initialization:</strong>
+Initializes hardware, memory management and core kernel components.
+</li>
+
+<li>
+<strong>initramfs:</strong>
+Provides the temporary environment required to prepare the real root filesystem.
+</li>
+
+<li>
+<strong>systemd:</strong>
+Starts system services and brings the machine to its configured target.
+</li>
+
+<li>
+<strong>Login:</strong>
+The system presents a login interface or console.
+</li>
+
+</ol>
+
+<h3>Important Bootloader</h3>
+
+<p>
+GRUB (GRand Unified Bootloader) is commonly used by Linux
+distributions to load the operating system.
+</p>
+
+<h3>Useful Commands</h3>
+
+<pre>
+systemctl get-default
+
+systemctl list-units --type=target
+
+systemctl status
+
+journalctl -b
+</pre>
+
+</section>
+
+
+<section id="postinstall">
+
+<h2>10. Post-Installation Configuration</h2>
+
+<p>
+After installing Linux, several configurations should be checked
+to ensure that the system is ready for administration.
+</p>
+
+<h3>1. Check Linux Version</h3>
+
+<pre>
+cat /etc/os-release
+
+uname -r
+
+hostnamectl
+</pre>
+
+<h3>2. Update the System</h3>
+
+<p>For RHEL-based distributions:</p>
+
+<pre>
+sudo dnf check-update
+
+sudo dnf upgrade
+</pre>
+
+<p>For Ubuntu/Debian:</p>
+
+<pre>
+sudo apt update
+
+sudo apt upgrade
+</pre>
+
+<p>For openSUSE:</p>
+
+<pre>
+sudo zypper refresh
+
+sudo zypper update
+</pre>
+
+<h3>3. Check IP Configuration</h3>
+
+<pre>
+ip addr
+
+ip route
+
+hostname -I
+</pre>
+
+<h3>4. Check Disk Usage</h3>
+
+<pre>
+lsblk
+
+df -h
+
+du -sh /var/log
+</pre>
+
+<h3>5. Check Memory</h3>
+
+<pre>
+free -h
+
+cat /proc/meminfo
+</pre>
+
+<h3>6. Check Running Services</h3>
+
+<pre>
+systemctl --type=service --state=running
+</pre>
+
+<h3>7. Check Hostname</h3>
+
+<pre>
+hostname
+
+hostnamectl
+
+sudo hostnamectl set-hostname server01
+</pre>
+
+<h3>8. Check Date and Time</h3>
+
+<pre>
+timedatectl
+
+timedatectl status
+</pre>
+
+<h3>9. Check Current User</h3>
+
+<pre>
+whoami
+
+id
+
+who
+</pre>
+
+</section>
+
+
+<section id="troubleshooting">
+
+<h2>11. Common Installation Problems</h2>
+
+<table>
+
+<tr>
+<th>Problem</th>
+<th>Possible Reason</th>
+<th>General Solution</th>
+</tr>
+
+<tr>
+<td>VM does not start</td>
+<td>Insufficient resources or virtualization configuration issue.</td>
+<td>Check VM resources and virtualization support.</td>
+</tr>
+
+<tr>
+<td>ISO not detected</td>
+<td>Incorrect ISO selection or attachment.</td>
+<td>Verify ISO file and virtual CD/DVD settings.</td>
+</tr>
+
+<tr>
+<td>No network connectivity</td>
+<td>Incorrect virtual network configuration.</td>
+<td>Review NAT, bridged or host-only settings.</td>
+</tr>
+
+<tr>
+<td>Insufficient disk space</td>
+<td>Virtual disk capacity is too small.</td>
+<td>Review disk allocation and filesystem capacity.</td>
+</tr>
+
+<tr>
+<td>Installation fails</td>
+<td>Corrupted ISO or incompatible configuration.</td>
+<td>Verify checksum and hardware requirements.</td>
+</tr>
+
+<tr>
+<td>Bootloader issue</td>
+<td>Boot configuration or installation problem.</td>
+<td>Review boot settings and recovery documentation.</td>
+</tr>
+
+</table>
+
+<div class="warning">
+Before modifying partitions, boot settings or filesystems,
+make sure important data is backed up. Incorrect storage
+operations can cause data loss.
+</div>
+
+</section>
+
+
+<section id="labs">
+
+<h2>12. Practical Linux Installation Labs</h2>
+
+<p>
+Practice these exercises in your own virtual machine environment.
+</p>
+
+<div class="lab">
+
+<h3>Lab 1: Create Your First Linux VM</h3>
+
+<strong>Tasks:</strong>
+
+<ol>
+<li>Install VMware or VirtualBox.</li>
+<li>Download an Ubuntu or RHEL-compatible ISO.</li>
+<li>Create a new virtual machine.</li>
+<li>Allocate RAM and disk space.</li>
+<li>Install the operating system.</li>
+<li>Log in and open the terminal.</li>
+</ol>
+
+<strong>Expected Result:</strong>
+
+A working Linux virtual machine.
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 2: Explore Your Linux System</h3>
+
+<strong>Execute:</strong>
+
+<pre>
+hostnamectl
+
+cat /etc/os-release
+
+uname -a
+
+lsblk
+
+df -h
+
+free -h
+
+ip addr
+
+ip route
+</pre>
+
+<strong>Tasks:</strong>
+
+<ol>
+<li>Identify your Linux distribution.</li>
+<li>Find the kernel version.</li>
+<li>Identify the hostname.</li>
+<li>Check the available storage.</li>
+<li>Identify the IP address.</li>
+<li>Check available memory.</li>
+</ol>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 3: Configure Your Hostname</h3>
+
+<strong>Task:</strong>
+
+Change your Linux hostname to:
+
+<code>tuxtrail-server</code>
+
+<pre>
+sudo hostnamectl set-hostname tuxtrail-server
+
+hostnamectl
+</pre>
+
+<strong>Expected Result:</strong>
+
+Your Linux system should display the new hostname.
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 4: Explore Linux Filesystems</h3>
+
+<strong>Execute:</strong>
+
+<pre>
+lsblk -f
+
+df -Th
+
+blkid
+
+findmnt
+</pre>
+
+<strong>Tasks:</strong>
+
+<ol>
+<li>Identify your root filesystem.</li>
+<li>Find the filesystem type.</li>
+<li>Check mounted partitions.</li>
+<li>Identify available disk space.</li>
+</ol>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 5: System Update Practice</h3>
+
+For RHEL-based systems:
+
+<pre>
+sudo dnf check-update
+
+sudo dnf upgrade
+</pre>
+
+For Ubuntu:
+
+<pre>
+sudo apt update
+
+sudo apt upgrade
+</pre>
+
+<strong>Expected Result:</strong>
+
+Understand how Linux package repositories provide updates.
+
+</div>
+
+</section>
+
+
+<section id="questions">
+
+<h2>13. Linux Installation Interview Questions</h2>
+
+<p>
+Test your understanding of Linux installation and configuration.
+Click each button to reveal the answer.
+</p>
+
+<div class="question">
+<strong>Q1. What is a Linux distribution?</strong>
+<button onclick="toggleAnswer('a1')">Show Answer</button>
+<div class="answer" id="a1">
+A Linux distribution is an operating system built using the Linux kernel, utilities, software packages and system management tools.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q2. What is an ISO image?</strong>
+<button onclick="toggleAnswer('a2')">Show Answer</button>
+<div class="answer" id="a2">
+An ISO image is a file containing a complete copy of an installation disc or installation media.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q3. What is the difference between host OS and guest OS?</strong>
+<button onclick="toggleAnswer('a3')">Show Answer</button>
+<div class="answer" id="a3">
+Host OS runs on the physical computer, whereas guest OS runs inside a virtual machine.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q4. What is a hypervisor?</strong>
+<button onclick="toggleAnswer('a4')">Show Answer</button>
+<div class="answer" id="a4">
+A hypervisor is a software or platform layer that creates and manages virtual machines.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q5. What is GRUB?</strong>
+<button onclick="toggleAnswer('a5')">Show Answer</button>
+<div class="answer" id="a5">
+GRUB is a bootloader commonly used by Linux distributions to load the operating system kernel.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q6. What is the purpose of the root partition?</strong>
+<button onclick="toggleAnswer('a6')">Show Answer</button>
+<div class="answer" id="a6">
+The root partition contains the main Linux filesystem hierarchy.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q7. What is the difference between MBR and GPT?</strong>
+<button onclick="toggleAnswer('a7')">Show Answer</button>
+<div class="answer" id="a7">
+MBR is an older partitioning scheme with limited partition and disk-size support. GPT is a modern scheme that supports larger disks and more partitions.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q8. What is the purpose of swap space?</strong>
+<button onclick="toggleAnswer('a8')">Show Answer</button>
+<div class="answer" id="a8">
+Swap provides disk-backed memory support and can help the system manage memory pressure.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q9. What is the difference between NAT and Bridged networking?</strong>
+<button onclick="toggleAnswer('a9')">Show Answer</button>
+<div class="answer" id="a9">
+NAT allows a VM to access external networks through the host. Bridged networking connects the VM to the physical network as a separate device.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q10. Which command displays Linux distribution information?</strong>
+<button onclick="toggleAnswer('a10')">Show Answer</button>
+<div class="answer" id="a10">
+<code>cat /etc/os-release</code>
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q11. Which command displays block devices?</strong>
+<button onclick="toggleAnswer('a11')">Show Answer</button>
+<div class="answer" id="a11">
+<code>lsblk</code>
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q12. Which command displays filesystem disk usage?</strong>
+<button onclick="toggleAnswer('a12')">Show Answer</button>
+<div class="answer" id="a12">
+<code>df -h</code>
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q13. What is initramfs?</strong>
+<button onclick="toggleAnswer('a13')">Show Answer</button>
+<div class="answer" id="a13">
+It is an initial RAM filesystem that provides temporary tools and drivers needed during early system boot.
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q14. Which command changes the Linux hostname?</strong>
+<button onclick="toggleAnswer('a14')">Show Answer</button>
+<div class="answer" id="a14">
+<code>sudo hostnamectl set-hostname newname</code>
+</div>
+</div>
+
+
+<div class="question">
+<strong>Q15. What is the purpose of /etc/os-release?</strong>
+<button onclick="toggleAnswer('a15')">Show Answer</button>
+<div class="answer" id="a15">
+It contains identification information about the installed Linux distribution.
+</div>
+</div>
+
+</section>
+
+
+<section id="revision">
+
+<h2>14. Quick Revision Cheat Sheet</h2>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>uname -r</td>
+<td>Kernel version</td>
+</tr>
+
+<tr>
+<td>uname -a</td>
+<td>Complete kernel information</td>
+</tr>
+
+<tr>
+<td>cat /etc/os-release</td>
+<td>Distribution information</td>
+</tr>
+
+<tr>
+<td>hostnamectl</td>
+<td>Hostname and system information</td>
+</tr>
+
+<tr>
+<td>lsblk</td>
+<td>Block devices</td>
+</tr>
+
+<tr>
+<td>df -h</td>
+<td>Filesystem disk usage</td>
+</tr>
+
+<tr>
+<td>df -Th</td>
+<td>Filesystem type and disk usage</td>
+</tr>
+
+<tr>
+<td>free -h</td>
+<td>Memory information</td>
+</tr>
+
+<tr>
+<td>ip addr</td>
+<td>Network interfaces and IP addresses</td>
+</tr>
+
+<tr>
+<td>ip route</td>
+<td>Routing table</td>
+</tr>
+
+<tr>
+<td>findmnt</td>
+<td>Mounted filesystems</td>
+</tr>
+
+<tr>
+<td>timedatectl</td>
+<td>Date and time settings</td>
+</tr>
+
+<tr>
+<td>systemctl get-default</td>
+<td>Default systemd target</td>
+</tr>
+
+<tr>
+<td>journalctl -b</td>
+<td>Current boot logs</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<section>
+
+<h2>15. What You Should Learn Next</h2>
+
+<p>
+After understanding Linux installation, move towards Linux
+filesystem management and command-line administration.
+</p>
+
+<ul>
+<li>Linux directory structure</li>
+<li>Absolute and relative paths</li>
+<li>File and directory management</li>
+<li>Linux commands</li>
+<li>File permissions</li>
+<li>User and group management</li>
+<li>Package management</li>
+<li>Process management</li>
+<li>Storage administration</li>
+</ul>
+
+<div class="success">
+<strong>Congratulations!</strong>
+
+You have completed the Linux Installation learning module.
+
+Continue practicing the labs before moving to the next module.
+</div>
+
+</section>
+
+
+</div>
+
+
+<footer>
+
+<p>© 2026 TuxTrail | Learn Linux. Practice Linux. Master Linux.</p>
+
+<p>Built for future Linux Administrators and Cloud Engineers.</p>
+
+</footer>
+
+
+<script>
+
+function toggleAnswer(id) {
+
+    const answer = document.getElementById(id);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
