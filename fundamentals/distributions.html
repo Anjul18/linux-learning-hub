@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Distributions | TuxTrail</title>
+
+<meta name="description" content="Learn Linux distributions including RHEL, Rocky Linux, AlmaLinux, Ubuntu, Debian, Fedora, SUSE and package management.">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 30px 8%;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 15px 8%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+h2 {
+    color: #172554;
+    border-bottom: 2px solid #f59e0b;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #1e40af;
+}
+
+pre {
+    background: #14213d;
+    color: white;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+code {
+    background: #e9eef5;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f4f6f9;
+}
+
+.note {
+    background: #fff4d6;
+    border-left: 5px solid #f59e0b;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.lab {
+    border: 1px solid #ddd;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+button {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #172554;
+}
+
+.answer {
+    display: none;
+    background: #edf6ee;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 6px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+
+    header, nav {
+        padding: 20px 5%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 Linux Distributions</h1>
+    <p>Explore Linux families, distributions and package management systems.</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="index.html">Fundamentals</a>
+    <a href="introduction.html">Introduction</a>
+    <a href="installation.html">Installation</a>
+    <a href="architecture.html">Architecture</a>
+    <a href="filesystem.html">Filesystem</a>
+    <a href="commands.html">Commands</a>
+</nav>
+
+<div class="container">
+
+<section>
+
+<h2>1. What is a Linux Distribution?</h2>
+
+<p>
+A Linux distribution, commonly called a Linux distro, is an operating
+system built around the Linux kernel.
+</p>
+
+<p>
+It combines the Linux kernel with system utilities, libraries,
+package managers, applications and other software.
+</p>
+
+<h3>Main Components:</h3>
+
+<ul>
+    <li>Linux Kernel</li>
+    <li>GNU Utilities</li>
+    <li>System Libraries</li>
+    <li>Package Manager</li>
+    <li>Desktop Environment (optional)</li>
+    <li>System Services</li>
+    <li>Applications</li>
+</ul>
+
+<div class="note">
+<strong>Remember:</strong> Linux is the kernel. Ubuntu, Debian,
+RHEL and SUSE are examples of Linux distributions.
+</div>
+
+</section>
+
+<section>
+
+<h2>2. Why Are There Different Linux Distributions?</h2>
+
+<p>
+Different distributions are designed for different users and purposes.
+</p>
+
+<ul>
+    <li>Enterprise server environments</li>
+    <li>Desktop computing</li>
+    <li>Cloud infrastructure</li>
+    <li>Software development</li>
+    <li>Education and learning</li>
+    <li>Embedded systems</li>
+    <li>Scientific computing</li>
+</ul>
+
+<p>
+Each distribution may have different package managers, release cycles,
+default configurations and support policies.
+</p>
+
+</section>
+
+<section>
+
+<h2>3. Major Linux Distributions</h2>
+
+<h3>A. Red Hat Enterprise Linux (RHEL)</h3>
+
+<p>
+RHEL is an enterprise Linux distribution developed by Red Hat.
+It is commonly used in business environments, data centers
+and enterprise server infrastructure.
+</p>
+
+<strong>Important Features:</strong>
+
+<ul>
+    <li>Enterprise support and subscription model.</li>
+    <li>RPM package format.</li>
+    <li>DNF package manager.</li>
+    <li>SELinux security support.</li>
+    <li>Enterprise lifecycle management.</li>
+</ul>
+
+<pre>
+cat /etc/redhat-release
+cat /etc/os-release
+dnf repolist
+rpm -qa
+</pre>
+
+<h3>B. Rocky Linux</h3>
+
+<p>
+Rocky Linux is an enterprise-oriented Linux distribution designed
+to be compatible with RHEL.
+</p>
+
+<ul>
+    <li>Community-driven project.</li>
+    <li>RPM package management.</li>
+    <li>Uses DNF.</li>
+    <li>Suitable for server environments.</li>
+</ul>
+
+<h3>C. AlmaLinux</h3>
+
+<p>
+AlmaLinux is another community-driven enterprise Linux distribution
+focused on compatibility with RHEL.
+</p>
+
+<ul>
+    <li>Enterprise Linux environment.</li>
+    <li>RPM packages.</li>
+    <li>DNF package manager.</li>
+    <li>Community-supported development.</li>
+</ul>
+
+<h3>D. Ubuntu</h3>
+
+<p>
+Ubuntu is a popular Linux distribution developed by Canonical.
+It is widely used on desktops, servers and cloud platforms.
+</p>
+
+<ul>
+    <li>Based on Debian.</li>
+    <li>Uses DEB packages.</li>
+    <li>Uses APT package management.</li>
+    <li>Supports LTS releases.</li>
+    <li>Popular for cloud and development environments.</li>
+</ul>
+
+<pre>
+lsb_release -a
+cat /etc/os-release
+apt update
+apt list --installed
+</pre>
+
+<h3>E. Debian</h3>
+
+<p>
+Debian is a community-developed Linux distribution known for
+its stability and large software repository.
+</p>
+
+<ul>
+    <li>Uses DEB packages.</li>
+    <li>Uses APT.</li>
+    <li>Strong community support.</li>
+    <li>Foundation for Ubuntu.</li>
+</ul>
+
+<h3>F. Fedora</h3>
+
+<p>
+Fedora is a community Linux distribution sponsored by Red Hat.
+It often introduces newer technologies before they appear
+in enterprise-oriented distributions.
+</p>
+
+<ul>
+    <li>Uses RPM packages.</li>
+    <li>Uses DNF.</li>
+    <li>Modern software ecosystem.</li>
+    <li>Community-driven development.</li>
+</ul>
+
+<h3>G. SUSE Linux Enterprise Server (SLES)</h3>
+
+<p>
+SLES is an enterprise Linux distribution developed by SUSE.
+It is used in enterprise servers, data centers and business environments.
+</p>
+
+<ul>
+    <li>Enterprise support.</li>
+    <li>RPM package format.</li>
+    <li>Zypper package manager.</li>
+    <li>YaST administration tool.</li>
+</ul>
+
+<pre>
+cat /etc/os-release
+zypper repos
+zypper search nginx
+</pre>
+
+<h3>H. openSUSE</h3>
+
+<p>
+openSUSE is a community Linux project associated with SUSE.
+It provides distributions such as Leap and Tumbleweed.
+</p>
+
+<ul>
+    <li>Uses RPM packages.</li>
+    <li>Uses Zypper.</li>
+    <li>Provides YaST administration tools.</li>
+    <li>Leap and Tumbleweed have different release models.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>4. Linux Distribution Comparison</h2>
+
+<table>
+
+<tr>
+<th>Distribution</th>
+<th>Package Format</th>
+<th>Package Manager</th>
+<th>Common Usage</th>
+</tr>
+
+<tr>
+<td>RHEL</td>
+<td>RPM</td>
+<td>DNF</td>
+<td>Enterprise Servers</td>
+</tr>
+
+<tr>
+<td>Rocky Linux</td>
+<td>RPM</td>
+<td>DNF</td>
+<td>Server Infrastructure</td>
+</tr>
+
+<tr>
+<td>AlmaLinux</td>
+<td>RPM</td>
+<td>DNF</td>
+<td>Enterprise-compatible Servers</td>
+</tr>
+
+<tr>
+<td>Fedora</td>
+<td>RPM</td>
+<td>DNF</td>
+<td>Desktop and Development</td>
+</tr>
+
+<tr>
+<td>Ubuntu</td>
+<td>DEB</td>
+<td>APT</td>
+<td>Desktop, Server and Cloud</td>
+</tr>
+
+<tr>
+<td>Debian</td>
+<td>DEB</td>
+<td>APT</td>
+<td>Servers and Desktop</td>
+</tr>
+
+<tr>
+<td>SLES</td>
+<td>RPM</td>
+<td>Zypper</td>
+<td>Enterprise Servers</td>
+</tr>
+
+<tr>
+<td>openSUSE</td>
+<td>RPM</td>
+<td>Zypper</td>
+<td>Desktop and Server</td>
+</tr>
+
+</table>
+
+<div class="note">
+<strong>Important:</strong> RPM and DEB are package formats.
+DNF, APT and Zypper are package-management tools.
+</div>
+
+</section>
+
+<section>
+
+<h2>5. What is Package Management?</h2>
+
+<p>
+Package management is the process of installing, updating,
+removing and managing software packages in Linux.
+</p>
+
+<p>
+A package manager also helps resolve software dependencies
+and retrieve packages from configured repositories.
+</p>
+
+<h3>Popular Package Managers:</h3>
+
+<ul>
+    <li>DNF – Used by RHEL, Fedora and related distributions.</li>
+    <li>APT – Used by Debian and Ubuntu.</li>
+    <li>Zypper – Used by SUSE and openSUSE.</li>
+    <li>RPM – Tool for working directly with RPM packages.</li>
+    <li>DPKG – Tool for working directly with DEB packages.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>6. DNF Package Manager</h2>
+
+<p>
+DNF is a package-management tool used by RHEL-family distributions
+and Fedora.
+</p>
+
+<h3>Important DNF Commands:</h3>
+
+<pre>
+dnf check-update
+dnf repolist
+dnf search nginx
+dnf info nginx
+dnf install nginx
+dnf remove nginx
+dnf update
+dnf list installed
+dnf history
+dnf clean all
+</pre>
+
+<h3>Command Explanation:</h3>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>dnf repolist</td>
+<td>Display enabled repositories</td>
+</tr>
+
+<tr>
+<td>dnf search nginx</td>
+<td>Search for a package</td>
+</tr>
+
+<tr>
+<td>dnf info nginx</td>
+<td>Display package information</td>
+</tr>
+
+<tr>
+<td>dnf install nginx</td>
+<td>Install a package</td>
+</tr>
+
+<tr>
+<td>dnf remove nginx</td>
+<td>Remove a package</td>
+</tr>
+
+<tr>
+<td>dnf update</td>
+<td>Update available packages</td>
+</tr>
+
+<tr>
+<td>dnf history</td>
+<td>Display package transaction history</td>
+</tr>
+
+<tr>
+<td>dnf clean all</td>
+<td>Clean cached package data</td>
+</tr>
+
+</table>
+
+<div class="note">
+Installing and removing packages changes your system.
+Use a test VM and review the proposed transaction before confirming it.
+</div>
+
+</section>
+
+<section>
+
+<h2>7. RPM Package Manager</h2>
+
+<p>
+RPM stands for RPM Package Manager.
+It is a package format and a command-line tool used to query,
+install, verify and remove RPM packages.
+</p>
+
+<h3>Important RPM Commands:</h3>
+
+<pre>
+rpm -qa
+rpm -qi bash
+rpm -qf /bin/bash
+rpm -ql bash
+rpm -q bash
+rpm -V bash
+rpm -qp package.rpm
+</pre>
+
+<h3>Explanation:</h3>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>rpm -qa</td>
+<td>List installed packages</td>
+</tr>
+
+<tr>
+<td>rpm -qi bash</td>
+<td>Display package information</td>
+</tr>
+
+<tr>
+<td>rpm -qf /bin/bash</td>
+<td>Find the package owning a file</td>
+</tr>
+
+<tr>
+<td>rpm -ql bash</td>
+<td>List files installed by a package</td>
+</tr>
+
+<tr>
+<td>rpm -q bash</td>
+<td>Check whether a package is installed</td>
+</tr>
+
+<tr>
+<td>rpm -V bash</td>
+<td>Verify installed package files</td>
+</tr>
+
+<tr>
+<td>rpm -qp package.rpm</td>
+<td>Query an RPM file without installing it</td>
+</tr>
+
+</table>
+
+<div class="note">
+<strong>DNF vs RPM:</strong> DNF can manage repositories and resolve
+dependencies. RPM works directly with individual RPM packages
+and package database queries.
+</div>
+
+</section>
+
+<section>
+
+<h2>8. APT Package Manager</h2>
+
+<p>
+APT stands for Advanced Package Tool.
+It is used by Debian-based distributions such as Ubuntu.
+</p>
+
+<h3>Important APT Commands:</h3>
+
+<pre>
+apt update
+apt upgrade
+apt search nginx
+apt show nginx
+apt install nginx
+apt remove nginx
+apt purge nginx
+apt list --installed
+apt autoremove
+</pre>
+
+<h3>Explanation:</h3>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>apt update</td>
+<td>Refresh repository package information</td>
+</tr>
+
+<tr>
+<td>apt upgrade</td>
+<td>Upgrade installed packages</td>
+</tr>
+
+<tr>
+<td>apt search nginx</td>
+<td>Search for packages</td>
+</tr>
+
+<tr>
+<td>apt show nginx</td>
+<td>Display package information</td>
+</tr>
+
+<tr>
+<td>apt install nginx</td>
+<td>Install a package</td>
+</tr>
+
+<tr>
+<td>apt remove nginx</td>
+<td>Remove a package</td>
+</tr>
+
+<tr>
+<td>apt purge nginx</td>
+<td>Remove a package and its system configuration files</td>
+</tr>
+
+<tr>
+<td>apt autoremove</td>
+<td>Remove automatically installed packages that are no longer needed</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2>9. Zypper Package Manager</h2>
+
+<p>
+Zypper is the command-line package manager used by SUSE Linux
+and openSUSE.
+</p>
+
+<h3>Important Zypper Commands:</h3>
+
+<pre>
+zypper repos
+zypper refresh
+zypper search nginx
+zypper info nginx
+zypper install nginx
+zypper remove nginx
+zypper update
+zypper packages
+</pre>
+
+<h3>Explanation:</h3>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>zypper repos</td>
+<td>Display configured repositories</td>
+</tr>
+
+<tr>
+<td>zypper refresh</td>
+<td>Refresh repository information</td>
+</tr>
+
+<tr>
+<td>zypper search nginx</td>
+<td>Search for a package</td>
+</tr>
+
+<tr>
+<td>zypper info nginx</td>
+<td>Display package details</td>
+</tr>
+
+<tr>
+<td>zypper install nginx</td>
+<td>Install a package</td>
+</tr>
+
+<tr>
+<td>zypper remove nginx</td>
+<td>Remove a package</td>
+</tr>
+
+<tr>
+<td>zypper update</td>
+<td>Update installed packages</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2>10. What is a Repository?</h2>
+
+<p>
+A repository is a storage location containing software packages
+and metadata used by a package manager.
+</p>
+
+<h3>Why are repositories needed?</h3>
+
+<ul>
+    <li>Install software.</li>
+    <li>Update existing packages.</li>
+    <li>Resolve dependencies.</li>
+    <li>Retrieve package metadata.</li>
+    <li>Maintain software versions.</li>
+</ul>
+
+<h3>Repository Commands:</h3>
+
+<pre>
+# RHEL / Fedora
+dnf repolist
+dnf repolist all
+
+# Ubuntu / Debian
+apt update
+apt-cache policy nginx
+
+# SUSE
+zypper repos
+zypper refresh
+</pre>
+
+</section>
+
+<section>
+
+<h2>11. Enterprise vs Community Distributions</h2>
+
+<table>
+
+<tr>
+<th>Enterprise Distribution</th>
+<th>Community Distribution</th>
+</tr>
+
+<tr>
+<td>Focuses on business requirements</td>
+<td>Focuses on community development</td>
+</tr>
+
+<tr>
+<td>Commercial support options</td>
+<td>Community support options</td>
+</tr>
+
+<tr>
+<td>Controlled release and maintenance policies</td>
+<td>Release policies vary by project</td>
+</tr>
+
+<tr>
+<td>Designed for enterprise workloads</td>
+<td>Can support desktop, server and development use</td>
+</tr>
+
+</table>
+
+<p>
+Examples of enterprise distributions include RHEL and SLES.
+Examples of community distributions include Debian, Fedora and openSUSE.
+</p>
+
+</section>
+
+<section>
+
+<h2>12. How to Identify Your Linux Distribution</h2>
+
+<p>
+Use these commands to identify the installed distribution
+and its version.
+</p>
+
+<pre>
+cat /etc/os-release
+
+hostnamectl
+
+uname -a
+
+uname -r
+</pre>
+
+<h3>Important Files:</h3>
+
+<ul>
+    <li><code>/etc/os-release</code> – Distribution identification.</li>
+    <li><code>/etc/redhat-release</code> – Release information on many RHEL-family systems.</li>
+    <li><code>/etc/debian_version</code> – Debian version information.</li>
+</ul>
+
+</section>
+
+<section>
+
+<h2>13. Practical Labs</h2>
+
+<div class="lab">
+
+<h3>Lab 1: Identify Your Linux Distribution</h3>
+
+<p>Task: Find the distribution name and version.</p>
+
+<button onclick="toggleAnswer('lab1')">Show Solution</button>
+
+<div class="answer" id="lab1">
+<pre>
+cat /etc/os-release
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 2: Check Installed RPM Packages</h3>
+
+<p>Task: Display all installed RPM packages.</p>
+
+<button onclick="toggleAnswer('lab2')">Show Solution</button>
+
+<div class="answer" id="lab2">
+<pre>
+rpm -qa
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 3: Check Enabled DNF Repositories</h3>
+
+<p>Task: Display all enabled repositories.</p>
+
+<button onclick="toggleAnswer('lab3')">Show Solution</button>
+
+<div class="answer" id="lab3">
+<pre>
+dnf repolist
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 4: Search for a Package</h3>
+
+<p>Task: Search for the nginx package using DNF.</p>
+
+<button onclick="toggleAnswer('lab4')">Show Solution</button>
+
+<div class="answer" id="lab4">
+<pre>
+dnf search nginx
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 5: Find Which Package Owns a File</h3>
+
+<p>Task: Find the RPM package that owns /bin/bash.</p>
+
+<button onclick="toggleAnswer('lab5')">Show Solution</button>
+
+<div class="answer" id="lab5">
+<pre>
+rpm -qf /bin/bash
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 6: Check Package Information</h3>
+
+<p>Task: Display information about the installed bash package.</p>
+
+<button onclick="toggleAnswer('lab6')">Show Solution</button>
+
+<div class="answer" id="lab6">
+<pre>
+rpm -qi bash
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 7: Check Ubuntu Repository Information</h3>
+
+<p>Task: Refresh the local APT package information.</p>
+
+<button onclick="toggleAnswer('lab7')">Show Solution</button>
+
+<div class="answer" id="lab7">
+<pre>
+sudo apt update
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 8: Check SUSE Repositories</h3>
+
+<p>Task: Display configured repositories.</p>
+
+<button onclick="toggleAnswer('lab8')">Show Solution</button>
+
+<div class="answer" id="lab8">
+<pre>
+zypper repos
+</pre>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>14. Interview Questions</h2>
+
+<div class="lab">
+<h3>Q1. What is a Linux distribution?</h3>
+<button onclick="toggleAnswer('q1')">Show Answer</button>
+<div class="answer" id="q1">
+A Linux distribution is an operating system built using the Linux kernel
+along with utilities, libraries, package managers and applications.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q2. What is RHEL?</h3>
+<button onclick="toggleAnswer('q2')">Show Answer</button>
+<div class="answer" id="q2">
+RHEL stands for Red Hat Enterprise Linux. It is an enterprise Linux
+distribution developed by Red Hat.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q3. What is the difference between RPM and DEB?</h3>
+<button onclick="toggleAnswer('q3')">Show Answer</button>
+<div class="answer" id="q3">
+RPM and DEB are different Linux package formats.
+RPM is commonly used by RHEL-family and SUSE distributions,
+while DEB is used by Debian and Ubuntu.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q4. What is DNF?</h3>
+<button onclick="toggleAnswer('q4')">Show Answer</button>
+<div class="answer" id="q4">
+DNF is a package manager used to install, update, remove and manage
+software packages on supported RPM-based distributions.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q5. What is APT?</h3>
+<button onclick="toggleAnswer('q5')">Show Answer</button>
+<div class="answer" id="q5">
+APT stands for Advanced Package Tool. It manages packages on Debian-based
+systems such as Ubuntu.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q6. What is Zypper?</h3>
+<button onclick="toggleAnswer('q6')">Show Answer</button>
+<div class="answer" id="q6">
+Zypper is the command-line package manager used by SUSE and openSUSE.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q7. What is a repository?</h3>
+<button onclick="toggleAnswer('q7')">Show Answer</button>
+<div class="answer" id="q7">
+A repository is a software storage location containing packages
+and metadata used by package managers.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q8. What is the difference between DNF and RPM?</h3>
+<button onclick="toggleAnswer('q8')">Show Answer</button>
+<div class="answer" id="q8">
+DNF manages software repositories and dependencies.
+RPM works directly with RPM packages and the package database.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q9. What is Ubuntu based on?</h3>
+<button onclick="toggleAnswer('q9')">Show Answer</button>
+<div class="answer" id="q9">
+Ubuntu is based on Debian.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q10. What is Fedora?</h3>
+<button onclick="toggleAnswer('q10')">Show Answer</button>
+<div class="answer" id="q10">
+Fedora is a community Linux distribution sponsored by Red Hat.
+It often adopts newer technologies and software.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q11. What is Rocky Linux?</h3>
+<button onclick="toggleAnswer('q11')">Show Answer</button>
+<div class="answer" id="q11">
+Rocky Linux is a community-driven enterprise Linux distribution
+designed to be compatible with RHEL.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q12. What is AlmaLinux?</h3>
+<button onclick="toggleAnswer('q12')">Show Answer</button>
+<div class="answer" id="q12">
+AlmaLinux is a community-driven enterprise Linux distribution
+focused on RHEL compatibility.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q13. What is the difference between apt update and apt upgrade?</h3>
+<button onclick="toggleAnswer('q13')">Show Answer</button>
+<div class="answer" id="q13">
+apt update refreshes package information from repositories.
+apt upgrade installs available updates for installed packages.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q14. What is the purpose of rpm -qa?</h3>
+<button onclick="toggleAnswer('q14')">Show Answer</button>
+<div class="answer" id="q14">
+It lists all installed RPM packages.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q15. Which package manager is used in SUSE?</h3>
+<button onclick="toggleAnswer('q15')">Show Answer</button>
+<div class="answer" id="q15">
+Zypper is the command-line package manager used in SUSE and openSUSE.
+</div>
+</div>
+
+</section>
+
+<section>
+
+<h2>15. MCQ Practice</h2>
+
+<div class="lab">
+
+<h3>Q1. Which package manager is used in Ubuntu?</h3>
+
+<p>A. DNF</p>
+<p>B. APT</p>
+<p>C. Zypper</p>
+<p>D. RPM</p>
+
+<button onclick="toggleAnswer('mcq1')">Show Answer</button>
+
+<div class="answer" id="mcq1">
+<strong>Correct Answer: B. APT</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q2. Which distribution is based on Debian?</h3>
+
+<p>A. Fedora</p>
+<p>B. RHEL</p>
+<p>C. Ubuntu</p>
+<p>D. SUSE</p>
+
+<button onclick="toggleAnswer('mcq2')">Show Answer</button>
+
+<div class="answer" id="mcq2">
+<strong>Correct Answer: C. Ubuntu</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q3. Which command displays installed RPM packages?</h3>
+
+<p>A. rpm -qa</p>
+<p>B. dnf install</p>
+<p>C. apt update</p>
+<p>D. zypper repos</p>
+
+<button onclick="toggleAnswer('mcq3')">Show Answer</button>
+
+<div class="answer" id="mcq3">
+<strong>Correct Answer: A. rpm -qa</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q4. Which package manager is used in SUSE?</h3>
+
+<p>A. APT</p>
+<p>B. DNF</p>
+<p>C. Zypper</p>
+<p>D. DPKG</p>
+
+<button onclick="toggleAnswer('mcq4')">Show Answer</button>
+
+<div class="answer" id="mcq4">
+<strong>Correct Answer: C. Zypper</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q5. Which command refreshes APT repository information?</h3>
+
+<p>A. apt upgrade</p>
+<p>B. apt update</p>
+<p>C. apt remove</p>
+<p>D. apt purge</p>
+
+<button onclick="toggleAnswer('mcq5')">Show Answer</button>
+
+<div class="answer" id="mcq5">
+<strong>Correct Answer: B. apt update</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q6. Which package format is commonly used by RHEL?</h3>
+
+<p>A. DEB</p>
+<p>B. RPM</p>
+<p>C. TAR</p>
+<p>D. ZIP</p>
+
+<button onclick="toggleAnswer('mcq6')">Show Answer</button>
+
+<div class="answer" id="mcq6">
+<strong>Correct Answer: B. RPM</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q7. Which command displays enabled DNF repositories?</h3>
+
+<p>A. dnf repolist</p>
+<p>B. dnf history</p>
+<p>C. dnf remove</p>
+<p>D. rpm -qi</p>
+
+<button onclick="toggleAnswer('mcq7')">Show Answer</button>
+
+<div class="answer" id="mcq7">
+<strong>Correct Answer: A. dnf repolist</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q8. Which file contains Linux distribution identification information?</h3>
+
+<p>A. /etc/passwd</p>
+<p>B. /etc/os-release</p>
+<p>C. /etc/fstab</p>
+<p>D. /etc/hosts</p>
+
+<button onclick="toggleAnswer('mcq8')">Show Answer</button>
+
+<div class="answer" id="mcq8">
+<strong>Correct Answer: B. /etc/os-release</strong>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>16. Troubleshooting Scenarios</h2>
+
+<div class="lab">
+
+<h3>Scenario 1: Package Not Found</h3>
+
+<p>
+You run <code>dnf install nginx</code>, but the system cannot find
+the package. What should you investigate?
+</p>
+
+<button onclick="toggleAnswer('t1')">Show Explanation</button>
+
+<div class="answer" id="t1">
+<ul>
+    <li>Check whether repositories are enabled using <code>dnf repolist</code>.</li>
+    <li>Check repository connectivity.</li>
+    <li>Refresh metadata using <code>dnf makecache</code>.</li>
+    <li>Search for the package using <code>dnf search nginx</code>.</li>
+</ul>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Scenario 2: Repository Metadata Error</h3>
+
+<p>
+Your package manager reports an error while downloading repository metadata.
+What should you check?
+</p>
+
+<button onclick="toggleAnswer('t2')">Show Explanation</button>
+
+<div class="answer" id="t2">
+<ul>
+    <li>Check network connectivity.</li>
+    <li>Check repository configuration.</li>
+    <li>Verify repository URLs.</li>
+    <li>Check DNS resolution.</li>
+    <li>Check whether the repository server is available.</li>
+</ul>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Scenario 3: Package Already Installed</h3>
+
+<p>
+You try to install a package, but the package manager reports
+that it is already installed. How do you verify it?
+</p>
+
+<button onclick="toggleAnswer('t3')">Show Explanation</button>
+
+<div class="answer" id="t3">
+<pre>
+rpm -q package_name
+
+# Or
+dnf list installed package_name
+</pre>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Scenario 4: Identify the Package Manager</h3>
+
+<p>
+You have joined a new Linux server and do not know which
+package manager it uses. How would you investigate?
+</p>
+
+<button onclick="toggleAnswer('t4')">Show Explanation</button>
+
+<div class="answer" id="t4">
+<pre>
+cat /etc/os-release
+
+command -v dnf
+command -v apt
+command -v zypper
+</pre>
+
+<p>
+Identify the distribution first, then use its supported package manager.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>17. Quick Revision</h2>
+
+<ul>
+    <li>Linux distribution = Kernel + Utilities + Libraries + Applications.</li>
+    <li>RHEL uses RPM packages and DNF.</li>
+    <li>Ubuntu is based on Debian.</li>
+    <li>Ubuntu and Debian use DEB packages and APT.</li>
+    <li>SUSE uses RPM packages and Zypper.</li>
+    <li>Fedora uses RPM packages and DNF.</li>
+    <li>Rocky Linux and AlmaLinux are RHEL-compatible distributions.</li>
+    <li>Repository stores packages and metadata.</li>
+    <li>DNF manages packages and dependencies.</li>
+    <li>RPM works directly with RPM packages.</li>
+    <li>APT manages packages on Debian-based systems.</li>
+    <li>Zypper manages packages on SUSE-based systems.</li>
+    <li>/etc/os-release identifies the distribution.</li>
+</ul>
+
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
+</footer>
+
+<script>
+
+function toggleAnswer(id) {
+
+    const element = document.getElementById(id);
+
+    if (element.style.display === "block") {
+        element.style.display = "none";
+    } else {
+        element.style.display = "block";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
