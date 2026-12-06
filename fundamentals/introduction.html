@@ -7,88 +7,198 @@
 
 <title>Introduction to Linux | TuxTrail</title>
 
+<meta name="description" content="Learn Linux fundamentals with detailed explanations, commands, practical exercises, interview questions and MCQs.">
+
 <style>
+:root {
+    --primary: #1e40af;
+    --dark: #172554;
+    --background: #f4f6f9;
+    --surface: #ffffff;
+    --text: #222;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code: #111827;
+}
+
+body.dark {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #e2e8f0;
+    --muted: #cbd5e1;
+    --border: #334155;
+}
+
 * {
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #222;
-    line-height: 1.8;
     margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.8;
 }
 
 header {
-    background: #172554;
+    background: linear-gradient(120deg, #172554, #1e40af);
     color: white;
-    padding: 25px 8%;
+    padding: 28px 8%;
 }
 
 header h1 {
     margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
 }
 
 nav {
     background: #1e3a8a;
-    padding: 12px 8%;
+    padding: 14px 8%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-right: 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 .container {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: auto;
-    padding: 35px 20px;
+    padding: 30px 20px;
 }
 
+.layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: sticky;
+    top: 15px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.sidebar h3 {
+    margin-top: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 6px 0;
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    text-decoration: underline;
+}
+
+.content {
+    min-width: 0;
+}
+
+.hero,
 .lesson {
-    background: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px #ddd;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+    margin-bottom: 24px;
 }
 
-h2 {
-    color: #1e40af;
-    border-bottom: 2px solid #e5e7eb;
-    padding-bottom: 8px;
-}
-
-h3 {
+.hero {
+    background: linear-gradient(120deg, #dbeafe, #eff6ff);
     color: #172554;
 }
 
+body.dark .hero {
+    background: #1e3a8a;
+    color: white;
+}
+
+h1, h2, h3 {
+    line-height: 1.4;
+}
+
+h2 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+h3 {
+    color: var(--text);
+    margin-top: 25px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
 pre {
-    background: #111827;
+    background: var(--code);
     color: #4ade80;
     padding: 18px;
-    border-radius: 7px;
+    border-radius: 8px;
     overflow-x: auto;
-    line-height: 1.6;
+    line-height: 1.7;
+    position: relative;
 }
 
 code {
-    background: #e5e7eb;
-    padding: 3px 6px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 2px 5px;
     border-radius: 4px;
+    color: var(--primary);
+}
+
+pre code {
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 0;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
 th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
+    border: 1px solid var(--border);
+    padding: 11px;
     text-align: left;
 }
 
@@ -98,60 +208,124 @@ th {
 }
 
 tr:nth-child(even) {
-    background: #f1f5f9;
+    background: var(--background);
 }
 
 .note {
     background: #eff6ff;
+    color: #172554;
     border-left: 5px solid #2563eb;
     padding: 15px;
     margin: 20px 0;
+    border-radius: 5px;
 }
 
 .warning {
     background: #fff7ed;
+    color: #7c2d12;
     border-left: 5px solid #ea580c;
     padding: 15px;
     margin: 20px 0;
+    border-radius: 5px;
 }
 
-a {
-    color: #1e40af;
-}
-
-.toc a {
-    display: block;
-    padding: 5px 0;
-    text-decoration: none;
-}
-
-.toc a:hover {
-    text-decoration: underline;
+.success {
+    background: #f0fdf4;
+    color: #14532d;
+    border-left: 5px solid #16a34a;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
 }
 
 button {
-    background: #1e40af;
+    background: var(--primary);
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 10px 16px;
     border-radius: 6px;
     cursor: pointer;
-    margin-top: 10px;
+    margin: 5px 4px 5px 0;
 }
 
 button:hover {
-    background: #172554;
+    background: var(--dark);
+}
+
+.copy-btn {
+    float: right;
+    background: #475569;
+    padding: 6px 10px;
+    font-size: 12px;
 }
 
 .question {
-    margin-bottom: 20px;
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 15px;
+}
+
+.question label {
+    display: block;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.question label:hover {
+    background: var(--background);
+}
+
+#result {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin: 3px;
+}
+
+.revision-item {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
 }
 
 footer {
-    background: #172554;
+    background: var(--dark);
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 22px;
+}
+
+.top-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+}
+
+@media(max-width:850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        max-height: none;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin-right: 10px;
+    }
 }
 
 @media(max-width:600px) {
@@ -159,17 +333,20 @@ footer {
         padding: 20px;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 5px;
+    .container {
+        padding: 18px 12px;
     }
 
-    .lesson {
+    .lesson, .hero {
         padding: 18px;
     }
 
     table {
         font-size: 13px;
+    }
+
+    th, td {
+        padding: 7px;
     }
 }
 </style>
@@ -184,101 +361,129 @@ footer {
 
 <nav>
     <a href="../index.html">Home</a>
-    <a href="#introduction">Introduction</a>
-    <a href="#commands">Commands</a>
-    <a href="#quiz">Knowledge Test</a>
+    <a href="index.html">Fundamentals</a>
+    <a href="#commands">Linux Commands</a>
+    <a href="#practice">Practical Labs</a>
+    <a href="#quiz">MCQ Test</a>
+    <button onclick="toggleTheme()">🌙 Dark Mode</button>
 </nav>
 
 <div class="container">
 
-<!-- INTRODUCTION -->
+<div class="layout">
 
-<div id="introduction">
+<aside class="sidebar">
+
+<h3>📚 Lesson Contents</h3>
+
+<a href="#introduction">Introduction</a>
+<a href="#os">1. Operating System</a>
+<a href="#linux">2. What is Linux?</a>
+<a href="#history">3. Linux History</a>
+<a href="#kernel">4. Linux Kernel</a>
+<a href="#architecture">5. Architecture</a>
+<a href="#distributions">6. Distributions</a>
+<a href="#filesystem">7. Filesystem Hierarchy</a>
+<a href="#features">8. Linux Features</a>
+<a href="#cli">9. CLI and GUI</a>
+<a href="#users">10. Users and Groups</a>
+<a href="#shell">11. Shell and Terminal</a>
+<a href="#filetypes">12. Linux File Types</a>
+<a href="#paths">13. Linux Paths</a>
+<a href="#commands">14. Basic Commands</a>
+<a href="#systeminfo">15. System Information</a>
+<a href="#help">16. Linux Help System</a>
+<a href="#boot">17. Boot Overview</a>
+<a href="#applications">18. Linux Applications</a>
+<a href="#advantages">19. Advantages and Challenges</a>
+<a href="#practice">20. Practical Exercises</a>
+<a href="#interview">21. Interview Questions</a>
+<a href="#revision">Revision Notes</a>
+<a href="#quiz">30 MCQs</a>
+
+</aside>
+
+<main class="content">
+
+<section class="hero" id="introduction">
 
 <h1>Introduction to Linux</h1>
 
 <p>
-Welcome to the first lesson of Linux Fundamentals.
-In this lesson, you will understand what Linux is,
-how it works, its architecture, distributions,
-applications and basic commands.
+Welcome to Lesson 01 of Linux Fundamentals!
+This lesson introduces Linux from the beginning.
+You will learn its history, architecture, kernel,
+distributions, filesystem, users, commands and
+important administration concepts.
 </p>
 
-</div>
+<p>
+By the end of this lesson, you should be able to
+explain what Linux is, identify important system
+directories and perform basic operations through
+the command line.
+</p>
 
-<!-- TABLE OF CONTENTS -->
+<span class="tag">Beginner</span>
+<span class="tag">Linux Administration</span>
+<span class="tag">Practical Learning</span>
 
-<div class="lesson toc">
+</section>
 
-<h2>Lesson Contents</h2>
+<!-- 1 -->
 
-<a href="#os">1. What is an Operating System?</a>
-<a href="#linux">2. What is Linux?</a>
-<a href="#history">3. History of Linux</a>
-<a href="#kernel">4. What is a Linux Kernel?</a>
-<a href="#architecture">5. Linux Architecture</a>
-<a href="#distributions">6. Linux Distributions</a>
-<a href="#filesystem">7. Linux File System Hierarchy</a>
-<a href="#features">8. Features of Linux</a>
-<a href="#cli">9. CLI and GUI</a>
-<a href="#root">10. Root User and Normal User</a>
-<a href="#commands">11. Basic Linux Commands</a>
-<a href="#applications">12. Applications of Linux</a>
-<a href="#advantages">13. Advantages of Linux</a>
-<a href="#practice">14. Practical Exercises</a>
-<a href="#interview">15. Interview Questions</a>
-<a href="#quiz">16. Knowledge Test</a>
-
-</div>
-
-<!-- OPERATING SYSTEM -->
-
-<div class="lesson" id="os">
+<section class="lesson" id="os">
 
 <h2>1. What is an Operating System?</h2>
 
 <p>
-An Operating System (OS) is system software that acts
-as an interface between computer hardware and users
-or applications.
+An Operating System (OS) is system software that
+acts as an intermediary between computer hardware,
+applications and users.
 </p>
 
 <p>
-It manages the computer's resources and provides
-an environment in which applications can run.
+It manages hardware resources and provides an
+environment in which application programs execute.
 </p>
 
-<h3>Main Responsibilities of an Operating System</h3>
+<h3>Main Responsibilities</h3>
+
+<table>
+<tr><th>Responsibility</th><th>Explanation</th></tr>
+<tr><td>Process Management</td><td>Creates, schedules and manages running processes.</td></tr>
+<tr><td>Memory Management</td><td>Allocates and manages RAM and virtual memory.</td></tr>
+<tr><td>File Management</td><td>Organizes files, directories and storage access.</td></tr>
+<tr><td>Device Management</td><td>Coordinates communication with hardware devices.</td></tr>
+<tr><td>Security</td><td>Controls accounts, authentication and permissions.</td></tr>
+<tr><td>Networking</td><td>Provides network communication services.</td></tr>
+</table>
+
+<h3>Types of Operating Systems</h3>
 
 <ul>
-<li><b>Process Management:</b> Manages running programs.</li>
-<li><b>Memory Management:</b> Allocates and manages RAM.</li>
-<li><b>File Management:</b> Organizes files and directories.</li>
-<li><b>Device Management:</b> Controls hardware devices.</li>
-<li><b>Security:</b> Manages permissions and user access.</li>
-<li><b>Networking:</b> Supports communication between systems.</li>
+<li><b>Batch OS:</b> Processes groups of jobs with limited direct interaction.</li>
+<li><b>Time-sharing OS:</b> Shares system resources among multiple users or tasks.</li>
+<li><b>Real-time OS:</b> Designed to respond within defined timing constraints.</li>
+<li><b>Distributed OS:</b> Coordinates resources across multiple computers.</li>
+<li><b>Network OS:</b> Provides services and resource sharing over a network.</li>
+<li><b>Embedded OS:</b> Designed for specialized devices.</li>
 </ul>
 
-<h3>Examples of Operating Systems</h3>
+<h3>Examples</h3>
 
-<ul>
-<li>Microsoft Windows</li>
-<li>Linux</li>
-<li>macOS</li>
-<li>Android</li>
-<li>iOS</li>
-</ul>
+<p>Windows, Linux, macOS, Android and iOS.</p>
 
 <div class="note">
-<b>Remember:</b> An operating system manages hardware
-resources and provides an environment for applications.
+<b>Remember:</b> The OS manages system resources and
+provides services that applications use.
 </div>
 
-</div>
+</section>
 
-<!-- LINUX -->
+<!-- 2 -->
 
-<div class="lesson" id="linux">
+<section class="lesson" id="linux">
 
 <h2>2. What is Linux?</h2>
 
@@ -288,428 +493,329 @@ family built around the Linux kernel.
 </p>
 
 <p>
-It is widely used in servers, cloud computing,
-supercomputers, networking devices, embedded systems
-and personal computers.
+The Linux kernel manages hardware resources and
+provides core operating system services. A complete
+Linux distribution combines the kernel with utilities,
+libraries, applications and package-management tools.
 </p>
 
 <h3>What does Open Source mean?</h3>
 
 <p>
-Open-source software makes its source code available
-under a licence that allows people to inspect, use,
-modify and redistribute it according to that licence.
+Open-source software is distributed under licences
+that allow users to access its source code and grant
+specific rights to use, study, modify and redistribute it.
+The exact permissions depend on the licence.
 </p>
 
-<h3>Linux vs Unix</h3>
+<h3>Linux vs Unix vs Windows</h3>
 
-<p>
-Unix is an older family of operating systems.
-Linux was developed as a Unix-like system, but it is
-not simply another version of Unix.
-</p>
+<table>
+<tr>
+<th>Linux</th>
+<th>Unix</th>
+<th>Windows</th>
+</tr>
+<tr>
+<td>Open-source kernel and distribution ecosystem</td>
+<td>Older family of operating systems, often proprietary</td>
+<td>Proprietary operating system family</td>
+</tr>
+<tr>
+<td>Used widely in servers and cloud</td>
+<td>Used in enterprise and specialized environments</td>
+<td>Used widely on personal computers and enterprise systems</td>
+</tr>
+<tr>
+<td>Many distributions</td>
+<td>Multiple Unix variants</td>
+<td>Multiple Windows editions</td>
+</tr>
+</table>
 
-<h3>Where is Linux used?</h3>
+<h3>Where is Linux Used?</h3>
 
 <ul>
-<li>Web hosting servers</li>
+<li>Web and database servers</li>
 <li>Cloud infrastructure</li>
-<li>Enterprise servers</li>
-<li>Networking equipment</li>
-<li>Android devices</li>
 <li>Supercomputers</li>
+<li>Networking equipment</li>
+<li>Embedded systems</li>
 <li>Development environments</li>
+<li>Android devices use a Linux-based kernel</li>
 </ul>
 
+<div class="note">
+<b>Important:</b> Linux and a Linux distribution are
+not exactly the same thing. Linux refers to the kernel;
+a distribution provides a complete usable operating system.
 </div>
 
-<!-- HISTORY -->
+</section>
 
-<div class="lesson" id="history">
+<!-- 3 -->
+
+<section class="lesson" id="history">
 
 <h2>3. History of Linux</h2>
 
 <p>
-Linux was created by Linus Torvalds in 1991.
-He started developing the Linux kernel as a personal
-project.
+Linux development is connected to the history of Unix
+and the free software movement.
 </p>
-
-<p>
-Over time, developers around the world contributed
-to its development, making Linux one of the most
-important technologies in modern computing.
-</p>
-
-<h3>Important Historical Points</h3>
 
 <table>
-<tr>
-<th>Year</th>
-<th>Event</th>
-</tr>
-
-<tr>
-<td>1969</td>
-<td>Unix development began at Bell Labs.</td>
-</tr>
-
-<tr>
-<td>1983</td>
-<td>Richard Stallman announced the GNU Project.</td>
-</tr>
-
-<tr>
-<td>1991</td>
-<td>Linus Torvalds announced the Linux kernel.</td>
-</tr>
-
-<tr>
-<td>1992</td>
-<td>The Linux kernel adopted the GNU GPL licence.</td>
-</tr>
-
-<tr>
-<td>Today</td>
-<td>Linux powers servers, cloud platforms and many other systems.</td>
-</tr>
+<tr><th>Year</th><th>Event</th></tr>
+<tr><td>1969</td><td>Unix development began at Bell Labs.</td></tr>
+<tr><td>1983</td><td>Richard Stallman announced the GNU Project.</td></tr>
+<tr><td>1991</td><td>Linus Torvalds announced the Linux kernel.</td></tr>
+<tr><td>1992</td><td>The Linux kernel was relicensed under the GNU GPL.</td></tr>
+<tr><td>Today</td><td>Linux is widely used in servers, cloud platforms, devices and supercomputers.</td></tr>
 </table>
 
+<h3>Who created Linux?</h3>
+
+<p>
+Linus Torvalds began developing the Linux kernel
+in 1991 while studying at the University of Helsinki.
+Developers worldwide contributed to its growth.
+</p>
+
+<h3>What is GNU?</h3>
+
+<p>
+GNU is a free software project that developed many
+important operating system utilities and tools.
+GNU software is commonly used alongside the Linux kernel.
+</p>
+
 <div class="note">
-<b>Important distinction:</b> Linux is the kernel.
-A complete Linux operating system commonly combines
-the kernel with utilities, libraries and applications.
+The Linux kernel and GNU project are separate projects
+that are commonly combined in many Linux systems.
 </div>
 
-</div>
+</section>
 
-<!-- KERNEL -->
+<!-- 4 -->
 
-<div class="lesson" id="kernel">
+<section class="lesson" id="kernel">
 
 <h2>4. What is a Linux Kernel?</h2>
 
 <p>
 The kernel is the core component of an operating system.
-It manages communication between software and hardware.
+It manages hardware resources and provides essential
+services to running programs.
 </p>
 
-<h3>Major Functions of the Kernel</h3>
+<h3>Major Kernel Responsibilities</h3>
 
 <ul>
-<li>Process scheduling</li>
-<li>Memory management</li>
-<li>Device management</li>
-<li>File system support</li>
-<li>Network management</li>
-<li>System calls</li>
+<li>Process scheduling and management</li>
+<li>Memory allocation and management</li>
+<li>Device-driver management</li>
+<li>Filesystem support</li>
+<li>Network communication</li>
+<li>Handling system calls</li>
 </ul>
 
-<h3>Example</h3>
+<h3>Kernel Space and User Space</h3>
 
 <p>
-When an application requests data from a storage device,
-the operating system uses the kernel to coordinate
-the required hardware operations.
+Linux separates privileged kernel operations from
+ordinary application execution.
 </p>
 
-<h3>Check Your Kernel Version</h3>
+<ul>
+<li><b>Kernel Space:</b> The privileged environment where the kernel operates.</li>
+<li><b>User Space:</b> The environment where ordinary applications and user programs run.</li>
+</ul>
 
-<pre>
-uname -r
+<h3>What are System Calls?</h3>
 
-# Display detailed kernel information
+<p>
+System calls provide a controlled interface through
+which applications request services from the kernel.
+</p>
+
+<p>Examples include operations for:</p>
+
+<ul>
+<li>Opening and reading files</li>
+<li>Creating processes</li>
+<li>Allocating memory</li>
+<li>Communicating over networks</li>
+</ul>
+
+<h3>Check Kernel Information</h3>
+
+<pre><code>uname -r
 uname -a
+cat /proc/version</code></pre>
 
-# Display operating system information
-cat /etc/os-release
-</pre>
-
+<div class="note">
+<b>Interview Point:</b> Applications do not normally
+access hardware directly. They request operating
+system services through interfaces such as system calls.
 </div>
 
-<!-- ARCHITECTURE -->
+</section>
 
-<div class="lesson" id="architecture">
+<!-- 5 -->
+
+<section class="lesson" id="architecture">
 
 <h2>5. Linux Architecture</h2>
 
 <p>
-Linux architecture can be understood through different
-layers that work together to operate the system.
+Linux architecture can be understood as several
+components working together.
 </p>
-
-<h3>Main Layers</h3>
 
 <table>
-<tr>
-<th>Layer</th>
-<th>Purpose</th>
-</tr>
-
-<tr>
-<td>Hardware</td>
-<td>CPU, RAM, disks and network devices.</td>
-</tr>
-
-<tr>
-<td>Kernel</td>
-<td>Manages hardware resources and system operations.</td>
-</tr>
-
-<tr>
-<td>System Libraries</td>
-<td>Provide interfaces used by applications to access system services.</td>
-</tr>
-
-<tr>
-<td>Shell</td>
-<td>Accepts commands and runs programs.</td>
-</tr>
-
-<tr>
-<td>Applications</td>
-<td>Programs used by users.</td>
-</tr>
+<tr><th>Component</th><th>Purpose</th></tr>
+<tr><td>Hardware</td><td>CPU, RAM, storage and network devices.</td></tr>
+<tr><td>Kernel</td><td>Manages hardware and system resources.</td></tr>
+<tr><td>System Libraries</td><td>Provide programming interfaces for system services.</td></tr>
+<tr><td>Shell</td><td>Interprets commands and starts programs.</td></tr>
+<tr><td>Applications</td><td>Programs used by users and administrators.</td></tr>
 </table>
 
-<h3>How Do These Layers Work?</h3>
+<h3>How Does It Work?</h3>
 
-<p>
-When a user runs a command, the shell interprets
-the command and starts the requested program.
-The program can request operating system services
-through system libraries and system calls.
-The kernel manages the required resources and
-communicates with hardware.
-</p>
+<ol>
+<li>A user enters a command in a terminal.</li>
+<li>The shell interprets the command.</li>
+<li>The shell starts the requested program.</li>
+<li>The program requests operating system services when needed.</li>
+<li>The kernel manages resources and hardware interaction.</li>
+<li>The program returns output to the user.</li>
+</ol>
 
 <div class="note">
-<b>Interview Point:</b> The kernel is the central
-component of Linux architecture. It provides
-the interface between software and hardware.
+The shell is not the kernel. They perform different
+roles in the operating system.
 </div>
 
-</div>
+</section>
 
-<!-- DISTRIBUTIONS -->
+<!-- 6 -->
 
-<div class="lesson" id="distributions">
+<section class="lesson" id="distributions">
 
 <h2>6. Linux Distributions</h2>
 
 <p>
-A Linux distribution is a complete operating system
-built using the Linux kernel along with software,
-utilities, package management tools and other components.
+A Linux distribution is an operating system built
+around the Linux kernel and combined with utilities,
+libraries, applications and package-management tools.
 </p>
 
-<h3>Popular Linux Distributions</h3>
+<h3>Popular Distributions</h3>
 
 <table>
 <tr>
 <th>Distribution</th>
-<th>Common Use</th>
-<th>Package Manager</th>
+<th>Family</th>
+<th>Package Tools</th>
 </tr>
-
-<tr>
-<td>RHEL</td>
-<td>Enterprise servers</td>
-<td>DNF / RPM</td>
-</tr>
-
-<tr>
-<td>Ubuntu</td>
-<td>Desktop and servers</td>
-<td>APT</td>
-</tr>
-
-<tr>
-<td>Debian</td>
-<td>Servers and desktops</td>
-<td>APT</td>
-</tr>
-
-<tr>
-<td>Kali Linux</td>
-<td>Security testing labs</td>
-<td>APT</td>
-</tr>
-
-<tr>
-<td>openSUSE</td>
-<td>Desktop and enterprise administration</td>
-<td>Zypper</td>
-</tr>
-
-<tr>
-<td>Fedora</td>
-<td>Development and desktop systems</td>
-<td>DNF</td>
-</tr>
+<tr><td>RHEL</td><td>Red Hat</td><td>DNF / RPM</td></tr>
+<tr><td>Rocky Linux</td><td>Red Hat compatible</td><td>DNF / RPM</td></tr>
+<tr><td>Fedora</td><td>Red Hat ecosystem</td><td>DNF / RPM</td></tr>
+<tr><td>Ubuntu</td><td>Debian</td><td>APT / DPKG</td></tr>
+<tr><td>Debian</td><td>Debian</td><td>APT / DPKG</td></tr>
+<tr><td>Kali Linux</td><td>Debian</td><td>APT / DPKG</td></tr>
+<tr><td>openSUSE</td><td>SUSE</td><td>Zypper / RPM</td></tr>
+<tr><td>SUSE Linux Enterprise</td><td>SUSE</td><td>Zypper / RPM</td></tr>
 </table>
 
-<h3>Different Linux Families</h3>
-
-<ul>
-<li><b>Red Hat Family:</b> RHEL, Fedora and Rocky Linux.</li>
-<li><b>Debian Family:</b> Debian, Ubuntu and Kali Linux.</li>
-<li><b>SUSE Family:</b> SUSE Linux Enterprise and openSUSE.</li>
-</ul>
-
-<div class="note">
-A Linux distribution provides the tools and software
-needed to make the Linux kernel usable as a complete
-operating system.
-</div>
-
-</div>
-
-<!-- FILE SYSTEM HIERARCHY -->
-
-<div class="lesson" id="filesystem">
-
-<h2>7. Linux File System Hierarchy</h2>
+<h3>What is a Package Manager?</h3>
 
 <p>
-Linux uses a hierarchical file system structure.
-All files and directories start from the root directory,
-represented by a forward slash (/).
+A package manager installs, updates, removes and
+manages software packages.
+It can also resolve software dependencies.
 </p>
 
-<h3>Important Linux Directories</h3>
+<h3>Package Manager Examples</h3>
+
+<pre><code># RHEL / Fedora
+dnf --version
+
+# Ubuntu / Debian
+apt --version
+
+# SUSE
+zypper --version
+
+# Display installed RPM packages
+rpm -qa</code></pre>
+
+<div class="note">
+Package-management commands vary by distribution.
+Always check which distribution you are using.
+</div>
+
+</section>
+
+<!-- 7 -->
+
+<section class="lesson" id="filesystem">
+
+<h2>7. Linux Filesystem Hierarchy</h2>
+
+<p>
+Linux uses a hierarchical filesystem. The entire
+directory structure begins at the root directory,
+represented by <code>/</code>.
+</p>
+
+<h3>Important Directories</h3>
 
 <table>
-<tr>
-<th>Directory</th>
-<th>Purpose</th>
-</tr>
-
-<tr>
-<td>/</td>
-<td>Root directory. Starting point of the Linux filesystem.</td>
-</tr>
-
-<tr>
-<td>/root</td>
-<td>Home directory of the root user.</td>
-</tr>
-
-<tr>
-<td>/home</td>
-<td>Contains normal users' home directories.</td>
-</tr>
-
-<tr>
-<td>/etc</td>
-<td>Contains system configuration files.</td>
-</tr>
-
-<tr>
-<td>/var</td>
-<td>Stores variable data such as logs and cache.</td>
-</tr>
-
-<tr>
-<td>/tmp</td>
-<td>Stores temporary files.</td>
-</tr>
-
-<tr>
-<td>/boot</td>
-<td>Contains files required for the boot process.</td>
-</tr>
-
-<tr>
-<td>/bin</td>
-<td>Contains essential user commands.</td>
-</tr>
-
-<tr>
-<td>/sbin</td>
-<td>Contains essential system administration commands.</td>
-</tr>
-
-<tr>
-<td>/dev</td>
-<td>Contains device files.</td>
-</tr>
-
-<tr>
-<td>/proc</td>
-<td>Virtual filesystem providing process and kernel information.</td>
-</tr>
-
-<tr>
-<td>/sys</td>
-<td>Provides information about devices and the kernel.</td>
-</tr>
-
-<tr>
-<td>/mnt</td>
-<td>Commonly used as a temporary mount point.</td>
-</tr>
-
-<tr>
-<td>/media</td>
-<td>Commonly used for removable media mount points.</td>
-</tr>
-
-<tr>
-<td>/opt</td>
-<td>Used for optional application software.</td>
-</tr>
-
-<tr>
-<td>/usr</td>
-<td>Contains user applications, libraries and shared resources.</td>
-</tr>
+<tr><th>Directory</th><th>Purpose</th></tr>
+<tr><td>/</td><td>Top-level root directory.</td></tr>
+<tr><td>/root</td><td>Home directory of the root account.</td></tr>
+<tr><td>/home</td><td>Home directories of normal users.</td></tr>
+<tr><td>/etc</td><td>System configuration files.</td></tr>
+<tr><td>/var</td><td>Variable data such as logs, spool and cache.</td></tr>
+<tr><td>/tmp</td><td>Temporary files.</td></tr>
+<tr><td>/boot</td><td>Boot-related files, including kernel images and bootloader data.</td></tr>
+<tr><td>/bin</td><td>Essential user commands; often a symlink to /usr/bin.</td></tr>
+<tr><td>/sbin</td><td>System administration commands; often a symlink to /usr/sbin.</td></tr>
+<tr><td>/dev</td><td>Device files.</td></tr>
+<tr><td>/proc</td><td>Virtual filesystem containing process and kernel information.</td></tr>
+<tr><td>/sys</td><td>Kernel and device information interface.</td></tr>
+<tr><td>/mnt</td><td>Common temporary mount point.</td></tr>
+<tr><td>/media</td><td>Common removable-media mount location.</td></tr>
+<tr><td>/opt</td><td>Optional application software.</td></tr>
+<tr><td>/usr</td><td>Applications, libraries and shared resources.</td></tr>
+<tr><td>/lib</td><td>Essential shared libraries; often linked to /usr/lib.</td></tr>
+<tr><td>/run</td><td>Runtime data for processes and services.</td></tr>
 </table>
 
-<h3>Useful Commands</h3>
+<h3>Explore the Filesystem</h3>
 
-<pre>
-# Display filesystem hierarchy
-ls /
-
-# Display directory details
+<pre><code>ls /
 ls -l /
-
-# Check current directory
 pwd
-
-# Display disk usage
 df -h
-
-# Display mounted filesystems
 findmnt
-</pre>
+ls /var/log</code></pre>
 
-<h3>Practical Example</h3>
+<h3>Important Difference</h3>
 
 <p>
-Suppose you want to check Linux system logs.
-Most traditional system log files are stored inside
-the /var/log directory.
+The root directory <code>/</code> is the starting
+point of the complete filesystem. The root user's
+home directory is <code>/root</code>.
 </p>
 
-<pre>
-cd /var/log
-ls -l
-</pre>
+</section>
 
-<div class="note">
-<b>Important Interview Point:</b>
-The root directory (/) and root user's home directory (/root)
-are different. The root directory is the starting point
-of the entire filesystem hierarchy.
-</div>
+<!-- 8 -->
 
-</div>
-
-<!-- FEATURES -->
-
-<div class="lesson" id="features">
+<section class="lesson" id="features">
 
 <h2>8. Features of Linux</h2>
 
@@ -717,524 +823,1223 @@ of the entire filesystem hierarchy.
 <p>Its source code is available under open-source licences.</p>
 
 <h3>2. Multiuser</h3>
-<p>Multiple user accounts can access a Linux system.</p>
+<p>Multiple accounts can use the system with separate permissions.</p>
 
 <h3>3. Multitasking</h3>
-<p>Linux can run multiple processes at the same time.</p>
+<p>Linux supports multiple processes running concurrently.</p>
 
 <h3>4. Security</h3>
-<p>Linux provides user permissions, ownership controls,
-firewalls and other security mechanisms.</p>
+<p>It provides authentication, permissions, ownership and security controls.</p>
 
 <h3>5. Portability</h3>
-<p>Linux can run on many hardware platforms.</p>
+<p>Linux supports many hardware architectures.</p>
 
 <h3>6. Stability</h3>
-<p>Linux is widely used in environments that require
-reliable system operation.</p>
+<p>It is widely used in systems that require reliable operation.</p>
 
-<h3>7. Networking Support</h3>
-<p>Linux provides extensive networking capabilities.</p>
+<h3>7. Networking</h3>
+<p>It provides extensive network configuration and communication tools.</p>
 
-</div>
+<h3>8. Automation</h3>
+<p>Shell scripting and scheduling tools can automate administration tasks.</p>
 
-<!-- CLI GUI -->
+<h3>9. Customization</h3>
+<p>Administrators can configure many aspects of the system.</p>
 
-<div class="lesson" id="cli">
+</section>
+
+<!-- 9 -->
+
+<section class="lesson" id="cli">
 
 <h2>9. CLI and GUI</h2>
 
-<h3>What is CLI?</h3>
+<h3>CLI — Command Line Interface</h3>
 
 <p>
-CLI stands for Command Line Interface. It allows users
-to interact with a computer by entering text commands.
+CLI allows users to interact with a computer by
+entering text commands.
 </p>
 
-<p>
-Linux administrators frequently use CLI to configure
-servers, manage users, troubleshoot problems and automate
-repetitive tasks.
-</p>
-
-<h3>What is GUI?</h3>
+<h3>GUI — Graphical User Interface</h3>
 
 <p>
-GUI stands for Graphical User Interface. It allows users
-to interact with a system using windows, icons, menus
-and a mouse.
+GUI allows users to interact through windows,
+icons, menus and graphical controls.
 </p>
 
 <table>
-<tr>
-<th>CLI</th>
-<th>GUI</th>
-</tr>
-
-<tr>
-<td>Uses text commands</td>
-<td>Uses graphical elements</td>
-</tr>
-
-<tr>
-<td>Easy to automate</td>
-<td>Often involves manual interaction</td>
-</tr>
-
-<tr>
-<td>Commonly used for remote server administration</td>
-<td>Commonly used for desktop interaction</td>
-</tr>
-
-<tr>
-<td>Requires command knowledge</td>
-<td>Generally easier for beginners</td>
-</tr>
+<tr><th>CLI</th><th>GUI</th></tr>
+<tr><td>Text-based interaction</td><td>Graphical interaction</td></tr>
+<tr><td>Easy to automate</td><td>Often requires manual interaction</td></tr>
+<tr><td>Useful for remote administration</td><td>Useful for visual desktop tasks</td></tr>
+<tr><td>Requires command knowledge</td><td>Often easier for new users</td></tr>
 </table>
 
-</div>
+<h3>Why Do Linux Administrators Use CLI?</h3>
 
-<!-- ROOT USER -->
+<ul>
+<li>Remote server management</li>
+<li>Automation</li>
+<li>System troubleshooting</li>
+<li>Software installation</li>
+<li>User and permission management</li>
+<li>Network configuration</li>
+</ul>
 
-<div class="lesson" id="root">
+</section>
 
-<h2>10. Root User and Normal User</h2>
+<!-- 10 -->
+
+<section class="lesson" id="users">
+
+<h2>10. Root User, Normal Users and Groups</h2>
 
 <h3>Root User</h3>
 
 <p>
-Root is the superuser account in Linux.
-It has extensive privileges to manage the system.
+The root account is the traditional Linux superuser.
+It has extensive administrative privileges.
+Its numeric user ID is normally <code>0</code>.
 </p>
 
 <h3>Normal User</h3>
 
 <p>
-A normal user has permissions limited by account
-privileges and file ownership.
+A normal user has permissions determined by account
+ownership, group membership, file permissions and
+system policies.
 </p>
 
-<h3>Check Current User</h3>
-
-<pre>
-whoami
-
-id
-
-id username
-</pre>
-
-<h3>Switch to Another User</h3>
-
-<pre>
-su - username
-</pre>
-
-<h3>Run a Command with Elevated Privileges</h3>
-
-<pre>
-sudo command
-</pre>
-
-<div class="warning">
-<b>Important:</b> Root privileges should be used carefully.
-Incorrect administrative commands can change or damage
-system configuration.
-</div>
-
-</div>
-
-<!-- COMMANDS -->
-
-<div class="lesson" id="commands">
-
-<h2>11. Basic Linux Commands</h2>
+<h3>What is UID?</h3>
 
 <p>
-Commands are instructions given to the operating system
-through a command-line interface.
+UID stands for User ID. It is the numeric identifier
+assigned to a user account.
+</p>
+
+<h3>What is GID?</h3>
+
+<p>
+GID stands for Group ID. It identifies a group.
+Users can belong to primary and supplementary groups.
+</p>
+
+<h3>Useful Commands</h3>
+
+<pre><code># Current username
+whoami
+
+# User and group IDs
+id
+
+# Information about a particular user
+id username
+
+# Current logged-in users
+who
+
+# User account information
+getent passwd username
+
+# Group information
+getent group</code></pre>
+
+<h3>Elevated Privileges</h3>
+
+<pre><code># Run a permitted command with elevated privileges
+sudo command
+
+# Switch to another user
+su - username</code></pre>
+
+<div class="warning">
+Use administrative privileges carefully. Always
+understand a command before running it with sudo.
+</div>
+
+</section>
+
+<!-- 11 -->
+
+<section class="lesson" id="shell">
+
+<h2>11. Shell and Terminal</h2>
+
+<h3>What is a Terminal?</h3>
+
+<p>
+A terminal is an interface through which a user
+interacts with a command-line environment.
+</p>
+
+<h3>What is a Shell?</h3>
+
+<p>
+A shell is a program that interprets commands and
+starts other programs.
+</p>
+
+<h3>Popular Linux Shells</h3>
+
+<table>
+<tr><th>Shell</th><th>Description</th></tr>
+<tr><td>Bash</td><td>Common shell used on many Linux distributions.</td></tr>
+<tr><td>Sh</td><td>Traditional Unix shell interface.</td></tr>
+<tr><td>Zsh</td><td>Interactive shell with extensive customization.</td></tr>
+<tr><td>Ksh</td><td>Korn shell.</td></tr>
+<tr><td>Fish</td><td>Interactive shell with user-friendly features.</td></tr>
+</table>
+
+<h3>Check Your Shell</h3>
+
+<pre><code># Display current shell
+echo $SHELL
+
+# Display shell process
+ps -p $$
+
+# List available shells
+cat /etc/shells</code></pre>
+
+<div class="note">
+The terminal is where you interact with the shell.
+The shell interprets your commands.
+</div>
+
+</section>
+
+<!-- 12 -->
+
+<section class="lesson" id="filetypes">
+
+<h2>12. Linux File Types</h2>
+
+<p>
+Linux represents different filesystem objects using
+different file types.
 </p>
 
 <table>
-<tr>
-<th>Command</th>
-<th>Purpose</th>
-</tr>
-
-<tr>
-<td><code>pwd</code></td>
-<td>Displays the current working directory.</td>
-</tr>
-
-<tr>
-<td><code>ls</code></td>
-<td>Lists files and directories.</td>
-</tr>
-
-<tr>
-<td><code>ls -l</code></td>
-<td>Displays a detailed file listing.</td>
-</tr>
-
-<tr>
-<td><code>ls -a</code></td>
-<td>Shows hidden files too.</td>
-</tr>
-
-<tr>
-<td><code>cd</code></td>
-<td>Changes the current directory.</td>
-</tr>
-
-<tr>
-<td><code>mkdir</code></td>
-<td>Creates a directory.</td>
-</tr>
-
-<tr>
-<td><code>touch</code></td>
-<td>Creates an empty file or updates timestamps.</td>
-</tr>
-
-<tr>
-<td><code>cat</code></td>
-<td>Displays file contents.</td>
-</tr>
-
-<tr>
-<td><code>cp</code></td>
-<td>Copies files and directories.</td>
-</tr>
-
-<tr>
-<td><code>mv</code></td>
-<td>Moves or renames files.</td>
-</tr>
-
-<tr>
-<td><code>rm</code></td>
-<td>Removes files.</td>
-</tr>
-
-<tr>
-<td><code>rmdir</code></td>
-<td>Removes an empty directory.</td>
-</tr>
-
-<tr>
-<td><code>whoami</code></td>
-<td>Displays the current username.</td>
-</tr>
-
-<tr>
-<td><code>date</code></td>
-<td>Displays the system date and time.</td>
-</tr>
-
-<tr>
-<td><code>uname -a</code></td>
-<td>Displays kernel and system information.</td>
-</tr>
-
-<tr>
-<td><code>clear</code></td>
-<td>Clears the terminal screen.</td>
-</tr>
+<tr><th>Symbol</th><th>Type</th><th>Explanation</th></tr>
+<tr><td>-</td><td>Regular file</td><td>Text files, scripts, images and other data.</td></tr>
+<tr><td>d</td><td>Directory</td><td>Contains directory entries.</td></tr>
+<tr><td>l</td><td>Symbolic link</td><td>Points to another pathname.</td></tr>
+<tr><td>b</td><td>Block device</td><td>Device that transfers data in blocks.</td></tr>
+<tr><td>c</td><td>Character device</td><td>Device that transfers data as a stream of characters.</td></tr>
+<tr><td>p</td><td>Named pipe</td><td>Provides communication between processes.</td></tr>
+<tr><td>s</td><td>Socket</td><td>Provides inter-process communication.</td></tr>
 </table>
 
-<h3>Command Examples</h3>
+<h3>Identify File Types</h3>
 
-<pre>
+<pre><code># Detailed directory listing
+ls -l
+
+# Identify file type
+file filename
+
+# Display inode and file type information
+stat filename</code></pre>
+
+<p>
+In the output of <code>ls -l</code>, the first character
+normally indicates the file type.
+</p>
+
+</section>
+
+<!-- 13 -->
+
+<section class="lesson" id="paths">
+
+<h2>13. Absolute and Relative Paths</h2>
+
+<h3>Absolute Path</h3>
+
+<p>
+An absolute path describes a location starting from
+the root directory <code>/</code>.
+</p>
+
+<pre><code>/home/user/documents/notes.txt</code></pre>
+
+<h3>Relative Path</h3>
+
+<p>
+A relative path describes a location from the current
+working directory.
+</p>
+
+<pre><code>documents/notes.txt</code></pre>
+
+<h3>Special Path Symbols</h3>
+
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>/</td><td>Root directory</td></tr>
+<tr><td>.</td><td>Current directory</td></tr>
+<tr><td>..</td><td>Parent directory</td></tr>
+<tr><td>~</td><td>Current user's home directory</td></tr>
+</table>
+
+<h3>Examples</h3>
+
+<pre><code># Go to home directory
+cd ~
+
+# Move to parent directory
+cd ..
+
+# Go to root directory
+cd /
+
 # Display current directory
 pwd
 
-# List files
-ls
+# Return to previous directory
+cd -</code></pre>
 
-# Create a directory
-mkdir Linux_Practice
+</section>
 
-# Enter the directory
-cd Linux_Practice
+<!-- 14 -->
 
-# Create a file
-touch notes.txt
+<section class="lesson" id="commands">
 
-# Display file information
+<h2>14. Basic Linux Commands</h2>
+
+<p>
+Linux commands are instructions entered through
+a shell to perform operations.
+</p>
+
+<h3>General Command Structure</h3>
+
+<pre><code>command [options] [arguments]</code></pre>
+
+<p>Example:</p>
+
+<pre><code>ls -l /home</code></pre>
+
+<ul>
+<li><code>ls</code> is the command.</li>
+<li><code>-l</code> is an option.</li>
+<li><code>/home</code> is an argument.</li>
+</ul>
+
+<h3>Directory Commands</h3>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td>pwd</td><td>Display current directory.</td></tr>
+<tr><td>ls</td><td>List directory contents.</td></tr>
+<tr><td>ls -l</td><td>Detailed listing.</td></tr>
+<tr><td>ls -a</td><td>Include hidden entries.</td></tr>
+<tr><td>cd</td><td>Change directory.</td></tr>
+<tr><td>mkdir</td><td>Create directory.</td></tr>
+<tr><td>rmdir</td><td>Remove empty directory.</td></tr>
+</table>
+
+<h3>File Commands</h3>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td>touch</td><td>Create an empty file or update timestamps.</td></tr>
+<tr><td>cat</td><td>Display or concatenate file contents.</td></tr>
+<tr><td>less</td><td>View file contents page by page.</td></tr>
+<tr><td>head</td><td>Display the beginning of a file.</td></tr>
+<tr><td>tail</td><td>Display the end of a file.</td></tr>
+<tr><td>cp</td><td>Copy files or directories.</td></tr>
+<tr><td>mv</td><td>Move or rename files.</td></tr>
+<tr><td>rm</td><td>Remove files.</td></tr>
+<tr><td>file</td><td>Identify file type.</td></tr>
+<tr><td>stat</td><td>Display file metadata.</td></tr>
+</table>
+
+<h3>System Commands</h3>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td>whoami</td><td>Display current username.</td></tr>
+<tr><td>id</td><td>Display UID and group information.</td></tr>
+<tr><td>date</td><td>Display date and time.</td></tr>
+<tr><td>cal</td><td>Display a calendar if installed.</td></tr>
+<tr><td>uname -r</td><td>Display kernel release.</td></tr>
+<tr><td>hostname</td><td>Display system hostname.</td></tr>
+<tr><td>hostnamectl</td><td>Display or manage hostname settings.</td></tr>
+<tr><td>uptime</td><td>Display system uptime and load averages.</td></tr>
+<tr><td>free -h</td><td>Display memory usage.</td></tr>
+<tr><td>df -h</td><td>Display filesystem disk space.</td></tr>
+<tr><td>lsblk</td><td>List block devices.</td></tr>
+<tr><td>clear</td><td>Clear terminal display.</td></tr>
+</table>
+
+<h3>Practice Command Sequence</h3>
+
+<pre><code># Display current directory
+pwd
+
+# Create practice directory
+mkdir TuxTrail
+
+# Enter directory
+cd TuxTrail
+
+# Create files
+touch linux.txt commands.txt
+
+# Display directory contents
 ls -l
 
-# Display current username
+# Create a subdirectory
+mkdir lessons
+
+# Copy a file
+cp linux.txt linux-backup.txt
+
+# Rename a file
+mv commands.txt notes.txt
+
+# Display current user
 whoami
-</pre>
+
+# Display kernel version
+uname -r</code></pre>
+
+<div class="warning">
+Practice file operations inside a dedicated practice
+directory. Be careful with deletion commands and always
+check the target before removing anything.
+</div>
+
+</section>
+
+<!-- 15 -->
+
+<section class="lesson" id="systeminfo">
+
+<h2>15. Linux System Information Commands</h2>
+
+<p>
+Linux administrators regularly inspect hardware,
+memory, storage, hostname, uptime and operating system
+information.
+</p>
+
+<table>
+<tr><th>Command</th><th>Information</th></tr>
+<tr><td>hostnamectl</td><td>Hostname and operating system information.</td></tr>
+<tr><td>lscpu</td><td>CPU architecture and processor details.</td></tr>
+<tr><td>free -h</td><td>RAM and swap information.</td></tr>
+<tr><td>lsblk</td><td>Block devices and storage layout.</td></tr>
+<tr><td>df -h</td><td>Filesystem space usage.</td></tr>
+<tr><td>du -sh directory</td><td>Directory disk usage summary.</td></tr>
+<tr><td>uptime</td><td>Uptime and load averages.</td></tr>
+<tr><td>timedatectl</td><td>Time, date and timezone information.</td></tr>
+<tr><td>cat /etc/os-release</td><td>Distribution identification.</td></tr>
+<tr><td>uname -a</td><td>Kernel and system details.</td></tr>
+</table>
+
+<h3>Useful Examples</h3>
+
+<pre><code># CPU information
+lscpu
+
+# Memory information
+free -h
+
+# Disk devices
+lsblk
+
+# Filesystem space
+df -h
+
+# System uptime
+uptime
+
+# Operating system
+cat /etc/os-release
+
+# Time and timezone
+timedatectl</code></pre>
 
 <div class="note">
-<b>Practice Tip:</b> Try these commands in your RHEL,
-SUSE, Debian or Ubuntu virtual machine.
+<b>Administrator Tip:</b> These commands are useful
+during initial server checks and troubleshooting.
 </div>
 
+</section>
+
+<!-- 16 -->
+
+<section class="lesson" id="help">
+
+<h2>16. Linux Help System</h2>
+
+<p>
+Linux provides built-in documentation tools that
+help administrators understand commands and options.
+</p>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td>man command</td><td>Display the manual page.</td></tr>
+<tr><td>command --help</td><td>Display command usage information when supported.</td></tr>
+<tr><td>info command</td><td>Display Info documentation when available.</td></tr>
+<tr><td>whatis command</td><td>Display a short manual description.</td></tr>
+<tr><td>apropos keyword</td><td>Search manual descriptions by keyword.</td></tr>
+</table>
+
+<h3>Examples</h3>
+
+<pre><code># Read ls manual
+man ls
+
+# Display ls help
+ls --help
+
+# Search for manual topics about users
+apropos user
+
+# Short description of ls
+whatis ls
+
+# Read Bash information
+info bash</code></pre>
+
+<h3>Useful man Page Navigation</h3>
+
+<ul>
+<li><b>Space:</b> Move forward one page.</li>
+<li><b>b:</b> Move backward one page.</li>
+<li><b>/word:</b> Search for a word.</li>
+<li><b>n:</b> Move to the next search result.</li>
+<li><b>q:</b> Quit the manual.</li>
+</ul>
+
+<div class="note">
+If a documentation command is unavailable, its
+documentation package may not be installed.
 </div>
 
-<!-- APPLICATIONS -->
+</section>
 
-<div class="lesson" id="applications">
+<!-- 17 -->
 
-<h2>12. Applications of Linux</h2>
+<section class="lesson" id="boot">
+
+<h2>17. Linux Boot Process Overview</h2>
+
+<p>
+The Linux boot process describes how a computer
+starts and reaches a usable operating system.
+</p>
+
+<h3>Main Stages</h3>
+
+<ol>
+<li><b>BIOS or UEFI:</b> Firmware initializes hardware and selects a boot device.</li>
+<li><b>Bootloader:</b> GRUB2 commonly loads the selected kernel and initramfs.</li>
+<li><b>Kernel Initialization:</b> The kernel initializes core components and hardware support.</li>
+<li><b>Initramfs:</b> A temporary initial filesystem helps prepare the real root filesystem.</li>
+<li><b>Systemd:</b> On many modern distributions, systemd starts and manages system services.</li>
+<li><b>Login:</b> The system provides a login environment.</li>
+</ol>
+
+<h3>Check Boot Information</h3>
+
+<pre><code># System uptime
+uptime
+
+# Boot time and related information
+who -b
+
+# Systemd status
+systemctl is-system-running
+
+# Failed services
+systemctl --failed
+
+# Current boot messages
+journalctl -b</code></pre>
+
+<div class="note">
+Boot procedures can vary according to firmware,
+distribution, bootloader and system configuration.
+</div>
+
+</section>
+
+<!-- 18 -->
+
+<section class="lesson" id="applications">
+
+<h2>18. Applications of Linux</h2>
 
 <h3>1. Server Administration</h3>
-<p>Linux is commonly used to host websites, databases
-and enterprise applications.</p>
+<p>Linux is widely used for web servers, databases and enterprise applications.</p>
 
 <h3>2. Cloud Computing</h3>
-<p>Linux is widely used in cloud infrastructure and
-virtual machine environments.</p>
+<p>Linux is a major platform for cloud virtual machines and infrastructure.</p>
 
 <h3>3. DevOps</h3>
-<p>Linux provides an important environment for tools
-used in automation, containers and deployment.</p>
+<p>Linux supports automation, containers, deployment and infrastructure tools.</p>
 
 <h3>4. Networking</h3>
-<p>Linux supports routing, DNS, DHCP, firewalls
-and network services.</p>
+<p>Linux supports DNS, DHCP, routing, firewalls and network services.</p>
 
 <h3>5. Cybersecurity</h3>
-<p>Linux is used for defensive security administration,
-system auditing and authorized security testing.</p>
+<p>Linux is used in defensive administration, system auditing and authorized security testing.</p>
 
 <h3>6. Embedded Systems</h3>
-<p>Linux is used in many specialized devices and
-embedded computing environments.</p>
+<p>Linux runs on many specialized devices.</p>
 
-</div>
+<h3>7. Supercomputing</h3>
+<p>Linux is widely used in high-performance computing environments.</p>
 
-<!-- ADVANTAGES -->
+</section>
 
-<div class="lesson" id="advantages">
+<!-- 19 -->
 
-<h2>13. Advantages of Linux</h2>
+<section class="lesson" id="advantages">
+
+<h2>19. Advantages and Challenges of Linux</h2>
+
+<h3>Advantages</h3>
 
 <ul>
 <li>Open-source ecosystem.</li>
 <li>Flexible configuration.</li>
 <li>Strong networking capabilities.</li>
 <li>Powerful command-line tools.</li>
-<li>Suitable for server environments.</li>
-<li>Supports automation through scripting.</li>
-<li>Available for many hardware platforms.</li>
-<li>Large developer and administrator community.</li>
+<li>Automation support.</li>
+<li>Large community.</li>
+<li>Suitable for many server environments.</li>
+<li>Supports a wide range of hardware.</li>
 </ul>
 
-<h3>Some Challenges</h3>
+<h3>Challenges</h3>
 
 <ul>
-<li>Some tasks require command-line knowledge.</li>
-<li>Software availability varies by distribution.</li>
+<li>Some administration tasks require command-line knowledge.</li>
+<li>Software availability varies between distributions.</li>
 <li>Hardware compatibility can vary.</li>
-<li>Different distributions use different administration tools.</li>
+<li>Different distributions may use different tools.</li>
+<li>Some proprietary applications may not support Linux.</li>
 </ul>
 
+<div class="note">
+Linux is not automatically the best choice for every
+task. The right operating system depends on the
+requirements and environment.
 </div>
 
-<!-- PRACTICAL EXERCISES -->
+</section>
 
-<div class="lesson" id="practice">
+<!-- 20 -->
 
-<h2>14. Practical Exercises</h2>
+<section class="lesson" id="practice">
 
-<p>Complete these exercises in your Linux virtual machine.</p>
+<h2>20. Practical Exercises</h2>
 
-<h3>Task 1</h3>
-<p>Display your current working directory.</p>
+<p>
+Complete these exercises in your Linux virtual machine.
+Use a normal user account for basic practice.
+</p>
 
-<h3>Task 2</h3>
-<p>Display your current username.</p>
+<h3>Level 1 — Beginner</h3>
 
-<h3>Task 3</h3>
-<p>Create a directory called <code>TuxTrail</code>.</p>
+<ol>
+<li>Display your current working directory.</li>
+<li>Display your current username.</li>
+<li>Display the current date and time.</li>
+<li>Display your Linux kernel version.</li>
+<li>Display your distribution information.</li>
+<li>Create a directory named <code>TuxTrail</code>.</li>
+<li>Inside it, create a file named <code>linux.txt</code>.</li>
+<li>Display the contents of the current directory.</li>
+<li>Create a subdirectory named <code>Practice</code>.</li>
+<li>Display your current UID and group information.</li>
+</ol>
 
-<h3>Task 4</h3>
-<p>Inside TuxTrail, create a file called <code>linux.txt</code>.</p>
+<h3>Level 2 — Intermediate</h3>
 
-<h3>Task 5</h3>
-<p>Display the Linux kernel version.</p>
+<ol start="11">
+<li>Display detailed information about the root directory.</li>
+<li>List hidden files in your home directory.</li>
+<li>Copy <code>linux.txt</code> to <code>linux-backup.txt</code>.</li>
+<li>Rename <code>linux-backup.txt</code> to <code>backup.txt</code>.</li>
+<li>Display CPU information.</li>
+<li>Display RAM and swap information.</li>
+<li>Display block devices.</li>
+<li>Check filesystem disk usage.</li>
+<li>Display system uptime.</li>
+<li>Use the manual page to find information about the <code>ls</code> command.</li>
+</ol>
 
-<h3>Task 6</h3>
-<p>Display detailed information about your Linux distribution.</p>
-
-<h3>Task 7</h3>
-<p>List all files, including hidden files, in your current directory.</p>
-
-<h3>Task 8</h3>
-<p>Display the current date and time.</p>
-
+<div class="note">
+Try completing each task independently before
+checking the commands. Use <code>man</code> and
+<code>--help</code> whenever you need documentation.
 </div>
 
-<!-- INTERVIEW QUESTIONS -->
+</section>
 
-<div class="lesson" id="interview">
+<!-- 21 -->
 
-<h2>15. Linux Interview Questions</h2>
+<section class="lesson" id="interview">
+
+<h2>21. Linux Interview Questions</h2>
 
 <h3>Q1. What is Linux?</h3>
-<p>
-Linux is an open-source, Unix-like operating system
-family based on the Linux kernel.
-</p>
+<p>Linux is an open-source, Unix-like operating system family based on the Linux kernel.</p>
 
 <h3>Q2. Who created Linux?</h3>
-<p>Linus Torvalds created the Linux kernel in 1991.</p>
+<p>Linus Torvalds began developing the Linux kernel in 1991.</p>
 
 <h3>Q3. What is a kernel?</h3>
-<p>
-The kernel is the core component of an operating system
-that manages hardware and system resources.
-</p>
+<p>The kernel is the core component that manages system resources and hardware.</p>
 
 <h3>Q4. What is a Linux distribution?</h3>
-<p>
-A distribution combines the Linux kernel with utilities,
-libraries, package managers and other software.
-</p>
+<p>A distribution combines the Linux kernel with utilities, libraries, applications and package tools.</p>
 
-<h3>Q5. What is the difference between CLI and GUI?</h3>
-<p>
-CLI uses text commands, whereas GUI uses graphical
-elements such as windows, icons and menus.
-</p>
+<h3>Q5. What is the difference between Linux and Unix?</h3>
+<p>Unix is an older operating system family. Linux is a Unix-like system developed independently.</p>
 
-<h3>Q6. What is the root user?</h3>
-<p>
-Root is the superuser account with extensive
-administrative privileges.
-</p>
+<h3>Q6. What is open-source software?</h3>
+<p>Software distributed under licences that grant rights to inspect, use, modify and redistribute its source code.</p>
 
-<h3>Q7. What is open-source software?</h3>
-<p>
-Software whose source code is available under a licence
-that permits specified forms of use, modification
-and redistribution.
-</p>
+<h3>Q7. What is the root user?</h3>
+<p>The root account is the traditional Linux superuser with extensive administrative privileges.</p>
 
-<h3>Q8. Which command displays the kernel version?</h3>
+<h3>Q8. What is UID?</h3>
+<p>UID is the numeric identifier assigned to a user account.</p>
+
+<h3>Q9. What is GID?</h3>
+<p>GID is the numeric identifier assigned to a group.</p>
+
+<h3>Q10. What is a shell?</h3>
+<p>A shell is a program that interprets commands and starts other programs.</p>
+
+<h3>Q11. What is a terminal?</h3>
+<p>A terminal provides an interface for interacting with a command-line environment.</p>
+
+<h3>Q12. What is the difference between CLI and GUI?</h3>
+<p>CLI uses text commands, while GUI uses graphical elements.</p>
+
+<h3>Q13. Which command displays the kernel version?</h3>
 <p><code>uname -r</code></p>
 
-<h3>Q9. Which command displays the current username?</h3>
+<h3>Q14. Which command displays the current username?</h3>
 <p><code>whoami</code></p>
 
-<h3>Q10. What is the purpose of the shell?</h3>
-<p>
-A shell provides an interface for users to execute
-commands and interact with the operating system.
-</p>
+<h3>Q15. What is the purpose of /etc?</h3>
+<p>It stores system-wide configuration files.</p>
 
-</div>
+<h3>Q16. What is the difference between / and /root?</h3>
+<p><code>/</code> is the top-level directory. <code>/root</code> is the root user's home directory.</p>
+
+<h3>Q17. What is a package manager?</h3>
+<p>A package manager installs, updates, removes and manages software packages.</p>
+
+<h3>Q18. What is the purpose of the Linux kernel?</h3>
+<p>It manages processes, memory, devices, filesystems and networking resources.</p>
+
+<h3>Q19. What is an absolute path?</h3>
+<p>An absolute path starts from the root directory.</p>
+
+<h3>Q20. What is the purpose of the man command?</h3>
+<p>It displays manual documentation for commands and system interfaces.</p>
+
+</section>
+
+<!-- REVISION -->
+
+<section class="lesson" id="revision">
+
+<h2>Quick Revision Notes</h2>
+
+<div class="revision-item"><b>Linux:</b> An operating system family built around the Linux kernel.</div>
+<div class="revision-item"><b>Kernel:</b> Core component managing hardware and system resources.</div>
+<div class="revision-item"><b>Shell:</b> Command interpreter.</div>
+<div class="revision-item"><b>Terminal:</b> Interface used to interact with a shell.</div>
+<div class="revision-item"><b>Root:</b> Traditional superuser account; UID 0.</div>
+<div class="revision-item"><b>UID:</b> User ID.</div>
+<div class="revision-item"><b>GID:</b> Group ID.</div>
+<div class="revision-item"><b>CLI:</b> Command Line Interface.</div>
+<div class="revision-item"><b>GUI:</b> Graphical User Interface.</div>
+<div class="revision-item"><b>Distribution:</b> Complete operating system built around the Linux kernel.</div>
+<div class="revision-item"><b>/etc:</b> Configuration files.</div>
+<div class="revision-item"><b>/var:</b> Variable data, including logs.</div>
+<div class="revision-item"><b>/home:</b> Normal users' home directories.</div>
+<div class="revision-item"><b>/root:</b> Root user's home directory.</div>
+<div class="revision-item"><b>/boot:</b> Boot-related files.</div>
+<div class="revision-item"><b>/proc:</b> Virtual process and kernel information filesystem.</div>
+<div class="revision-item"><b>Absolute path:</b> Path beginning from /.</div>
+<div class="revision-item"><b>Relative path:</b> Path based on the current directory.</div>
+<div class="revision-item"><b>man:</b> Displays manual documentation.</div>
+<div class="revision-item"><b>uname -r:</b> Displays kernel release.</div>
+
+</section>
 
 <!-- QUIZ -->
 
-<div class="lesson" id="quiz">
+<section class="lesson" id="quiz">
 
-<h2>16. Knowledge Test</h2>
-
-<p>Test what you learned in this lesson.</p>
-
-<form id="quizForm">
-
-<div class="question">
-<p><b>1. Who created the Linux kernel?</b></p>
-
-<label><input type="radio" name="q1" value="a"> Bill Gates</label><br>
-<label><input type="radio" name="q1" value="b"> Linus Torvalds</label><br>
-<label><input type="radio" name="q1" value="c"> Steve Jobs</label>
-</div>
-
-<div class="question">
-<p><b>2. Which command displays the current directory?</b></p>
-
-<label><input type="radio" name="q2" value="a"> ls</label><br>
-<label><input type="radio" name="q2" value="b"> pwd</label><br>
-<label><input type="radio" name="q2" value="c"> whoami</label>
-</div>
-
-<div class="question">
-<p><b>3. What is the core component of Linux?</b></p>
-
-<label><input type="radio" name="q3" value="a"> Kernel</label><br>
-<label><input type="radio" name="q3" value="b"> Browser</label><br>
-<label><input type="radio" name="q3" value="c"> Text editor</label>
-</div>
-
-<div class="question">
-<p><b>4. Which account has the highest standard administrative privileges?</b></p>
-
-<label><input type="radio" name="q4" value="a"> Guest</label><br>
-<label><input type="radio" name="q4" value="b"> Normal user</label><br>
-<label><input type="radio" name="q4" value="c"> Root</label>
-</div>
-
-<div class="question">
-<p><b>5. Which command displays the kernel version?</b></p>
-
-<label><input type="radio" name="q5" value="a"> uname -r</label><br>
-<label><input type="radio" name="q5" value="b"> pwd</label><br>
-<label><input type="radio" name="q5" value="c"> mkdir</label>
-</div>
-
-<button type="button" onclick="checkAnswers()">Submit Answers</button>
-
-</form>
-
-<h3 id="result"></h3>
-
-</div>
+<h2>30 MCQs — Test Your Knowledge</h2>
 
 <p>
-<a href="../index.html">← Back to TuxTrail Home</a>
+Choose one answer for every question and submit
+your answers to calculate your score.
 </p>
 
+<div id="quizContainer"></div>
+
+<button onclick="checkAnswers()">Submit Test</button>
+<button onclick="resetQuiz()">Reset Test</button>
+
+<div id="result" aria-live="polite"></div>
+
+</section>
+
+<div class="lesson">
+
+<h2>Congratulations!</h2>
+
+<p>
+You have completed the Introduction to Linux lesson.
+Before moving forward, make sure you can explain
+the important concepts and perform the practical exercises.
+</p>
+
+<div class="success">
+<b>Next Lesson:</b> Linux Installation — Learn about
+virtual machines, ISO files, VMware and installing Linux.
+</div>
+
+<a href="index.html">← Back to Fundamentals</a>
+
+<br><br>
+
+<a href="../index.html">← Back to TuxTrail Homepage</a>
+
+</div>
+
+</main>
+</div>
 </div>
 
 <footer>
 <p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
 </footer>
 
+<button class="top-button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
 <script>
+
+// DARK MODE
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const enabled = document.body.classList.contains("dark");
+
+    localStorage.setItem("tuxtrail-theme", enabled ? "dark" : "light");
+}
+
+if (localStorage.getItem("tuxtrail-theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+
+// MCQ QUESTION BANK
+
+const questions = [
+
+{
+q: "What is Linux?",
+o: ["A programming language", "An operating system family based on the Linux kernel", "A database", "A web browser"],
+a: 1,
+e: "Linux refers to the kernel and the operating system ecosystem built around it."
+},
+
+{
+q: "Who created the Linux kernel?",
+o: ["Bill Gates", "Linus Torvalds", "Steve Jobs", "Dennis Ritchie"],
+a: 1,
+e: "Linus Torvalds began developing the Linux kernel in 1991."
+},
+
+{
+q: "Which component manages hardware resources?",
+o: ["Shell", "Browser", "Kernel", "Text editor"],
+a: 2,
+e: "The kernel manages CPU, memory, devices and other system resources."
+},
+
+{
+q: "Which command displays the current directory?",
+o: ["ls", "pwd", "whoami", "date"],
+a: 1,
+e: "pwd displays the present working directory."
+},
+
+{
+q: "Which command displays the kernel release?",
+o: ["uname -r", "ls -r", "pwd -r", "date -r"],
+a: 0,
+e: "uname -r displays the kernel release."
+},
+
+{
+q: "What is the numeric UID of the traditional root account?",
+o: ["1000", "500", "0", "1"],
+a: 2,
+e: "The root account normally has UID 0."
+},
+
+{
+q: "Which directory contains system configuration files?",
+o: ["/home", "/etc", "/tmp", "/media"],
+a: 1,
+e: "/etc contains system-wide configuration files."
+},
+
+{
+q: "Which directory stores normal users' home directories?",
+o: ["/root", "/boot", "/home", "/dev"],
+a: 2,
+e: "/home commonly contains normal users' home directories."
+},
+
+{
+q: "Which directory is the root user's home directory?",
+o: ["/", "/root", "/home", "/usr"],
+a: 1,
+e: "/root is the root account's home directory."
+},
+
+{
+q: "What does CLI stand for?",
+o: ["Common Linux Interface", "Command Line Interface", "Computer Link Interface", "Command Level Internet"],
+a: 1,
+e: "CLI means Command Line Interface."
+},
+
+{
+q: "What is Bash?",
+o: ["A filesystem", "A shell", "A kernel module", "A package manager"],
+a: 1,
+e: "Bash is a widely used command-line shell."
+},
+
+{
+q: "Which command displays the current username?",
+o: ["whoami", "uname", "hostname", "pwd"],
+a: 0,
+e: "whoami prints the effective username."
+},
+
+{
+q: "What does UID represent?",
+o: ["User ID", "Unique Internet Data", "User Interface Device", "Unix Internal Directory"],
+a: 0,
+e: "UID means User ID."
+},
+
+{
+q: "What does GID represent?",
+o: ["General Internet Data", "Group ID", "Global Interface Device", "Graphical Input Display"],
+a: 1,
+e: "GID means Group ID."
+},
+
+{
+q: "Which command creates a directory?",
+o: ["touch", "mkdir", "cat", "pwd"],
+a: 1,
+e: "mkdir creates directories."
+},
+
+{
+q: "Which command creates an empty file?",
+o: ["touch", "cd", "who", "uname"],
+a: 0,
+e: "touch can create an empty file if it does not exist."
+},
+
+{
+q: "Which command displays CPU information?",
+o: ["free", "lscpu", "df", "uptime"],
+a: 1,
+e: "lscpu displays CPU architecture information."
+},
+
+{
+q: "Which command displays memory usage?",
+o: ["free -h", "pwd", "ls -a", "whoami"],
+a: 0,
+e: "free -h displays memory information in human-readable units."
+},
+
+{
+q: "Which command lists block devices?",
+o: ["lsblk", "ls -a", "blkid -u", "who"],
+a: 0,
+e: "lsblk lists block devices and their relationships."
+},
+
+{
+q: "Which directory commonly stores system logs?",
+o: ["/etc", "/var/log", "/home", "/boot"],
+a: 1,
+e: "Traditional system log files are commonly stored in /var/log."
+},
+
+{
+q: "What does the /proc filesystem provide?",
+o: ["Permanent user documents", "Process and kernel information", "Only backup files", "Installed applications"],
+a: 1,
+e: "/proc is a virtual filesystem exposing process and kernel information."
+},
+
+{
+q: "Which command displays manual documentation?",
+o: ["manuals", "helpme", "man", "doc"],
+a: 2,
+e: "man displays manual pages."
+},
+
+{
+q: "What does an absolute path begin with?",
+o: ["~", ".", "/", ".."],
+a: 2,
+e: "An absolute path starts from the root directory /."
+},
+
+{
+q: "What does the symbol .. represent?",
+o: ["Root directory", "Current directory", "Parent directory", "Home directory"],
+a: 2,
+e: ".. represents the parent directory."
+},
+
+{
+q: "Which command displays operating system identification information?",
+o: ["cat /etc/os-release", "pwd", "touch os", "whoami"],
+a: 0,
+e: "/etc/os-release contains operating system identification information."
+},
+
+{
+q: "Which package manager is commonly used on Debian and Ubuntu?",
+o: ["DNF", "APT", "Zypper", "Pacman only"],
+a: 1,
+e: "APT is commonly used on Debian and Ubuntu."
+},
+
+{
+q: "Which tool is commonly used for package management on SUSE?",
+o: ["APT", "Zypper", "Only DNF", "YUM only"],
+a: 1,
+e: "Zypper is the command-line package-management tool used on SUSE systems."
+},
+
+{
+q: "What is the purpose of a shell?",
+o: ["Manage physical RAM directly", "Interpret commands and start programs", "Replace the kernel", "Store all files"],
+a: 1,
+e: "A shell interprets user commands and starts programs."
+},
+
+{
+q: "Which component commonly loads the Linux kernel during startup?",
+o: ["GRUB2 bootloader", "Text editor", "Package manager", "File manager"],
+a: 0,
+e: "GRUB2 is a commonly used Linux bootloader."
+},
+
+{
+q: "Which command displays system uptime?",
+o: ["uptime", "date", "lsblk", "touch"],
+a: 0,
+e: "uptime displays how long the system has been running."
+}
+
+];
+
+
+// RENDER QUESTIONS
+
+function renderQuiz() {
+
+    const container = document.getElementById("quizContainer");
+
+    container.innerHTML = "";
+
+    questions.forEach((question, index) => {
+
+        let html = `
+        <div class="question">
+        <p><b>${index + 1}. ${question.q}</b></p>
+        `;
+
+        question.o.forEach((option, optionIndex) => {
+
+            html += `
+            <label>
+            <input type="radio" name="q${index}" value="${optionIndex}">
+            ${option}
+            </label>
+            `;
+
+        });
+
+        html += `
+        <div id="explanation${index}"></div>
+        </div>
+        `;
+
+        container.innerHTML += html;
+
+    });
+
+}
+
+
+// CHECK ANSWERS
+
 function checkAnswers() {
 
-    const answers = {
-        q1: "b",
-        q2: "b",
-        q3: "a",
-        q4: "c",
-        q5: "a"
-    };
-
     let score = 0;
+    let unanswered = [];
 
-    for (let question in answers) {
+    questions.forEach((question, index) => {
 
         const selected = document.querySelector(
-            'input[name="' + question + '"]:checked'
+            'input[name="q' + index + '"]:checked'
         );
 
-        if (selected && selected.value === answers[question]) {
-            score++;
-        }
-    }
+        const explanation = document.getElementById(
+            "explanation" + index
+        );
 
-    const unanswered = Object.keys(answers).filter(
-        question => !document.querySelector(
-            'input[name="' + question + '"]:checked'
-        )
-    );
+        if (!selected) {
+
+            unanswered.push(index + 1);
+
+            explanation.innerHTML = "";
+
+            return;
+
+        }
+
+        const selectedAnswer = Number(selected.value);
+
+        if (selectedAnswer === question.a) {
+
+            score++;
+
+            explanation.innerHTML =
+                '<p class="success">Correct! ' +
+                question.e + '</p>';
+
+        } else {
+
+            explanation.innerHTML =
+                '<p class="warning">Incorrect. Correct answer: ' +
+                question.o[question.a] +
+                '. ' + question.e + '</p>';
+
+        }
+
+    });
 
     if (unanswered.length > 0) {
+
         document.getElementById("result").innerHTML =
-            "Please answer all questions before submitting.";
+            "Please answer all questions. Unanswered: " +
+            unanswered.join(", ");
+
         return;
+
+    }
+
+    const percentage = Math.round(
+        (score / questions.length) * 100
+    );
+
+    let message = "";
+
+    if (percentage >= 90) {
+        message = "Excellent work!";
+    } else if (percentage >= 70) {
+        message = "Good job! Keep practising.";
+    } else if (percentage >= 50) {
+        message = "Good attempt. Revise the lesson.";
+    } else {
+        message = "Keep learning. Review the explanations and try again.";
     }
 
     document.getElementById("result").innerHTML =
-        "Your Score: " + score + " / 5";
+        "Your Score: " + score + " / " +
+        questions.length + " (" + percentage + "%)<br>" +
+        message;
+
 }
+
+
+// RESET QUIZ
+
+function resetQuiz() {
+
+    renderQuiz();
+
+    document.getElementById("result").innerHTML = "";
+
+}
+
+
+// INITIALIZE
+
+renderQuiz();
+
+
+// COPY CODE BUTTONS
+
+document.querySelectorAll("pre").forEach(block => {
+
+    const button = document.createElement("button");
+
+    button.textContent = "Copy";
+    button.className = "copy-btn";
+
+    button.onclick = async () => {
+
+        const text = block.innerText.replace(/^Copy\s*/, "");
+
+        try {
+
+            await navigator.clipboard.writeText(text);
+
+            button.textContent = "Copied!";
+
+            setTimeout(() => {
+                button.textContent = "Copy";
+            }, 1500);
+
+        } catch (error) {
+
+            button.textContent = "Copy unavailable";
+
+        }
+
+    };
+
+    block.prepend(button);
+
+});
+
 </script>
 
 </body>
