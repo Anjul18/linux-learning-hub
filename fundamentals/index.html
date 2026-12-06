@@ -7,6 +7,8 @@
 
 <title>Linux Fundamentals | TuxTrail</title>
 
+<meta name="description" content="Learn Linux fundamentals including installation, architecture, distributions, filesystem hierarchy, commands and boot process.">
+
 <style>
 
 * {
@@ -27,6 +29,10 @@ header {
     padding: 30px 8%;
 }
 
+header h1 {
+    margin: 0;
+}
+
 nav {
     background: #1e3a8a;
     padding: 15px 8%;
@@ -36,6 +42,11 @@ nav a {
     color: white;
     text-decoration: none;
     margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 .container {
@@ -49,6 +60,18 @@ nav a {
     padding: 30px;
     border-radius: 10px;
     margin-bottom: 30px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.intro h1 {
+    color: #172554;
+}
+
+.progress-info {
+    background: #dbeafe;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
 }
 
 .grid {
@@ -63,6 +86,8 @@ nav a {
     border-radius: 10px;
     box-shadow: 0 2px 10px #ddd;
     transition: 0.3s;
+    display: flex;
+    flex-direction: column;
 }
 
 .card:hover {
@@ -71,10 +96,30 @@ nav a {
 
 .card h3 {
     color: #1e40af;
+    margin-top: 0;
 }
 
 .card p {
-    min-height: 75px;
+    flex-grow: 1;
+}
+
+.badge {
+    display: inline-block;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    width: fit-content;
+}
+
+.available {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.planned {
+    color: #92400e;
+    background: #fef3c7;
 }
 
 .card a {
@@ -84,15 +129,30 @@ nav a {
     padding: 10px 18px;
     text-decoration: none;
     border-radius: 5px;
+    margin-top: 15px;
+    text-align: center;
 }
 
 .card a:hover {
     background: #172554;
 }
 
-.badge {
-    color: #15803d;
+.disabled-link {
+    background: #9ca3af !important;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #1e40af;
     font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
 }
 
 footer {
@@ -100,6 +160,32 @@ footer {
     color: white;
     text-align: center;
     padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 25px 5%;
+    }
+
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .intro {
+        padding: 20px;
+    }
+
 }
 
 </style>
@@ -124,74 +210,158 @@ footer {
     <h1>Linux Fundamentals</h1>
 
     <p>
-        Welcome to Linux Fundamentals.
-        Learn Linux from the beginning with detailed explanations,
-        practical examples and hands-on exercises.
+        Welcome to Linux Fundamentals!
+        Start your Linux journey with structured lessons,
+        detailed explanations, command examples,
+        practical exercises and interview questions.
     </p>
 
     <p>
-        Complete all six lessons to build a strong Linux foundation.
+        Complete these seven lessons to build a strong
+        foundation in Linux administration.
     </p>
+
+    <div class="progress-info">
+        <strong>Learning Path:</strong>
+        7 lessons covering Linux from beginner to intermediate foundations.
+    </div>
 
 </section>
 
-<h2>Available Lessons</h2>
+<h2>Linux Fundamentals Lessons</h2>
 
 <div class="grid">
 
+    <!-- LESSON 1 -->
+
     <div class="card">
+
         <h3>01. Introduction to Linux</h3>
-        <p>Learn Linux history, kernel, features, architecture and basic commands.</p>
-        <span class="badge">Available</span>
-        <br><br>
+
+        <p>
+            Learn Linux history, features, kernel, shell,
+            architecture, advantages and basic concepts.
+        </p>
+
+        <span class="badge available">Available</span>
+
         <a href="introduction.html">Start Learning →</a>
+
     </div>
 
+
+    <!-- LESSON 2 -->
+
     <div class="card">
+
         <h3>02. Linux Installation</h3>
-        <p>Learn VMware, virtual machines, ISO files, Linux installation and initial configuration.</p>
-        <span class="badge">Lesson 2</span>
-        <br><br>
+
+        <p>
+            Learn virtualization, VMware, virtual machines,
+            ISO files, Linux installation and initial configuration.
+        </p>
+
+        <span class="badge available">Available</span>
+
         <a href="installation.html">Start Learning →</a>
+
     </div>
 
+
+    <!-- LESSON 3 -->
+
     <div class="card">
+
         <h3>03. Linux Architecture</h3>
-        <p>Understand hardware, kernel, shell, system libraries and user applications.</p>
-        <span class="badge">Lesson 3</span>
-        <br><br>
-        <a href="architecture.html">Start Learning →</a>
+
+        <p>
+            Understand hardware, kernel, shell,
+            system libraries and user applications.
+        </p>
+
+        <span class="badge planned">Coming Soon</span>
+
+        <a href="#" class="disabled-link">Coming Soon</a>
+
     </div>
 
+
+    <!-- LESSON 4 -->
+
     <div class="card">
+
         <h3>04. Linux Distributions</h3>
-        <p>Explore RHEL, SUSE, Debian, Ubuntu, Fedora and their differences.</p>
-        <span class="badge">Lesson 4</span>
-        <br><br>
-        <a href="distributions.html">Start Learning →</a>
+
+        <p>
+            Explore RHEL, SUSE, Debian, Ubuntu,
+            Fedora and their important differences.
+        </p>
+
+        <span class="badge planned">Coming Soon</span>
+
+        <a href="#" class="disabled-link">Coming Soon</a>
+
     </div>
 
+
+    <!-- LESSON 5 -->
+
     <div class="card">
-        <h3>05. Filesystem Hierarchy</h3>
-        <p>Understand /etc, /var, /home, /boot, /root, /usr and other directories.</p>
-        <span class="badge">Lesson 5</span>
-        <br><br>
+
+        <h3>05. Linux Filesystem Hierarchy</h3>
+
+        <p>
+            Understand /etc, /var, /home, /boot, /root,
+            /usr and other important Linux directories.
+        </p>
+
+        <span class="badge available">Available</span>
+
         <a href="filesystem.html">Start Learning →</a>
+
     </div>
 
+
+    <!-- LESSON 6 -->
+
     <div class="card">
-        <h3>06. Linux Boot Process</h3>
-        <p>Learn BIOS, UEFI, GRUB2, kernel initialization and systemd.</p>
-        <span class="badge">Lesson 6</span>
-        <br><br>
-        <a href="boot-process.html">Start Learning →</a>
+
+        <h3>06. Linux Basic Commands</h3>
+
+        <p>
+            Learn essential Linux commands for file management,
+            searching, permissions, networking and system administration.
+        </p>
+
+        <span class="badge available">Available</span>
+
+        <a href="commands.html">Start Learning →</a>
+
+    </div>
+
+
+    <!-- LESSON 7 -->
+
+    <div class="card">
+
+        <h3>07. Linux Boot Process</h3>
+
+        <p>
+            Learn BIOS, UEFI, GRUB2, kernel initialization,
+            initramfs and systemd.
+        </p>
+
+        <span class="badge planned">Coming Soon</span>
+
+        <a href="#" class="disabled-link">Coming Soon</a>
+
     </div>
 
 </div>
 
-<br><br>
-
-<a href="../index.html">← Back to Homepage</a>
+<a href="../index.html" class="back-link">
+    ← Back to Homepage
+</a>
 
 </div>
 
