@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Architecture | TuxTrail</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #14213d;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    color: #dce6f7;
+}
+
+nav {
+    background: #1d3557;
+    padding: 12px 8%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #fca311;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #14213d;
+    border-bottom: 2px solid #fca311;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #1d3557;
+}
+
+code {
+    background: #e9eef5;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #14213d;
+    color: #f8f9fa;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.architecture {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.layer {
+    background: #1d3557;
+    color: white;
+    padding: 15px;
+    margin: 10px auto;
+    max-width: 550px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.layer:nth-child(even) {
+    background: #457b9d;
+}
+
+.arrow {
+    font-size: 25px;
+    color: #fca311;
+    font-weight: bold;
+}
+
+.note {
+    background: #fff4d6;
+    border-left: 5px solid #fca311;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.lab {
+    border: 1px solid #dce2ea;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+button {
+    background: #1d3557;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #fca311;
+    color: #14213d;
+}
+
+.answer {
+    display: none;
+    background: #edf6ee;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    background: #14213d;
+    color: white;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header, nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Linux Architecture</h1>
+    <p>Understand how Linux works internally, from hardware to user applications.</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="index.html">Fundamentals</a>
+    <a href="introduction.html">Introduction</a>
+    <a href="installation.html">Installation</a>
+    <a href="filesystem.html">Filesystem</a>
+    <a href="commands.html">Commands</a>
+</nav>
+
+<div class="container">
+
+<section>
+<h2>1. What is Linux Architecture?</h2>
+
+<p>
+Linux architecture describes how different components of a Linux operating system
+communicate and work together.
+</p>
+
+<p>
+It acts as a connection between the physical hardware and the applications
+used by the user.
+</p>
+
+<p>The major components are:</p>
+
+<ul>
+    <li>Hardware</li>
+    <li>Kernel</li>
+    <li>System Libraries</li>
+    <li>Shell</li>
+    <li>System Utilities</li>
+    <li>Application Programs</li>
+</ul>
+
+<div class="note">
+<strong>Important:</strong> The kernel is the core component of Linux.
+It manages hardware resources and provides essential operating-system services.
+</div>
+
+</section>
+
+<section>
+<h2>2. Linux Architecture Diagram</h2>
+
+<p>Understand the major layers of Linux architecture:</p>
+
+<div class="architecture">
+
+    <div class="layer">User / Application Programs</div>
+
+    <div class="arrow">↓</div>
+
+    <div class="layer">Shell / System Utilities</div>
+
+    <div class="arrow">↓</div>
+
+    <div class="layer">System Libraries</div>
+
+    <div class="arrow">↓</div>
+
+    <div class="layer">Linux Kernel</div>
+
+    <div class="arrow">↓</div>
+
+    <div class="layer">Hardware</div>
+
+</div>
+
+<p>
+These layers represent a simplified conceptual view. Real Linux systems have
+additional components and communication paths.
+</p>
+
+</section>
+
+<section>
+<h2>3. Hardware Layer</h2>
+
+<p>
+Hardware is the physical part of a computer system. Linux communicates
+with hardware through kernel components and device drivers.
+</p>
+
+<h3>Examples of Hardware:</h3>
+
+<ul>
+    <li>CPU – Executes instructions.</li>
+    <li>RAM – Temporarily stores running programs and data.</li>
+    <li>Hard Disk / SSD – Stores files and operating-system data.</li>
+    <li>Network Interface Card – Provides network connectivity.</li>
+    <li>Keyboard and Mouse – Input devices.</li>
+</ul>
+
+<h3>Useful Commands:</h3>
+
+<pre>
+lscpu
+free -h
+lsblk
+lspci
+lsusb
+</pre>
+
+</section>
+
+<section>
+<h2>4. Linux Kernel</h2>
+
+<p>
+The kernel is the heart of the Linux operating system. It acts as an interface
+between software and hardware.
+</p>
+
+<h3>Main Responsibilities:</h3>
+
+<ul>
+    <li>Process Management</li>
+    <li>Memory Management</li>
+    <li>Device Management</li>
+    <li>File System Management</li>
+    <li>Network Management</li>
+    <li>Security and Access Control</li>
+</ul>
+
+<h3>Important Kernel Components:</h3>
+
+<h3>A. Process Management</h3>
+<p>
+The kernel manages processes, CPU scheduling, process creation and termination.
+</p>
+
+<pre>
+ps aux
+top
+uptime
+</pre>
+
+<h3>B. Memory Management</h3>
+<p>
+The kernel manages RAM allocation, virtual memory and memory protection.
+</p>
+
+<pre>
+free -h
+vmstat
+</pre>
+
+<h3>C. Device Drivers</h3>
+<p>
+Device drivers allow the kernel to communicate with hardware devices.
+</p>
+
+<pre>
+lsmod
+modinfo e1000
+</pre>
+
+<h3>D. File System Management</h3>
+<p>
+The kernel provides access to files and directories through the Virtual
+File System (VFS).
+</p>
+
+<pre>
+df -h
+mount
+findmnt
+</pre>
+
+<h3>E. Network Management</h3>
+<p>
+The kernel provides networking functionality, including network interfaces,
+protocol processing and packet handling.
+</p>
+
+<pre>
+ip addr
+ip route
+ss -tulnp
+</pre>
+
+<div class="note">
+<strong>Remember:</strong> Linux kernel is responsible for managing system
+resources and providing services to user-space programs.
+</div>
+
+</section>
+
+<section>
+<h2>5. System Libraries</h2>
+
+<p>
+System libraries provide reusable functions that applications can use to
+request services from the operating system.
+</p>
+
+<p>
+For example, the GNU C Library (glibc) provides many standard C library
+functions and wrappers for system calls.
+</p>
+
+<h3>Examples:</h3>
+
+<ul>
+    <li>glibc – GNU C Library.</li>
+    <li>libpthread – Thread-related functionality, historically provided separately.</li>
+    <li>libm – Mathematical functions.</li>
+</ul>
+
+<h3>Why are libraries important?</h3>
+
+<ul>
+    <li>Reduce code duplication.</li>
+    <li>Provide reusable functions.</li>
+    <li>Help applications interact with operating-system services.</li>
+</ul>
+
+</section>
+
+<section>
+<h2>6. Shell</h2>
+
+<p>
+A shell is a command interpreter that accepts commands from users and
+allows them to interact with the operating system.
+</p>
+
+<h3>Popular Linux Shells:</h3>
+
+<ul>
+    <li>Bash – Bourne Again Shell.</li>
+    <li>sh – Bourne-compatible shell.</li>
+    <li>Zsh – Z Shell.</li>
+    <li>Ksh – Korn Shell.</li>
+    <li>Fish – Friendly Interactive Shell.</li>
+</ul>
+
+<h3>Useful Commands:</h3>
+
+<pre>
+echo $SHELL
+cat /etc/shells
+whoami
+pwd
+</pre>
+
+<h3>Example:</h3>
+
+<pre>
+$ pwd
+/home/user
+
+$ whoami
+user
+
+$ echo "Welcome to Linux"
+Welcome to Linux
+</pre>
+
+<p>
+The shell reads and interprets commands. Depending on the command,
+it may execute a built-in operation or launch an external program.
+</p>
+
+</section>
+
+<section>
+<h2>7. System Utilities</h2>
+
+<p>
+System utilities are programs that help users and administrators
+perform different operating-system tasks.
+</p>
+
+<h3>Examples:</h3>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+<tr>
+<th>Utility</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>ls</td>
+<td>List files and directories</td>
+</tr>
+
+<tr>
+<td>cp</td>
+<td>Copy files</td>
+</tr>
+
+<tr>
+<td>mv</td>
+<td>Move or rename files</td>
+</tr>
+
+<tr>
+<td>mkdir</td>
+<td>Create directories</td>
+</tr>
+
+<tr>
+<td>grep</td>
+<td>Search text patterns</td>
+</tr>
+
+<tr>
+<td>find</td>
+<td>Search for files and directories</td>
+</tr>
+
+<tr>
+<td>systemctl</td>
+<td>Manage systemd services</td>
+</tr>
+
+<tr>
+<td>useradd</td>
+<td>Create user accounts</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+<h2>8. User Space vs Kernel Space</h2>
+
+<h3>User Space</h3>
+
+<p>
+User space is the area where normal applications and user processes run.
+They generally have restricted access to hardware and kernel memory.
+</p>
+
+Examples:
+
+<ul>
+    <li>Web browsers</li>
+    <li>Text editors</li>
+    <li>Shells</li>
+    <li>Application programs</li>
+</ul>
+
+<h3>Kernel Space</h3>
+
+<p>
+Kernel space is the privileged execution area where the Linux kernel
+performs operating-system operations.
+</p>
+
+Examples:
+
+<ul>
+    <li>Process scheduling</li>
+    <li>Memory management</li>
+    <li>Device drivers</li>
+    <li>Network stack</li>
+</ul>
+
+<div class="note">
+<strong>Key Difference:</strong> User applications request operating-system
+services through controlled interfaces such as system calls.
+</div>
+
+</section>
+
+<section>
+<h2>9. What is a System Call?</h2>
+
+<p>
+A system call is a controlled mechanism through which a user-space program
+requests a service from the Linux kernel.
+</p>
+
+<h3>Examples of System Calls:</h3>
+
+<ul>
+    <li>open() – Open a file.</li>
+    <li>read() – Read data.</li>
+    <li>write() – Write data.</li>
+    <li>close() – Close a file descriptor.</li>
+    <li>fork() – Create a child process.</li>
+    <li>execve() – Execute a program.</li>
+</ul>
+
+<h3>How it works:</h3>
+
+<ol>
+    <li>A program needs an operating-system service.</li>
+    <li>It requests that service through a system call.</li>
+    <li>The CPU enters the appropriate privileged execution mode.</li>
+    <li>The kernel performs the requested operation.</li>
+    <li>The result is returned to the program.</li>
+</ol>
+
+</section>
+
+<section>
+<h2>10. How Linux Executes a Command</h2>
+
+<p>Consider this command:</p>
+
+<pre>
+ls -l /home
+</pre>
+
+<p>Here is a simplified explanation:</p>
+
+<ol>
+    <li>The user enters the command in the shell.</li>
+    <li>The shell interprets the command and identifies the executable.</li>
+    <li>The shell starts the external program.</li>
+    <li>The program requests required kernel services.</li>
+    <li>The kernel accesses the filesystem and retrieves information.</li>
+    <li>The program displays the result in the terminal.</li>
+</ol>
+
+</section>
+
+<section>
+<h2>11. Important Linux Architecture Commands</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td><code>uname -a</code></td>
+<td>Display kernel and system information</td>
+</tr>
+
+<tr>
+<td><code>uname -r</code></td>
+<td>Display kernel release</td>
+</tr>
+
+<tr>
+<td><code>hostnamectl</code></td>
+<td>Display hostname and system information</td>
+</tr>
+
+<tr>
+<td><code>lscpu</code></td>
+<td>Display CPU information</td>
+</tr>
+
+<tr>
+<td><code>free -h</code></td>
+<td>Display memory information</td>
+</tr>
+
+<tr>
+<td><code>lsblk</code></td>
+<td>Display block devices</td>
+</tr>
+
+<tr>
+<td><code>lsmod</code></td>
+<td>Display loaded kernel modules</td>
+</tr>
+
+<tr>
+<td><code>uptime</code></td>
+<td>Display system uptime and load averages</td>
+</tr>
+
+<tr>
+<td><code>cat /proc/version</code></td>
+<td>Display kernel version information</td>
+</tr>
+
+<tr>
+<td><code>dmesg</code></td>
+<td>Display kernel ring-buffer messages</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+<h2>12. Practical Labs</h2>
+
+<div class="lab">
+<h3>Lab 1: Check Kernel Version</h3>
+
+<p>Task: Display the currently running Linux kernel version.</p>
+
+<button onclick="toggleAnswer('lab1')">Show Solution</button>
+
+<div class="answer" id="lab1">
+<pre>
+uname -r
+</pre>
+</div>
+</div>
+
+<div class="lab">
+<h3>Lab 2: Check CPU Information</h3>
+
+<p>Task: Display CPU architecture and processor information.</p>
+
+<button onclick="toggleAnswer('lab2')">Show Solution</button>
+
+<div class="answer" id="lab2">
+<pre>
+lscpu
+</pre>
+</div>
+</div>
+
+<div class="lab">
+<h3>Lab 3: Check RAM Usage</h3>
+
+<p>Task: Display RAM usage in a human-readable format.</p>
+
+<button onclick="toggleAnswer('lab3')">Show Solution</button>
+
+<div class="answer" id="lab3">
+<pre>
+free -h
+</pre>
+</div>
+</div>
+
+<div class="lab">
+<h3>Lab 4: Check Loaded Kernel Modules</h3>
+
+<p>Task: Display the currently loaded kernel modules.</p>
+
+<button onclick="toggleAnswer('lab4')">Show Solution</button>
+
+<div class="answer" id="lab4">
+<pre>
+lsmod
+</pre>
+</div>
+</div>
+
+<div class="lab">
+<h3>Lab 5: Check Kernel Messages</h3>
+
+<p>Task: Display recent kernel messages.</p>
+
+<button onclick="toggleAnswer('lab5')">Show Solution</button>
+
+<div class="answer" id="lab5">
+<pre>
+dmesg | tail
+</pre>
+</div>
+</div>
+
+<div class="lab">
+<h3>Lab 6: Check Block Devices</h3>
+
+<p>Task: Display all detected block devices.</p>
+
+<button onclick="toggleAnswer('lab6')">Show Solution</button>
+
+<div class="answer" id="lab6">
+<pre>
+lsblk
+</pre>
+</div>
+</div>
+
+</section>
+
+<section>
+<h2>13. Linux Architecture Interview Questions</h2>
+
+<div class="lab">
+<h3>Q1. What is Linux architecture?</h3>
+<button onclick="toggleAnswer('q1')">Show Answer</button>
+<div class="answer" id="q1">
+Linux architecture describes the structure and interaction of components
+such as hardware, kernel, libraries, shell and applications.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q2. What is the kernel?</h3>
+<button onclick="toggleAnswer('q2')">Show Answer</button>
+<div class="answer" id="q2">
+The kernel is the core of Linux. It manages hardware resources,
+processes, memory, devices and filesystems.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q3. What is a shell?</h3>
+<button onclick="toggleAnswer('q3')">Show Answer</button>
+<div class="answer" id="q3">
+A shell is a command interpreter that allows users to interact
+with the operating system.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q4. What is a system call?</h3>
+<button onclick="toggleAnswer('q4')">Show Answer</button>
+<div class="answer" id="q4">
+A system call is a controlled interface through which a user-space
+program requests services from the kernel.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q5. What is the difference between user space and kernel space?</h3>
+<button onclick="toggleAnswer('q5')">Show Answer</button>
+<div class="answer" id="q5">
+User space is where normal applications run with restricted privileges.
+Kernel space is where the privileged Linux kernel executes.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q6. What is a device driver?</h3>
+<button onclick="toggleAnswer('q6')">Show Answer</button>
+<div class="answer" id="q6">
+A device driver is software that allows the kernel to communicate
+with a particular hardware device.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q7. What is GNU libc?</h3>
+<button onclick="toggleAnswer('q7')">Show Answer</button>
+<div class="answer" id="q7">
+GNU libc is a standard C library implementation that provides
+functions used by many Linux applications.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q8. What is virtual memory?</h3>
+<button onclick="toggleAnswer('q8')">Show Answer</button>
+<div class="answer" id="q8">
+Virtual memory is a memory-management technique that gives processes
+their own virtual address spaces.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q9. What is VFS?</h3>
+<button onclick="toggleAnswer('q9')">Show Answer</button>
+<div class="answer" id="q9">
+VFS stands for Virtual File System. It provides a common interface
+for working with different filesystem types.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q10. What happens when a user executes a Linux command?</h3>
+<button onclick="toggleAnswer('q10')">Show Answer</button>
+<div class="answer" id="q10">
+The shell interprets the command, starts the appropriate program,
+and the program requests kernel services when required.
+</div>
+</div>
+
+</section>
+
+<section>
+<h2>14. Knowledge Check</h2>
+
+<p><strong>1. Which component is considered the core of Linux?</strong></p>
+
+<ul>
+<li>A. Shell</li>
+<li>B. Kernel</li>
+<li>C. Application</li>
+<li>D. Terminal</li>
+</ul>
+
+<button onclick="toggleAnswer('mcq1')">Show Answer</button>
+
+<div class="answer" id="mcq1">
+<strong>Correct Answer: B. Kernel</strong>
+</div>
+
+<p><strong>2. Which command displays the kernel version?</strong></p>
+
+<ul>
+<li>A. lsblk</li>
+<li>B. free -h</li>
+<li>C. uname -r</li>
+<li>D. pwd</li>
+</ul>
+
+<button onclick="toggleAnswer('mcq2')">Show Answer</button>
+
+<div class="answer" id="mcq2">
+<strong>Correct Answer: C. uname -r</strong>
+</div>
+
+<p><strong>3. Which component interprets user commands?</strong></p>
+
+<ul>
+<li>A. Shell</li>
+<li>B. RAM</li>
+<li>C. CPU</li>
+<li>D. Kernel module</li>
+</ul>
+
+<button onclick="toggleAnswer('mcq3')">Show Answer</button>
+
+<div class="answer" id="mcq3">
+<strong>Correct Answer: A. Shell</strong>
+</div>
+
+<p><strong>4. Which interface allows programs to request kernel services?</strong></p>
+
+<ul>
+<li>A. GUI</li>
+<li>B. System Call</li>
+<li>C. Bootloader</li>
+<li>D. Filesystem</li>
+</ul>
+
+<button onclick="toggleAnswer('mcq4')">Show Answer</button>
+
+<div class="answer" id="mcq4">
+<strong>Correct Answer: B. System Call</strong>
+</div>
+
+<p><strong>5. Which command displays loaded kernel modules?</strong></p>
+
+<ul>
+<li>A. lsmod</li>
+<li>B. ls</li>
+<li>C. chmod</li>
+<li>D. mkdir</li>
+</ul>
+
+<button onclick="toggleAnswer('mcq5')">Show Answer</button>
+
+<div class="answer" id="mcq5">
+<strong>Correct Answer: A. lsmod</strong>
+</div>
+
+</section>
+
+<section>
+<h2>15. Quick Revision</h2>
+
+<ul>
+<li>Kernel is the core of Linux.</li>
+<li>Hardware includes CPU, RAM, storage and network devices.</li>
+<li>System libraries provide reusable functions.</li>
+<li>Shell interprets user commands.</li>
+<li>System utilities help perform administrative tasks.</li>
+<li>System calls provide controlled access to kernel services.</li>
+<li>User space runs normal applications.</li>
+<li>Kernel space runs privileged kernel code.</li>
+<li>Device drivers help the kernel communicate with hardware.</li>
+<li>VFS provides a common interface for filesystems.</li>
+</ul>
+
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 TuxTrail | Learn Linux Step by Step</p>
+</footer>
+
+<script>
+
+function toggleAnswer(id) {
+
+    const element = document.getElementById(id);
+
+    if (element.style.display === "block") {
+        element.style.display = "none";
+    } else {
+        element.style.display = "block";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
