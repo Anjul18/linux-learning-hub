@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Package Management | TuxTrail</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7}
+header{background:#142b4a;color:white;padding:25px 8%}
+header h1{margin:0;font-size:30px}
+header p{color:#dce7f5}
+nav{background:#1d426b;padding:12px 8%}
+nav a{color:white;text-decoration:none;margin-right:20px;font-weight:bold}
+.container{max-width:1100px;margin:30px auto;padding:0 20px}
+section{background:white;padding:25px;margin-bottom:25px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{color:#174a7c;border-bottom:2px solid #e5edf5;padding-bottom:8px}
+h3{color:#245b8f;margin-top:25px}
+code{background:#eef2f7;padding:3px 6px;border-radius:4px;color:#b42318}
+pre{background:#172334;color:#e7edf5;padding:16px;border-radius:7px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #ddd;padding:11px;text-align:left}
+th{background:#eaf1f8;color:#173d63}
+tr:nth-child(even){background:#f8fafc}
+.note{background:#eaf4ff;border-left:4px solid #2878bd;padding:13px;margin:15px 0}
+.warning{background:#fff4e5;border-left:4px solid #e69b24;padding:13px;margin:15px 0}
+.lab{background:#f0f8f2;border-left:4px solid #32965b;padding:15px;margin:15px 0}
+button{background:#174a7c;color:white;border:none;padding:9px 15px;border-radius:5px;cursor:pointer;margin-top:8px}
+button:hover{background:#0e3154}
+.answer{display:none;background:#f1f5f9;padding:12px;margin-top:10px;border-radius:5px}
+footer{background:#142b4a;color:white;text-align:center;padding:20px;margin-top:40px}
+@media(max-width:700px){header,nav{padding-left:20px;padding-right:20px}table{font-size:13px}section{padding:18px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Linux Package Management</h1>
+<p>Learn how to install, update, remove and manage Linux software packages.</p>
+</header>
+
+<nav>
+<a href="../index.html">Home</a>
+<a href="../process-management/index.html">Process Management</a>
+<a href="../service-management/index.html">Service Management</a>
+</nav>
+
+<div class="container">
+
+<section>
+<h2>1. Introduction to Package Management</h2>
+
+<p>Package management is the process of installing, updating, configuring and removing software on a Linux system.</p>
+
+<p>A package is a collection of files containing software, metadata and sometimes installation scripts or configuration information.</p>
+
+<h3>Why is Package Management Important?</h3>
+<ul>
+<li>Install required software.</li>
+<li>Update existing applications.</li>
+<li>Remove unnecessary packages.</li>
+<li>Resolve software dependencies.</li>
+<li>Verify installed software.</li>
+<li>Maintain system security.</li>
+<li>Manage software repositories.</li>
+</ul>
+
+<h3>Common Package Managers</h3>
+<table>
+<tr><th>Distribution</th><th>Package Format</th><th>Package Manager</th></tr>
+<tr><td>RHEL</td><td>RPM</td><td>DNF / YUM / RPM</td></tr>
+<tr><td>Rocky Linux</td><td>RPM</td><td>DNF / RPM</td></tr>
+<tr><td>AlmaLinux</td><td>RPM</td><td>DNF / RPM</td></tr>
+<tr><td>Fedora</td><td>RPM</td><td>DNF / RPM</td></tr>
+<tr><td>openSUSE</td><td>RPM</td><td>Zypper / RPM</td></tr>
+<tr><td>Debian</td><td>DEB</td><td>APT / DPKG</td></tr>
+<tr><td>Ubuntu</td><td>DEB</td><td>APT / DPKG</td></tr>
+</table>
+</section>
+
+<section>
+<h2>2. Understanding RPM and DEB</h2>
+
+<h3>RPM</h3>
+<p>RPM stands for RPM Package Manager. It is used by Red Hat-based distributions and other RPM-based systems.</p>
+
+<p>Example package:</p>
+<pre><code>nginx-1.24.0-1.el9.x86_64.rpm</code></pre>
+
+<h3>DEB</h3>
+<p>DEB is the package format used by Debian-based distributions such as Debian and Ubuntu.</p>
+
+<p>Example package:</p>
+<pre><code>nginx_1.24.0-1_amd64.deb</code></pre>
+
+<h3>RPM vs DEB</h3>
+<table>
+<tr><th>RPM</th><th>DEB</th></tr>
+<tr><td>Used by RHEL-based systems.</td><td>Used by Debian-based systems.</td></tr>
+<tr><td>Package extension: .rpm</td><td>Package extension: .deb</td></tr>
+<tr><td>Low-level tool: rpm</td><td>Low-level tool: dpkg</td></tr>
+<tr><td>High-level tools: dnf, yum, zypper</td><td>High-level tool: apt</td></tr>
+</table>
+
+<div class="note">
+RPM and DEB are package formats. DNF, YUM and APT are higher-level package management tools that handle repositories and dependencies.
+</div>
+</section>
+
+<section>
+<h2>3. Understanding Package Dependencies</h2>
+
+<p>A dependency is another package or software component required by a program to work correctly.</p>
+
+<h3>Example</h3>
+<p>Suppose application A requires library B. If library B is missing, application A may not install or run correctly.</p>
+
+<pre><code>Application A
+     |
+     v
+Library B
+     |
+     v
+Required Component C</code></pre>
+
+<h3>Dependency Management</h3>
+<ul>
+<li>Checks required packages.</li>
+<li>Downloads missing dependencies.</li>
+<li>Installs compatible versions.</li>
+<li>Helps prevent incomplete installations.</li>
+</ul>
+
+<div class="note">
+DNF, YUM and APT automatically resolve many package dependencies when installing software from configured repositories.
+</div>
+</section>
+
+<section>
+<h2>4. Understanding RPM Command</h2>
+
+<p>The <code>rpm</code> command manages individual RPM packages.</p>
+
+<h3>Check installed packages</h3>
+<pre><code>rpm -qa</code></pre>
+
+<h3>Search for a particular package</h3>
+<pre><code>rpm -qa | grep nginx</code></pre>
+
+<h3>Install an RPM package</h3>
+<pre><code>sudo rpm -ivh package.rpm</code></pre>
+
+<h3>Upgrade an RPM package</h3>
+<pre><code>sudo rpm -Uvh package.rpm</code></pre>
+
+<h3>Fresh install or upgrade</h3>
+<pre><code>sudo rpm -Fvh package.rpm</code></pre>
+
+<h3>Remove a package</h3>
+<pre><code>sudo rpm -e package-name</code></pre>
+
+<h3>Query package information</h3>
+<pre><code>rpm -qi package-name</code></pre>
+
+<h3>List files installed by a package</h3>
+<pre><code>rpm -ql package-name</code></pre>
+
+<h3>Find which package owns a file</h3>
+<pre><code>rpm -qf /usr/bin/ls</code></pre>
+
+<h3>Verify an installed package</h3>
+<pre><code>rpm -V package-name</code></pre>
+
+<h3>Check package dependencies</h3>
+<pre><code>rpm -qR package-name</code></pre>
+
+<h3>Important RPM options</h3>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>-i</td><td>Install a package.</td></tr>
+<tr><td>-U</td><td>Upgrade or install a package.</td></tr>
+<tr><td>-F</td><td>Upgrade only if already installed.</td></tr>
+<tr><td>-e</td><td>Erase or remove a package.</td></tr>
+<tr><td>-v</td><td>Verbose output.</td></tr>
+<tr><td>-h</td><td>Display progress hash marks.</td></tr>
+<tr><td>-q</td><td>Query a package.</td></tr>
+<tr><td>-a</td><td>Query all installed packages.</td></tr>
+<tr><td>-i</td><td>Display package information when used with query.</td></tr>
+<tr><td>-l</td><td>List package files when used with query.</td></tr>
+<tr><td>-R</td><td>Display package requirements.</td></tr>
+</table>
+
+<div class="warning">
+RPM can report missing dependencies, but it does not automatically download and install them from repositories. Use DNF or YUM for dependency resolution.
+</div>
+</section>
+
+<section>
+<h2>5. Understanding DNF</h2>
+
+<p>DNF stands for Dandified YUM. It is the modern package manager used by current RHEL-family and Fedora systems.</p>
+
+<h3>Check DNF version</h3>
+<pre><code>dnf --version</code></pre>
+
+<h3>List available packages</h3>
+<pre><code>dnf list available</code></pre>
+
+<h3>List installed packages</h3>
+<pre><code>dnf list installed</code></pre>
+
+<h3>Search for a package</h3>
+<pre><code>dnf search nginx</code></pre>
+
+<h3>Display package information</h3>
+<pre><code>dnf info nginx</code></pre>
+
+<h3>Install a package</h3>
+<pre><code>sudo dnf install nginx</code></pre>
+
+<h3>Remove a package</h3>
+<pre><code>sudo dnf remove nginx</code></pre>
+
+<h3>Update a specific package</h3>
+<pre><code>sudo dnf upgrade nginx</code></pre>
+
+<h3>Update all packages</h3>
+<pre><code>sudo dnf upgrade</code></pre>
+
+<h3>Check available updates</h3>
+<pre><code>dnf check-update</code></pre>
+
+<h3>Display package dependencies</h3>
+<pre><code>dnf repoquery --requires nginx</code></pre>
+
+<h3>Find which package provides a file</h3>
+<pre><code>dnf provides /usr/bin/htop</code></pre>
+
+<h3>Clean package cache</h3>
+<pre><code>sudo dnf clean all</code></pre>
+
+<h3>Display repository list</h3>
+<pre><code>dnf repolist</code></pre>
+
+<h3>Display all repositories</h3>
+<pre><code>dnf repolist all</code></pre>
+</section>
+
+<section>
+<h2>6. Understanding YUM</h2>
+
+<p>YUM stands for Yellowdog Updater Modified. It is a package manager used in older RHEL-based systems.</p>
+
+<p>On modern RHEL-family distributions, the <code>yum</code> command may be available as a compatibility interface to DNF.</p>
+
+<h3>Common YUM commands</h3>
+
+<pre><code>yum repolist</code></pre>
+<pre><code>yum list installed</code></pre>
+<pre><code>yum list available</code></pre>
+<pre><code>yum search nginx</code></pre>
+<pre><code>yum info nginx</code></pre>
+<pre><code>sudo yum install nginx</code></pre>
+<pre><code>sudo yum remove nginx</code></pre>
+<pre><code>sudo yum update</code></pre>
+<pre><code>sudo yum clean all</code></pre>
+
+<h3>DNF vs YUM</h3>
+<table>
+<tr><th>DNF</th><th>YUM</th></tr>
+<tr><td>Modern package manager.</td><td>Older package manager.</td></tr>
+<tr><td>Used by current RHEL-family systems.</td><td>Common in older RHEL releases.</td></tr>
+<tr><td>Improved dependency solving.</td><td>Older dependency-solving implementation.</td></tr>
+<tr><td>Uses libdnf technology.</td><td>Traditional YUM implementation used Python.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>7. Understanding APT</h2>
+
+<p>APT stands for Advanced Package Tool. It is used on Debian and Ubuntu-based distributions.</p>
+
+<h3>Update package index</h3>
+<pre><code>sudo apt update</code></pre>
+
+<h3>Upgrade installed packages</h3>
+<pre><code>sudo apt upgrade</code></pre>
+
+<h3>Full system upgrade</h3>
+<pre><code>sudo apt full-upgrade</code></pre>
+
+<h3>Install a package</h3>
+<pre><code>sudo apt install nginx</code></pre>
+
+<h3>Remove a package</h3>
+<pre><code>sudo apt remove nginx</code></pre>
+
+<h3>Remove package and its system configuration files</h3>
+<pre><code>sudo apt purge nginx</code></pre>
+
+<h3>Search for a package</h3>
+<pre><code>apt search nginx</code></pre>
+
+<h3>Display package information</h3>
+<pre><code>apt show nginx</code></pre>
+
+<h3>List installed packages</h3>
+<pre><code>apt list --installed</code></pre>
+
+<h3>Remove unnecessary dependencies</h3>
+<pre><code>sudo apt autoremove</code></pre>
+
+<h3>Clean downloaded package files</h3>
+<pre><code>sudo apt clean</code></pre>
+
+<h3>Display package policy</h3>
+<pre><code>apt-cache policy nginx</code></pre>
+
+<div class="note">
+<strong>Important:</strong> apt update refreshes the local package index. It does not itself upgrade installed packages. Use apt upgrade to upgrade packages.
+</div>
+</section>
+
+<section>
+<h2>8. Understanding DPKG</h2>
+
+<p>DPKG is the low-level package management tool used by Debian-based systems.</p>
+
+<h3>Install a local DEB package</h3>
+<pre><code>sudo dpkg -i package.deb</code></pre>
+
+<h3>Remove a package</h3>
+<pre><code>sudo dpkg -r package-name</code></pre>
+
+<h3>Remove package and configuration files</h3>
+<pre><code>sudo dpkg -P package-name</code></pre>
+
+<h3>List installed packages</h3>
+<pre><code>dpkg -l</code></pre>
+
+<h3>Search installed packages</h3>
+<pre><code>dpkg -l | grep nginx</code></pre>
+
+<h3>Display package information</h3>
+<pre><code>dpkg -s package-name</code></pre>
+
+<h3>List files belonging to a package</h3>
+<pre><code>dpkg -L package-name</code></pre>
+
+<h3>Find which package owns a file</h3>
+<pre><code>dpkg -S /usr/bin/ls</code></pre>
+
+<h3>Check package database status</h3>
+<pre><code>dpkg --audit</code></pre>
+
+<div class="note">
+DPKG does not automatically resolve and download missing dependencies. APT is generally preferred for installing packages from repositories.
+</div>
+</section>
+
+<section>
+<h2>9. APT vs DPKG</h2>
+
+<table>
+<tr><th>APT</th><th>DPKG</th></tr>
+<tr><td>High-level package manager.</td><td>Low-level package tool.</td></tr>
+<tr><td>Works with repositories.</td><td>Works directly with DEB packages and installed package records.</td></tr>
+<tr><td>Resolves dependencies.</td><td>Does not automatically resolve dependencies.</td></tr>
+<tr><td>Downloads packages.</td><td>Installs local package files.</td></tr>
+<tr><td>Example: apt install nginx</td><td>Example: dpkg -i package.deb</td></tr>
+</table>
+</section>
+
+<section>
+<h2>10. Repository Management</h2>
+
+<p>A repository is a server or collection of locations containing software packages and metadata.</p>
+
+<p>Package managers use configured repositories to search for, download and install software.</p>
+
+<h3>Common repository locations</h3>
+
+<table>
+<tr><th>Distribution</th><th>Repository configuration</th></tr>
+<tr><td>RHEL-family</td><td>/etc/yum.repos.d/</td></tr>
+<tr><td>Debian</td><td>/etc/apt/sources.list and /etc/apt/sources.list.d/</td></tr>
+<tr><td>Ubuntu</td><td>/etc/apt/sources.list and /etc/apt/sources.list.d/</td></tr>
+<tr><td>openSUSE</td><td>Managed through Zypper and repository configuration.</td></tr>
+</table>
+
+<h3>Display configured DNF repositories</h3>
+<pre><code>dnf repolist</code></pre>
+
+<h3>Display all DNF repositories</h3>
+<pre><code>dnf repolist all</code></pre>
+
+<h3>Display repository configuration files</h3>
+<pre><code>ls -l /etc/yum.repos.d/</code></pre>
+
+<h3>Display APT repository configuration</h3>
+<pre><code>cat /etc/apt/sources.list</code></pre>
+
+<h3>Display additional APT sources</h3>
+<pre><code>ls -l /etc/apt/sources.list.d/</code></pre>
+
+<h3>Refresh APT repository metadata</h3>
+<pre><code>sudo apt update</code></pre>
+
+<h3>Refresh DNF metadata</h3>
+<pre><code>sudo dnf makecache</code></pre>
+
+<div class="note">
+A repository configuration commonly defines its URL, enabled state, package-signature checking and GPG key location.
+</div>
+</section>
+
+<section>
+<h2>11. Understanding a YUM/DNF Repository File</h2>
+
+<p>A repository file commonly ends with the <code>.repo</code> extension.</p>
+
+<h3>Example structure</h3>
+<pre><code>[example-repo]
+name=Example Repository
+baseurl=https://example.com/linux/packages/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-example</code></pre>
+
+<h3>Important fields</h3>
+
+<table>
+<tr><th>Field</th><th>Purpose</th></tr>
+<tr><td>[example-repo]</td><td>Unique repository identifier.</td></tr>
+<tr><td>name</td><td>Human-readable repository name.</td></tr>
+<tr><td>baseurl</td><td>Location of the repository.</td></tr>
+<tr><td>enabled</td><td>Controls whether the repository is enabled.</td></tr>
+<tr><td>gpgcheck</td><td>Controls package signature checking.</td></tr>
+<tr><td>gpgkey</td><td>Location of the repository signing key.</td></tr>
+</table>
+
+<h3>Enable a repository for one DNF command</h3>
+<pre><code>sudo dnf --enablerepo=example-repo install package-name</code></pre>
+
+<h3>Disable a repository for one DNF command</h3>
+<pre><code>sudo dnf --disablerepo=example-repo install package-name</code></pre>
+
+<div class="warning">
+Only configure repositories from trusted software providers. Incorrect repository configuration or untrusted packages can compromise system security.
+</div>
+</section>
+
+<section>
+<h2>12. GPG Keys and Package Verification</h2>
+
+<p>GPG keys are used to verify the authenticity and integrity of signed packages and repository metadata.</p>
+
+<h3>Why are GPG keys important?</h3>
+<ul>
+<li>Help verify package origin.</li>
+<li>Detect unauthorized changes to signed packages.</li>
+<li>Build trust in software repositories.</li>
+<li>Reduce the risk of installing tampered packages.</li>
+</ul>
+
+<h3>List imported RPM GPG keys</h3>
+<pre><code>rpm -qa gpg-pubkey</code></pre>
+
+<h3>Check package signature information</h3>
+<pre><code>rpm -Kv package.rpm</code></pre>
+
+<h3>Check RPM package details</h3>
+<pre><code>rpm -qpi package.rpm</code></pre>
+
+<div class="note">
+A valid signature helps establish authenticity and integrity, but it does not guarantee that software is free from vulnerabilities.
+</div>
+</section>
+
+<section>
+<h2>13. Package Cache Management</h2>
+
+<p>Package managers download package files and metadata. Cached data can occupy disk space.</p>
+
+<h3>DNF cache management</h3>
+<pre><code>sudo dnf clean packages</code></pre>
+<pre><code>sudo dnf clean metadata</code></pre>
+<pre><code>sudo dnf clean all</code></pre>
+
+<h3>APT cache management</h3>
+<pre><code>sudo apt clean</code></pre>
+<pre><code>sudo apt autoclean</code></pre>
+
+<h3>Display APT cache size</h3>
+<pre><code>du -sh /var/cache/apt/archives/</code></pre>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td>apt clean</td><td>Removes downloaded package files from cache.</td></tr>
+<tr><td>apt autoclean</td><td>Removes obsolete cached package files.</td></tr>
+<tr><td>dnf clean all</td><td>Removes cached metadata and package data.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>14. Package History and Rollback</h2>
+
+<p>DNF maintains transaction history that helps administrators inspect previous package operations.</p>
+
+<h3>Display transaction history</h3>
+<pre><code>dnf history</code></pre>
+
+<h3>Display transaction details</h3>
+<pre><code>dnf history info 5</code></pre>
+
+<h3>Undo a transaction</h3>
+<pre><code>sudo dnf history undo 5</code></pre>
+
+<h3>Redo a transaction</h3>
+<pre><code>sudo dnf history redo 5</code></pre>
+
+<h3>APT package logs</h3>
+<pre><code>less /var/log/apt/history.log</code></pre>
+
+<div class="warning">
+Package rollback is not always possible. Repository availability, package versions, dependencies and configuration changes can affect the result. Review the proposed transaction before confirming it.
+</div>
+</section>
+
+<section>
+<h2>15. Understanding Zypper</h2>
+
+<p>Zypper is the command-line package manager used by openSUSE and SUSE Linux Enterprise.</p>
+
+<h3>Refresh repositories</h3>
+<pre><code>sudo zypper refresh</code></pre>
+
+<h3>List repositories</h3>
+<pre><code>zypper repos</code></pre>
+
+<h3>Search for a package</h3>
+<pre><code>zypper search nginx</code></pre>
+
+<h3>Install a package</h3>
+<pre><code>sudo zypper install nginx</code></pre>
+
+<h3>Remove a package</h3>
+<pre><code>sudo zypper remove nginx</code></pre>
+
+<h3>Update packages</h3>
+<pre><code>sudo zypper update</code></pre>
+
+<h3>Display package information</h3>
+<pre><code>zypper info nginx</code></pre>
+
+<h3>List installed packages</h3>
+<pre><code>zypper packages --installed-only</code></pre>
+
+<h3>Check available patches</h3>
+<pre><code>zypper list-patches</code></pre>
+
+<h3>Apply patches</h3>
+<pre><code>sudo zypper patch</code></pre>
+
+<h3>Refresh and update</h3>
+<pre><code>sudo zypper refresh
+sudo zypper update</code></pre>
+
+</section>
+
+<section>
+<h2>16. Package Management Troubleshooting</h2>
+
+<h3>Problem 1: Package not found</h3>
+<pre><code>dnf search package-name
+dnf repolist
+sudo dnf makecache</code></pre>
+
+<p>Check repository configuration, package spelling and whether the package is available for your distribution.</p>
+
+<h3>Problem 2: Dependency problems</h3>
+<pre><code>sudo dnf check
+sudo dnf repoquery --requires package-name</code></pre>
+
+<p>Investigate missing dependencies and repository availability.</p>
+
+<h3>Problem 3: APT package database is interrupted</h3>
+<pre><code>sudo dpkg --configure -a
+sudo apt --fix-broken install</code></pre>
+
+<p>These commands can help complete interrupted package configuration and resolve broken dependencies.</p>
+
+<h3>Problem 4: Repository metadata problems</h3>
+<pre><code>sudo dnf clean all
+sudo dnf makecache</code></pre>
+
+<p>For Debian-based systems:</p>
+<pre><code>sudo apt clean
+sudo apt update</code></pre>
+
+<h3>Problem 5: Package is already installed</h3>
+<pre><code>rpm -qa | grep package-name
+dpkg -l | grep package-name</code></pre>
+
+<h3>Problem 6: Find which package owns a command</h3>
+<pre><code>rpm -qf /usr/bin/ls</code></pre>
+
+<p>On Debian-based systems:</p>
+<pre><code>dpkg -S /usr/bin/ls</code></pre>
+
+<h3>Problem 7: Insufficient disk space</h3>
+<pre><code>df -h
+du -sh /var/cache/*</code></pre>
+
+<p>Check filesystem usage and identify large cache directories before cleaning anything.</p>
+
+</section>
+
+<section>
+<h2>17. Practical Package Management Labs</h2>
+
+<div class="lab">
+<h3>Lab 1: Check package manager version</h3>
+<pre><code>dnf --version</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 2: List installed packages</h3>
+<pre><code>rpm -qa</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 3: Search for a package</h3>
+<pre><code>dnf search nginx</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 4: Display package information</h3>
+<pre><code>dnf info nginx</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 5: Install a package</h3>
+<pre><code>sudo dnf install tree</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 6: Verify package installation</h3>
+<pre><code>rpm -q tree</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 7: Display package files</h3>
+<pre><code>rpm -ql tree</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 8: Find package ownership</h3>
+<pre><code>rpm -qf /usr/bin/tree</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 9: Display configured repositories</h3>
+<pre><code>dnf repolist</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 10: Check package dependencies</h3>
+<pre><code>dnf repoquery --requires nginx</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 11: Display package history</h3>
+<pre><code>dnf history</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 12: Remove a test package</h3>
+<pre><code>sudo dnf remove tree</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 13: Refresh APT repositories</h3>
+<pre><code>sudo apt update</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 14: Search for an APT package</h3>
+<pre><code>apt search nginx</code></pre>
+</div>
+
+<div class="warning">
+Use a virtual machine for installation and removal exercises. Review the package manager's proposed changes before confirming them.
+</div>
+</section>
+
+<section>
+<h2>18. Package Management Interview Questions</h2>
+
+<div>
+<p><strong>Q1. What is package management?</strong></p>
+<button onclick="toggleAnswer('a1')">Show Answer</button>
+<div class="answer" id="a1">Package management is the process of installing, updating, configuring and removing software packages.</div>
+</div>
+
+<div>
+<p><strong>Q2. What is RPM?</strong></p>
+<button onclick="toggleAnswer('a2')">Show Answer</button>
+<div class="answer" id="a2">RPM is a package format and package management system used by RPM-based Linux distributions.</div>
+</div>
+
+<div>
+<p><strong>Q3. What is DNF?</strong></p>
+<button onclick="toggleAnswer('a3')">Show Answer</button>
+<div class="answer" id="a3">DNF is a high-level package manager used by modern Fedora and RHEL-family distributions.</div>
+</div>
+
+<div>
+<p><strong>Q4. What is YUM?</strong></p>
+<button onclick="toggleAnswer('a4')">Show Answer</button>
+<div class="answer" id="a4">YUM is an older package manager used by RHEL-based Linux distributions.</div>
+</div>
+
+<div>
+<p><strong>Q5. What is APT?</strong></p>
+<button onclick="toggleAnswer('a5')">Show Answer</button>
+<div class="answer" id="a5">APT is a high-level package management tool used by Debian and Ubuntu-based systems.</div>
+</div>
+
+<div>
+<p><strong>Q6. What is DPKG?</strong></p>
+<button onclick="toggleAnswer('a6')">Show Answer</button>
+<div class="answer" id="a6">DPKG is the low-level package management tool used by Debian-based systems.</div>
+</div>
+
+<div>
+<p><strong>Q7. What is a repository?</strong></p>
+<button onclick="toggleAnswer('a7')">Show Answer</button>
+<div class="answer" id="a7">A repository is a location containing software packages and metadata.</div>
+</div>
+
+<div>
+<p><strong>Q8. What is a dependency?</strong></p>
+<button onclick="toggleAnswer('a8')">Show Answer</button>
+<div class="answer" id="a8">A dependency is another package or component required by software.</div>
+</div>
+
+<div>
+<p><strong>Q9. What is the difference between rpm and dnf?</strong></p>
+<button onclick="toggleAnswer('a9')">Show Answer</button>
+<div class="answer" id="a9">RPM works directly with RPM packages and the installed package database. DNF also works with repositories and resolves dependencies.</div>
+</div>
+
+<div>
+<p><strong>Q10. What is the difference between apt update and apt upgrade?</strong></p>
+<button onclick="toggleAnswer('a10')">Show Answer</button>
+<div class="answer" id="a10">apt update refreshes repository metadata. apt upgrade installs available updates for installed packages.</div>
+</div>
+
+<div>
+<p><strong>Q11. What is the purpose of GPG keys?</strong></p>
+<button onclick="toggleAnswer('a11')">Show Answer</button>
+<div class="answer" id="a11">They help verify the authenticity and integrity of signed packages and repository metadata.</div>
+</div>
+
+<div>
+<p><strong>Q12. What is the purpose of rpm -qf?</strong></p>
+<button onclick="toggleAnswer('a12')">Show Answer</button>
+<div class="answer" id="a12">It identifies which installed RPM package owns a specified file.</div>
+</div>
+
+<div>
+<p><strong>Q13. What is the purpose of dnf history?</strong></p>
+<button onclick="toggleAnswer('a13')">Show Answer</button>
+<div class="answer" id="a13">It displays previous DNF package management transactions.</div>
+</div>
+
+<div>
+<p><strong>Q14. What is Zypper?</strong></p>
+<button onclick="toggleAnswer('a14')">Show Answer</button>
+<div class="answer" id="a14">Zypper is the command-line package manager used by openSUSE and SUSE Linux Enterprise.</div>
+</div>
+
+<div>
+<p><strong>Q15. Why is DNF preferred over direct RPM installation?</strong></p>
+<button onclick="toggleAnswer('a15')">Show Answer</button>
+<div class="answer" id="a15">DNF can retrieve packages from repositories and automatically resolve dependencies.</div>
+</div>
+
+</section>
+
+<section>
+<h2>19. Package Management MCQs</h2>
+
+<div>
+<p><strong>1. Which package format is used by RHEL?</strong></p>
+<p>A. DEB<br>B. RPM<br>C. TAR<br>D. ZIP</p>
+<button onclick="toggleAnswer('m1')">Show Answer</button>
+<div class="answer" id="m1">Correct Answer: B. RPM</div>
+</div>
+
+<div>
+<p><strong>2. Which command installs a package on RHEL?</strong></p>
+<p>A. apt install<br>B. dnf install<br>C. dpkg -r<br>D. chmod</p>
+<button onclick="toggleAnswer('m2')">Show Answer</button>
+<div class="answer" id="m2">Correct Answer: B. dnf install</div>
+</div>
+
+<div>
+<p><strong>3. Which tool is used for low-level DEB package management?</strong></p>
+<p>A. RPM<br>B. DPKG<br>C. DNF<br>D. Zypper</p>
+<button onclick="toggleAnswer('m3')">Show Answer</button>
+<div class="answer" id="m3">Correct Answer: B. DPKG</div>
+</div>
+
+<div>
+<p><strong>4. Which command displays installed RPM packages?</strong></p>
+<p>A. rpm -qa<br>B. rpm -e<br>C. rpm -ivh<br>D. rpm -F</p>
+<button onclick="toggleAnswer('m4')">Show Answer</button>
+<div class="answer" id="m4">Correct Answer: A. rpm -qa</div>
+</div>
+
+<div>
+<p><strong>5. Which command refreshes APT package metadata?</strong></p>
+<p>A. apt upgrade<br>B. apt update<br>C. apt remove<br>D. apt purge</p>
+<button onclick="toggleAnswer('m5')">Show Answer</button>
+<div class="answer" id="m5">Correct Answer: B. apt update</div>
+</div>
+
+<div>
+<p><strong>6. Which command lists DNF repositories?</strong></p>
+<p>A. dnf repolist<br>B. dnf history<br>C. dnf clean<br>D. dnf remove</p>
+<button onclick="toggleAnswer('m6')">Show Answer</button>
+<div class="answer" id="m6">Correct Answer: A. dnf repolist</div>
+</div>
+
+<div>
+<p><strong>7. Which command displays package ownership of a file?</strong></p>
+<p>A. rpm -qf<br>B. rpm -e<br>C. rpm -qa<br>D. rpm -ivh</p>
+<button onclick="toggleAnswer('m7')">Show Answer</button>
+<div class="answer" id="m7">Correct Answer: A. rpm -qf</div>
+</div>
+
+<div>
+<p><strong>8. Which package manager is used by openSUSE?</strong></p>
+<p>A. APT<br>B. DPKG<br>C. Zypper<br>D. Pacman</p>
+<button onclick="toggleAnswer('m8')">Show Answer</button>
+<div class="answer" id="m8">Correct Answer: C. Zypper</div>
+</div>
+
+<div>
+<p><strong>9. Which command displays DNF transaction history?</strong></p>
+<p>A. dnf history<br>B. dnf list<br>C. dnf search<br>D. dnf info</p>
+<button onclick="toggleAnswer('m9')">Show Answer</button>
+<div class="answer" id="m9">Correct Answer: A. dnf history</div>
+</div>
+
+<div>
+<p><strong>10. What does a package dependency mean?</strong></p>
+<p>A. A user account<br>B. A required software component<br>C. A filesystem<br>D. A network interface</p>
+<button onclick="toggleAnswer('m10')">Show Answer</button>
+<div class="answer" id="m10">Correct Answer: B. A required software component</div>
+</div>
+
+</section>
+
+<section>
+<h2>20. Quick Revision Cheat Sheet</h2>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td>rpm -qa</td><td>List installed RPM packages.</td></tr>
+<tr><td>rpm -qi</td><td>Display package information.</td></tr>
+<tr><td>rpm -ql</td><td>List package files.</td></tr>
+<tr><td>rpm -qf</td><td>Find package owning a file.</td></tr>
+<tr><td>rpm -ivh</td><td>Install RPM package.</td></tr>
+<tr><td>rpm -Uvh</td><td>Upgrade or install RPM package.</td></tr>
+<tr><td>rpm -e</td><td>Remove RPM package.</td></tr>
+<tr><td>dnf install</td><td>Install package.</td></tr>
+<tr><td>dnf remove</td><td>Remove package.</td></tr>
+<tr><td>dnf search</td><td>Search packages.</td></tr>
+<tr><td>dnf info</td><td>Display package information.</td></tr>
+<tr><td>dnf repolist</td><td>List repositories.</td></tr>
+<tr><td>dnf history</td><td>Display transaction history.</td></tr>
+<tr><td>apt update</td><td>Refresh package index.</td></tr>
+<tr><td>apt upgrade</td><td>Upgrade installed packages.</td></tr>
+<tr><td>apt install</td><td>Install package.</td></tr>
+<tr><td>apt remove</td><td>Remove package.</td></tr>
+<tr><td>apt purge</td><td>Remove package and configuration files.</td></tr>
+<tr><td>dpkg -l</td><td>List installed DEB packages.</td></tr>
+<tr><td>dpkg -i</td><td>Install local DEB package.</td></tr>
+<tr><td>zypper refresh</td><td>Refresh repositories.</td></tr>
+<tr><td>zypper install</td><td>Install package.</td></tr>
+<tr><td>zypper update</td><td>Update packages.</td></tr>
+</table>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 TuxTrail | Learn Linux Step by Step</p>
+<p>Practice. Understand. Administer.</p>
+</footer>
+
+<script>
+function toggleAnswer(id) {
+    const answer = document.getElementById(id);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
