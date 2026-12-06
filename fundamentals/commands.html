@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Basic Commands | TuxTrail</title>
+
+<meta name="description" content="Learn essential Linux commands with explanations, syntax, examples, practical labs and interview questions.">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px 8%;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 15px 8%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+h2 {
+    color: #1e40af;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #172554;
+}
+
+code {
+    background: #e5e7eb;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: #b91c1c;
+}
+
+pre {
+    background: #111827;
+    color: #4ade80;
+    padding: 15px;
+    border-radius: 7px;
+    overflow-x: auto;
+}
+
+.command {
+    background: #eff6ff;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 4px solid #2563eb;
+    border-radius: 5px;
+}
+
+.note {
+    background: #fef3c7;
+    padding: 15px;
+    border-left: 4px solid #d97706;
+    margin: 15px 0;
+}
+
+.lab {
+    background: #ecfdf5;
+    padding: 15px;
+    border-left: 4px solid #16a34a;
+    margin: 15px 0;
+}
+
+button {
+    background: #1e40af;
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #172554;
+}
+
+.answer {
+    display: none;
+    background: #f1f5f9;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #dbeafe;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width:600px) {
+    nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+
+</style>
+
+<script>
+
+function toggleAnswer(id) {
+
+    let answer = document.getElementById(id);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🐧 TuxTrail</h1>
+
+<p>Linux Basic Commands - Complete Learning Module</p>
+
+</header>
+
+<nav>
+
+<a href="../index.html">Home</a>
+
+<a href="index.html">Fundamentals</a>
+
+<a href="introduction.html">Introduction</a>
+
+<a href="installation.html">Installation</a>
+
+<a href="filesystem.html">Filesystem</a>
+
+</nav>
+
+<div class="container">
+
+<section>
+
+<h1>Linux Basic Commands</h1>
+
+<p>
+Linux commands are instructions given to the operating system
+through a command-line interface called the terminal or shell.
+</p>
+
+<p>
+Linux administrators use commands to manage files, directories,
+users, permissions, processes, storage, networking and services.
+</p>
+
+<div class="note">
+<strong>Important:</strong> Practice commands in a virtual machine
+or a safe test directory. Understand commands before executing
+those that modify or delete data.
+</div>
+
+</section>
+
+
+<!-- 1 -->
+
+<section>
+
+<h2>1. pwd - Present Working Directory</h2>
+
+<p>Displays the absolute path of the current working directory.</p>
+
+<pre>pwd</pre>
+
+<p>Example output:</p>
+
+<pre>/home/anjul</pre>
+
+</section>
+
+
+<!-- 2 -->
+
+<section>
+
+<h2>2. ls - List Files and Directories</h2>
+
+<p>Displays files and directories in a location.</p>
+
+<div class="command">
+
+<h3>Common options</h3>
+
+<pre>
+ls
+ls -l
+ls -a
+ls -lh
+ls -lt
+ls -R
+</pre>
+
+</div>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr><td>ls</td><td>List directory contents</td></tr>
+<tr><td>ls -l</td><td>Long listing format</td></tr>
+<tr><td>ls -a</td><td>Show hidden files</td></tr>
+<tr><td>ls -lh</td><td>Human-readable file sizes</td></tr>
+<tr><td>ls -lt</td><td>Sort by modification time</td></tr>
+<tr><td>ls -R</td><td>List contents recursively</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- 3 -->
+
+<section>
+
+<h2>3. cd - Change Directory</h2>
+
+<p>Used to move between directories.</p>
+
+<pre>
+cd /home
+cd /etc
+cd ..
+cd ~
+cd -
+</pre>
+
+<table>
+
+<tr><th>Command</th><th>Meaning</th></tr>
+
+<tr><td>cd /home</td><td>Move to /home</td></tr>
+<tr><td>cd ..</td><td>Move one directory backward</td></tr>
+<tr><td>cd ~</td><td>Move to home directory</td></tr>
+<tr><td>cd -</td><td>Return to previous directory</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- 4 -->
+
+<section>
+
+<h2>4. mkdir - Make Directory</h2>
+
+<p>Creates a new directory.</p>
+
+<pre>
+mkdir project
+mkdir dir1 dir2 dir3
+mkdir -p company/department/hr
+</pre>
+
+<p><code>-p</code> creates parent directories when necessary.</p>
+
+</section>
+
+
+<!-- 5 -->
+
+<section>
+
+<h2>5. touch - Create Empty Files</h2>
+
+<p>Creates an empty file if it doesn't exist, or updates timestamps.</p>
+
+<pre>
+touch file.txt
+touch file1.txt file2.txt
+</pre>
+
+</section>
+
+
+<!-- 6 -->
+
+<section>
+
+<h2>6. cp - Copy Files and Directories</h2>
+
+<pre>
+cp file.txt backup.txt
+cp file.txt /tmp/
+cp -r directory1 directory2
+cp -i file.txt backup.txt
+</pre>
+
+<table>
+
+<tr><th>Option</th><th>Purpose</th></tr>
+
+<tr><td>-r</td><td>Copy directories recursively</td></tr>
+<tr><td>-i</td><td>Ask before overwriting</td></tr>
+<tr><td>-v</td><td>Display copied files</td></tr>
+<tr><td>-p</td><td>Preserve permissions and timestamps</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- 7 -->
+
+<section>
+
+<h2>7. mv - Move or Rename</h2>
+
+<pre>
+mv old.txt new.txt
+mv file.txt /tmp/
+mv directory1 /home/
+</pre>
+
+<p>It can rename files and move files between directories.</p>
+
+</section>
+
+
+<!-- 8 -->
+
+<section>
+
+<h2>8. rm - Remove Files and Directories</h2>
+
+<pre>
+rm file.txt
+rm -i file.txt
+rm -r directory
+</pre>
+
+<div class="note">
+<strong>Warning:</strong> Removing files can cause permanent data loss.
+Check the target carefully before executing deletion commands.
+Avoid experimenting with recursive deletion on important directories.
+</div>
+
+</section>
+
+
+<!-- 9 -->
+
+<section>
+
+<h2>9. cat - Display File Content</h2>
+
+<pre>
+cat file.txt
+cat file1.txt file2.txt
+cat -n file.txt
+</pre>
+
+<p><code>-n</code> displays line numbers.</p>
+
+</section>
+
+
+<!-- 10 -->
+
+<section>
+
+<h2>10. less - Read Large Files</h2>
+
+<pre>
+less /var/log/messages
+less file.txt
+</pre>
+
+<p>Useful keys:</p>
+
+<ul>
+<li>Space - Next page</li>
+<li>b - Previous page</li>
+<li>/word - Search for a word</li>
+<li>q - Quit</li>
+</ul>
+
+</section>
+
+
+<!-- 11 -->
+
+<section>
+
+<h2>11. head - Display Beginning of File</h2>
+
+<pre>
+head file.txt
+head -n 20 file.txt
+</pre>
+
+<p>Displays the first 10 lines by default.</p>
+
+</section>
+
+
+<!-- 12 -->
+
+<section>
+
+<h2>12. tail - Display End of File</h2>
+
+<pre>
+tail file.txt
+tail -n 20 file.txt
+tail -f /var/log/messages
+</pre>
+
+<p><code>-f</code> follows a file as new content is added.</p>
+
+</section>
+
+
+<!-- 13 -->
+
+<section>
+
+<h2>13. grep - Search Text</h2>
+
+<pre>
+grep "root" /etc/passwd
+grep -i "linux" file.txt
+grep -n "error" logfile.txt
+grep -r "hello" /home/
+</pre>
+
+<table>
+
+<tr><th>Option</th><th>Purpose</th></tr>
+
+<tr><td>-i</td><td>Ignore case</td></tr>
+<tr><td>-n</td><td>Show line numbers</td></tr>
+<tr><td>-r</td><td>Search recursively</td></tr>
+<tr><td>-v</td><td>Show non-matching lines</td></tr>
+<tr><td>-c</td><td>Count matching lines</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- 14 -->
+
+<section>
+
+<h2>14. find - Search Files and Directories</h2>
+
+<pre>
+find /home -name "file.txt"
+find /etc -type f
+find /home -type d
+find /var -size +100M
+find /home -mtime -7
+</pre>
+
+<table>
+
+<tr><th>Option</th><th>Purpose</th></tr>
+
+<tr><td>-name</td><td>Search by name</td></tr>
+<tr><td>-type f</td><td>Search regular files</td></tr>
+<tr><td>-type d</td><td>Search directories</td></tr>
+<tr><td>-size</td><td>Search by file size</td></tr>
+<tr><td>-mtime</td><td>Search by modification time</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- 15 -->
+
+<section>
+
+<h2>15. wc - Word Count</h2>
+
+<pre>
+wc file.txt
+wc -l file.txt
+wc -w file.txt
+wc -c file.txt
+</pre>
+
+<p>
+-l counts lines, -w counts words and -c counts bytes.
+</p>
+
+</section>
+
+
+<!-- 16 -->
+
+<section>
+
+<h2>16. sort - Sort File Content</h2>
+
+<pre>
+sort names.txt
+sort -r names.txt
+sort -n numbers.txt
+</pre>
+
+<p><code>-r</code> reverses the sorting order.</p>
+
+</section>
+
+
+<!-- 17 -->
+
+<section>
+
+<h2>17. uniq - Remove Adjacent Duplicate Lines</h2>
+
+<pre>
+uniq names.txt
+sort names.txt | uniq
+sort names.txt | uniq -c
+</pre>
+
+<p>For duplicates that are not adjacent, sort the input first.</p>
+
+</section>
+
+
+<!-- 18 -->
+
+<section>
+
+<h2>18. cut - Extract Fields</h2>
+
+<pre>
+cut -d: -f1 /etc/passwd
+cut -c1-5 file.txt
+</pre>
+
+<p>
+-d specifies the delimiter and -f specifies the field.
+</p>
+
+</section>
+
+
+<!-- 19 -->
+
+<section>
+
+<h2>19. diff - Compare Files</h2>
+
+<pre>
+diff file1.txt file2.txt
+diff -u file1.txt file2.txt
+</pre>
+
+<p>Shows differences between two files.</p>
+
+</section>
+
+
+<!-- 20 -->
+
+<section>
+
+<h2>20. tee - Display and Save Output</h2>
+
+<pre>
+ls -l | tee output.txt
+date | tee -a logfile.txt
+</pre>
+
+<p>
+-a appends output instead of replacing the file.
+</p>
+
+</section>
+
+
+<!-- 21 -->
+
+<section>
+
+<h2>21. chmod - Change File Permissions</h2>
+
+<p>Changes read, write and execute permissions.</p>
+
+<pre>
+chmod 755 script.sh
+chmod 644 file.txt
+chmod u+x script.sh
+chmod g-w file.txt
+</pre>
+
+<table>
+
+<tr><th>Permission</th><th>Numeric Value</th></tr>
+
+<tr><td>Read (r)</td><td>4</td></tr>
+<tr><td>Write (w)</td><td>2</td></tr>
+<tr><td>Execute (x)</td><td>1</td></tr>
+
+</table>
+
+<p>Example: 755 means:</p>
+
+<pre>
+Owner: 7 = rwx
+Group: 5 = r-x
+Others: 5 = r-x
+</pre>
+
+</section>
+
+
+<!-- 22 -->
+
+<section>
+
+<h2>22. chown - Change Ownership</h2>
+
+<pre>
+chown user1 file.txt
+chown user1:developers file.txt
+chown -R user1:developers /data
+</pre>
+
+<p>Usually requires root privileges.</p>
+
+</section>
+
+
+<!-- 23 -->
+
+<section>
+
+<h2>23. chgrp - Change Group Ownership</h2>
+
+<pre>
+chgrp developers file.txt
+chgrp -R developers /data
+</pre>
+
+</section>
+
+
+<!-- 24 -->
+
+<section>
+
+<h2>24. umask - Default Permission Mask</h2>
+
+<pre>
+umask
+umask 022
+umask 027
+</pre>
+
+<p>Controls the default permissions assigned to newly created files and directories.</p>
+
+</section>
+
+
+<!-- 25 -->
+
+<section>
+
+<h2>25. id - User Identity Information</h2>
+
+<pre>
+id
+id root
+id user1
+</pre>
+
+<p>Displays UID, GID and supplementary groups.</p>
+
+</section>
+
+
+<!-- 26 -->
+
+<section>
+
+<h2>26. whoami - Current Username</h2>
+
+<pre>whoami</pre>
+
+</section>
+
+
+<!-- 27 -->
+
+<section>
+
+<h2>27. who - Logged-in Users</h2>
+
+<pre>
+who
+who -a
+</pre>
+
+</section>
+
+
+<!-- 28 -->
+
+<section>
+
+<h2>28. hostname - Display Hostname</h2>
+
+<pre>
+hostname
+hostnamectl
+hostnamectl status
+</pre>
+
+<p>On systemd-based systems, hostnamectl can also change the hostname.</p>
+
+</section>
+
+
+<!-- 29 -->
+
+<section>
+
+<h2>29. uname - System Information</h2>
+
+<pre>
+uname
+uname -a
+uname -r
+uname -m
+</pre>
+
+<p>-r displays the kernel release.</p>
+
+</section>
+
+
+<!-- 30 -->
+
+<section>
+
+<h2>30. date - Display Date and Time</h2>
+
+<pre>
+date
+date "+%d-%m-%Y"
+date "+%H:%M:%S"
+</pre>
+
+</section>
+
+
+<!-- 31 -->
+
+<section>
+
+<h2>31. uptime - System Running Time</h2>
+
+<pre>uptime</pre>
+
+<p>Displays uptime, logged-in users and load averages.</p>
+
+</section>
+
+
+<!-- 32 -->
+
+<section>
+
+<h2>32. free - Memory Information</h2>
+
+<pre>
+free
+free -h
+free -m
+</pre>
+
+<p>Displays RAM and swap usage.</p>
+
+</section>
+
+
+<!-- 33 -->
+
+<section>
+
+<h2>33. df - Disk Filesystem Usage</h2>
+
+<pre>
+df -h
+df -Th
+df -i
+</pre>
+
+<table>
+
+<tr><th>Option</th><th>Purpose</th></tr>
+
+<tr><td>-h</td><td>Human-readable sizes</td></tr>
+<tr><td>-T</td><td>Show filesystem type</td></tr>
+<tr><td>-i</td><td>Show inode usage</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- 34 -->
+
+<section>
+
+<h2>34. du - Directory Space Usage</h2>
+
+<pre>
+du -sh /home
+du -sh *
+du -h --max-depth=1 /var
+</pre>
+
+<p>Displays disk space used by files and directories.</p>
+
+</section>
+
+
+<!-- 35 -->
+
+<section>
+
+<h2>35. lsblk - Block Device Information</h2>
+
+<pre>
+lsblk
+lsblk -f
+</pre>
+
+<p>Displays disks, partitions and their relationships.</p>
+
+</section>
+
+
+<!-- 36 -->
+
+<section>
+
+<h2>36. blkid - Block Device UUID</h2>
+
+<pre>sudo blkid</pre>
+
+<p>Displays filesystem type, UUID and other block-device attributes.</p>
+
+</section>
+
+
+<!-- 37 -->
+
+<section>
+
+<h2>37. mount - Mount Filesystems</h2>
+
+<pre>
+findmnt
+sudo mount /dev/sdb1 /mnt
+</pre>
+
+<p>Mounts a filesystem to a directory.</p>
+
+</section>
+
+
+<!-- 38 -->
+
+<section>
+
+<h2>38. umount - Unmount Filesystems</h2>
+
+<pre>
+sudo umount /mnt
+findmnt
+</pre>
+
+<p>Unmounts a mounted filesystem. Make sure it is not in use.</p>
+
+</section>
+
+
+<!-- 39 -->
+
+<section>
+
+<h2>39. ps - Process Information</h2>
+
+<pre>
+ps
+ps aux
+ps -ef
+</pre>
+
+<p>Displays currently running processes.</p>
+
+</section>
+
+
+<!-- 40 -->
+
+<section>
+
+<h2>40. top - Real-Time Process Monitoring</h2>
+
+<pre>top</pre>
+
+<p>Displays CPU, memory and process information.</p>
+
+</section>
+
+
+<!-- 41 -->
+
+<section>
+
+<h2>41. kill - Send Signal to Process</h2>
+
+<pre>
+kill PID
+kill -TERM PID
+kill -KILL PID
+</pre>
+
+<div class="note">
+Use process-control commands carefully. Identify the correct
+process before sending signals. Prefer a normal termination
+request before considering stronger signals.
+</div>
+
+</section>
+
+
+<!-- 42 -->
+
+<section>
+
+<h2>42. jobs - Display Background Jobs</h2>
+
+<pre>jobs</pre>
+
+</section>
+
+
+<!-- 43 -->
+
+<section>
+
+<h2>43. bg - Resume Job in Background</h2>
+
+<pre>bg %1</pre>
+
+</section>
+
+
+<!-- 44 -->
+
+<section>
+
+<h2>44. fg - Bring Job to Foreground</h2>
+
+<pre>fg %1</pre>
+
+</section>
+
+
+<!-- 45 -->
+
+<section>
+
+<h2>45. ping - Test Network Connectivity</h2>
+
+<pre>
+ping -c 4 example.com
+ping -c 4 8.8.8.8
+</pre>
+
+<p>Tests connectivity using ICMP echo requests.</p>
+
+</section>
+
+
+<!-- 46 -->
+
+<section>
+
+<h2>46. ip - Network Configuration</h2>
+
+<pre>
+ip addr
+ip link
+ip route
+ip -br addr
+</pre>
+
+<p>Modern Linux network-management command.</p>
+
+</section>
+
+
+<!-- 47 -->
+
+<section>
+
+<h2>47. ss - Socket Information</h2>
+
+<pre>
+ss -tuln
+ss -tulpn
+ss -s
+</pre>
+
+<p>Displays listening ports and network sockets.</p>
+
+</section>
+
+
+<!-- 48 -->
+
+<section>
+
+<h2>48. hostname -I - Display IP Addresses</h2>
+
+<pre>hostname -I</pre>
+
+<p>Displays assigned IP addresses on supported systems.</p>
+
+</section>
+
+
+<!-- 49 -->
+
+<section>
+
+<h2>49. curl - Transfer Data</h2>
+
+<pre>
+curl https://example.com
+curl -I https://example.com
+</pre>
+
+<p>-I displays HTTP response headers.</p>
+
+</section>
+
+
+<!-- 50 -->
+
+<section>
+
+<h2>50. wget - Download Files</h2>
+
+<pre>
+wget https://example.com/file.zip
+wget -O download.zip https://example.com/file.zip
+</pre>
+
+</section>
+
+
+<!-- 51 -->
+
+<section>
+
+<h2>51. systemctl - Manage Services</h2>
+
+<pre>
+systemctl status sshd
+sudo systemctl start sshd
+sudo systemctl stop sshd
+sudo systemctl restart sshd
+sudo systemctl enable sshd
+</pre>
+
+<p>
+Some distributions use different service names.
+For example, Debian-based systems commonly use ssh
+instead of sshd for the OpenSSH server service.
+</p>
+
+</section>
+
+
+<!-- 52 -->
+
+<section>
+
+<h2>52. journalctl - View System Logs</h2>
+
+<pre>
+journalctl
+journalctl -xe
+journalctl -u sshd
+journalctl -b
+</pre>
+
+<p>Useful for systemd service troubleshooting.</p>
+
+</section>
+
+
+<!-- 53 -->
+
+<section>
+
+<h2>53. tar - Archive Files</h2>
+
+<pre>
+tar -cvf backup.tar directory/
+tar -xvf backup.tar
+tar -tvf backup.tar
+</pre>
+
+<table>
+
+<tr><th>Option</th><th>Purpose</th></tr>
+
+<tr><td>-c</td><td>Create archive</td></tr>
+<tr><td>-x</td><td>Extract archive</td></tr>
+<tr><td>-v</td><td>Verbose output</td></tr>
+<tr><td>-f</td><td>Specify archive file</td></tr>
+<tr><td>-t</td><td>List archive contents</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- 54 -->
+
+<section>
+
+<h2>54. gzip - Compress Files</h2>
+
+<pre>
+gzip file.txt
+gzip -d file.txt.gz
+</pre>
+
+<p>gzip compresses files and normally replaces the original with the compressed version.</p>
+
+</section>
+
+
+<!-- 55 -->
+
+<section>
+
+<h2>55. zip and unzip</h2>
+
+<pre>
+zip backup.zip file.txt
+zip -r backup.zip directory/
+unzip backup.zip
+</pre>
+
+<p>Used for ZIP archive creation and extraction.</p>
+
+</section>
+
+
+<!-- 56 -->
+
+<section>
+
+<h2>56. ssh - Secure Remote Login</h2>
+
+<pre>
+ssh user@192.168.1.10
+ssh -p 2222 user@server
+</pre>
+
+<p>Provides encrypted remote terminal access.</p>
+
+</section>
+
+
+<!-- 57 -->
+
+<section>
+
+<h2>57. scp - Secure File Transfer</h2>
+
+<pre>
+scp file.txt user@server:/home/user/
+scp user@server:/home/user/file.txt .
+</pre>
+
+<p>Copies files securely between systems using SSH.</p>
+
+</section>
+
+
+<!-- 58 -->
+
+<section>
+
+<h2>58. rsync - Synchronize Files</h2>
+
+<pre>
+rsync -av source/ destination/
+rsync -av file.txt user@server:/backup/
+</pre>
+
+<p>Useful for file synchronization and backups.</p>
+
+</section>
+
+
+<!-- 59 -->
+
+<section>
+
+<h2>59. useradd - Create User</h2>
+
+<pre>
+sudo useradd user1
+sudo useradd -m user2
+</pre>
+
+<p>-m creates a home directory.</p>
+
+</section>
+
+
+<!-- 60 -->
+
+<section>
+
+<h2>60. passwd - Manage Password</h2>
+
+<pre>
+sudo passwd user1
+passwd
+</pre>
+
+<p>Changes a user's password.</p>
+
+</section>
+
+
+<!-- 61 -->
+
+<section>
+
+<h2>61. usermod - Modify User</h2>
+
+<pre>
+sudo usermod -aG wheel user1
+sudo usermod -s /bin/bash user1
+</pre>
+
+<p>-aG adds a user to supplementary groups without replacing existing group memberships.</p>
+
+</section>
+
+
+<!-- 62 -->
+
+<section>
+
+<h2>62. groupadd - Create Group</h2>
+
+<pre>
+sudo groupadd developers
+sudo groupadd hr
+</pre>
+
+</section>
+
+
+<!-- 63 -->
+
+<section>
+
+<h2>63. groupdel - Delete Group</h2>
+
+<pre>sudo groupdel developers</pre>
+
+<p>Only delete a group after checking its membership and use.</p>
+
+</section>
+
+
+<!-- 64 -->
+
+<section>
+
+<h2>64. crontab - Schedule Jobs</h2>
+
+<pre>
+crontab -l
+crontab -e
+crontab -u user1 -l
+</pre>
+
+<p>Used to schedule recurring tasks.</p>
+
+<p>Example: Run a script every day at 10:30 PM.</p>
+
+<pre>
+30 22 * * * /home/user1/backup.sh
+</pre>
+
+</section>
+
+
+<!-- 65 -->
+
+<section>
+
+<h2>65. at - Schedule One-Time Jobs</h2>
+
+<pre>
+at 10:30 PM
+atq
+atrm JOB_ID
+</pre>
+
+<p>Schedules a one-time task. The at service must be available.</p>
+
+</section>
+
+
+<!-- 66 -->
+
+<section>
+
+<h2>66. history - Command History</h2>
+
+<pre>
+history
+history 20
+</pre>
+
+<p>Displays previously entered shell commands.</p>
+
+</section>
+
+
+<!-- 67 -->
+
+<section>
+
+<h2>67. clear - Clear Terminal</h2>
+
+<pre>clear</pre>
+
+</section>
+
+
+<!-- 68 -->
+
+<section>
+
+<h2>68. man - Manual Pages</h2>
+
+<pre>
+man ls
+man chmod
+man crontab
+</pre>
+
+<p>Displays detailed command documentation.</p>
+
+</section>
+
+
+<!-- 69 -->
+
+<section>
+
+<h2>69. which - Locate Executable</h2>
+
+<pre>
+which python
+which bash
+</pre>
+
+<p>Searches the PATH for an executable.</p>
+
+</section>
+
+
+<!-- 70 -->
+
+<section>
+
+<h2>70. type - Identify Command Type</h2>
+
+<pre>
+type cd
+type ls
+type python
+</pre>
+
+<p>Identifies whether a command is an alias, function, builtin or executable.</p>
+
+</section>
+
+
+<!-- 71 -->
+
+<section>
+
+<h2>71. alias - Create Command Shortcut</h2>
+
+<pre>
+alias ll='ls -l'
+alias c='clear'
+</pre>
+
+<p>Aliases are generally temporary unless saved in a shell configuration file.</p>
+
+</section>
+
+
+<!-- 72 -->
+
+<section>
+
+<h2>72. history and grep Together</h2>
+
+<pre>
+history | grep ssh
+history | grep useradd
+</pre>
+
+<p>Searches previous commands.</p>
+
+</section>
+
+
+<!-- 73 -->
+
+<section>
+
+<h2>73. xargs - Build Command Arguments</h2>
+
+<pre>
+echo "file1 file2" | xargs ls -l
+</pre>
+
+<p>Passes input items as arguments to another command.</p>
+
+</section>
+
+
+<!-- 74 -->
+
+<section>
+
+<h2>74. tr - Translate Characters</h2>
+
+<pre>
+echo "linux" | tr 'a-z' 'A-Z'
+</pre>
+
+<p>Converts lowercase letters to uppercase.</p>
+
+</section>
+
+
+<!-- 75 -->
+
+<section>
+
+<h2>75. sed - Stream Editor</h2>
+
+<pre>
+sed 's/old/new/' file.txt
+sed -n '1,5p' file.txt
+</pre>
+
+<p>Used for text substitution, filtering and editing streams.</p>
+
+</section>
+
+
+<!-- 76 -->
+
+<section>
+
+<h2>76. awk - Text Processing</h2>
+
+<pre>
+awk '{print $1}' file.txt
+awk -F: '{print $1}' /etc/passwd
+</pre>
+
+<p>Useful for extracting and processing structured text.</p>
+
+</section>
+
+
+<!-- 77 -->
+
+<section>
+
+<h2>77. diff and cmp</h2>
+
+<pre>
+diff file1.txt file2.txt
+cmp file1.txt file2.txt
+</pre>
+
+<p>diff displays textual differences; cmp compares files byte by byte.</p>
+
+</section>
+
+
+<!-- 78 -->
+
+<section>
+
+<h2>78. stat - File Information</h2>
+
+<pre>
+stat file.txt
+stat /etc/passwd
+</pre>
+
+<p>Displays file size, permissions, ownership and timestamps.</p>
+
+</section>
+
+
+<!-- 79 -->
+
+<section>
+
+<h2>79. file - Identify File Type</h2>
+
+<pre>
+file image.png
+file script.sh
+file /etc/passwd
+</pre>
+
+<p>Identifies file type using file contents and metadata.</p>
+
+</section>
+
+
+<!-- 80 -->
+
+<section>
+
+<h2>80. readlink - Display Symbolic Link Target</h2>
+
+<pre>
+readlink linkfile
+readlink -f linkfile
+</pre>
+
+<p>-f resolves the full canonical path when possible.</p>
+
+</section>
+
+
+<!-- 81 -->
+
+<section>
+
+<h2>81. ln - Create Links</h2>
+
+<pre>
+ln original.txt hardlink.txt
+ln -s original.txt softlink.txt
+</pre>
+
+<p>Creates hard links and symbolic links.</p>
+
+</section>
+
+
+<!-- 82 -->
+
+<section>
+
+<h2>82. hostnamectl - Manage Hostname</h2>
+
+<pre>
+hostnamectl status
+sudo hostnamectl set-hostname server1
+</pre>
+
+<p>Changes the static hostname on systemd-based Linux systems.</p>
+
+</section>
+
+
+<!-- 83 -->
+
+<section>
+
+<h2>83. timedatectl - Manage System Time</h2>
+
+<pre>
+timedatectl
+timedatectl list-timezones
+timedatectl status
+</pre>
+
+</section>
+
+
+<!-- 84 -->
+
+<section>
+
+<h2>84. dmesg - Kernel Messages</h2>
+
+<pre>
+dmesg
+dmesg -T
+</pre>
+
+<p>Displays kernel ring-buffer messages. Some systems restrict access.</p>
+
+</section>
+
+
+<!-- 85 -->
+
+<section>
+
+<h2>85. lscpu - CPU Information</h2>
+
+<pre>lscpu</pre>
+
+<p>Displays CPU architecture and processor information.</p>
+
+</section>
+
+
+<!-- 86 -->
+
+<section>
+
+<h2>86. lspci - PCI Devices</h2>
+
+<pre>lspci</pre>
+
+<p>Displays PCI devices attached to the system.</p>
+
+</section>
+
+
+<!-- 87 -->
+
+<section>
+
+<h2>87. lsusb - USB Devices</h2>
+
+<pre>lsusb</pre>
+
+<p>Displays connected USB devices.</p>
+
+</section>
+
+
+<!-- 88 -->
+
+<section>
+
+<h2>88. env - Environment Variables</h2>
+
+<pre>
+env
+printenv
+echo $PATH
+</pre>
+
+<p>Displays environment variables.</p>
+
+</section>
+
+
+<!-- PRACTICAL LABS -->
+
+<section>
+
+<h2>Practical Linux Command Labs</h2>
+
+<p>Complete these exercises in your Linux virtual machine.</p>
+
+<div class="lab">
+
+<h3>Lab 1: Directory Management</h3>
+
+<ol>
+<li>Display your current directory.</li>
+<li>Create a directory called tuxtrail.</li>
+<li>Inside it, create linux and networking directories.</li>
+<li>Move into the linux directory.</li>
+<li>Display the current path.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab1')">Show Solution</button>
+
+<div class="answer" id="lab1">
+
+<pre>
+pwd
+mkdir tuxtrail
+mkdir -p tuxtrail/linux tuxtrail/networking
+cd tuxtrail/linux
+pwd
+</pre>
+
+</div>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 2: File Management</h3>
+
+<ol>
+<li>Create three files.</li>
+<li>Write content into one file.</li>
+<li>Copy the file.</li>
+<li>Rename the copied file.</li>
+<li>Display its contents.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab2')">Show Solution</button>
+
+<div class="answer" id="lab2">
+
+<pre>
+touch file1.txt file2.txt file3.txt
+echo "Linux Learning" > file1.txt
+cp file1.txt backup.txt
+mv backup.txt final.txt
+cat final.txt
+</pre>
+
+</div>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 3: Searching</h3>
+
+<ol>
+<li>Search for root in /etc/passwd.</li>
+<li>Find all regular files in /etc.</li>
+<li>Find files larger than 100 MB in /var.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab3')">Show Solution</button>
+
+<div class="answer" id="lab3">
+
+<pre>
+grep root /etc/passwd
+find /etc -type f
+find /var -type f -size +100M
+</pre>
+
+</div>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 4: Permissions</h3>
+
+<ol>
+<li>Create a script file.</li>
+<li>Give the owner execute permission.</li>
+<li>Display permissions.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab4')">Show Solution</button>
+
+<div class="answer" id="lab4">
+
+<pre>
+touch script.sh
+chmod u+x script.sh
+ls -l script.sh
+</pre>
+
+</div>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 5: Disk Monitoring</h3>
+
+<ol>
+<li>Display disk usage.</li>
+<li>Display filesystem types.</li>
+<li>Display block devices.</li>
+<li>Check memory usage.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab5')">Show Solution</button>
+
+<div class="answer" id="lab5">
+
+<pre>
+df -h
+df -Th
+lsblk
+free -h
+</pre>
+
+</div>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 6: Process Monitoring</h3>
+
+<ol>
+<li>Display running processes.</li>
+<li>Open process monitoring.</li>
+<li>Display system uptime.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab6')">Show Solution</button>
+
+<div class="answer" id="lab6">
+
+<pre>
+ps aux
+top
+uptime
+</pre>
+
+</div>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 7: Networking</h3>
+
+<ol>
+<li>Display IP addresses.</li>
+<li>Display routing table.</li>
+<li>Display listening ports.</li>
+<li>Test connectivity to a known reachable host.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab7')">Show Solution</button>
+
+<div class="answer" id="lab7">
+
+<pre>
+ip addr
+ip route
+ss -tuln
+ping -c 4 example.com
+</pre>
+
+</div>
+
+</div>
+
+
+<div class="lab">
+
+<h3>Lab 8: Archive Management</h3>
+
+<ol>
+<li>Create a directory.</li>
+<li>Create two files inside it.</li>
+<li>Create a tar archive.</li>
+<li>List archive contents.</li>
+</ol>
+
+<button onclick="toggleAnswer('lab8')">Show Solution</button>
+
+<div class="answer" id="lab8">
+
+<pre>
+mkdir backup
+touch backup/file1.txt backup/file2.txt
+tar -cvf backup.tar backup/
+tar -tvf backup.tar
+</pre>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INTERVIEW QUESTIONS -->
+
+<section>
+
+<h2>Linux Basic Commands - Interview Questions</h2>
+
+<p>Try answering before revealing the solution.</p>
+
+
+<div class="command">
+
+<h3>Q1. What is the difference between pwd and ls?</h3>
+
+<button onclick="toggleAnswer('q1')">Show Answer</button>
+
+<div class="answer" id="q1">
+pwd displays the current working directory. ls lists files and directories.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q2. What is the difference between cp and mv?</h3>
+
+<button onclick="toggleAnswer('q2')">Show Answer</button>
+
+<div class="answer" id="q2">
+cp copies files or directories. mv moves or renames them.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q3. What is the difference between cat and less?</h3>
+
+<button onclick="toggleAnswer('q3')">Show Answer</button>
+
+<div class="answer" id="q3">
+cat displays file content directly. less allows interactive navigation through a file.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q4. What is grep used for?</h3>
+
+<button onclick="toggleAnswer('q4')">Show Answer</button>
+
+<div class="answer" id="q4">
+grep searches text for matching patterns.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q5. What is the difference between find and locate?</h3>
+
+<button onclick="toggleAnswer('q5')">Show Answer</button>
+
+<div class="answer" id="q5">
+find searches directories in real time. locate searches an existing filename database.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q6. What is the purpose of chmod?</h3>
+
+<button onclick="toggleAnswer('q6')">Show Answer</button>
+
+<div class="answer" id="q6">
+chmod changes file and directory permissions.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q7. What is the purpose of chown?</h3>
+
+<button onclick="toggleAnswer('q7')">Show Answer</button>
+
+<div class="answer" id="q7">
+chown changes the owner and optionally the group of a file or directory.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q8. What is the difference between df and du?</h3>
+
+<button onclick="toggleAnswer('q8')">Show Answer</button>
+
+<div class="answer" id="q8">
+df displays filesystem space usage. du displays space used by files and directories.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q9. What is the difference between ps and top?</h3>
+
+<button onclick="toggleAnswer('q9')">Show Answer</button>
+
+<div class="answer" id="q9">
+ps provides a process snapshot. top provides continuously updated process information.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q10. What is systemctl used for?</h3>
+
+<button onclick="toggleAnswer('q10')">Show Answer</button>
+
+<div class="answer" id="q10">
+systemctl manages systemd services and other systemd units.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q11. What is journalctl?</h3>
+
+<button onclick="toggleAnswer('q11')">Show Answer</button>
+
+<div class="answer" id="q11">
+journalctl displays logs collected by the systemd journal.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q12. What is the difference between hard links and symbolic links?</h3>
+
+<button onclick="toggleAnswer('q12')">Show Answer</button>
+
+<div class="answer" id="q12">
+A hard link references the same inode as the original file. A symbolic link stores a path to another file or directory.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q13. What is the purpose of crontab?</h3>
+
+<button onclick="toggleAnswer('q13')">Show Answer</button>
+
+<div class="answer" id="q13">
+crontab schedules recurring tasks at specified times.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q14. What does the pipe symbol do?</h3>
+
+<button onclick="toggleAnswer('q14')">Show Answer</button>
+
+<div class="answer" id="q14">
+The pipe symbol | sends the standard output of one command to the standard input of another command.
+</div>
+
+</div>
+
+
+<div class="command">
+
+<h3>Q15. What is the difference between stdout and stderr?</h3>
+
+<button onclick="toggleAnswer('q15')">Show Answer</button>
+
+<div class="answer" id="q15">
+stdout is standard output (file descriptor 1). stderr is standard error (file descriptor 2).
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- TROUBLESHOOTING -->
+
+<section>
+
+<h2>Linux Command Troubleshooting Scenarios</h2>
+
+
+<h3>Scenario 1: Disk Space Is Full</h3>
+
+<p>
+A Linux server reports that the root filesystem is almost full.
+Which commands would you use to investigate?
+</p>
+
+<button onclick="toggleAnswer('s1')">Show Solution</button>
+
+<div class="answer" id="s1">
+
+<pre>
+df -h
+du -h --max-depth=1 /
+</pre>
+
+<p>Use df to identify the full filesystem, then investigate large directories with du.</p>
+
+</div>
+
+
+<h3>Scenario 2: Service Is Not Running</h3>
+
+<p>
+An administrator reports that the SSH service is not working.
+Which commands would help?
+</p>
+
+<button onclick="toggleAnswer('s2')">Show Solution</button>
+
+<div class="answer" id="s2">
+
+<pre>
+systemctl status sshd
+journalctl -u sshd
+</pre>
+
+</div>
+
+
+<h3>Scenario 3: User Cannot Execute a Script</h3>
+
+<p>Which command can add execute permission for the owner?</p>
+
+<button onclick="toggleAnswer('s3')">Show Solution</button>
+
+<div class="answer" id="s3">
+
+<pre>
+chmod u+x script.sh
+</pre>
+
+</div>
+
+
+<h3>Scenario 4: Cannot Find a File</h3>
+
+<p>Which command can search for a file by name?</p>
+
+<button onclick="toggleAnswer('s4')">Show Solution</button>
+
+<div class="answer" id="s4">
+
+<pre>
+find /home -name "file.txt"
+</pre>
+
+</div>
+
+
+</section>
+
+
+<!-- QUICK REFERENCE -->
+
+<section>
+
+<h2>Linux Command Quick Reference</h2>
+
+<table>
+
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+
+<tr><td>Current directory</td><td>pwd</td></tr>
+<tr><td>List files</td><td>ls -l</td></tr>
+<tr><td>Change directory</td><td>cd</td></tr>
+<tr><td>Create directory</td><td>mkdir</td></tr>
+<tr><td>Create file</td><td>touch</td></tr>
+<tr><td>Copy file</td><td>cp</td></tr>
+<tr><td>Move file</td><td>mv</td></tr>
+<tr><td>Delete file</td><td>rm</td></tr>
+<tr><td>Read file</td><td>cat</td></tr>
+<tr><td>Search text</td><td>grep</td></tr>
+<tr><td>Find files</td><td>find</td></tr>
+<tr><td>Change permissions</td><td>chmod</td></tr>
+<tr><td>Change ownership</td><td>chown</td></tr>
+<tr><td>Disk usage</td><td>df -h</td></tr>
+<tr><td>Directory usage</td><td>du -sh</td></tr>
+<tr><td>Process list</td><td>ps aux</td></tr>
+<tr><td>Memory usage</td><td>free -h</td></tr>
+<tr><td>Network information</td><td>ip addr</td></tr>
+<tr><td>Service status</td><td>systemctl status</td></tr>
+<tr><td>System logs</td><td>journalctl</td></tr>
+<tr><td>Scheduled tasks</td><td>crontab -l</td></tr>
+
+</table>
+
+</section>
+
+
+<section>
+
+<h2>Module Completion Checklist</h2>
+
+<ul>
+
+<li>Understand directory navigation commands.</li>
+<li>Understand file and directory management.</li>
+<li>Practice file viewing commands.</li>
+<li>Practice grep, find and sed.</li>
+<li>Understand permissions and ownership.</li>
+<li>Understand disk and memory commands.</li>
+<li>Practice process management commands.</li>
+<li>Understand basic networking commands.</li>
+<li>Practice service and log management.</li>
+<li>Complete all practical labs.</li>
+<li>Attempt all interview questions.</li>
+
+</ul>
+
+</section>
+
+
+<a href="index.html">← Back to Linux Fundamentals</a>
+
+</div>
+
+<footer>
+
+<p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
+
+</footer>
+
+</body>
+</html>
