@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Permissions & Ownership | TuxTrail</title>
+
+<meta name="description" content="Learn Linux file permissions, chmod, chown, SUID, SGID, sticky bit, ACL and umask with practical labs and MCQs.">
+
+<style>
+
+:root {
+    --primary: #2563eb;
+    --background: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code: #111827;
+}
+
+.dark {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --code: #020617;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.header-buttons a,
+.header-buttons button {
+    text-decoration: none;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    min-height: calc(100vh - 65px);
+}
+
+.sidebar h3 {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 20px 10px 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.sidebar a:hover {
+    background: var(--background);
+    color: var(--primary);
+}
+
+main {
+    padding: 35px;
+    min-width: 0;
+}
+
+.hero {
+    background: linear-gradient(120deg, #1d4ed8, #2563eb, #0ea5e9);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.section {
+    background: var(--surface);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.section h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.section h3 {
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.section p {
+    margin-bottom: 12px;
+}
+
+.section ul,
+.section ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+.section li {
+    margin-bottom: 7px;
+}
+
+.highlight {
+    background: rgba(37,99,235,0.09);
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 18px 0;
+}
+
+.command-box {
+    background: var(--code);
+    color: #e5e7eb;
+    border-radius: 9px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.command-header {
+    background: #1f2937;
+    padding: 9px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.command-header button {
+    background: #374151;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.command-box pre {
+    padding: 18px;
+    overflow-x: auto;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.inline-code {
+    background: var(--background);
+    color: var(--primary);
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--background);
+}
+
+.lab {
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.lab h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.quiz-question {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 8px;
+}
+
+.quiz-button {
+    background: var(--primary);
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#quizResult {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width: 850px) {
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar h3 {
+        width: 100%;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+
+@media(max-width: 500px) {
+
+    header {
+        padding: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-buttons {
+        gap: 5px;
+    }
+
+    .header-buttons a,
+    .header-buttons button {
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="../index.html" class="logo">🐧 TuxTrail</a>
+
+    <div class="header-buttons">
+        <a href="../index.html">Home</a>
+        <button onclick="toggleDarkMode()">🌙 Theme</button>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+<aside class="sidebar">
+
+    <h3>Permissions & Ownership</h3>
+
+    <nav>
+        <a href="#introduction">Introduction</a>
+        <a href="#permission-types">Permission Types</a>
+        <a href="#permission-structure">Permission Structure</a>
+        <a href="#chmod">chmod Command</a>
+        <a href="#symbolic">Symbolic Method</a>
+        <a href="#numeric">Numeric Method</a>
+        <a href="#chown">chown Command</a>
+        <a href="#chgrp">chgrp Command</a>
+        <a href="#special">Special Permissions</a>
+        <a href="#suid">SUID</a>
+        <a href="#sgid">SGID</a>
+        <a href="#sticky">Sticky Bit</a>
+        <a href="#acl">ACL</a>
+        <a href="#umask">umask</a>
+        <a href="#labs">Practical Labs</a>
+        <a href="#quiz">30 MCQs</a>
+        <a href="#interview">Interview Questions</a>
+        <a href="#revision">Revision Notes</a>
+    </nav>
+
+</aside>
+
+
+<main>
+
+<section class="hero">
+
+    <span class="tag">LINUX SYSTEM ADMINISTRATION</span>
+
+    <h1>Linux Permissions & Ownership</h1>
+
+    <p>
+        Understand how Linux controls access to files
+        and directories. Master chmod, chown, chgrp,
+        SUID, SGID, Sticky Bit and ACL.
+    </p>
+
+    <div class="stats">
+        <span>📚 Beginner to Advanced</span>
+        <span>💻 Command Examples</span>
+        <span>🛠 Practical Labs</span>
+        <span>🎯 30 MCQs</span>
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="section" id="introduction">
+
+<h2>1. Introduction to Linux Permissions</h2>
+
+<p>
+Linux is a multi-user operating system. Multiple users
+can access the same system, so Linux needs a way to
+control who can read, modify or execute files.
+</p>
+
+<p>
+Linux permissions determine what actions are allowed
+for different users and groups.
+</p>
+
+<h3>Why are permissions important?</h3>
+
+<ul>
+    <li>Protect confidential files.</li>
+    <li>Prevent unauthorized modifications.</li>
+    <li>Control access to directories.</li>
+    <li>Protect system configuration files.</li>
+    <li>Manage shared resources between users.</li>
+</ul>
+
+<div class="highlight">
+<strong>Example:</strong>
+A system administrator may allow employees to read a
+report without allowing them to modify or delete it.
+</div>
+
+</section>
+
+
+<!-- PERMISSION TYPES -->
+
+<section class="section" id="permission-types">
+
+<h2>2. Three Basic Permission Types</h2>
+
+<table>
+
+<tr>
+<th>Permission</th>
+<th>Symbol</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>Read</td>
+<td>r</td>
+<td>4</td>
+<td>Read file contents or list directory entries.</td>
+</tr>
+
+<tr>
+<td>Write</td>
+<td>w</td>
+<td>2</td>
+<td>Modify file contents or directory entries.</td>
+</tr>
+
+<tr>
+<td>Execute</td>
+<td>x</td>
+<td>1</td>
+<td>Execute a file or access a directory.</td>
+</tr>
+
+<tr>
+<td>No Permission</td>
+<td>-</td>
+<td>0</td>
+<td>No permission for that operation.</td>
+</tr>
+
+</table>
+
+<h3>Understanding directory permissions</h3>
+
+<ul>
+    <li><strong>Read (r):</strong> List directory contents.</li>
+    <li><strong>Write (w):</strong> Create, rename and remove directory entries, subject to other permission checks.</li>
+    <li><strong>Execute (x):</strong> Enter or traverse the directory and access known entries.</li>
+</ul>
+
+<div class="highlight">
+A directory's write permission does not automatically
+mean that every file inside it can be modified. File
+permissions and directory permissions have different roles.
+</div>
+
+</section>
+
+
+<!-- STRUCTURE -->
+
+<section class="section" id="permission-structure">
+
+<h2>3. Understanding Permission Structure</h2>
+
+<p>
+Use the following command to view file permissions:
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Command</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>ls -l</code></pre>
+</div>
+
+<h3>Example output</h3>
+
+<div class="command-box">
+<pre><code>-rwxr-xr-- 1 anjul developers 1024 Dec 06 report.txt</code></pre>
+</div>
+
+<p>Let's understand the permission section:</p>
+
+<div class="command-box">
+<pre><code>-   rwx   r-x   r--</code></pre>
+</div>
+
+<table>
+
+<tr>
+<th>Section</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>-</td>
+<td>File type: regular file.</td>
+</tr>
+
+<tr>
+<td>rwx</td>
+<td>Owner permissions.</td>
+</tr>
+
+<tr>
+<td>r-x</td>
+<td>Group permissions.</td>
+</tr>
+
+<tr>
+<td>r--</td>
+<td>Others permissions.</td>
+</tr>
+
+</table>
+
+<h3>Common file type symbols</h3>
+
+<table>
+<tr>
+<th>Symbol</th>
+<th>File Type</th>
+</tr>
+
+<tr><td>-</td><td>Regular file</td></tr>
+<tr><td>d</td><td>Directory</td></tr>
+<tr><td>l</td><td>Symbolic link</td></tr>
+<tr><td>c</td><td>Character device</td></tr>
+<tr><td>b</td><td>Block device</td></tr>
+<tr><td>p</td><td>Named pipe</td></tr>
+<tr><td>s</td><td>Socket</td></tr>
+
+</table>
+
+</section>
+
+
+<!-- CHMOD -->
+
+<section class="section" id="chmod">
+
+<h2>4. chmod Command</h2>
+
+<p>
+The <strong>chmod</strong> command means Change Mode.
+It changes the permissions of files and directories.
+</p>
+
+<h3>Syntax</h3>
+
+<div class="command-box">
+<pre><code>chmod [options] permissions filename</code></pre>
+</div>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Change permissions to 644</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod 644 report.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Give owner execute permission</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod u+x script.sh</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Remove group write permission</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod g-w report.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Give others read permission</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod o+r report.txt</code></pre>
+</div>
+
+<p>
+chmod supports two major methods:
+</p>
+
+<ul>
+    <li>Symbolic method</li>
+    <li>Numeric method</li>
+</ul>
+
+</section>
+
+
+<!-- SYMBOLIC -->
+
+<section class="section" id="symbolic">
+
+<h2>5. chmod Symbolic Method</h2>
+
+<p>
+The symbolic method changes permissions using letters
+and operators.
+</p>
+
+<h3>User categories</h3>
+
+<table>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+
+<tr><td>u</td><td>Owner (user)</td></tr>
+<tr><td>g</td><td>Group</td></tr>
+<tr><td>o</td><td>Others</td></tr>
+<tr><td>a</td><td>All users</td></tr>
+
+</table>
+
+<h3>Operators</h3>
+
+<table>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+
+<tr><td>+</td><td>Add permission</td></tr>
+<tr><td>-</td><td>Remove permission</td></tr>
+<tr><td>=</td><td>Set exact permission</td></tr>
+
+</table>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<pre><code>chmod u+x file.txt
+chmod g-w file.txt
+chmod o+r file.txt
+chmod a+r file.txt
+chmod u=rw,g=r,o= file.txt</code></pre>
+</div>
+
+<p>
+The last example sets owner permissions to read and
+write, group permissions to read, and removes all
+permissions from others.
+</p>
+
+</section>
+
+
+<!-- NUMERIC -->
+
+<section class="section" id="numeric">
+
+<h2>6. chmod Numeric Method</h2>
+
+<p>
+The numeric method uses numbers to represent permissions.
+Each permission has a numeric value.
+</p>
+
+<table>
+<tr>
+<th>Permission</th>
+<th>Value</th>
+</tr>
+
+<tr><td>Read (r)</td><td>4</td></tr>
+<tr><td>Write (w)</td><td>2</td></tr>
+<tr><td>Execute (x)</td><td>1</td></tr>
+
+</table>
+
+<h3>How to calculate permissions</h3>
+
+<table>
+<tr>
+<th>Permission</th>
+<th>Calculation</th>
+<th>Value</th>
+</tr>
+
+<tr><td>rwx</td><td>4 + 2 + 1</td><td>7</td></tr>
+<tr><td>rw-</td><td>4 + 2</td><td>6</td></tr>
+<tr><td>r-x</td><td>4 + 1</td><td>5</td></tr>
+<tr><td>r--</td><td>4</td><td>4</td></tr>
+<tr><td>-wx</td><td>2 + 1</td><td>3</td></tr>
+<tr><td>-w-</td><td>2</td><td>2</td></tr>
+<tr><td>--x</td><td>1</td><td>1</td></tr>
+<tr><td>---</td><td>0</td><td>0</td></tr>
+
+</table>
+
+<h3>Important permission combinations</h3>
+
+<table>
+<tr>
+<th>Permission</th>
+<th>Meaning</th>
+</tr>
+
+<tr><td>777</td><td>rwx for everyone</td></tr>
+<tr><td>755</td><td>Owner rwx, group r-x, others r-x</td></tr>
+<tr><td>700</td><td>Owner rwx, no access for group and others</td></tr>
+<tr><td>644</td><td>Owner rw-, group r--, others r--</td></tr>
+<tr><td>600</td><td>Owner rw-, no access for group and others</td></tr>
+<tr><td>640</td><td>Owner rw-, group r--, others ---</td></tr>
+<tr><td>750</td><td>Owner rwx, group r-x, others ---</td></tr>
+
+</table>
+
+<h3>Example</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Set permission to 754</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod 754 script.sh</code></pre>
+</div>
+
+<p>Breakdown:</p>
+
+<ul>
+    <li>7 = rwx for owner.</li>
+    <li>5 = r-x for group.</li>
+    <li>4 = r-- for others.</li>
+</ul>
+
+</section>
+
+
+<!-- CHOWN -->
+
+<section class="section" id="chown">
+
+<h2>7. chown Command</h2>
+
+<p>
+The <strong>chown</strong> command means Change Owner.
+It changes the ownership of files and directories.
+</p>
+
+<h3>Syntax</h3>
+
+<div class="command-box">
+<pre><code>chown new_owner filename</code></pre>
+</div>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Change file owner</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>sudo chown anjul report.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Change owner and group</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>sudo chown anjul:developers report.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Change ownership recursively</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>sudo chown -R anjul:developers project/</code></pre>
+</div>
+
+<div class="highlight">
+<strong>Important:</strong>
+Changing ownership generally requires administrator
+privileges. Always verify the target path before using
+recursive ownership changes.
+</div>
+
+</section>
+
+
+<!-- CHGRP -->
+
+<section class="section" id="chgrp">
+
+<h2>8. chgrp Command</h2>
+
+<p>
+The <strong>chgrp</strong> command changes the group
+ownership of a file or directory.
+</p>
+
+<h3>Syntax</h3>
+
+<div class="command-box">
+<pre><code>chgrp group_name filename</code></pre>
+</div>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Change group ownership</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>sudo chgrp developers report.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Change group recursively</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>sudo chgrp -R developers project/</code></pre>
+</div>
+
+<h3>Difference between chown and chgrp</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>chown</td>
+<td>Changes owner and can also change group.</td>
+</tr>
+
+<tr>
+<td>chgrp</td>
+<td>Changes group ownership.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- SPECIAL PERMISSIONS -->
+
+<section class="section" id="special">
+
+<h2>9. Special Permissions</h2>
+
+<p>
+Linux provides three special permission mechanisms
+in addition to regular read, write and execute permissions.
+</p>
+
+<table>
+<tr>
+<th>Permission</th>
+<th>Numeric Value</th>
+<th>Symbol</th>
+</tr>
+
+<tr>
+<td>SUID</td>
+<td>4</td>
+<td>s</td>
+</tr>
+
+<tr>
+<td>SGID</td>
+<td>2</td>
+<td>s</td>
+</tr>
+
+<tr>
+<td>Sticky Bit</td>
+<td>1</td>
+<td>t</td>
+</tr>
+
+</table>
+
+<p>
+These special permissions occupy the first digit in
+a four-digit numeric chmod value.
+</p>
+
+<h3>Example</h3>
+
+<div class="command-box">
+<pre><code>chmod 4755 file
+chmod 2755 directory
+chmod 1777 directory</code></pre>
+</div>
+
+</section>
+
+
+<!-- SUID -->
+
+<section class="section" id="suid">
+
+<h2>10. SUID — Set User ID</h2>
+
+<p>
+SUID is a special permission generally associated
+with executable files.
+</p>
+
+<p>
+When an executable has SUID enabled, it normally runs
+with the effective user ID of the file owner rather
+than the identity of the user who started it.
+</p>
+
+<h3>Numeric value</h3>
+
+<div class="command-box">
+<pre><code>4</code></pre>
+</div>
+
+<h3>Example</h3>
+
+<div class="command-box">
+<pre><code>chmod u+s program</code></pre>
+</div>
+
+<p>
+An S in the owner execute position means SUID is set
+but the owner execute bit is not set. A lowercase s
+means both are set.
+</p>
+
+<h3>Check SUID files</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Find SUID files within a location you administer</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>find /usr/bin -type f -perm -4000 -print</code></pre>
+</div>
+
+<div class="highlight">
+SUID can affect program privileges. Only enable it when
+there is a documented administrative requirement and
+the executable is trusted.
+</div>
+
+</section>
+
+
+<!-- SGID -->
+
+<section class="section" id="sgid">
+
+<h2>11. SGID — Set Group ID</h2>
+
+<p>
+SGID has different behavior depending on whether it is
+applied to a file or directory.
+</p>
+
+<h3>On executable files</h3>
+
+<p>
+The executable normally runs with the effective group ID
+of the file's group.
+</p>
+
+<h3>On directories</h3>
+
+<p>
+New files and directories created inside an SGID directory
+normally inherit the directory's group ownership.
+New subdirectories also inherit the SGID bit.
+</p>
+
+<h3>Numeric value</h3>
+
+<div class="command-box">
+<pre><code>2</code></pre>
+</div>
+
+<h3>Example</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Set SGID on a shared directory</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod g+s shared_directory</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Numeric method</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod 2775 shared_directory</code></pre>
+</div>
+
+<h3>Check SGID directories</h3>
+
+<div class="command-box">
+<pre><code>find /home -type d -perm -2000 -print</code></pre>
+</div>
+
+</section>
+
+
+<!-- STICKY -->
+
+<section class="section" id="sticky">
+
+<h2>12. Sticky Bit</h2>
+
+<p>
+The Sticky Bit is commonly used on shared directories.
+It restricts who can delete or rename entries inside
+the directory.
+</p>
+
+<p>
+In a sticky directory, an entry can generally be removed
+or renamed only by its owner, the directory owner,
+or a privileged process.
+</p>
+
+<h3>Numeric value</h3>
+
+<div class="command-box">
+<pre><code>1</code></pre>
+</div>
+
+<h3>Example</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Set Sticky Bit</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod +t shared_directory</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Numeric method</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>chmod 1777 shared_directory</code></pre>
+</div>
+
+<h3>Check the /tmp directory</h3>
+
+<div class="command-box">
+<pre><code>ls -ld /tmp</code></pre>
+</div>
+
+<p>
+A common result includes permissions similar to:
+</p>
+
+<div class="command-box">
+<pre><code>drwxrwxrwt</code></pre>
+</div>
+
+<p>
+The final lowercase t indicates that the Sticky Bit
+is set and the directory's others-execute permission
+is enabled.
+</p>
+
+</section>
+
+
+<!-- ACL -->
+
+<section class="section" id="acl">
+
+<h2>13. ACL — Access Control Lists</h2>
+
+<p>
+ACL provides more detailed permission management than
+the traditional owner, group and others permission model.
+</p>
+
+<p>
+Using ACL, an administrator can grant specific access
+to individual users or additional groups without
+changing the file's owning user or group.
+</p>
+
+<h3>Important ACL commands</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>getfacl</td>
+<td>Display ACL information.</td>
+</tr>
+
+<tr>
+<td>setfacl</td>
+<td>Modify ACL entries.</td>
+</tr>
+
+<tr>
+<td>setfacl -m</td>
+<td>Modify or add an ACL entry.</td>
+</tr>
+
+<tr>
+<td>setfacl -x</td>
+<td>Remove a specific ACL entry.</td>
+</tr>
+
+<tr>
+<td>setfacl -b</td>
+<td>Remove extended ACL entries.</td>
+</tr>
+
+</table>
+
+<h3>View ACL</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Display ACL</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>getfacl report.txt</code></pre>
+</div>
+
+<h3>Give a user read permission</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Set user ACL</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>setfacl -m u:anjul:r-- report.txt</code></pre>
+</div>
+
+<h3>Give a group read and write permission</h3>
+
+<div class="command-box">
+<pre><code>setfacl -m g:developers:rw- report.txt</code></pre>
+</div>
+
+<h3>Remove a user's ACL entry</h3>
+
+<div class="command-box">
+<pre><code>setfacl -x u:anjul report.txt</code></pre>
+</div>
+
+<h3>Remove extended ACL entries</h3>
+
+<div class="command-box">
+<pre><code>setfacl -b report.txt</code></pre>
+</div>
+
+<h3>Copy ACL from one file to another</h3>
+
+<div class="command-box">
+<pre><code>getfacl file1.txt | setfacl --set-file=- file2.txt</code></pre>
+</div>
+
+<h3>Default ACL</h3>
+
+<p>
+Default ACL is applied to newly created entries inside
+a directory. It helps maintain access rules for a
+shared working directory.
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Set default ACL for a group</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>setfacl -m d:g:developers:rwx shared_directory/</code></pre>
+</div>
+
+<h3>Check default ACL</h3>
+
+<div class="command-box">
+<pre><code>getfacl shared_directory/</code></pre>
+</div>
+
+<div class="highlight">
+<strong>Important:</strong>
+The ACL mask limits the effective permissions of named
+users, named groups and the owning group. Always check
+the effective permissions shown by getfacl.
+</div>
+
+<h3>ACL Mask example</h3>
+
+<div class="command-box">
+<pre><code>setfacl -m m::r-- report.txt</code></pre>
+</div>
+
+<p>
+This sets the ACL mask to read-only. Named user and
+group ACL entries may display fewer effective permissions
+than their individual entries specify.
+</p>
+
+</section>
+
+
+<!-- UMASK -->
+
+<section class="section" id="umask">
+
+<h2>14. umask Command</h2>
+
+<p>
+umask stands for User File Creation Mode Mask.
+It determines which permission bits are removed from
+the default permissions when new files and directories
+are created.
+</p>
+
+<h3>Check current umask</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Command</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>umask</code></pre>
+</div>
+
+<h3>Example output</h3>
+
+<div class="command-box">
+<pre><code>0022</code></pre>
+</div>
+
+<h3>Default base permissions</h3>
+
+<table>
+<tr>
+<th>Object</th>
+<th>Base Permission</th>
+</tr>
+
+<tr>
+<td>Regular files</td>
+<td>666</td>
+</tr>
+
+<tr>
+<td>Directories</td>
+<td>777</td>
+</tr>
+
+</table>
+
+<h3>Example calculation: umask 022</h3>
+
+<table>
+<tr>
+<th>Object</th>
+<th>Base</th>
+<th>Result</th>
+</tr>
+
+<tr>
+<td>File</td>
+<td>666</td>
+<td>644</td>
+</tr>
+
+<tr>
+<td>Directory</td>
+<td>777</td>
+<td>755</td>
+</tr>
+
+</table>
+
+<p>
+The file base permissions normally exclude execute bits,
+so umask 022 does not create executable regular files.
+</p>
+
+<h3>Change umask temporarily</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Set umask</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>umask 027</code></pre>
+</div>
+
+<h3>Result with umask 027</h3>
+
+<table>
+<tr>
+<th>Object</th>
+<th>Base</th>
+<th>Result</th>
+</tr>
+
+<tr>
+<td>File</td>
+<td>666</td>
+<td>640</td>
+</tr>
+
+<tr>
+<td>Directory</td>
+<td>777</td>
+<td>750</td>
+</tr>
+
+</table>
+
+<div class="highlight">
+umask changes the default permissions of newly created
+objects. It does not change permissions of existing files.
+</div>
+
+</section>
+
+
+<!-- PRACTICAL LABS -->
+
+<section class="section" id="labs">
+
+<h2>15. Practical Linux Labs</h2>
+
+<p>
+Perform these exercises inside your own Linux practice
+environment. Use a test directory and avoid changing
+system files.
+</p>
+
+<div class="lab">
+
+<h3>Lab 1 — Basic Permission Management</h3>
+
+<ol>
+<li>Create a directory named permission_lab.</li>
+<li>Move inside the directory.</li>
+<li>Create a file named report.txt.</li>
+<li>Display its permissions using ls -l.</li>
+<li>Set permissions to 640.</li>
+<li>Verify the new permissions.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 2 — Symbolic Permissions</h3>
+
+<ol>
+<li>Create a file named script.sh.</li>
+<li>Add execute permission for the owner.</li>
+<li>Add read permission for the group.</li>
+<li>Remove write permission from others.</li>
+<li>Verify the final permissions.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 3 — Ownership Management</h3>
+
+<ol>
+<li>Create a test file.</li>
+<li>Check its owner and group.</li>
+<li>Create a test group using an administrator account.</li>
+<li>Change the file's group ownership.</li>
+<li>Verify the result using ls -l.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 4 — Special Permissions</h3>
+
+<ol>
+<li>Create a test directory.</li>
+<li>Apply SGID to the directory.</li>
+<li>Verify the permissions.</li>
+<li>Create a subdirectory inside it.</li>
+<li>Check whether the group ownership and SGID bit were inherited.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 5 — ACL Management</h3>
+
+<ol>
+<li>Create a file named acl_report.txt.</li>
+<li>Display its ACL using getfacl.</li>
+<li>Grant a test user read permission.</li>
+<li>Verify the ACL.</li>
+<li>Remove the test user's ACL entry.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 6 — umask Practice</h3>
+
+<ol>
+<li>Check your current umask.</li>
+<li>Set umask to 027 in your current shell.</li>
+<li>Create a new file.</li>
+<li>Create a new directory.</li>
+<li>Compare their permissions.</li>
+</ol>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<h2>16. Linux Permissions — 30 MCQs</h2>
+
+<p>
+Choose one answer for each question and submit your test.
+</p>
+
+<form id="quizForm">
+
+<div id="questions"></div>
+
+<button type="button" class="quiz-button" onclick="checkQuiz()">
+Submit Answers
+</button>
+
+<button type="button" class="quiz-button" onclick="resetQuiz()">
+Reset Test
+</button>
+
+</form>
+
+<div id="quizResult" aria-live="polite"></div>
+
+</section>
+
+
+<!-- INTERVIEW -->
+
+<section class="section" id="interview">
+
+<h2>17. Linux Permissions Interview Questions</h2>
+
+<h3>Q1. What is the purpose of chmod?</h3>
+<p>
+<strong>Answer:</strong> chmod changes the permissions
+of files and directories.
+</p>
+
+<h3>Q2. What is the difference between chmod and chown?</h3>
+<p>
+<strong>Answer:</strong> chmod changes permissions,
+whereas chown changes ownership.
+</p>
+
+<h3>Q3. What does permission 755 mean?</h3>
+<p>
+<strong>Answer:</strong> Owner has read, write and execute.
+Group and others have read and execute.
+</p>
+
+<h3>Q4. What is SUID?</h3>
+<p>
+<strong>Answer:</strong> SUID is a special permission
+that normally causes an executable to run with the
+effective user ID of its owner.
+</p>
+
+<h3>Q5. What is SGID?</h3>
+<p>
+<strong>Answer:</strong> SGID makes an executable use
+the effective group ID of its group. On directories,
+it helps new entries inherit the directory's group.
+</p>
+
+<h3>Q6. What is Sticky Bit?</h3>
+<p>
+<strong>Answer:</strong> Sticky Bit restricts deletion
+and renaming of directory entries to their owners,
+the directory owner or privileged users.
+</p>
+
+<h3>Q7. What is ACL?</h3>
+<p>
+<strong>Answer:</strong> ACL provides additional,
+more granular access control for individual users
+and groups.
+</p>
+
+<h3>Q8. What is the difference between getfacl and setfacl?</h3>
+<p>
+<strong>Answer:</strong> getfacl displays ACL information.
+setfacl modifies ACL entries.
+</p>
+
+<h3>Q9. What is umask?</h3>
+<p>
+<strong>Answer:</strong> umask determines which permission
+bits are removed from default permissions when new
+files and directories are created.
+</p>
+
+<h3>Q10. What is the difference between SUID and SGID?</h3>
+<p>
+<strong>Answer:</strong> SUID relates to the effective
+user ID, while SGID relates to the effective group ID.
+SGID on directories also supports group inheritance.
+</p>
+
+<h3>Q11. What does chmod 640 mean?</h3>
+<p>
+<strong>Answer:</strong> Owner has read and write,
+group has read, and others have no permissions.
+</p>
+
+<h3>Q12. What does chmod 1777 mean?</h3>
+<p>
+<strong>Answer:</strong> It sets the Sticky Bit and gives
+read, write and execute permissions to owner, group
+and others.
+</p>
+
+<h3>Q13. What is the ACL mask?</h3>
+<p>
+<strong>Answer:</strong> It limits the effective
+permissions of named users, named groups and the
+owning group in an extended ACL.
+</p>
+
+<h3>Q14. How can you view file ownership?</h3>
+<p>
+<strong>Answer:</strong> Use ls -l to display owner
+and group information.
+</p>
+
+<h3>Q15. Why is 777 generally discouraged?</h3>
+<p>
+<strong>Answer:</strong> It gives everyone read, write
+and execute access. This can expose files to unwanted
+changes or access.
+</p>
+
+</section>
+
+
+<!-- REVISION -->
+
+<section class="section" id="revision">
+
+<h2>18. Quick Revision Notes</h2>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr><td>ls -l</td><td>View permissions and ownership</td></tr>
+<tr><td>chmod</td><td>Change permissions</td></tr>
+<tr><td>chown</td><td>Change owner</td></tr>
+<tr><td>chgrp</td><td>Change group</td></tr>
+<tr><td>getfacl</td><td>View ACL</td></tr>
+<tr><td>setfacl</td><td>Modify ACL</td></tr>
+<tr><td>umask</td><td>View or change permission mask</td></tr>
+
+</table>
+
+<h3>Important numeric values</h3>
+
+<table>
+<tr>
+<th>Permission</th>
+<th>Value</th>
+</tr>
+
+<tr><td>Read</td><td>4</td></tr>
+<tr><td>Write</td><td>2</td></tr>
+<tr><td>Execute</td><td>1</td></tr>
+<tr><td>SUID</td><td>4 in special digit</td></tr>
+<tr><td>SGID</td><td>2 in special digit</td></tr>
+<tr><td>Sticky Bit</td><td>1 in special digit</td></tr>
+
+</table>
+
+<div class="highlight">
+<strong>Administrator tip:</strong>
+Always follow the principle of least privilege.
+Give users only the permissions they need to perform
+their work.
+</div>
+
+</section>
+
+
+<footer>
+<p>🐧 TuxTrail — Master Linux Step by Step</p>
+<p>Learn • Practice • Build Your Linux Skills</p>
+</footer>
+
+</main>
+</div>
+
+
+<script>
+
+/* DARK MODE */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "tuxtrail-theme",
+        document.body.classList.contains("dark")
+            ? "dark"
+            : "light"
+    );
+
+}
+
+if (localStorage.getItem("tuxtrail-theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+
+/* COPY COMMAND */
+
+function copyCommand(button) {
+
+    const command = button
+        .closest(".command-box")
+        .querySelector("pre")
+        .innerText;
+
+    navigator.clipboard.writeText(command).then(() => {
+
+        button.innerText = "Copied!";
+
+        setTimeout(() => {
+            button.innerText = "Copy";
+        }, 1500);
+
+    }).catch(() => {
+
+        button.innerText = "Copy failed";
+
+    });
+
+}
+
+
+/* MCQ QUESTION BANK */
+
+const quizQuestions = [
+
+{
+    q: "Which command changes file permissions?",
+    options: ["chown", "chmod", "chgrp", "umask"],
+    answer: 1
+},
+
+{
+    q: "What does the permission r represent?",
+    options: ["Run", "Rename", "Read", "Remove"],
+    answer: 2
+},
+
+{
+    q: "What is the numeric value of write permission?",
+    options: ["1", "2", "4", "7"],
+    answer: 1
+},
+
+{
+    q: "What does chmod 755 mean?",
+    options: [
+        "Everyone has full permission",
+        "Owner rwx, group r-x, others r-x",
+        "Owner rw-, group r--, others ---",
+        "Everyone has read-only permission"
+    ],
+    answer: 1
+},
+
+{
+    q: "Which command changes file ownership?",
+    options: ["chmod", "chown", "touch", "find"],
+    answer: 1
+},
+
+{
+    q: "Which command changes group ownership?",
+    options: ["chgrp", "chown", "chmod", "getfacl"],
+    answer: 0
+},
+
+{
+    q: "What does chmod u+x file.txt do?",
+    options: [
+        "Removes owner execute permission",
+        "Adds owner execute permission",
+        "Adds group write permission",
+        "Removes all permissions"
+    ],
+    answer: 1
+},
+
+{
+    q: "Which permission is required to traverse a directory?",
+    options: ["Read", "Write", "Execute", "None"],
+    answer: 2
+},
+
+{
+    q: "What is the numeric value of SUID?",
+    options: ["1", "2", "4", "7"],
+    answer: 2
+},
+
+{
+    q: "What is the numeric value of SGID?",
+    options: ["1", "2", "4", "5"],
+    answer: 1
+},
+
+{
+    q: "What is the numeric value of Sticky Bit?",
+    options: ["1", "2", "4", "6"],
+    answer: 0
+},
+
+{
+    q: "Which command displays ACL information?",
+    options: ["setfacl", "getfacl", "chmod", "chgrp"],
+    answer: 1
+},
+
+{
+    q: "Which command modifies ACL entries?",
+    options: ["getfacl", "setfacl", "umask", "ls"],
+    answer: 1
+},
+
+{
+    q: "What does umask control?",
+    options: [
+        "Existing file ownership",
+        "Default permission bits removed during creation",
+        "Disk partitions",
+        "User passwords"
+    ],
+    answer: 1
+},
+
+{
+    q: "What is the usual base permission for regular files?",
+    options: ["777", "755", "666", "700"],
+    answer: 2
+},
+
+{
+    q: "What is the usual base permission for directories?",
+    options: ["666", "777", "600", "400"],
+    answer: 1
+},
+
+{
+    q: "What is the resulting regular-file permission with umask 022?",
+    options: ["777", "755", "644", "600"],
+    answer: 2
+},
+
+{
+    q: "Which command removes a specific user's ACL entry?",
+    options: [
+        "setfacl -b",
+        "setfacl -x u:username file",
+        "getfacl -x",
+        "chmod -x"
+    ],
+    answer: 1
+},
+
+{
+    q: "What does chmod 640 mean?",
+    options: [
+        "Owner rw-, group r--, others ---",
+        "Owner rwx, group r-x, others ---",
+        "Everyone has full permission",
+        "Owner r--, group rw-, others ---"
+    ],
+    answer: 0
+},
+
+{
+    q: "What does SGID on a directory help with?",
+    options: [
+        "Encrypting files",
+        "Group inheritance for new entries",
+        "Changing passwords",
+        "Deleting directories"
+    ],
+    answer: 1
+},
+
+{
+    q: "What does Sticky Bit commonly protect?",
+    options: [
+        "System boot files",
+        "Deletion and renaming of entries in shared directories",
+        "File contents from reading",
+        "User passwords"
+    ],
+    answer: 1
+},
+
+{
+    q: "Which command displays permissions in long format?",
+    options: ["ls -a", "ls -l", "pwd", "cd"],
+    answer: 1
+},
+
+{
+    q: "What does the first character d in ls -l indicate?",
+    options: ["Device", "Directory", "Document", "Deleted file"],
+    answer: 1
+},
+
+{
+    q: "Which permission allows modification of file contents?",
+    options: ["Read", "Write", "Execute", "None"],
+    answer: 1
+},
+
+{
+    q: "What does chmod g-w file.txt do?",
+    options: [
+        "Adds group write",
+        "Removes group write",
+        "Removes owner write",
+        "Adds others write"
+    ],
+    answer: 1
+},
+
+{
+    q: "Which command changes owner and group together?",
+    options: [
+        "chown user:group file",
+        "chmod user:group file",
+        "umask user:group file",
+        "getfacl user:group file"
+    ],
+    answer: 0
+},
+
+{
+    q: "What does a lowercase s in the owner execute position indicate?",
+    options: [
+        "Sticky Bit",
+        "SUID and owner execute are set",
+        "SGID only",
+        "No execute permission"
+    ],
+    answer: 1
+},
+
+{
+    q: "What does the ACL mask control?",
+    options: [
+        "Disk space",
+        "Effective permissions of certain ACL entries",
+        "User login time",
+        "File creation date"
+    ],
+    answer: 1
+},
+
+{
+    q: "Which permission is represented by 5?",
+    options: ["rw-", "r-x", "r--", "-wx"],
+    answer: 1
+},
+
+{
+    q: "What is the best general permission principle?",
+    options: [
+        "Give everyone 777",
+        "Give everyone write permission",
+        "Use least privilege",
+        "Disable all permissions"
+    ],
+    answer: 2
+}
+
+];
+
+
+/* DISPLAY QUESTIONS */
+
+function displayQuiz() {
+
+    const container = document.getElementById("questions");
+
+    container.innerHTML = "";
+
+    quizQuestions.forEach((question, index) => {
+
+        let html = `
+            <div class="quiz-question">
+                <p><strong>${index + 1}. ${question.q}</strong></p>
+        `;
+
+        question.options.forEach((option, optionIndex) => {
+
+            html += `
+                <label>
+                    <input type="radio"
+                    name="q${index}"
+                    value="${optionIndex}">
+                    ${String.fromCharCode(65 + optionIndex)}. ${option}
+                </label>
+            `;
+
+        });
+
+        html += `</div>`;
+
+        container.innerHTML += html;
+
+    });
+
+}
+
+
+/* CHECK ANSWERS */
+
+function checkQuiz() {
+
+    let score = 0;
+    let unanswered = 0;
+
+    quizQuestions.forEach((question, index) => {
+
+        const selected = document.querySelector(
+            'input[name="q' + index + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (Number(selected.value) === question.answer) {
+            score++;
+        }
+
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (unanswered > 0) {
+
+        result.textContent =
+            "Please answer all questions. " +
+            unanswered + " question(s) remain unanswered.";
+
+        return;
+
+    }
+
+    result.textContent =
+        "Your Score: " + score + "/" + quizQuestions.length +
+        (score === quizQuestions.length
+            ? " — Excellent! Perfect score!"
+            : score >= 24
+                ? " — Excellent work!"
+                : score >= 18
+                    ? " — Good job! Keep practicing."
+                    : " — Review the lessons and try again.");
+
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+}
+
+
+/* RESET QUIZ */
+
+function resetQuiz() {
+
+    document.getElementById("quizForm").reset();
+
+    document.getElementById("quizResult").textContent = "";
+
+}
+
+
+/* INITIALIZE */
+
+displayQuiz();
+
+</script>
+
+</body>
+</html>
