@@ -1,103 +1,1641 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Management | TuxTrail</title>
 
-    <style>
-        body { font-family: Arial; background: #f4f6f9; color: #222; line-height: 1.7; margin: 0; }
-        header { background: #172554; color: white; padding: 25px 8%; }
-        .container { max-width: 950px; margin: auto; padding: 35px 20px; }
-        .lesson { background: white; padding: 25px; margin-bottom: 20px; border-radius: 10px; }
-        h2 { color: #1e40af; }
-        pre { background: #111827; color: #4ade80; padding: 15px; overflow-x: auto; }
-        a { color: #1e40af; }
-    </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux User Management | TuxTrail</title>
+
+<meta name="description" content="Learn Linux user management, group administration, passwords, sudo privileges, account configuration and practical troubleshooting.">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 30px 8%;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 15px 8%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.lesson {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+h2 {
+    color: #172554;
+    border-bottom: 2px solid #f59e0b;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #1e40af;
+}
+
+pre {
+    background: #14213d;
+    color: #4ade80;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+code {
+    background: #e9eef5;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f4f6f9;
+}
+
+.note {
+    background: #fff4d6;
+    border-left: 5px solid #f59e0b;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.lab {
+    border: 1px solid #ddd;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+button {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #172554;
+}
+
+.answer {
+    display: none;
+    background: #edf6ee;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 6px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+
+    header, nav {
+        padding: 20px 5%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    .lesson {
+        padding: 18px;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
 <header>
     <h1>🐧 TuxTrail</h1>
-    <p>User and Permission Management</p>
+    <p>Linux User and Group Management</p>
 </header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../fundamentals/index.html">Fundamentals</a>
+</nav>
 
 <div class="container">
 
 <h1>Linux User Management Tutorial</h1>
 
+<p>
+Learn how Linux administrators create users, manage groups,
+configure passwords, control accounts and assign administrative
+privileges.
+</p>
+
+<!-- SECTION 1 -->
+
 <div class="lesson">
-<h2>1. User Management</h2>
-<p>Linux supports multiple users. Administrators manage accounts and permissions.</p>
+
+<h2>1. Introduction to User Management</h2>
+
+<p>
+Linux is a multi-user operating system. Multiple users can access
+the same system while maintaining separate accounts and identities.
+</p>
+
+<p>
+User management is the process of creating, modifying, monitoring
+and deleting user accounts.
+</p>
+
+<h3>Why is User Management Important?</h3>
+
+<ul>
+<li>Provides individual accounts for users.</li>
+<li>Helps administrators control system access.</li>
+<li>Supports account security.</li>
+<li>Allows group-based administration.</li>
+<li>Helps maintain accountability.</li>
+</ul>
+
+<h3>Types of Linux Users</h3>
+
+<table>
+
+<tr>
+<th>User Type</th>
+<th>Description</th>
+<th>Typical UID</th>
+</tr>
+
+<tr>
+<td>Root User</td>
+<td>Superuser with administrative privileges.</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>System User</td>
+<td>Used by services and system processes.</td>
+<td>Distribution-dependent</td>
+</tr>
+
+<tr>
+<td>Regular User</td>
+<td>Normal user account for people.</td>
+<td>Distribution-dependent</td>
+</tr>
+
+</table>
+
+<div class="note">
+UID ranges are distribution-dependent. Do not assume every Linux
+system uses exactly the same UID ranges.
+</div>
+
+</div>
+
+<!-- SECTION 2 -->
+
+<div class="lesson">
+
+<h2>2. Important User Information Commands</h2>
+
+<h3>whoami</h3>
+<p>Displays the username of the currently logged-in user.</p>
+
 <pre>
-useradd user1
-passwd user1
-id user1
 whoami
+</pre>
+
+<h3>id</h3>
+<p>Displays user ID, primary group ID and supplementary groups.</p>
+
+<pre>
+id
+id user1
+</pre>
+
+<h3>who</h3>
+<p>Displays users currently logged into the system.</p>
+
+<pre>
+who
+</pre>
+
+<h3>w</h3>
+<p>Displays logged-in users and their current activities.</p>
+
+<pre>
+w
+</pre>
+
+<h3>users</h3>
+<p>Displays usernames of currently logged-in users.</p>
+
+<pre>
+users
+</pre>
+
+<h3>last</h3>
+<p>Displays information about previous login sessions.</p>
+
+<pre>
+last
+</pre>
+
+<h3>getent passwd</h3>
+<p>Displays user account information from configured account databases.</p>
+
+<pre>
+getent passwd
 getent passwd user1
 </pre>
+
 </div>
 
+<!-- SECTION 3 -->
+
 <div class="lesson">
-<h2>2. Group Management</h2>
+
+<h2>3. Understanding User Configuration Files</h2>
+
+<p>
+Linux stores user and authentication information in several
+important configuration files.
+</p>
+
+<h3>/etc/passwd</h3>
+
+<p>
+Contains user account information such as username, UID, GID,
+home directory and login shell.
+</p>
+
 <pre>
-groupadd developers
-groupadd admins
-usermod -aG developers user1
-groups user1
+cat /etc/passwd
+</pre>
+
+<p>Example entry:</p>
+
+<pre>
+user1:x:1001:1001:User One:/home/user1:/bin/bash
+</pre>
+
+<table>
+
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>user1</td>
+<td>Username</td>
+</tr>
+
+<tr>
+<td>x</td>
+<td>Password placeholder; password hashes are normally stored in /etc/shadow.</td>
+</tr>
+
+<tr>
+<td>1001</td>
+<td>User ID (UID)</td>
+</tr>
+
+<tr>
+<td>1001</td>
+<td>Primary Group ID (GID)</td>
+</tr>
+
+<tr>
+<td>User One</td>
+<td>Comment or GECOS field</td>
+</tr>
+
+<tr>
+<td>/home/user1</td>
+<td>Home directory</td>
+</tr>
+
+<tr>
+<td>/bin/bash</td>
+<td>Login shell</td>
+</tr>
+
+</table>
+
+<h3>/etc/shadow</h3>
+
+<p>
+Stores password hashes and password aging information.
+Access is restricted because it contains sensitive authentication data.
+</p>
+
+<pre>
+sudo getent shadow user1
+</pre>
+
+<h3>/etc/group</h3>
+
+<p>Stores information about groups.</p>
+
+<pre>
+cat /etc/group
 getent group developers
-groupdel developers
 </pre>
+
+<h3>/etc/gshadow</h3>
+
+<p>
+Stores protected group information, including group administrators
+and group password data.
+</p>
+
+<pre>
+sudo getent gshadow developers
+</pre>
+
+<div class="note">
+Never share password hashes or sensitive authentication file contents
+publicly.
 </div>
+
+</div>
+
+<!-- SECTION 4 -->
 
 <div class="lesson">
-<h2>3. User Modification</h2>
+
+<h2>4. Creating Linux Users</h2>
+
+<h3>useradd</h3>
+
+<p>Creates a new user account.</p>
+
 <pre>
-usermod -l newname oldname
-usermod -s /bin/bash user1
-usermod -d /home/newhome -m user1
-usermod -L user1
-usermod -U user1
+sudo useradd user1
 </pre>
+
+<h3>Create a User with a Home Directory</h3>
+
+<pre>
+sudo useradd -m user1
+</pre>
+
+<h3>Create a User with a Specific UID</h3>
+
+<pre>
+sudo useradd -u 2014 user1
+</pre>
+
+<h3>Create a User with a Specific Shell</h3>
+
+<pre>
+sudo useradd -s /bin/bash user1
+</pre>
+
+<h3>Create a User with a Comment</h3>
+
+<pre>
+sudo useradd -c "Linux Administrator" user1
+</pre>
+
+<h3>Create a User with a Primary Group</h3>
+
+<pre>
+sudo groupadd developers
+
+sudo useradd -g developers user1
+</pre>
+
+<h3>Set the User Password</h3>
+
+<pre>
+sudo passwd user1
+</pre>
+
+<h3>Verify User Creation</h3>
+
+<pre>
+id user1
+
+getent passwd user1
+
+ls -ld /home/user1
+</pre>
+
+<div class="note">
+The -m option creates a home directory when needed.
+Exact default behavior can depend on distribution configuration.
 </div>
+
+</div>
+
+<!-- SECTION 5 -->
 
 <div class="lesson">
-<h2>4. File Permissions</h2>
-<p>Linux uses read, write and execute permissions.</p>
+
+<h2>5. useradd vs adduser</h2>
+
+<p>
+Both commands can be used to create Linux accounts, but their
+behavior depends on the distribution.
+</p>
+
+<table>
+
+<tr>
+<th>useradd</th>
+<th>adduser</th>
+</tr>
+
+<tr>
+<td>Low-level user creation utility.</td>
+<td>Often a higher-level utility or script.</td>
+</tr>
+
+<tr>
+<td>Usually requires options for additional configuration.</td>
+<td>May provide interactive prompts.</td>
+</tr>
+
+<tr>
+<td>Commonly available across Linux distributions.</td>
+<td>Behavior differs between distributions.</td>
+</tr>
+
+</table>
+
 <pre>
-chmod 755 file.txt
-chmod 644 file.txt
-chmod u+x script.sh
-chmod g-w file.txt
-chown user1 file.txt
-chgrp developers file.txt
+sudo useradd -m user1
+
+sudo adduser user2
 </pre>
+
 </div>
+
+<!-- SECTION 6 -->
 
 <div class="lesson">
-<h2>5. Special Permissions</h2>
+
+<h2>6. Modifying Linux Users</h2>
+
+<p>
+The <code>usermod</code> command modifies existing user accounts.
+</p>
+
+<h3>Change Username</h3>
+
 <pre>
-chmod u+s file
-chmod g+s directory
-chmod +t directory
+sudo usermod -l newname oldname
 </pre>
-<p>SUID, SGID and Sticky Bit provide special permission behaviour.</p>
+
+<h3>Change User UID</h3>
+
+<pre>
+sudo usermod -u 2015 user1
+</pre>
+
+<h3>Change Login Shell</h3>
+
+<pre>
+sudo usermod -s /bin/bash user1
+</pre>
+
+<h3>Change Home Directory</h3>
+
+<pre>
+sudo usermod -d /home/newhome -m user1
+</pre>
+
+<h3>Add User to a Supplementary Group</h3>
+
+<pre>
+sudo usermod -aG developers user1
+</pre>
+
+<h3>Lock an Account</h3>
+
+<pre>
+sudo usermod -L user1
+</pre>
+
+<h3>Unlock an Account</h3>
+
+<pre>
+sudo usermod -U user1
+</pre>
+
+<h3>Verify Changes</h3>
+
+<pre>
+id user1
+
+getent passwd user1
+</pre>
+
+<div class="note">
+Always use -a with -G when adding a supplementary group.
+Without -a, existing supplementary group memberships may be replaced.
 </div>
+
+</div>
+
+<!-- SECTION 7 -->
 
 <div class="lesson">
-<h2>6. ACL Management</h2>
+
+<h2>7. Deleting Linux Users</h2>
+
+<h3>userdel</h3>
+
+<p>Deletes a user account.</p>
+
 <pre>
-getfacl file.txt
-setfacl -m u:user1:rwx file.txt
-setfacl -m g:developers:rw file.txt
-setfacl -x u:user1 file.txt
-setfacl -b file.txt
+sudo userdel user1
 </pre>
+
+<h3>Delete User with Home Directory</h3>
+
+<pre>
+sudo userdel -r user1
+</pre>
+
+<p>
+The -r option also removes the user's home directory and mail spool
+when applicable.
+</p>
+
+<h3>Verify User Deletion</h3>
+
+<pre>
+getent passwd user1
+</pre>
+
+<div class="note">
+Before deleting an account, check whether it owns important files,
+runs services or has active processes. Do not remove accounts
+without checking their purpose.
 </div>
 
-<p><a href="../index.html">← Back to Home</a></p>
+</div>
+
+<!-- SECTION 8 -->
+
+<div class="lesson">
+
+<h2>8. Group Management</h2>
+
+<p>
+A group is a collection of users. Groups make it easier to manage
+access and administration for multiple users.
+</p>
+
+<h3>Create a Group</h3>
+
+<pre>
+sudo groupadd developers
+</pre>
+
+<h3>Create Another Group</h3>
+
+<pre>
+sudo groupadd admins
+</pre>
+
+<h3>Display Group Information</h3>
+
+<pre>
+getent group developers
+
+groups user1
+
+id user1
+</pre>
+
+<h3>Add a User to a Group</h3>
+
+<pre>
+sudo usermod -aG developers user1
+</pre>
+
+<h3>Remove a User from a Supplementary Group</h3>
+
+<pre>
+sudo gpasswd -d user1 developers
+</pre>
+
+<h3>Delete a Group</h3>
+
+<pre>
+sudo groupdel developers
+</pre>
+
+<h3>Change a User's Primary Group</h3>
+
+<pre>
+sudo usermod -g admins user1
+</pre>
 
 </div>
+
+<!-- SECTION 9 -->
+
+<div class="lesson">
+
+<h2>9. Primary Group vs Supplementary Group</h2>
+
+<h3>Primary Group</h3>
+
+<p>
+The primary group is the main group associated with a user.
+New files created by that user commonly receive this group ownership,
+subject to directory settings and other filesystem rules.
+</p>
+
+<h3>Supplementary Group</h3>
+
+<p>
+A supplementary group provides additional group memberships.
+A user can belong to multiple supplementary groups.
+</p>
+
+<table>
+
+<tr>
+<th>Primary Group</th>
+<th>Supplementary Group</th>
+</tr>
+
+<tr>
+<td>Main group associated with the account.</td>
+<td>Additional group memberships.</td>
+</tr>
+
+<tr>
+<td>Configured with -g in useradd.</td>
+<td>Configured with -G in useradd.</td>
+</tr>
+
+<tr>
+<td>Modified using usermod -g.</td>
+<td>Modified using usermod -aG.</td>
+</tr>
+
+</table>
+
+<pre>
+sudo usermod -g admins user1
+
+sudo usermod -aG developers user1
+
+id user1
+</pre>
+
+</div>
+
+<!-- SECTION 10 -->
+
+<div class="lesson">
+
+<h2>10. Password Management</h2>
+
+<p>
+Linux provides the passwd command to manage user passwords.
+</p>
+
+<h3>Set Password</h3>
+
+<pre>
+sudo passwd user1
+</pre>
+
+<h3>Change Your Own Password</h3>
+
+<pre>
+passwd
+</pre>
+
+<h3>Check Password Aging Information</h3>
+
+<pre>
+sudo chage -l user1
+</pre>
+
+<h3>Set Password Expiry</h3>
+
+<pre>
+sudo chage -M 90 user1
+</pre>
+
+<h3>Set Password Warning Days</h3>
+
+<pre>
+sudo chage -W 7 user1
+</pre>
+
+<h3>Set Minimum Password Age</h3>
+
+<pre>
+sudo chage -m 7 user1
+</pre>
+
+<h3>Set Account Expiry Date</h3>
+
+<pre>
+sudo chage -E 2027-12-31 user1
+</pre>
+
+<h3>Force Password Change at Next Login</h3>
+
+<pre>
+sudo chage -d 0 user1
+</pre>
+
+<h3>Verify Password Information</h3>
+
+<pre>
+sudo chage -l user1
+</pre>
+
+<table>
+
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>-l</td>
+<td>Display password aging information</td>
+</tr>
+
+<tr>
+<td>-m</td>
+<td>Minimum password age</td>
+</tr>
+
+<tr>
+<td>-M</td>
+<td>Maximum password age</td>
+</tr>
+
+<tr>
+<td>-W</td>
+<td>Warning days before expiry</td>
+</tr>
+
+<tr>
+<td>-E</td>
+<td>Account expiration date</td>
+</tr>
+
+<tr>
+<td>-d</td>
+<td>Last password change date</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- SECTION 11 -->
+
+<div class="lesson">
+
+<h2>11. Sudo and Root User</h2>
+
+<p>
+The root account is the superuser account on Linux.
+It has extensive administrative privileges.
+</p>
+
+<p>
+The sudo command allows permitted users to execute commands
+with elevated privileges.
+</p>
+
+<h3>Check Current User</h3>
+
+<pre>
+whoami
+</pre>
+
+<h3>Check Sudo Privileges</h3>
+
+<pre>
+sudo -l
+</pre>
+
+<h3>Execute a Command with Elevated Privileges</h3>
+
+<pre>
+sudo useradd user1
+</pre>
+
+<h3>Open a Root Shell</h3>
+
+<pre>
+sudo -i
+</pre>
+
+<h3>Check Sudo Configuration</h3>
+
+<pre>
+sudo visudo
+</pre>
+
+<p>
+The sudoers configuration defines which users and groups can
+execute commands with elevated privileges.
+</p>
+
+<div class="note">
+Use visudo to edit sudoers configuration. It validates the syntax
+and helps prevent configuration errors that could block administrative
+access.
+</div>
+
+</div>
+
+<!-- SECTION 12 -->
+
+<div class="lesson">
+
+<h2>12. Important User Management Commands</h2>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>useradd</td>
+<td>Create a user</td>
+</tr>
+
+<tr>
+<td>usermod</td>
+<td>Modify a user</td>
+</tr>
+
+<tr>
+<td>userdel</td>
+<td>Delete a user</td>
+</tr>
+
+<tr>
+<td>passwd</td>
+<td>Manage passwords</td>
+</tr>
+
+<tr>
+<td>chage</td>
+<td>Manage password aging</td>
+</tr>
+
+<tr>
+<td>id</td>
+<td>Display UID, GID and groups</td>
+</tr>
+
+<tr>
+<td>whoami</td>
+<td>Display current username</td>
+</tr>
+
+<tr>
+<td>who</td>
+<td>Display logged-in users</td>
+</tr>
+
+<tr>
+<td>last</td>
+<td>Display login history</td>
+</tr>
+
+<tr>
+<td>groupadd</td>
+<td>Create a group</td>
+</tr>
+
+<tr>
+<td>groupdel</td>
+<td>Delete a group</td>
+</tr>
+
+<tr>
+<td>groupmod</td>
+<td>Modify a group</td>
+</tr>
+
+<tr>
+<td>gpasswd</td>
+<td>Manage group membership and administration</td>
+</tr>
+
+<tr>
+<td>groups</td>
+<td>Display group memberships</td>
+</tr>
+
+<tr>
+<td>getent</td>
+<td>Query configured account databases</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- SECTION 13 -->
+
+<div class="lesson">
+
+<h2>13. Practical Administrator Labs</h2>
+
+<div class="lab">
+
+<h3>Lab 1: Create a User</h3>
+
+<p>
+Create a user named user1 with a home directory and assign a password.
+</p>
+
+<button onclick="toggleAnswer('lab1')">Show Solution</button>
+
+<div class="answer" id="lab1">
+
+<pre>
+sudo useradd -m user1
+
+sudo passwd user1
+
+id user1
+</pre>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Lab 2: Create a Group</h3>
+
+<p>
+Create a group named developers.
+</p>
+
+<button onclick="toggleAnswer('lab2')">Show Solution</button>
+
+<div class="answer" id="lab2">
+
+<pre>
+sudo groupadd developers
+
+getent group developers
+</pre>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Lab 3: Add a User to a Supplementary Group</h3>
+
+<p>
+Add user1 to the developers group without removing existing memberships.
+</p>
+
+<button onclick="toggleAnswer('lab3')">Show Solution</button>
+
+<div class="answer" id="lab3">
+
+<pre>
+sudo usermod -aG developers user1
+
+id user1
+</pre>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Lab 4: Change the User Shell</h3>
+
+<p>
+Change user1's login shell to Bash.
+</p>
+
+<button onclick="toggleAnswer('lab4')">Show Solution</button>
+
+<div class="answer" id="lab4">
+
+<pre>
+sudo usermod -s /bin/bash user1
+
+getent passwd user1
+</pre>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Lab 5: Configure Password Aging</h3>
+
+<p>
+Set a maximum password age of 90 days and a warning period of 7 days.
+</p>
+
+<button onclick="toggleAnswer('lab5')">Show Solution</button>
+
+<div class="answer" id="lab5">
+
+<pre>
+sudo chage -M 90 user1
+
+sudo chage -W 7 user1
+
+sudo chage -l user1
+</pre>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Lab 6: Lock and Unlock a User</h3>
+
+<p>
+Lock and then unlock user1's password.
+</p>
+
+<button onclick="toggleAnswer('lab6')">Show Solution</button>
+
+<div class="answer" id="lab6">
+
+<pre>
+sudo usermod -L user1
+
+sudo usermod -U user1
+</pre>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Lab 7: Find User Information</h3>
+
+<p>
+Find user1's UID, GID and supplementary groups.
+</p>
+
+<button onclick="toggleAnswer('lab7')">Show Solution</button>
+
+<div class="answer" id="lab7">
+
+<pre>
+id user1
+
+groups user1
+
+getent passwd user1
+</pre>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Lab 8: Delete a Test User</h3>
+
+<p>
+Delete a test account and its home directory.
+</p>
+
+<button onclick="toggleAnswer('lab8')">Show Solution</button>
+
+<div class="answer" id="lab8">
+
+<pre>
+sudo userdel -r user1
+</pre>
+
+</div>
+</div>
+
+</div>
+
+<!-- SECTION 14 -->
+
+<div class="lesson">
+
+<h2>14. Real-World Troubleshooting</h2>
+
+<div class="lab">
+
+<h3>Scenario 1: User Cannot Log In</h3>
+
+<p>
+A user reports that they cannot log in to a Linux server.
+What should an administrator check?
+</p>
+
+<button onclick="toggleAnswer('trouble1')">Show Explanation</button>
+
+<div class="answer" id="trouble1">
+
+<pre>
+id user1
+
+passwd -S user1
+
+sudo chage -l user1
+
+getent passwd user1
+</pre>
+
+<p>
+Check whether the account exists, its password status,
+account expiry and login shell.
+</p>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Scenario 2: User Is Missing Group Membership</h3>
+
+<p>
+A user cannot access a resource because they are not a member
+of the required supplementary group.
+</p>
+
+<button onclick="toggleAnswer('trouble2')">Show Explanation</button>
+
+<div class="answer" id="trouble2">
+
+<pre>
+id user1
+
+sudo usermod -aG developers user1
+
+id user1
+</pre>
+
+<p>
+After changing group membership, the user may need to start
+a new login session for the new membership to take effect.
+</p>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Scenario 3: User Account Has Expired</h3>
+
+<p>
+A user cannot access an account because its expiry date has passed.
+</p>
+
+<button onclick="toggleAnswer('trouble3')">Show Explanation</button>
+
+<div class="answer" id="trouble3">
+
+<pre>
+sudo chage -l user1
+</pre>
+
+<p>
+Check the account expiration date and confirm the required
+account policy with the administrator before changing it.
+</p>
+
+</div>
+</div>
+
+<div class="lab">
+
+<h3>Scenario 4: User Has an Incorrect Login Shell</h3>
+
+<p>
+A user cannot obtain the expected shell after logging in.
+</p>
+
+<button onclick="toggleAnswer('trouble4')">Show Explanation</button>
+
+<div class="answer" id="trouble4">
+
+<pre>
+getent passwd user1
+
+cat /etc/shells
+
+sudo usermod -s /bin/bash user1
+</pre>
+
+<p>
+Check whether the configured shell is valid and available.
+</p>
+
+</div>
+</div>
+
+</div>
+
+<!-- SECTION 15 -->
+
+<div class="lesson">
+
+<h2>15. Interview Questions</h2>
+
+<div class="lab">
+<h3>Q1. What is UID?</h3>
+<button onclick="toggleAnswer('q1')">Show Answer</button>
+<div class="answer" id="q1">
+UID stands for User ID. It is a numerical identifier assigned to a user.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q2. What is GID?</h3>
+<button onclick="toggleAnswer('q2')">Show Answer</button>
+<div class="answer" id="q2">
+GID stands for Group ID. It identifies a Linux group.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q3. What is the UID of root?</h3>
+<button onclick="toggleAnswer('q3')">Show Answer</button>
+<div class="answer" id="q3">
+The root account has UID 0.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q4. What is the purpose of /etc/passwd?</h3>
+<button onclick="toggleAnswer('q4')">Show Answer</button>
+<div class="answer" id="q4">
+It stores user account information such as username, UID, GID,
+home directory and login shell.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q5. Where are password hashes normally stored?</h3>
+<button onclick="toggleAnswer('q5')">Show Answer</button>
+<div class="answer" id="q5">
+They are normally stored in /etc/shadow.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q6. What is the difference between useradd and usermod?</h3>
+<button onclick="toggleAnswer('q6')">Show Answer</button>
+<div class="answer" id="q6">
+useradd creates a user account, while usermod modifies an existing account.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q7. What is the difference between primary and supplementary groups?</h3>
+<button onclick="toggleAnswer('q7')">Show Answer</button>
+<div class="answer" id="q7">
+The primary group is the main group associated with the user.
+Supplementary groups provide additional memberships.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q8. What is the purpose of the -aG option?</h3>
+<button onclick="toggleAnswer('q8')">Show Answer</button>
+<div class="answer" id="q8">
+It appends supplementary group membership without replacing
+the user's existing supplementary groups.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q9. What is the purpose of chage?</h3>
+<button onclick="toggleAnswer('q9')">Show Answer</button>
+<div class="answer" id="q9">
+chage manages password aging and account expiration information.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q10. What is sudo?</h3>
+<button onclick="toggleAnswer('q10')">Show Answer</button>
+<div class="answer" id="q10">
+sudo allows permitted users to execute commands with elevated privileges.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q11. What is the purpose of userdel -r?</h3>
+<button onclick="toggleAnswer('q11')">Show Answer</button>
+<div class="answer" id="q11">
+It deletes a user account and also removes its home directory
+and mail spool when applicable.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q12. How can you check a user's groups?</h3>
+<button onclick="toggleAnswer('q12')">Show Answer</button>
+<div class="answer" id="q12">
+Use groups username or id username.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q13. What is the purpose of /etc/group?</h3>
+<button onclick="toggleAnswer('q13')">Show Answer</button>
+<div class="answer" id="q13">
+It stores group account information.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q14. How do you lock a user account?</h3>
+<button onclick="toggleAnswer('q14')">Show Answer</button>
+<div class="answer" id="q14">
+Use usermod -L username. This locks password authentication;
+it does not necessarily disable every possible access method.
+</div>
+</div>
+
+<div class="lab">
+<h3>Q15. What is the purpose of visudo?</h3>
+<button onclick="toggleAnswer('q15')">Show Answer</button>
+<div class="answer" id="q15">
+It safely edits sudoers configuration and checks its syntax.
+</div>
+</div>
+
+</div>
+
+<!-- SECTION 16 -->
+
+<div class="lesson">
+
+<h2>16. MCQ Practice</h2>
+
+<div class="lab">
+
+<h3>Q1. Which UID belongs to root?</h3>
+
+<p>A. 1000</p>
+<p>B. 500</p>
+<p>C. 0</p>
+<p>D. 1</p>
+
+<button onclick="toggleAnswer('mcq1')">Show Answer</button>
+
+<div class="answer" id="mcq1">
+<strong>Correct Answer: C. 0</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q2. Which command creates a user?</h3>
+
+<p>A. userdel</p>
+<p>B. useradd</p>
+<p>C. usermod</p>
+<p>D. passwd</p>
+
+<button onclick="toggleAnswer('mcq2')">Show Answer</button>
+
+<div class="answer" id="mcq2">
+<strong>Correct Answer: B. useradd</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q3. Which file stores password hashes?</h3>
+
+<p>A. /etc/passwd</p>
+<p>B. /etc/group</p>
+<p>C. /etc/shadow</p>
+<p>D. /etc/hosts</p>
+
+<button onclick="toggleAnswer('mcq3')">Show Answer</button>
+
+<div class="answer" id="mcq3">
+<strong>Correct Answer: C. /etc/shadow</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q4. Which command displays UID and GID?</h3>
+
+<p>A. id</p>
+<p>B. pwd</p>
+<p>C. ls</p>
+<p>D. df</p>
+
+<button onclick="toggleAnswer('mcq4')">Show Answer</button>
+
+<div class="answer" id="mcq4">
+<strong>Correct Answer: A. id</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q5. Which option appends supplementary groups?</h3>
+
+<p>A. -u</p>
+<p>B. -g</p>
+<p>C. -aG</p>
+<p>D. -d</p>
+
+<button onclick="toggleAnswer('mcq5')">Show Answer</button>
+
+<div class="answer" id="mcq5">
+<strong>Correct Answer: C. -aG</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q6. Which command manages password aging?</h3>
+
+<p>A. useradd</p>
+<p>B. chage</p>
+<p>C. groupadd</p>
+<p>D. id</p>
+
+<button onclick="toggleAnswer('mcq6')">Show Answer</button>
+
+<div class="answer" id="mcq6">
+<strong>Correct Answer: B. chage</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q7. Which command deletes a group?</h3>
+
+<p>A. groupdel</p>
+<p>B. userdel</p>
+<p>C. groupadd</p>
+<p>D. groups</p>
+
+<button onclick="toggleAnswer('mcq7')">Show Answer</button>
+
+<div class="answer" id="mcq7">
+<strong>Correct Answer: A. groupdel</strong>
+</div>
+
+</div>
+
+<div class="lab">
+
+<h3>Q8. Which command safely edits sudoers?</h3>
+
+<p>A. nano</p>
+<p>B. usermod</p>
+<p>C. visudo</p>
+<p>D. passwd</p>
+
+<button onclick="toggleAnswer('mcq8')">Show Answer</button>
+
+<div class="answer" id="mcq8">
+<strong>Correct Answer: C. visudo</strong>
+</div>
+
+</div>
+
+</div>
+
+<!-- SECTION 17 -->
+
+<div class="lesson">
+
+<h2>17. Quick Revision</h2>
+
+<ul>
+<li>UID identifies a Linux user.</li>
+<li>GID identifies a Linux group.</li>
+<li>Root has UID 0.</li>
+<li>useradd creates users.</li>
+<li>usermod modifies users.</li>
+<li>userdel deletes users.</li>
+<li>groupadd creates groups.</li>
+<li>groupdel deletes groups.</li>
+<li>passwd manages passwords.</li>
+<li>chage manages password aging.</li>
+<li>/etc/passwd stores user account information.</li>
+<li>/etc/shadow stores password hashes and aging information.</li>
+<li>/etc/group stores group information.</li>
+<li>id displays UID, GID and group memberships.</li>
+<li>sudo provides controlled administrative access.</li>
+<li>visudo safely edits sudoers configuration.</li>
+</ul>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
+</footer>
+
+<script>
+
+function toggleAnswer(id) {
+
+    const element = document.getElementById(id);
+
+    if (element.style.display === "block") {
+        element.style.display = "none";
+    } else {
+        element.style.display = "block";
+    }
+
+}
+
+</script>
+
 </body>
 </html>
