@@ -7,7 +7,7 @@
 
 <title>Linux Fundamentals | TuxTrail</title>
 
-<meta name="description" content="Learn Linux fundamentals including installation, architecture, distributions, filesystem hierarchy, commands and boot process.">
+<meta name="description" content="Complete Linux Fundamentals learning center covering installation, architecture, distributions, commands, filesystem and boot process.">
 
 <style>
 
@@ -151,10 +151,6 @@ nav a:hover {
     text-decoration: none;
 }
 
-.back-link:hover {
-    text-decoration: underline;
-}
-
 footer {
     background: #172554;
     color: white;
@@ -163,14 +159,10 @@ footer {
     margin-top: 40px;
 }
 
-@media (max-width: 600px) {
+@media(max-width: 600px) {
 
-    header {
-        padding: 25px 5%;
-    }
-
-    nav {
-        padding: 15px 5%;
+    header, nav {
+        padding: 20px 5%;
     }
 
     nav a {
@@ -210,153 +202,463 @@ footer {
     <h1>Linux Fundamentals</h1>
 
     <p>
-        Welcome to Linux Fundamentals!
-        Start your Linux journey with structured lessons,
-        detailed explanations, command examples,
-        practical exercises and interview questions.
+        Welcome to TuxTrail Linux Fundamentals!
+        Build your Linux knowledge through structured lessons,
+        command examples, practical labs, interview questions,
+        MCQs and troubleshooting exercises.
     </p>
 
     <p>
-        Complete these seven lessons to build a strong
-        foundation in Linux administration.
+        Follow the learning path below, starting with the basics
+        and gradually moving towards Linux administration.
     </p>
 
     <div class="progress-info">
         <strong>Learning Path:</strong>
-        7 lessons covering Linux from beginner to intermediate foundations.
+        <span id="progress">Checking lessons...</span>
+        <br>
+        <strong>Available Lessons:</strong>
+        <span id="available-count">0</span>
     </div>
 
 </section>
 
 <h2>Linux Fundamentals Lessons</h2>
 
-<div class="grid">
+<div class="grid" id="lesson-grid">
 
-    <!-- LESSON 1 -->
+<!-- LESSON 1 -->
 
-    <div class="card">
+<div class="card" data-file="introduction.html">
 
-        <h3>01. Introduction to Linux</h3>
+<h3>01. Introduction to Linux</h3>
 
-        <p>
-            Learn Linux history, features, kernel, shell,
-            architecture, advantages and basic concepts.
-        </p>
+<p>
+Learn Linux history, features, kernel, shell,
+advantages, architecture and basic concepts.
+</p>
 
-        <span class="badge available">Available</span>
-
-        <a href="introduction.html">Start Learning →</a>
-
-    </div>
+</div>
 
 
-    <!-- LESSON 2 -->
+<!-- LESSON 2 -->
 
-    <div class="card">
+<div class="card" data-file="installation.html">
 
-        <h3>02. Linux Installation</h3>
+<h3>02. Linux Installation</h3>
 
-        <p>
-            Learn virtualization, VMware, virtual machines,
-            ISO files, Linux installation and initial configuration.
-        </p>
+<p>
+Learn virtualization, VMware, virtual machines,
+ISO files, installation and initial configuration.
+</p>
 
-        <span class="badge available">Available</span>
-
-        <a href="installation.html">Start Learning →</a>
-
-    </div>
+</div>
 
 
-    <!-- LESSON 3 -->
+<!-- LESSON 3 -->
 
-    <div class="card">
+<div class="card" data-file="architecture.html">
 
-        <h3>03. Linux Architecture</h3>
+<h3>03. Linux Architecture</h3>
 
-        <p>
-            Understand hardware, kernel, shell,
-            system libraries, system calls, user space,
-            kernel space and Linux internal working.
-        </p>
+<p>
+Understand hardware, kernel, shell, system libraries,
+system calls, user space and kernel space.
+</p>
 
-        <span class="badge available">Available</span>
-
-        <a href="architecture.html">Start Learning →</a>
-
-    </div>
+</div>
 
 
-    <!-- LESSON 4 -->
+<!-- LESSON 4 -->
 
-    <div class="card">
+<div class="card" data-file="distributions.html">
 
-        <h3>04. Linux Distributions</h3>
+<h3>04. Linux Distributions</h3>
 
-        <p>
-            Explore RHEL, SUSE, Debian, Ubuntu,
-            Fedora and their important differences.
-        </p>
+<p>
+Explore RHEL, Rocky Linux, AlmaLinux, Ubuntu,
+Debian, Fedora, SUSE and package management.
+</p>
 
-        <span class="badge planned">Coming Soon</span>
-
-        <a href="#" class="disabled-link">Coming Soon</a>
-
-    </div>
+</div>
 
 
-    <!-- LESSON 5 -->
+<!-- LESSON 5 -->
 
-    <div class="card">
+<div class="card" data-file="filesystem.html">
 
-        <h3>05. Linux Filesystem Hierarchy</h3>
+<h3>05. Linux Filesystem Hierarchy</h3>
 
-        <p>
-            Understand /etc, /var, /home, /boot, /root,
-            /usr and other important Linux directories.
-        </p>
+<p>
+Understand /etc, /var, /home, /boot, /root,
+/opt, /usr and other important Linux directories.
+</p>
 
-        <span class="badge available">Available</span>
-
-        <a href="filesystem.html">Start Learning →</a>
-
-    </div>
+</div>
 
 
-    <!-- LESSON 6 -->
+<!-- LESSON 6 -->
 
-    <div class="card">
+<div class="card" data-file="commands.html">
 
-        <h3>06. Linux Basic Commands</h3>
+<h3>06. Linux Basic Commands</h3>
 
-        <p>
-            Learn essential Linux commands for file management,
-            searching, permissions, networking and system administration.
-        </p>
+<p>
+Learn essential Linux commands for file management,
+searching, permissions, networking and administration.
+</p>
 
-        <span class="badge available">Available</span>
-
-        <a href="commands.html">Start Learning →</a>
-
-    </div>
+</div>
 
 
-    <!-- LESSON 7 -->
+<!-- LESSON 7 -->
 
-    <div class="card">
+<div class="card" data-file="boot-process.html">
 
-        <h3>07. Linux Boot Process</h3>
+<h3>07. Linux Boot Process</h3>
 
-        <p>
-            Learn BIOS, UEFI, GRUB2, kernel initialization,
-            initramfs and systemd.
-        </p>
+<p>
+Learn BIOS, UEFI, GRUB2, kernel initialization,
+initramfs and systemd.
+</p>
 
-        <span class="badge planned">Coming Soon</span>
+</div>
 
-        <a href="#" class="disabled-link">Coming Soon</a>
 
-    </div>
+<!-- LESSON 8 -->
+
+<div class="card" data-file="terminal.html">
+
+<h3>08. Linux Terminal and Shell</h3>
+
+<p>
+Understand terminals, shells, command interpretation,
+shell types, environment variables and command execution.
+</p>
+
+</div>
+
+
+<!-- LESSON 9 -->
+
+<div class="card" data-file="help-commands.html">
+
+<h3>09. Linux Help Commands</h3>
+
+<p>
+Learn man pages, info pages, help options,
+whatis, apropos and command documentation.
+</p>
+
+</div>
+
+
+<!-- LESSON 10 -->
+
+<div class="card" data-file="system-information.html">
+
+<h3>10. System Information</h3>
+
+<p>
+Explore hostname, kernel information, CPU,
+memory, uptime, hardware and system identification.
+</p>
+
+</div>
+
+
+<!-- LESSON 11 -->
+
+<div class="card" data-file="file-management.html">
+
+<h3>11. File and Directory Management</h3>
+
+<p>
+Learn file creation, deletion, copying, moving,
+renaming, searching and directory operations.
+</p>
+
+</div>
+
+
+<!-- LESSON 12 -->
+
+<div class="card" data-file="text-processing.html">
+
+<h3>12. Text Processing</h3>
+
+<p>
+Master grep, sed, awk, cut, sort, uniq,
+tr, head, tail and text manipulation.
+</p>
+
+</div>
+
+
+<!-- LESSON 13 -->
+
+<div class="card" data-file="user-management.html">
+
+<h3>13. User Management</h3>
+
+<p>
+Learn user creation, deletion, modification,
+groups, passwords, UID, GID and account policies.
+</p>
+
+</div>
+
+
+<!-- LESSON 14 -->
+
+<div class="card" data-file="permissions.html">
+
+<h3>14. Linux Permissions</h3>
+
+<p>
+Understand read, write, execute, chmod,
+chown, chgrp, SUID, SGID and sticky bit.
+</p>
+
+</div>
+
+
+<!-- LESSON 15 -->
+
+<div class="card" data-file="acl.html">
+
+<h3>15. Access Control Lists</h3>
+
+<p>
+Learn ACL permissions, getfacl, setfacl,
+default ACL, mask and practical examples.
+</p>
+
+</div>
+
+
+<!-- LESSON 16 -->
+
+<div class="card" data-file="process-management.html">
+
+<h3>16. Process Management</h3>
+
+<p>
+Understand processes, PID, PPID, signals,
+jobs, priorities, ps, top, kill and nice.
+</p>
+
+</div>
+
+
+<!-- LESSON 17 -->
+
+<div class="card" data-file="service-management.html">
+
+<h3>17. Service Management</h3>
+
+<p>
+Learn systemd, systemctl, service management,
+starting, stopping, enabling and troubleshooting services.
+</p>
+
+</div>
+
+
+<!-- LESSON 18 -->
+
+<div class="card" data-file="boot-management.html">
+
+<h3>18. Boot and Runlevel Management</h3>
+
+<p>
+Understand systemd targets, runlevels,
+default targets and boot troubleshooting.
+</p>
+
+</div>
+
+
+<!-- LESSON 19 -->
+
+<div class="card" data-file="storage-basics.html">
+
+<h3>19. Linux Storage Basics</h3>
+
+<p>
+Learn disks, partitions, block devices,
+mount points and storage administration.
+</p>
+
+</div>
+
+
+<!-- LESSON 20 -->
+
+<div class="card" data-file="partition-management.html">
+
+<h3>20. Partition Management</h3>
+
+<p>
+Understand MBR, GPT, fdisk, parted,
+partition creation, formatting and mounting.
+</p>
+
+</div>
+
+
+<!-- LESSON 21 -->
+
+<div class="card" data-file="filesystem-management.html">
+
+<h3>21. Filesystem Management</h3>
+
+<p>
+Learn XFS, ext4, mkfs, mount, fstab,
+UUID, filesystem checks and troubleshooting.
+</p>
+
+</div>
+
+
+<!-- LESSON 22 -->
+
+<div class="card" data-file="lvm.html">
+
+<h3>22. Logical Volume Management</h3>
+
+<p>
+Master PV, VG, LV, pvcreate, vgcreate,
+lvcreate, extending and reducing LVM volumes.
+</p>
+
+</div>
+
+
+<!-- LESSON 23 -->
+
+<div class="card" data-file="swap-management.html">
+
+<h3>23. Swap Management</h3>
+
+<p>
+Understand swap space, swap partitions,
+swap files, swapon and swapoff.
+</p>
+
+</div>
+
+
+<!-- LESSON 24 -->
+
+<div class="card" data-file="network-management.html">
+
+<h3>24. Linux Network Management</h3>
+
+<p>
+Learn IP configuration, interfaces, routes,
+DNS, NetworkManager and connectivity troubleshooting.
+</p>
+
+</div>
+
+
+<!-- LESSON 25 -->
+
+<div class="card" data-file="package-management.html">
+
+<h3>25. Package Management</h3>
+
+<p>
+Learn RPM, DNF, APT, DPKG, Zypper,
+repositories, dependencies and software installation.
+</p>
+
+</div>
+
+
+<!-- LESSON 26 -->
+
+<div class="card" data-file="archive-compression.html">
+
+<h3>26. Archive and Compression</h3>
+
+<p>
+Learn tar, gzip, bzip2, xz, zip,
+unzip and archive management.
+</p>
+
+</div>
+
+
+<!-- LESSON 27 -->
+
+<div class="card" data-file="data-transfer.html">
+
+<h3>27. Linux Data Transfer</h3>
+
+<p>
+Understand scp, rsync, sftp, file transfer,
+remote copying and synchronization.
+</p>
+
+</div>
+
+
+<!-- LESSON 28 -->
+
+<div class="card" data-file="job-scheduling.html">
+
+<h3>28. Job Scheduling</h3>
+
+<p>
+Learn cron, crontab, anacron, at,
+scheduled jobs and automation basics.
+</p>
+
+</div>
+
+
+<!-- LESSON 29 -->
+
+<div class="card" data-file="vim-editor.html">
+
+<h3>29. Vi and Vim Editor</h3>
+
+<p>
+Master Vim modes, navigation, editing,
+searching, replacing and saving files.
+</p>
+
+</div>
+
+
+<!-- LESSON 30 -->
+
+<div class="card" data-file="shell-scripting.html">
+
+<h3>30. Shell Scripting Fundamentals</h3>
+
+<p>
+Learn variables, conditions, loops, functions,
+arrays, arguments and automation.
+</p>
+
+</div>
+
+
+<!-- LESSON 31 -->
+
+<div class="card" data-file="troubleshooting.html">
+
+<h3>31. Linux Troubleshooting</h3>
+
+<p>
+Practice diagnosing boot failures, disk problems,
+service errors, permission issues and network problems.
+</p>
+
+</div>
 
 </div>
 
@@ -369,6 +671,87 @@ footer {
 <footer>
     <p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
 </footer>
+
+<script>
+
+/*
+   AUTOMATIC LESSON STATUS
+
+   Checks whether each lesson HTML file exists.
+   If it exists: Available.
+   If it does not exist: Coming Soon.
+*/
+
+async function checkLessons() {
+
+    const cards = document.querySelectorAll(".card");
+
+    let available = 0;
+
+    for (const card of cards) {
+
+        const file = card.dataset.file;
+
+        const badge = document.createElement("span");
+        badge.className = "badge planned";
+        badge.textContent = "Checking...";
+
+        const link = document.createElement("a");
+        link.textContent = "Coming Soon";
+
+        card.appendChild(badge);
+        card.appendChild(link);
+
+        try {
+
+            const response = await fetch(file, {
+                method: "HEAD",
+                cache: "no-store"
+            });
+
+            if (response.ok) {
+
+                badge.className = "badge available";
+                badge.textContent = "Available";
+
+                link.href = file;
+                link.textContent = "Start Learning →";
+
+                available++;
+
+            } else {
+
+                badge.className = "badge planned";
+                badge.textContent = "Coming Soon";
+
+                link.href = "#";
+                link.className = "disabled-link";
+
+            }
+
+        } catch (error) {
+
+            badge.className = "badge planned";
+            badge.textContent = "Coming Soon";
+
+            link.href = "#";
+            link.className = "disabled-link";
+
+        }
+
+    }
+
+    document.getElementById("available-count").textContent =
+        available + " / " + cards.length;
+
+    document.getElementById("progress").textContent =
+        "Your Linux learning path contains " + cards.length + " lessons.";
+
+}
+
+checkLessons();
+
+</script>
 
 </body>
 </html>
