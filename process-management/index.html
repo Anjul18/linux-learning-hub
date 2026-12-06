@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Process Management | TuxTrail</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #142b4a;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #dce7f5;
+}
+
+nav {
+    background: #1d426b;
+    padding: 12px 8%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #174a7c;
+    border-bottom: 2px solid #e5edf5;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #245b8f;
+    margin-top: 25px;
+}
+
+code {
+    background: #eef2f7;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: #b42318;
+}
+
+pre {
+    background: #172334;
+    color: #e7edf5;
+    padding: 16px;
+    border-radius: 7px;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #eaf1f8;
+    color: #173d63;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.note {
+    background: #eaf4ff;
+    border-left: 4px solid #2878bd;
+    padding: 13px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #fff4e5;
+    border-left: 4px solid #e69b24;
+    padding: 13px;
+    margin: 15px 0;
+}
+
+.lab {
+    background: #f0f8f2;
+    border-left: 4px solid #32965b;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+button {
+    background: #174a7c;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #0e3154;
+}
+
+.answer {
+    display: none;
+    background: #f1f5f9;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+footer {
+    background: #142b4a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width: 700px) {
+    header, nav {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Linux Process Management</h1>
+    <p>Learn how Linux creates, monitors, controls and manages processes.</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../user-management/index.html">User Management</a>
+    <a href="../permissions/index.html">Permissions & ACL</a>
+</nav>
+
+<div class="container">
+
+<!-- INTRODUCTION -->
+<section>
+<h2>1. Introduction to Process Management</h2>
+
+<p>
+A process is an instance of a running program. Whenever you execute a command,
+open an application or start a service, Linux creates or uses one or more processes.
+</p>
+
+<p>
+Process management is the administration of processes running in the Linux operating system.
+It includes creating, monitoring, prioritizing, stopping and troubleshooting processes.
+</p>
+
+<h3>Program vs Process</h3>
+
+<table>
+<tr>
+<th>Program</th>
+<th>Process</th>
+</tr>
+<tr>
+<td>A program is a set of instructions stored on disk.</td>
+<td>A process is a running instance of a program.</td>
+</tr>
+<tr>
+<td>It is passive.</td>
+<td>It is active.</td>
+</tr>
+<tr>
+<td>Example: /usr/bin/firefox</td>
+<td>Example: A running Firefox process.</td>
+</tr>
+</table>
+
+<h3>Important Process Terms</h3>
+
+<ul>
+<li><strong>PID:</strong> Process ID, a unique identifier assigned to a process.</li>
+<li><strong>PPID:</strong> Parent Process ID.</li>
+<li><strong>UID:</strong> User ID associated with the process.</li>
+<li><strong>GID:</strong> Group ID associated with the process.</li>
+<li><strong>Foreground:</strong> Process running interactively in the terminal.</li>
+<li><strong>Background:</strong> Process running without occupying the terminal.</li>
+</ul>
+</section>
+
+<!-- PROCESS STATES -->
+<section>
+<h2>2. Linux Process States</h2>
+
+<p>A process can move through different states during its lifecycle.</p>
+
+<table>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td>R - Running</td>
+<td>Currently executing or waiting to run on the CPU.</td>
+</tr>
+<tr>
+<td>S - Sleeping</td>
+<td>Waiting for an event or resource; can usually be interrupted.</td>
+</tr>
+<tr>
+<td>D - Uninterruptible Sleep</td>
+<td>Usually waiting for an I/O operation to complete.</td>
+</tr>
+<tr>
+<td>T - Stopped</td>
+<td>Stopped by a job-control signal or debugger.</td>
+</tr>
+<tr>
+<td>Z - Zombie</td>
+<td>Process has finished, but its parent has not collected its exit status.</td>
+</tr>
+<tr>
+<td>I - Idle</td>
+<td>Idle kernel thread.</td>
+</tr>
+</table>
+
+<div class="note">
+<strong>Important:</strong> A sleeping process is not necessarily a problem.
+Many normal processes spend most of their time waiting for events.
+</div>
+
+<h3>What is a Zombie Process?</h3>
+
+<p>
+A zombie process has completed execution, but its process table entry remains
+until its parent process collects its exit status.
+</p>
+
+<h3>What is an Orphan Process?</h3>
+
+<p>
+An orphan process is a process whose original parent has terminated while
+the child is still running. Linux reparents it to an appropriate system process.
+</p>
+
+</section>
+
+<!-- PID AND PPID -->
+<section>
+<h2>3. PID and PPID</h2>
+
+<p>
+Every process has a Process ID (PID). The PPID identifies the process that
+created it.
+</p>
+
+<h3>Display current shell PID</h3>
+
+<pre><code>echo $$</code></pre>
+
+<h3>Display parent process PID</h3>
+
+<pre><code>echo $PPID</code></pre>
+
+<h3>Display process information</h3>
+
+<pre><code>ps -f</code></pre>
+
+<h3>Display PID of a command</h3>
+
+<pre><code>pgrep sshd</code></pre>
+
+<h3>Find parent-child relationships</h3>
+
+<pre><code>pstree</code></pre>
+
+<pre><code>pstree -p</code></pre>
+
+</section>
+
+<!-- PS -->
+<section>
+<h2>4. The ps Command</h2>
+
+<p>
+The <code>ps</code> command displays information about currently running processes.
+</p>
+
+<h3>Common ps commands</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td><code>ps</code></td>
+<td>Processes associated with the current terminal.</td>
+</tr>
+<tr>
+<td><code>ps -ef</code></td>
+<td>Displays processes in full-format listing.</td>
+</tr>
+<tr>
+<td><code>ps aux</code></td>
+<td>Displays detailed process information.</td>
+</tr>
+<tr>
+<td><code>ps -u username</code></td>
+<td>Displays processes belonging to a user.</td>
+</tr>
+<tr>
+<td><code>ps -p PID</code></td>
+<td>Displays a particular process.</td>
+</tr>
+<tr>
+<td><code>ps -f</code></td>
+<td>Displays full-format process information.</td>
+</tr>
+<tr>
+<td><code>ps --forest</code></td>
+<td>Displays processes in a tree-like format.</td>
+</tr>
+</table>
+
+<h3>Understanding ps aux output</h3>
+
+<pre><code>USER   PID   %CPU   %MEM   VSZ    RSS   STAT   COMMAND</code></pre>
+
+<table>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+<tr><td>USER</td><td>Process owner.</td></tr>
+<tr><td>PID</td><td>Process ID.</td></tr>
+<tr><td>%CPU</td><td>CPU usage percentage.</td></tr>
+<tr><td>%MEM</td><td>Memory usage percentage.</td></tr>
+<tr><td>VSZ</td><td>Virtual memory size.</td></tr>
+<tr><td>RSS</td><td>Resident memory in RAM.</td></tr>
+<tr><td>STAT</td><td>Process state.</td></tr>
+<tr><td>COMMAND</td><td>Command associated with the process.</td></tr>
+</table>
+
+</section>
+
+<!-- TOP -->
+<section>
+<h2>5. The top Command</h2>
+
+<p>
+The <code>top</code> command provides a real-time view of system processes,
+CPU usage, memory usage and system load.
+</p>
+
+<pre><code>top</code></pre>
+
+<h3>Useful top keyboard shortcuts</h3>
+
+<table>
+<tr>
+<th>Key</th>
+<th>Function</th>
+</tr>
+<tr><td>P</td><td>Sort by CPU usage.</td></tr>
+<tr><td>M</td><td>Sort by memory usage.</td></tr>
+<tr><td>N</td><td>Sort by PID.</td></tr>
+<tr><td>k</td><td>Send a signal to a selected process.</td></tr>
+<tr><td>r</td><td>Change process priority.</td></tr>
+<tr><td>1</td><td>Show individual CPU statistics.</td></tr>
+<tr><td>q</td><td>Quit top.</td></tr>
+</table>
+
+<h3>Important system information in top</h3>
+
+<ul>
+<li>Uptime</li>
+<li>Load average</li>
+<li>Running and sleeping tasks</li>
+<li>CPU utilization</li>
+<li>Memory utilization</li>
+<li>Swap utilization</li>
+</ul>
+
+</section>
+
+<!-- HTOP -->
+<section>
+<h2>6. The htop Command</h2>
+
+<p>
+<code>htop</code> is an interactive process viewer with a user-friendly interface.
+It provides color-coded CPU, memory and process information.
+</p>
+
+<pre><code>htop</code></pre>
+
+<p>Installation examples:</p>
+
+<pre><code># RHEL / Fedora
+sudo dnf install htop
+
+# Debian / Ubuntu
+sudo apt install htop</code></pre>
+
+<table>
+<tr>
+<th>Feature</th>
+<th>top</th>
+<th>htop</th>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Traditional</td>
+<td>Interactive and color-coded</td>
+</tr>
+<tr>
+<td>Mouse support</td>
+<td>Limited</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Process tree</td>
+<td>Limited</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>Usually preinstalled</td>
+<td>May require installation</td>
+</tr>
+</table>
+</section>
+
+<!-- BACKGROUND -->
+<section>
+<h2>7. Foreground and Background Processes</h2>
+
+<h3>Foreground Process</h3>
+
+<p>
+A foreground process runs interactively in the terminal and normally keeps
+the terminal occupied until it finishes or is stopped.
+</p>
+
+<pre><code>sleep 100</code></pre>
+
+<h3>Background Process</h3>
+
+<p>
+A background process runs without keeping the terminal occupied.
+</p>
+
+<pre><code>sleep 100 &</code></pre>
+
+<p>The <code>&</code> symbol starts a command in the background.</p>
+
+<h3>Display background jobs</h3>
+
+<pre><code>jobs</code></pre>
+
+<h3>Move a job to the background</h3>
+
+<pre><code>bg %1</code></pre>
+
+<h3>Bring a job to the foreground</h3>
+
+<pre><code>fg %1</code></pre>
+
+<h3>Stop a foreground process</h3>
+
+<pre><code>Ctrl + Z</code></pre>
+
+<h3>Terminate a foreground process</h3>
+
+<pre><code>Ctrl + C</code></pre>
+
+<div class="note">
+<strong>Remember:</strong> Ctrl+Z suspends a foreground job.
+Ctrl+C sends an interrupt signal to the foreground process.
+</div>
+
+</section>
+
+<!-- NOHUP -->
+<section>
+<h2>8. The nohup Command</h2>
+
+<p>
+The <code>nohup</code> command runs a command so that it ignores the hangup
+signal (SIGHUP). This can allow it to continue after the terminal closes.
+</p>
+
+<pre><code>nohup command &</code></pre>
+
+<h3>Example</h3>
+
+<pre><code>nohup sleep 500 &</code></pre>
+
+<p>By default, output is redirected to <code>nohup.out</code> when appropriate.</p>
+
+<h3>Redirect output manually</h3>
+
+<pre><code>nohup command > output.log 2>&1 &</code></pre>
+
+<table>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+<tr><td>&gt;</td><td>Redirect standard output.</td></tr>
+<tr><td>2&gt;</td><td>Redirect standard error.</td></tr>
+<tr><td>2&gt;&amp;1</td><td>Redirect standard error to standard output's destination.</td></tr>
+<tr><td>&amp;</td><td>Run the command in the background.</td></tr>
+</table>
+
+<div class="note">
+For long-running administrative workloads, a systemd service or another
+process supervisor is generally more manageable than relying on nohup.
+</div>
+</section>
+
+<!-- KILL -->
+<section>
+<h2>9. Process Termination and Signals</h2>
+
+<p>
+Linux uses signals to communicate with processes. The <code>kill</code>
+command sends a signal to a process.
+</p>
+
+<h3>Common signals</h3>
+
+<table>
+<tr>
+<th>Signal</th>
+<th>Number</th>
+<th>Purpose</th>
+</tr>
+<tr><td>SIGHUP</td><td>1</td><td>Hangup.</td></tr>
+<tr><td>SIGINT</td><td>2</td><td>Interrupt from keyboard.</td></tr>
+<tr><td>SIGQUIT</td><td>3</td><td>Quit signal.</td></tr>
+<tr><td>SIGKILL</td><td>9</td><td>Forcefully terminates a process.</td></tr>
+<tr><td>SIGTERM</td><td>15</td><td>Requests graceful termination.</td></tr>
+<tr><td>SIGSTOP</td><td>19</td><td>Stops a process.</td></tr>
+<tr><td>SIGCONT</td><td>18</td><td>Continues a stopped process.</td></tr>
+</table>
+
+<h3>Send SIGTERM</h3>
+
+<pre><code>kill -15 PID</code></pre>
+
+<h3>Send SIGKILL</h3>
+
+<pre><code>kill -9 PID</code></pre>
+
+<h3>List available signals</h3>
+
+<pre><code>kill -l</code></pre>
+
+<h3>Find a process by name</h3>
+
+<pre><code>pgrep process_name</code></pre>
+
+<h3>Terminate processes by name</h3>
+
+<pre><code>pkill process_name</code></pre>
+
+<div class="warning">
+<strong>Warning:</strong> Prefer SIGTERM first. SIGKILL does not allow the
+process to clean up or handle the signal. Always verify the PID before
+sending signals, especially when using elevated privileges.
+</div>
+</section>
+
+<!-- NICE -->
+<section>
+<h2>10. Process Priority: nice and renice</h2>
+
+<p>
+Linux uses a nice value to influence the scheduling priority of normal processes.
+</p>
+
+<ul>
+<li>Nice range: -20 to +19.</li>
+<li>-20 represents the highest priority among normal nice values.</li>
+<li>+19 represents the lowest priority.</li>
+<li>Lower nice value means higher scheduling priority.</li>
+</ul>
+
+<h3>Start a process with a nice value</h3>
+
+<pre><code>nice -n 10 command</code></pre>
+
+<h3>Start with a higher scheduling priority</h3>
+
+<pre><code>sudo nice -n -5 command</code></pre>
+
+<h3>Change the nice value of a running process</h3>
+
+<pre><code>renice 10 -p PID</code></pre>
+
+<h3>Check process priority</h3>
+
+<pre><code>ps -o pid,ni,pri,comm -p PID</code></pre>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr><td>nice</td><td>Starts a process with a specified nice value.</td></tr>
+<tr><td>renice</td><td>Changes the nice value of an existing process.</td></tr>
+</table>
+
+<div class="note">
+The nice value influences CPU scheduling. It does not directly reserve CPU
+resources or guarantee a particular amount of CPU time.
+</div>
+</section>
+
+<!-- Pgrep -->
+<section>
+<h2>11. Process Searching Commands</h2>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr><td><code>pgrep sshd</code></td><td>Find PID by process name.</td></tr>
+<tr><td><code>pidof sshd</code></td><td>Display PID of a running program.</td></tr>
+<tr><td><code>pidof -x script.sh</code></td><td>Look for a running script by name.</td></tr>
+<tr><td><code>pgrep -u username</code></td><td>Find processes belonging to a user.</td></tr>
+<tr><td><code>ps aux | grep nginx</code></td><td>Search process output.</td></tr>
+<tr><td><code>pstree -p</code></td><td>Display process hierarchy with PIDs.</td></tr>
+</table>
+
+<div class="note">
+When using <code>ps aux | grep name</code>, the grep command itself may also
+appear in the results. <code>pgrep</code> is often a cleaner alternative.
+</div>
+</section>
+
+<!-- LOAD -->
+<section>
+<h2>12. Load Average</h2>
+
+<p>
+Load average represents the average number of tasks that are running or
+waiting for CPU time, along with tasks in uninterruptible sleep.
+</p>
+
+<h3>Check load average</h3>
+
+<pre><code>uptime</code></pre>
+
+<pre><code>cat /proc/loadavg</code></pre>
+
+<p>Example:</p>
+
+<pre><code>load average: 0.50, 0.75, 1.20</code></pre>
+
+<table>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+<tr><td>0.50</td><td>Average load over 1 minute.</td></tr>
+<tr><td>0.75</td><td>Average load over 5 minutes.</td></tr>
+<tr><td>1.20</td><td>Average load over 15 minutes.</td></tr>
+</table>
+
+<div class="note">
+Load average must be interpreted in relation to the number of CPU cores.
+A load of 4 has a different meaning on a 4-core system than on a 16-core system.
+</div>
+
+</section>
+
+<!-- PROC -->
+<section>
+<h2>13. The /proc Filesystem</h2>
+
+<p>
+<code>/proc</code> is a virtual filesystem that provides information about
+running processes and kernel/system information.
+</p>
+
+<h3>Important locations</h3>
+
+<table>
+<tr>
+<th>Path</th>
+<th>Information</th>
+</tr>
+<tr><td><code>/proc/PID/</code></td><td>Information about a specific process.</td></tr>
+<tr><td><code>/proc/cpuinfo</code></td><td>CPU information.</td></tr>
+<tr><td><code>/proc/meminfo</code></td><td>Memory information.</td></tr>
+<tr><td><code>/proc/uptime</code></td><td>System uptime.</td></tr>
+<tr><td><code>/proc/loadavg</code></td><td>System load average.</td></tr>
+<tr><td><code>/proc/mounts</code></td><td>Mounted filesystems.</td></tr>
+</table>
+
+<h3>Example: Inspect process status</h3>
+
+<pre><code>cat /proc/PID/status</code></pre>
+
+<h3>Example: View process command line</h3>
+
+<pre><code>cat /proc/PID/cmdline</code></pre>
+
+<p>
+Replace <code>PID</code> with the actual process ID.
+</p>
+</section>
+
+<!-- LSOF -->
+<section>
+<h2>14. The lsof Command</h2>
+
+<p>
+The <code>lsof</code> command lists open files. Linux treats many resources,
+including regular files and network sockets, as file descriptors.
+</p>
+
+<h3>List all open files</h3>
+
+<pre><code>lsof</code></pre>
+
+<h3>Find files opened by a process</h3>
+
+<pre><code>lsof -p PID</code></pre>
+
+<h3>Find processes using a file</h3>
+
+<pre><code>lsof /path/to/file</code></pre>
+
+<h3>Find processes using a directory</h3>
+
+<pre><code>lsof +D /path/to/directory</code></pre>
+
+<h3>Find network connections</h3>
+
+<pre><code>lsof -i</code></pre>
+
+<h3>Find processes using a port</h3>
+
+<pre><code>sudo lsof -i :80</code></pre>
+
+</section>
+
+<!-- FUSER -->
+<section>
+<h2>15. The fuser Command</h2>
+
+<p>
+The <code>fuser</code> command identifies processes using files, directories
+or filesystems.
+</p>
+
+<h3>Find processes using a file</h3>
+
+<pre><code>fuser /path/to/file</code></pre>
+
+<h3>Find processes using a mount point</h3>
+
+<pre><code>fuser -m /data</code></pre>
+
+<h3>Display detailed process information</h3>
+
+<pre><code>fuser -v /data</code></pre>
+
+<div class="note">
+Use <code>lsof</code> and <code>fuser</code> when investigating why a file
+or filesystem is busy. Identify the responsible process before taking action.
+</div>
+</section>
+
+<!-- WAIT -->
+<section>
+<h2>16. Wait and Exit Status</h2>
+
+<p>
+The <code>wait</code> command makes a shell wait for background jobs to finish.
+</p>
+
+<h3>Example</h3>
+
+<pre><code>sleep 5 &
+PID=$!
+
+echo "Process ID: $PID"
+
+wait "$PID"
+
+echo "Process completed"</code></pre>
+
+<h3>Special shell variables</h3>
+
+<table>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+</tr>
+<tr><td><code>$!</code></td><td>PID of the most recently started background job.</td></tr>
+<tr><td><code>$?</code></td><td>Exit status of the last foreground command.</td></tr>
+<tr><td><code>$$</code></td><td>PID of the current shell.</td></tr>
+</table>
+</section>
+
+<!-- TROUBLESHOOTING -->
+<section>
+<h2>17. Process Management Troubleshooting</h2>
+
+<h3>Problem 1: High CPU usage</h3>
+
+<p><strong>Situation:</strong> A Linux server is responding slowly.</p>
+
+<p><strong>Useful commands:</strong></p>
+
+<pre><code>top
+ps aux --sort=-%cpu | head
+uptime</code></pre>
+
+<p>Investigate which processes consume the most CPU and determine whether
+the load is expected.</p>
+
+<h3>Problem 2: High memory usage</h3>
+
+<pre><code>free -h
+top
+ps aux --sort=-%mem | head</code></pre>
+
+<p>Identify memory-intensive processes and investigate their behavior.</p>
+
+<h3>Problem 3: Cannot unmount a filesystem</h3>
+
+<pre><code>sudo lsof +D /data
+sudo fuser -vm /data</code></pre>
+
+<p>Check which processes are using the mount point. Close applications or
+exit directories using it before attempting to unmount again.</p>
+
+<h3>Problem 4: A process is not responding</h3>
+
+<pre><code>ps -p PID -o pid,stat,cmd
+kill -15 PID</code></pre>
+
+<p>Allow time for graceful termination and verify whether the process exits.</p>
+
+<h3>Problem 5: Too many processes</h3>
+
+<pre><code>ps -e --no-headers | wc -l
+ps -u username</code></pre>
+
+<p>Check which applications or services are creating processes and investigate
+whether the behavior is expected.</p>
+
+</section>
+
+<!-- PRACTICAL LABS -->
+<section>
+<h2>18. Practical Process Management Labs</h2>
+
+<div class="lab">
+<h3>Lab 1: Display running processes</h3>
+<p><strong>Task:</strong> Display all processes in full format.</p>
+<pre><code>ps -ef</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 2: Monitor system processes</h3>
+<p><strong>Task:</strong> Open the real-time process monitor.</p>
+<pre><code>top</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 3: Create a background process</h3>
+<p><strong>Task:</strong> Start a sleep process in the background and display its PID.</p>
+<pre><code>sleep 300 &
+echo $!</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 4: Find a process</h3>
+<p><strong>Task:</strong> Find the PID of the sleep process.</p>
+<pre><code>pgrep sleep</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 5: Manage shell jobs</h3>
+<p><strong>Task:</strong> Start a foreground sleep command, suspend it with Ctrl+Z,
+and inspect your jobs.</p>
+<pre><code>sleep 300
+jobs</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 6: Change process priority</h3>
+<p><strong>Task:</strong> Start a process with a nice value of 10.</p>
+<pre><code>nice -n 10 sleep 300</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 7: Inspect process information</h3>
+<p><strong>Task:</strong> Find a process PID and inspect its status.</p>
+<pre><code>pgrep sleep
+cat /proc/PID/status</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 8: Identify open files</h3>
+<p><strong>Task:</strong> Inspect files opened by a process.</p>
+<pre><code>lsof -p PID</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 9: Run a command with nohup</h3>
+<p><strong>Task:</strong> Start a command that can continue after terminal disconnection.</p>
+<pre><code>nohup sleep 300 > sleep.log 2>&1 &</code></pre>
+</div>
+
+<div class="lab">
+<h3>Lab 10: Inspect system load</h3>
+<p><strong>Task:</strong> Display system uptime and load average.</p>
+<pre><code>uptime
+cat /proc/loadavg</code></pre>
+</div>
+
+<div class="warning">
+Perform these labs inside your Linux virtual machine. Use temporary test
+processes such as <code>sleep</code> and avoid experimenting with important
+system processes.
+</div>
+</section>
+
+<!-- INTERVIEW -->
+<section>
+<h2>19. Linux Process Management Interview Questions</h2>
+
+<div class="qa">
+<p><strong>Q1. What is a process in Linux?</strong></p>
+<button onclick="toggleAnswer('a1')">Show Answer</button>
+<div class="answer" id="a1">A process is an instance of a running program.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q2. What is PID?</strong></p>
+<button onclick="toggleAnswer('a2')">Show Answer</button>
+<div class="answer" id="a2">PID is the unique Process ID assigned to a process.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q3. What is PPID?</strong></p>
+<button onclick="toggleAnswer('a3')">Show Answer</button>
+<div class="answer" id="a3">PPID is the Process ID of the parent process.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q4. What is the difference between ps and top?</strong></p>
+<button onclick="toggleAnswer('a4')">Show Answer</button>
+<div class="answer" id="a4">ps provides a snapshot of processes, while top provides continuously updated process information.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q5. What is a zombie process?</strong></p>
+<button onclick="toggleAnswer('a5')">Show Answer</button>
+<div class="answer" id="a5">A completed process whose exit status has not yet been collected by its parent.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q6. What is an orphan process?</strong></p>
+<button onclick="toggleAnswer('a6')">Show Answer</button>
+<div class="answer" id="a6">A process whose original parent has terminated while it is still running.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q7. What is the difference between SIGTERM and SIGKILL?</strong></p>
+<button onclick="toggleAnswer('a7')">Show Answer</button>
+<div class="answer" id="a7">SIGTERM requests graceful termination. SIGKILL forcefully terminates a process and cannot be caught or ignored.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q8. What is the difference between nice and renice?</strong></p>
+<button onclick="toggleAnswer('a8')">Show Answer</button>
+<div class="answer" id="a8">nice starts a process with a selected nice value. renice changes the nice value of an existing process.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q9. What is nohup?</strong></p>
+<button onclick="toggleAnswer('a9')">Show Answer</button>
+<div class="answer" id="a9">nohup runs a command while ignoring the hangup signal.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q10. What is the purpose of /proc?</strong></p>
+<button onclick="toggleAnswer('a10')">Show Answer</button>
+<div class="answer" id="a10">It is a virtual filesystem containing process and kernel information.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q11. What does Ctrl+Z do?</strong></p>
+<button onclick="toggleAnswer('a11')">Show Answer</button>
+<div class="answer" id="a11">It suspends the foreground job.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q12. What does Ctrl+C do?</strong></p>
+<button onclick="toggleAnswer('a12')">Show Answer</button>
+<div class="answer" id="a12">It sends an interrupt signal to the foreground process.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q13. What is load average?</strong></p>
+<button onclick="toggleAnswer('a13')">Show Answer</button>
+<div class="answer" id="a13">It represents the average number of tasks running or waiting for CPU time, along with tasks in uninterruptible sleep.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q14. What is the purpose of lsof?</strong></p>
+<button onclick="toggleAnswer('a14')">Show Answer</button>
+<div class="answer" id="a14">It lists open files and can help identify which processes are using files or network sockets.</div>
+</div>
+
+<div class="qa">
+<p><strong>Q15. What is the purpose of fuser?</strong></p>
+<button onclick="toggleAnswer('a15')">Show Answer</button>
+<div class="answer" id="a15">It identifies processes using a specified file, directory or filesystem.</div>
+</div>
+
+</section>
+
+<!-- MCQ -->
+<section>
+<h2>20. Process Management MCQs</h2>
+
+<div class="qa">
+<p><strong>1. Which command displays real-time process information?</strong></p>
+<p>A. ls<br>B. top<br>C. mkdir<br>D. pwd</p>
+<button onclick="toggleAnswer('m1')">Show Answer</button>
+<div class="answer" id="m1">Correct Answer: B. top</div>
+</div>
+
+<div class="qa">
+<p><strong>2. Which signal forcefully terminates a process?</strong></p>
+<p>A. SIGTERM<br>B. SIGHUP<br>C. SIGKILL<br>D. SIGCONT</p>
+<button onclick="toggleAnswer('m2')">Show Answer</button>
+<div class="answer" id="m2">Correct Answer: C. SIGKILL</div>
+</div>
+
+<div class="qa">
+<p><strong>3. Which command changes the nice value of an existing process?</strong></p>
+<p>A. nice<br>B. renice<br>C. ps<br>D. jobs</p>
+<button onclick="toggleAnswer('m3')">Show Answer</button>
+<div class="answer" id="m3">Correct Answer: B. renice</div>
+</div>
+
+<div class="qa">
+<p><strong>4. Which symbol runs a command in the background?</strong></p>
+<p>A. #<br>B. $<br>C. &amp;<br>D. *</p>
+<button onclick="toggleAnswer('m4')">Show Answer</button>
+<div class="answer" id="m4">Correct Answer: C. &amp;</div>
+</div>
+
+<div class="qa">
+<p><strong>5. Which command identifies processes using a file?</strong></p>
+<p>A. fuser<br>B. chmod<br>C. useradd<br>D. mount</p>
+<button onclick="toggleAnswer('m5')">Show Answer</button>
+<div class="answer" id="m5">Correct Answer: A. fuser</div>
+</div>
+
+<div class="qa">
+<p><strong>6. What does Ctrl+Z do?</strong></p>
+<p>A. Deletes a process<br>B. Suspends a foreground job<br>C. Reboots Linux<br>D. Logs out</p>
+<button onclick="toggleAnswer('m6')">Show Answer</button>
+<div class="answer" id="m6">Correct Answer: B. Suspends a foreground job</div>
+</div>
+
+<div class="qa">
+<p><strong>7. Which directory contains process information?</strong></p>
+<p>A. /etc<br>B. /home<br>C. /proc<br>D. /boot</p>
+<button onclick="toggleAnswer('m7')">Show Answer</button>
+<div class="answer" id="m7">Correct Answer: C. /proc</div>
+</div>
+
+<div class="qa">
+<p><strong>8. Which command displays process hierarchy?</strong></p>
+<p>A. pstree<br>B. df<br>C. free<br>D. du</p>
+<button onclick="toggleAnswer('m8')">Show Answer</button>
+<div class="answer" id="m8">Correct Answer: A. pstree</div>
+</div>
+
+<div class="qa">
+<p><strong>9. Which command finds a process by name?</strong></p>
+<p>A. pgrep<br>B. touch<br>C. findmnt<br>D. fdisk</p>
+<button onclick="toggleAnswer('m9')">Show Answer</button>
+<div class="answer" id="m9">Correct Answer: A. pgrep</div>
+</div>
+
+<div class="qa">
+<p><strong>10. Which nice value represents the lowest priority among normal nice values?</strong></p>
+<p>A. -20<br>B. 0<br>C. 10<br>D. 19</p>
+<button onclick="toggleAnswer('m10')">Show Answer</button>
+<div class="answer" id="m10">Correct Answer: D. 19</div>
+</div>
+
+</section>
+
+<!-- QUICK REVISION -->
+<section>
+<h2>21. Quick Revision Cheat Sheet</h2>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td>ps -ef</td><td>Display all processes.</td></tr>
+<tr><td>ps aux</td><td>Detailed process information.</td></tr>
+<tr><td>top</td><td>Real-time process monitoring.</td></tr>
+<tr><td>htop</td><td>Interactive process monitoring.</td></tr>
+<tr><td>pgrep</td><td>Find process IDs by name.</td></tr>
+<tr><td>pidof</td><td>Find program PID.</td></tr>
+<tr><td>pstree</td><td>Display process hierarchy.</td></tr>
+<tr><td>jobs</td><td>Display shell jobs.</td></tr>
+<tr><td>bg</td><td>Resume a suspended job in background.</td></tr>
+<tr><td>fg</td><td>Bring a job to foreground.</td></tr>
+<tr><td>nohup</td><td>Ignore hangup signal.</td></tr>
+<tr><td>kill</td><td>Send a signal to a process.</td></tr>
+<tr><td>pkill</td><td>Send a signal by process name.</td></tr>
+<tr><td>nice</td><td>Start a process with a nice value.</td></tr>
+<tr><td>renice</td><td>Change an existing process's nice value.</td></tr>
+<tr><td>lsof</td><td>List open files.</td></tr>
+<tr><td>fuser</td><td>Identify processes using a resource.</td></tr>
+<tr><td>uptime</td><td>Display uptime and load average.</td></tr>
+<tr><td>free -h</td><td>Display memory usage.</td></tr>
+</table>
+
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 TuxTrail | Learn Linux Step by Step</p>
+<p>Practice. Understand. Administer.</p>
+</footer>
+
+<script>
+function toggleAnswer(id) {
+    const answer = document.getElementById(id);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
