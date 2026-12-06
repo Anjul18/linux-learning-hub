@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux File Management | TuxTrail</title>
+
+<meta name="description" content="Learn Linux file management commands with explanations, practical examples, exercises, quizzes and interview questions.">
+
+<style>
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code: #111827;
+}
+
+.dark {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --code: #020617;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.header-buttons a,
+.header-buttons button {
+    text-decoration: none;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* LAYOUT */
+
+.container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    min-height: calc(100vh - 65px);
+}
+
+.sidebar h3 {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 20px 10px 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.sidebar a:hover {
+    background: var(--background);
+    color: var(--primary);
+}
+
+/* MAIN CONTENT */
+
+main {
+    padding: 35px;
+    min-width: 0;
+}
+
+.hero {
+    background: linear-gradient(120deg, #1d4ed8, #2563eb, #0ea5e9);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.hero .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 750px;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+/* CONTENT CARDS */
+
+.section {
+    background: var(--surface);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.section h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.section h3 {
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.section p {
+    margin-bottom: 12px;
+}
+
+.section ul,
+.section ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+.section li {
+    margin-bottom: 7px;
+}
+
+.highlight {
+    background: rgba(37,99,235,0.09);
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 18px 0;
+}
+
+/* COMMAND BOX */
+
+.command-box {
+    background: var(--code);
+    color: #e5e7eb;
+    border-radius: 9px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.command-header {
+    background: #1f2937;
+    padding: 9px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.command-header button {
+    background: #374151;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.command-box pre {
+    padding: 18px;
+    overflow-x: auto;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.inline-code {
+    background: var(--background);
+    color: var(--primary);
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--background);
+}
+
+/* LABS */
+
+.lab {
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.lab h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+/* QUIZ */
+
+.quiz-question {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 8px;
+}
+
+.quiz-button {
+    background: var(--primary);
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#quizResult {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar h3 {
+        width: 100%;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    header {
+        padding: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-buttons {
+        gap: 5px;
+    }
+
+    .header-buttons a,
+    .header-buttons button {
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="../index.html" class="logo">🐧 TuxTrail</a>
+
+    <div class="header-buttons">
+        <a href="../index.html">Home</a>
+        <button onclick="toggleDarkMode()">🌙 Theme</button>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h3>File Management</h3>
+
+    <nav>
+        <a href="#introduction">Introduction</a>
+        <a href="#filesystem">Linux Filesystem</a>
+        <a href="#pwd">pwd</a>
+        <a href="#ls">ls</a>
+        <a href="#cd">cd</a>
+        <a href="#mkdir">mkdir</a>
+        <a href="#touch">touch</a>
+        <a href="#cp">cp</a>
+        <a href="#mv">mv</a>
+        <a href="#cat">cat</a>
+        <a href="#headtail">head and tail</a>
+        <a href="#find">find</a>
+        <a href="#rm">rm and rmdir</a>
+        <a href="#wildcards">Wildcards</a>
+        <a href="#labs">Practical Labs</a>
+        <a href="#quiz">MCQ Practice</a>
+        <a href="#interview">Interview Questions</a>
+        <a href="#revision">Revision Notes</a>
+    </nav>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main>
+
+<section class="hero">
+
+    <span class="tag">LINUX SYSTEM ADMINISTRATION</span>
+
+    <h1>Linux File Management</h1>
+
+    <p>
+        Master Linux file and directory management.
+        Learn essential commands, understand their syntax,
+        and practice real-world Linux administration tasks.
+    </p>
+
+    <div class="stats">
+        <span>📚 Beginner Friendly</span>
+        <span>💻 Practical Commands</span>
+        <span>🎯 MCQ Practice</span>
+        <span>🛠 Hands-on Labs</span>
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="section" id="introduction">
+
+<h2>1. Introduction to File Management</h2>
+
+<p>
+Linux file management is the process of creating,
+viewing, copying, moving, renaming, searching and
+deleting files and directories.
+</p>
+
+<p>
+Linux provides powerful command-line utilities
+that allow administrators to manage files efficiently.
+</p>
+
+<div class="highlight">
+<strong>Important:</strong>
+Linux is case-sensitive. For example,
+<code class="inline-code">File.txt</code> and
+<code class="inline-code">file.txt</code>
+are two different filenames.
+</div>
+
+<h3>What will you learn?</h3>
+
+<ul>
+    <li>Navigate through directories.</li>
+    <li>Create files and directories.</li>
+    <li>Copy and move files.</li>
+    <li>Read file contents.</li>
+    <li>Search for files.</li>
+    <li>Manage and remove files.</li>
+    <li>Use wildcards in Linux commands.</li>
+</ul>
+
+</section>
+
+
+<!-- FILESYSTEM -->
+
+<section class="section" id="filesystem">
+
+<h2>2. Understanding the Linux Filesystem</h2>
+
+<p>
+Linux follows a hierarchical filesystem structure.
+Everything starts from the root directory represented
+by a forward slash <code class="inline-code">/</code>.
+</p>
+
+<table>
+
+<tr>
+<th>Directory</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>/</td>
+<td>Root directory of Linux.</td>
+</tr>
+
+<tr>
+<td>/home</td>
+<td>Personal directories of regular users.</td>
+</tr>
+
+<tr>
+<td>/root</td>
+<td>Home directory of the root user.</td>
+</tr>
+
+<tr>
+<td>/etc</td>
+<td>System configuration files.</td>
+</tr>
+
+<tr>
+<td>/var</td>
+<td>Variable data such as logs.</td>
+</tr>
+
+<tr>
+<td>/tmp</td>
+<td>Temporary files.</td>
+</tr>
+
+<tr>
+<td>/bin</td>
+<td>Essential user command binaries on systems using this layout.</td>
+</tr>
+
+<tr>
+<td>/usr</td>
+<td>Applications, libraries and shared resources.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- PWD -->
+
+<section class="section" id="pwd">
+
+<h2>3. pwd Command</h2>
+
+<p>
+The <strong>pwd</strong> command stands for
+Print Working Directory.
+</p>
+
+<p>
+It displays the complete path of your current directory.
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Command</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>pwd</code></pre>
+</div>
+
+<h3>Example output</h3>
+
+<div class="command-box">
+<pre><code>/home/anjul</code></pre>
+</div>
+
+<p>
+This means the current working directory is
+<code class="inline-code">/home/anjul</code>.
+</p>
+
+</section>
+
+
+<!-- LS -->
+
+<section class="section" id="ls">
+
+<h2>4. ls Command</h2>
+
+<p>
+The <strong>ls</strong> command lists files and directories
+present in a location.
+</p>
+
+<h3>Important options</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td><code>ls</code></td>
+<td>Lists files and directories.</td>
+</tr>
+
+<tr>
+<td><code>ls -l</code></td>
+<td>Displays detailed information.</td>
+</tr>
+
+<tr>
+<td><code>ls -a</code></td>
+<td>Displays hidden files too.</td>
+</tr>
+
+<tr>
+<td><code>ls -lh</code></td>
+<td>Displays file sizes in readable units.</td>
+</tr>
+
+<tr>
+<td><code>ls -R</code></td>
+<td>Lists directory contents recursively.</td>
+</tr>
+
+<tr>
+<td><code>ls -lt</code></td>
+<td>Sorts entries by modification time.</td>
+</tr>
+
+</table>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>List all files including hidden files</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>ls -a</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Detailed listing with readable sizes</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>ls -lh</code></pre>
+</div>
+
+<div class="highlight">
+<strong>Remember:</strong>
+Hidden files in Linux usually begin with a dot (.).
+For example: <code>.bashrc</code>.
+</div>
+
+</section>
+
+
+<!-- CD -->
+
+<section class="section" id="cd">
+
+<h2>5. cd Command</h2>
+
+<p>
+The <strong>cd</strong> command stands for Change Directory.
+It allows users to move between directories.
+</p>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td><code>cd /home</code></td>
+<td>Moves to /home.</td>
+</tr>
+
+<tr>
+<td><code>cd ..</code></td>
+<td>Moves one directory backward.</td>
+</tr>
+
+<tr>
+<td><code>cd ~</code></td>
+<td>Moves to the current user's home directory.</td>
+</tr>
+
+<tr>
+<td><code>cd -</code></td>
+<td>Returns to the previous working directory.</td>
+</tr>
+
+<tr>
+<td><code>cd /</code></td>
+<td>Moves to the root directory.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- MKDIR -->
+
+<section class="section" id="mkdir">
+
+<h2>6. mkdir Command</h2>
+
+<p>
+The <strong>mkdir</strong> command stands for Make Directory.
+It creates new directories.
+</p>
+
+<h3>Syntax</h3>
+
+<div class="command-box">
+<pre><code>mkdir [options] directory_name</code></pre>
+</div>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Create a directory</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>mkdir project</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Create multiple directories</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>mkdir dir1 dir2 dir3</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Create parent and nested directories</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>mkdir -p project/linux/commands</code></pre>
+</div>
+
+<p>
+The <code class="inline-code">-p</code> option creates
+missing parent directories automatically.
+</p>
+
+</section>
+
+
+<!-- TOUCH -->
+
+<section class="section" id="touch">
+
+<h2>7. touch Command</h2>
+
+<p>
+The <strong>touch</strong> command creates an empty file
+if it does not already exist.
+It can also update file timestamps.
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Create a file</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>touch file.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Create multiple files</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>touch file1.txt file2.txt file3.txt</code></pre>
+</div>
+
+<div class="highlight">
+<strong>Important:</strong>
+If a file already exists, touch normally updates its
+access and modification timestamps instead of replacing
+its contents.
+</div>
+
+</section>
+
+
+<!-- CP -->
+
+<section class="section" id="cp">
+
+<h2>8. cp Command</h2>
+
+<p>
+The <strong>cp</strong> command copies files and directories
+from one location to another.
+</p>
+
+<h3>Syntax</h3>
+
+<div class="command-box">
+<pre><code>cp source destination</code></pre>
+</div>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Copy a file</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>cp file.txt backup.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Copy a file into another directory</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>cp file.txt /home/anjul/Documents/</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Copy a directory recursively</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>cp -r project backup_project</code></pre>
+</div>
+
+<h3>Important options</h3>
+
+<table>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>-r</td>
+<td>Copies directories recursively.</td>
+</tr>
+
+<tr>
+<td>-i</td>
+<td>Asks before overwriting.</td>
+</tr>
+
+<tr>
+<td>-v</td>
+<td>Displays copied files.</td>
+</tr>
+
+<tr>
+<td>-p</td>
+<td>Preserves file attributes such as permissions and timestamps.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- MV -->
+
+<section class="section" id="mv">
+
+<h2>9. mv Command</h2>
+
+<p>
+The <strong>mv</strong> command moves files and directories.
+It can also rename them.
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Rename a file</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>mv oldname.txt newname.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Move a file to another directory</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>mv file.txt /home/anjul/Documents/</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Rename a directory</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>mv old_directory new_directory</code></pre>
+</div>
+
+<div class="highlight">
+<strong>Remember:</strong>
+Unlike cp, mv moves the original file rather than
+creating a separate copy.
+</div>
+
+</section>
+
+
+<!-- CAT -->
+
+<section class="section" id="cat">
+
+<h2>10. cat Command</h2>
+
+<p>
+The <strong>cat</strong> command is used to display,
+combine and create file contents.
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Display file contents</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>cat file.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Display multiple files</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>cat file1.txt file2.txt</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Combine two files into a third file</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>cat file1.txt file2.txt > combined.txt</code></pre>
+</div>
+
+<div class="highlight">
+<strong>Important:</strong>
+The <code class="inline-code">&gt;</code> operator
+redirects output and can overwrite an existing destination
+file. Use it carefully.
+</div>
+
+</section>
+
+
+<!-- HEAD AND TAIL -->
+
+<section class="section" id="headtail">
+
+<h2>11. head and tail Commands</h2>
+
+<h3>head Command</h3>
+
+<p>
+Displays the beginning of a file.
+By default, it displays the first 10 lines.
+</p>
+
+<div class="command-box">
+<pre><code>head file.txt
+head -n 5 file.txt</code></pre>
+</div>
+
+<h3>tail Command</h3>
+
+<p>
+Displays the end of a file.
+By default, it displays the last 10 lines.
+</p>
+
+<div class="command-box">
+<pre><code>tail file.txt
+tail -n 5 file.txt</code></pre>
+</div>
+
+<h3>Follow a log file</h3>
+
+<div class="command-box">
+<pre><code>tail -f /var/log/messages</code></pre>
+</div>
+
+<p>
+The <code class="inline-code">-f</code> option follows
+newly added content as the file changes.
+</p>
+
+</section>
+
+
+<!-- FIND -->
+
+<section class="section" id="find">
+
+<h2>12. find Command</h2>
+
+<p>
+The <strong>find</strong> command searches for files
+and directories based on specified conditions.
+</p>
+
+<h3>Syntax</h3>
+
+<div class="command-box">
+<pre><code>find [path] [condition] [action]</code></pre>
+</div>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<div class="command-header">
+<span>Find a file by name</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>find /home -name "file.txt"</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Find all .txt files</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>find /home -name "*.txt"</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Find directories</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>find /home -type d</code></pre>
+</div>
+
+<div class="command-box">
+<div class="command-header">
+<span>Find regular files</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>find /home -type f</code></pre>
+</div>
+
+<h3>Important options</h3>
+
+<table>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>-name</td>
+<td>Search by exact or wildcard filename pattern.</td>
+</tr>
+
+<tr>
+<td>-iname</td>
+<td>Search by filename without case sensitivity.</td>
+</tr>
+
+<tr>
+<td>-type f</td>
+<td>Search for regular files.</td>
+</tr>
+
+<tr>
+<td>-type d</td>
+<td>Search for directories.</td>
+</tr>
+
+<tr>
+<td>-size</td>
+<td>Search according to file size.</td>
+</tr>
+
+<tr>
+<td>-mtime</td>
+<td>Search according to modification time.</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- RM -->
+
+<section class="section" id="rm">
+
+<h2>13. rm and rmdir Commands</h2>
+
+<h3>rm Command</h3>
+
+<p>
+The <strong>rm</strong> command removes files.
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Remove a file after confirmation</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>rm -i file.txt</code></pre>
+</div>
+
+<p>
+The <code class="inline-code">-i</code> option asks
+for confirmation before removing a file.
+</p>
+
+<h3>rmdir Command</h3>
+
+<p>
+The <strong>rmdir</strong> command removes empty directories.
+</p>
+
+<div class="command-box">
+<div class="command-header">
+<span>Remove an empty directory</span>
+<button onclick="copyCommand(this)">Copy</button>
+</div>
+<pre><code>rmdir old_directory</code></pre>
+</div>
+
+<div class="highlight">
+<strong>Safety note:</strong>
+Deletion commands can permanently remove data.
+Check the filename and location before using them.
+Prefer interactive options such as
+<code class="inline-code">rm -i</code> when practicing.
+</div>
+
+</section>
+
+
+<!-- WILDCARDS -->
+
+<section class="section" id="wildcards">
+
+<h2>14. Linux Wildcards</h2>
+
+<p>
+Wildcards allow you to match multiple filenames
+using patterns.
+</p>
+
+<table>
+<tr>
+<th>Wildcard</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+
+<tr>
+<td>*</td>
+<td>Matches zero or more characters.</td>
+<td>*.txt</td>
+</tr>
+
+<tr>
+<td>?</td>
+<td>Matches exactly one character.</td>
+<td>file?.txt</td>
+</tr>
+
+<tr>
+<td>[]</td>
+<td>Matches one character from a set.</td>
+<td>file[123].txt</td>
+</tr>
+
+</table>
+
+<h3>Examples</h3>
+
+<div class="command-box">
+<pre><code>ls *.txt
+ls file?.txt
+ls file[123].txt</code></pre>
+</div>
+
+</section>
+
+
+<!-- PRACTICAL LABS -->
+
+<section class="section" id="labs">
+
+<h2>15. Practical Linux Labs</h2>
+
+<p>
+Practice these tasks in your Linux virtual machine.
+Use your normal practice account and work inside
+your home directory.
+</p>
+
+<div class="lab">
+
+<h3>Lab 1 — Create a directory structure</h3>
+
+<ol>
+<li>Create a directory named <code>Linux_Practice</code>.</li>
+<li>Inside it, create directories named <code>Files</code>, <code>Backup</code> and <code>Reports</code>.</li>
+<li>Verify the structure using ls.</li>
+<li>Display your current working directory.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 2 — File creation and copying</h3>
+
+<ol>
+<li>Move into the Files directory.</li>
+<li>Create three text files.</li>
+<li>Copy the first file into the Backup directory.</li>
+<li>Rename the second file.</li>
+<li>Verify your results.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 3 — Searching files</h3>
+
+<ol>
+<li>Create five text files in your practice directory.</li>
+<li>Use find to locate all .txt files.</li>
+<li>Search for a particular filename.</li>
+<li>Search for directories only.</li>
+</ol>
+
+</div>
+
+<div class="lab">
+
+<h3>Lab 4 — Working with file contents</h3>
+
+<ol>
+<li>Create a file named employee.txt.</li>
+<li>Add a few lines of sample employee information.</li>
+<li>Display the contents using cat.</li>
+<li>Display the first two lines using head.</li>
+<li>Display the last two lines using tail.</li>
+</ol>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<h2>16. MCQ Practice</h2>
+
+<p>Test your understanding of Linux file management.</p>
+
+<form id="quizForm">
+
+<div class="quiz-question">
+
+<p><strong>1. Which command displays the current working directory?</strong></p>
+
+<label><input type="radio" name="q1" value="a"> ls</label>
+<label><input type="radio" name="q1" value="b"> pwd</label>
+<label><input type="radio" name="q1" value="c"> cd</label>
+<label><input type="radio" name="q1" value="d"> mkdir</label>
+
+</div>
+
+
+<div class="quiz-question">
+
+<p><strong>2. Which command creates a directory?</strong></p>
+
+<label><input type="radio" name="q2" value="a"> touch</label>
+<label><input type="radio" name="q2" value="b"> cp</label>
+<label><input type="radio" name="q2" value="c"> mkdir</label>
+<label><input type="radio" name="q2" value="d"> mv</label>
+
+</div>
+
+
+<div class="quiz-question">
+
+<p><strong>3. Which command copies a directory recursively?</strong></p>
+
+<label><input type="radio" name="q3" value="a"> cp -r</label>
+<label><input type="radio" name="q3" value="b"> mv -r</label>
+<label><input type="radio" name="q3" value="c"> ls -r</label>
+<label><input type="radio" name="q3" value="d"> cd -r</label>
+
+</div>
+
+
+<div class="quiz-question">
+
+<p><strong>4. Which command displays hidden files?</strong></p>
+
+<label><input type="radio" name="q4" value="a"> ls -l</label>
+<label><input type="radio" name="q4" value="b"> ls -h</label>
+<label><input type="radio" name="q4" value="c"> ls -a</label>
+<label><input type="radio" name="q4" value="d"> ls -R</label>
+
+</div>
+
+
+<div class="quiz-question">
+
+<p><strong>5. Which command searches for files?</strong></p>
+
+<label><input type="radio" name="q5" value="a"> touch</label>
+<label><input type="radio" name="q5" value="b"> find</label>
+<label><input type="radio" name="q5" value="c"> mkdir</label>
+<label><input type="radio" name="q5" value="d"> pwd</label>
+
+</div>
+
+
+<button type="button" class="quiz-button" onclick="checkQuiz()">
+Submit Answers
+</button>
+
+</form>
+
+<div id="quizResult"></div>
+
+</section>
+
+
+<!-- INTERVIEW -->
+
+<section class="section" id="interview">
+
+<h2>17. Interview Questions</h2>
+
+<h3>Q1. What is the difference between cp and mv?</h3>
+
+<p>
+<strong>Answer:</strong>
+cp creates a copy of a file or directory.
+mv moves or renames the original file or directory.
+</p>
+
+<h3>Q2. What is the difference between rm and rmdir?</h3>
+
+<p>
+<strong>Answer:</strong>
+rm removes files and can remove directories with
+appropriate options. rmdir removes empty directories.
+</p>
+
+<h3>Q3. What is the purpose of the find command?</h3>
+
+<p>
+<strong>Answer:</strong>
+find searches for files and directories based on
+conditions such as name, type, size and modification time.
+</p>
+
+<h3>Q4. What is the difference between absolute and relative paths?</h3>
+
+<p>
+<strong>Answer:</strong>
+An absolute path starts from the root directory (/).
+A relative path is specified from the current working directory.
+</p>
+
+<h3>Q5. What is a hidden file in Linux?</h3>
+
+<p>
+<strong>Answer:</strong>
+A filename beginning with a dot (.) is normally
+treated as hidden in Linux.
+</p>
+
+</section>
+
+
+<!-- REVISION -->
+
+<section class="section" id="revision">
+
+<h2>18. Quick Revision Notes</h2>
+
+<table>
+
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+
+<tr><td>pwd</td><td>Display current directory</td></tr>
+<tr><td>ls</td><td>List files and directories</td></tr>
+<tr><td>cd</td><td>Change directory</td></tr>
+<tr><td>mkdir</td><td>Create directory</td></tr>
+<tr><td>touch</td><td>Create empty file or update timestamps</td></tr>
+<tr><td>cp</td><td>Copy files and directories</td></tr>
+<tr><td>mv</td><td>Move or rename files</td></tr>
+<tr><td>cat</td><td>Display or combine file contents</td></tr>
+<tr><td>head</td><td>Display beginning of file</td></tr>
+<tr><td>tail</td><td>Display end of file</td></tr>
+<tr><td>find</td><td>Search for files and directories</td></tr>
+<tr><td>rm</td><td>Remove files</td></tr>
+<tr><td>rmdir</td><td>Remove empty directories</td></tr>
+
+</table>
+
+<div class="highlight">
+<strong>Learning tip:</strong>
+Don't just memorize commands. Practice each command
+in your Linux terminal and understand its output.
+</div>
+
+</section>
+
+
+<footer>
+
+<p>🐧 TuxTrail — Master Linux Step by Step</p>
+<p>Learn • Practice • Build Your Linux Skills</p>
+
+</footer>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* DARK MODE */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "tuxtrail-theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+
+}
+
+if (localStorage.getItem("tuxtrail-theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+
+/* COPY COMMAND */
+
+function copyCommand(button) {
+
+    const command = button
+        .closest(".command-box")
+        .querySelector("pre")
+        .innerText;
+
+    navigator.clipboard.writeText(command).then(() => {
+
+        button.innerText = "Copied!";
+
+        setTimeout(() => {
+            button.innerText = "Copy";
+        }, 1500);
+
+    }).catch(() => {
+
+        button.innerText = "Copy failed";
+
+    });
+
+}
+
+
+/* MCQ QUIZ */
+
+function checkQuiz() {
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "c",
+        q5: "b"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+
+    }
+
+    document.getElementById("quizResult").innerHTML =
+        "Your Score: " + score + "/5" +
+        (score === 5
+            ? " — Excellent work!"
+            : " — Review the topic and try again!");
+
+}
+
+</script>
+
+</body>
+</html>
