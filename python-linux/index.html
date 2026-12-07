@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Python for Linux | TuxTrail</title>
+
+<meta name="description" content="Learn Python for Linux administration, including variables, data types, conditions, loops, functions, files, subprocess, automation and practical Linux administration scripts.">
+
+<style>
+:root {
+    --bg: #0b1120;
+    --card: #131e32;
+    --card-light: #192740;
+    --text: #e8eef8;
+    --muted: #a6b5ca;
+    --accent: #38bdf8;
+    --green: #4ade80;
+    --border: #263750;
+    --code: #080e19;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+header {
+    background: #101b2e;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--text);
+}
+
+.header-link {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.hero {
+    padding: 75px 7% 65px;
+    background: linear-gradient(135deg, #10243c, #0b1120);
+    border-bottom: 1px solid var(--border);
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 800px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    background: var(--green);
+    color: #06120b;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #22c55e;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--card);
+    color: var(--text);
+}
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+    padding-top: 35px;
+    padding-bottom: 60px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 8px 0;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    color: var(--accent);
+}
+
+.content {
+    min-width: 0;
+}
+
+.section {
+    margin-bottom: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    scroll-margin-top: 20px;
+}
+
+.section h2 {
+    font-size: 25px;
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.section h3 {
+    color: var(--accent);
+    margin: 22px 0 10px;
+    font-size: 18px;
+}
+
+.section p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.section ul,
+.section ol {
+    padding-left: 24px;
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.section li {
+    margin-bottom: 8px;
+}
+
+code {
+    font-family: Consolas, Monaco, monospace;
+    color: #86efac;
+}
+
+pre {
+    background: var(--code);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 15px 0;
+    color: #d1e7ff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.note {
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 4px solid var(--accent);
+    padding: 14px 17px;
+    border-radius: 5px;
+    color: var(--muted);
+    margin: 17px 0;
+}
+
+.warning {
+    background: rgba(250, 204, 21, 0.08);
+    border-left: 4px solid #facc15;
+    padding: 14px 17px;
+    border-radius: 5px;
+    color: var(--muted);
+    margin: 17px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.mini-card {
+    background: var(--card-light);
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.mini-card h3 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 17px 0;
+    min-width: 500px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--card-light);
+    color: var(--green);
+}
+
+td {
+    color: var(--muted);
+}
+
+.quiz-question {
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 18px;
+    margin: 17px 0;
+}
+
+.quiz-question p {
+    color: var(--text);
+    font-weight: bold;
+}
+
+.quiz-question label {
+    display: block;
+    color: var(--muted);
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 8px;
+}
+
+#quiz-result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.quiz-button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 7%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    background: #080e19;
+}
+
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 5px 15px;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .hero {
+        padding: 50px 5%;
+    }
+
+    .section {
+        padding: 19px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation .btn {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">Tux<span>Trail</span></a>
+    <a href="../index.html" class="header-link">← Back to Home</a>
+</header>
+
+<section class="hero">
+    <div class="badge">AUTOMATION & ADVANCED LINUX</div>
+
+    <h1>Python for <span>Linux</span></h1>
+
+    <p>
+        Learn Python programming for Linux administration.
+        Understand Python fundamentals, automate repetitive tasks,
+        work with files, manage processes and build practical
+        Linux administration scripts.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#introduction" class="btn">Start Learning</a>
+        <a href="#practical-labs" class="btn btn-secondary">Explore Practical Labs</a>
+    </div>
+</section>
+
+<div class="container">
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>Course Contents</h3>
+
+    <nav>
+        <a href="#introduction">Introduction</a>
+        <a href="#installation">Python Installation</a>
+        <a href="#basics">Python Basics</a>
+        <a href="#variables">Variables & Data Types</a>
+        <a href="#operators">Operators</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#loops">Loops</a>
+        <a href="#functions">Functions</a>
+        <a href="#collections">Lists & Dictionaries</a>
+        <a href="#files">File Handling</a>
+        <a href="#modules">Modules</a>
+        <a href="#exceptions">Exception Handling</a>
+        <a href="#linux">Python for Linux</a>
+        <a href="#subprocess">Subprocess Module</a>
+        <a href="#automation">Linux Automation</a>
+        <a href="#practical-labs">Practical Labs</a>
+        <a href="#best-practices">Best Practices</a>
+        <a href="#interview">Interview Questions</a>
+        <a href="#quiz">Knowledge Quiz</a>
+    </nav>
+</aside>
+
+<main class="content">
+
+<section class="section" id="introduction">
+    <h2>1. Introduction to Python</h2>
+
+    <p>
+        Python is a high-level, interpreted programming language
+        known for its simple syntax and readability.
+        It is widely used in system administration, automation,
+        scripting, web development and data processing.
+    </p>
+
+    <h3>Why Learn Python for Linux Administration?</h3>
+
+    <ul>
+        <li>Automate repetitive Linux administration tasks.</li>
+        <li>Read, create and modify files.</li>
+        <li>Monitor system information.</li>
+        <li>Work with processes and command-line utilities.</li>
+        <li>Process logs and system reports.</li>
+        <li>Build reusable administration scripts.</li>
+    </ul>
+
+    <div class="grid">
+        <div class="mini-card">
+            <h3>Simple Syntax</h3>
+            <p>Python code is easy to read and understand.</p>
+        </div>
+
+        <div class="mini-card">
+            <h3>Automation</h3>
+            <p>Useful for repetitive system administration work.</p>
+        </div>
+
+        <div class="mini-card">
+            <h3>Cross Platform</h3>
+            <p>Available on Linux, Windows and macOS.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="installation">
+    <h2>2. Installing Python on Linux</h2>
+
+    <p>
+        Most modern Linux distributions provide Python 3 through
+        their package managers.
+    </p>
+
+    <h3>Check Python Version</h3>
+
+<pre><code>python3 --version</code></pre>
+
+    <h3>Install Python on RHEL / Rocky Linux / AlmaLinux</h3>
+
+<pre><code>sudo dnf install python3 -y</code></pre>
+
+    <h3>Install Python on Ubuntu / Debian</h3>
+
+<pre><code>sudo apt update
+sudo apt install python3 -y</code></pre>
+
+    <h3>Open Python Interactive Shell</h3>
+
+<pre><code>python3</code></pre>
+
+    <p>To exit the interactive shell:</p>
+
+<pre><code>exit()</code></pre>
+
+    <h3>Run a Python File</h3>
+
+<pre><code>python3 hello.py</code></pre>
+
+    <div class="note">
+        Use Python 3 for new projects. Avoid replacing or removing
+        the system-managed Python installation because Linux
+        administration tools may depend on it.
+    </div>
+</section>
+
+<section class="section" id="basics">
+    <h2>3. Python Basics</h2>
+
+    <p>
+        Python programs are written in files ending with
+        the <code>.py</code> extension.
+    </p>
+
+    <h3>Your First Python Program</h3>
+
+<pre><code>print("Welcome to TuxTrail")
+print("Learning Python for Linux")</code></pre>
+
+    <h3>Comments</h3>
+
+    <p>Comments explain the purpose of code and are ignored by Python.</p>
+
+<pre><code># This is a single-line comment
+
+print("Hello Linux")</code></pre>
+
+    <h3>Taking User Input</h3>
+
+<pre><code>name = input("Enter your name: ")
+
+print("Welcome", name)</code></pre>
+
+    <h3>Output Formatting</h3>
+
+<pre><code>name = "Anjul"
+course = "Linux Administration"
+
+print(f"{name} is learning {course}")</code></pre>
+
+</section>
+
+<section class="section" id="variables">
+    <h2>4. Variables and Data Types</h2>
+
+    <p>
+        Variables store information that can be used and modified
+        throughout a Python program.
+    </p>
+
+<pre><code>username = "admin"
+age = 20
+salary = 25000.50
+is_active = True</code></pre>
+
+    <h3>Common Python Data Types</h3>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Data Type</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>str</td>
+            <td>Text values</td>
+            <td>"Linux"</td>
+        </tr>
+        <tr>
+            <td>int</td>
+            <td>Integer numbers</td>
+            <td>100</td>
+        </tr>
+        <tr>
+            <td>float</td>
+            <td>Decimal numbers</td>
+            <td>10.5</td>
+        </tr>
+        <tr>
+            <td>bool</td>
+            <td>True or False</td>
+            <td>True</td>
+        </tr>
+        <tr>
+            <td>list</td>
+            <td>Ordered, mutable collection</td>
+            <td>["root", "user"]</td>
+        </tr>
+        <tr>
+            <td>tuple</td>
+            <td>Ordered, immutable collection</td>
+            <td>(10, 20)</td>
+        </tr>
+        <tr>
+            <td>dict</td>
+            <td>Key-value collection</td>
+            <td>{"name": "admin"}</td>
+        </tr>
+        <tr>
+            <td>set</td>
+            <td>Unique elements</td>
+            <td>{1, 2, 3}</td>
+        </tr>
+    </table>
+    </div>
+
+    <h3>Check Data Type</h3>
+
+<pre><code>username = "admin"
+age = 25
+
+print(type(username))
+print(type(age))</code></pre>
+
+    <h3>Type Conversion</h3>
+
+<pre><code>number = "100"
+
+converted_number = int(number)
+
+print(converted_number)
+print(type(converted_number))</code></pre>
+
+    <div class="note">
+        The input() function returns a string. Convert the input
+        when you need to perform numeric calculations.
+    </div>
+</section>
+
+<section class="section" id="operators">
+    <h2>5. Python Operators</h2>
+
+    <h3>Arithmetic Operators</h3>
+
+<pre><code>a = 10
+b = 3
+
+print(a + b)   # Addition
+print(a - b)   # Subtraction
+print(a * b)   # Multiplication
+print(a / b)   # Division
+print(a // b)  # Floor division
+print(a % b)   # Modulus
+print(a ** b)  # Exponentiation</code></pre>
+
+    <h3>Comparison Operators</h3>
+
+<pre><code>a = 10
+b = 20
+
+print(a == b)
+print(a != b)
+print(a > b)
+print(a < b)
+print(a >= b)
+print(a <= b)</code></pre>
+
+    <h3>Logical Operators</h3>
+
+<pre><code>age = 25
+
+print(age > 18 and age < 60)
+print(age < 18 or age > 60)
+print(not age > 18)</code></pre>
+
+    <h3>Assignment Operators</h3>
+
+<pre><code>number = 10
+
+number += 5
+number -= 2
+number *= 2
+
+print(number)</code></pre>
+</section>
+
+<section class="section" id="conditions">
+    <h2>6. Conditional Statements</h2>
+
+    <p>
+        Conditional statements allow a program to make decisions
+        based on whether a condition is true or false.
+    </p>
+
+    <h3>if Statement</h3>
+
+<pre><code>disk_usage = 75
+
+if disk_usage > 80:
+    print("Disk usage is high")</code></pre>
+
+    <h3>if-else Statement</h3>
+
+<pre><code>disk_usage = 65
+
+if disk_usage > 80:
+    print("Warning: Disk usage is high")
+else:
+    print("Disk usage is normal")</code></pre>
+
+    <h3>if-elif-else Statement</h3>
+
+<pre><code>disk_usage = 85
+
+if disk_usage >= 90:
+    print("Critical")
+elif disk_usage >= 80:
+    print("Warning")
+else:
+    print("Normal")</code></pre>
+
+    <div class="note">
+        Python uses indentation to define code blocks.
+        Keep indentation consistent, usually four spaces.
+    </div>
+</section>
+
+<section class="section" id="loops">
+    <h2>7. Loops in Python</h2>
+
+    <p>
+        Loops execute a block of code repeatedly.
+        Python provides for loops and while loops.
+    </p>
+
+    <h3>for Loop</h3>
+
+<pre><code>for number in range(1, 6):
+    print(number)</code></pre>
+
+    <h3>while Loop</h3>
+
+<pre><code>count = 1
+
+while count <= 5:
+    print(count)
+    count += 1</code></pre>
+
+    <h3>break Statement</h3>
+
+<pre><code>for number in range(1, 10):
+    if number == 5:
+        break
+
+    print(number)</code></pre>
+
+    <h3>continue Statement</h3>
+
+<pre><code>for number in range(1, 6):
+    if number == 3:
+        continue
+
+    print(number)</code></pre>
+
+    <h3>Loop Through a List</h3>
+
+<pre><code>services = ["ssh", "httpd", "firewalld"]
+
+for service in services:
+    print(service)</code></pre>
+</section>
+
+<section class="section" id="functions">
+    <h2>8. Functions</h2>
+
+    <p>
+        Functions are reusable blocks of code that perform
+        specific tasks.
+    </p>
+
+    <h3>Creating a Function</h3>
+
+<pre><code>def greet():
+    print("Welcome to Linux Administration")
+
+greet()</code></pre>
+
+    <h3>Function with Parameters</h3>
+
+<pre><code>def welcome(name):
+    print(f"Welcome, {name}")
+
+welcome("Anjul")</code></pre>
+
+    <h3>Function with Return Value</h3>
+
+<pre><code>def add(a, b):
+    return a + b
+
+result = add(10, 20)
+
+print(result)</code></pre>
+
+    <h3>Default Parameters</h3>
+
+<pre><code>def server_info(name="Linux Server"):
+    print(name)
+
+server_info()
+server_info("RHEL 9")</code></pre>
+</section>
+
+<section class="section" id="collections">
+    <h2>9. Lists, Tuples, Sets and Dictionaries</h2>
+
+    <h3>Lists</h3>
+
+    <p>Lists are ordered and mutable collections.</p>
+
+<pre><code>servers = ["server1", "server2", "server3"]
+
+print(servers[0])
+
+servers.append("server4")
+servers.remove("server2")
+
+print(servers)</code></pre>
+
+    <h3>Tuples</h3>
+
+    <p>Tuples are ordered collections that cannot be modified after creation.</p>
+
+<pre><code>ip_addresses = ("192.168.1.10", "192.168.1.20")
+
+print(ip_addresses[0])</code></pre>
+
+    <h3>Sets</h3>
+
+    <p>Sets store unique elements and do not guarantee a fixed order.</p>
+
+<pre><code>ports = {22, 80, 443, 22}
+
+print(ports)</code></pre>
+
+    <h3>Dictionaries</h3>
+
+    <p>Dictionaries store information in key-value pairs.</p>
+
+<pre><code>server = {
+    "hostname": "server1",
+    "ip": "192.168.1.10",
+    "os": "RHEL 9"
+}
+
+print(server["hostname"])
+print(server["ip"])
+
+server["status"] = "active"
+
+print(server)</code></pre>
+</section>
+
+<section class="section" id="files">
+    <h2>10. File Handling</h2>
+
+    <p>
+        Python can create, read, write and append information
+        to files. This is useful for logs, reports and configuration
+        data.
+    </p>
+
+    <h3>Open a File</h3>
+
+<pre><code>file = open("example.txt", "r")
+content = file.read()
+
+print(content)
+
+file.close()</code></pre>
+
+    <h3>Using with Statement</h3>
+
+<pre><code>with open("example.txt", "r") as file:
+    content = file.read()
+    print(content)</code></pre>
+
+    <h3>Write to a File</h3>
+
+<pre><code>with open("report.txt", "w") as file:
+    file.write("Linux server report\n")
+    file.write("System status: Active\n")</code></pre>
+
+    <h3>Append to a File</h3>
+
+<pre><code>with open("report.txt", "a") as file:
+    file.write("New report entry\n")</code></pre>
+
+    <h3>Read a File Line by Line</h3>
+
+<pre><code>with open("report.txt", "r") as file:
+    for line in file:
+        print(line.strip())</code></pre>
+
+    <div class="note">
+        Common file modes: r = read, w = write (overwrites existing
+        contents), a = append, x = create a new file.
+    </div>
+</section>
+
+<section class="section" id="modules">
+    <h2>11. Python Modules</h2>
+
+    <p>
+        Modules are files containing reusable Python code.
+        Python includes many built-in modules.
+    </p>
+
+    <h3>Import a Module</h3>
+
+<pre><code>import os
+
+print(os.getcwd())</code></pre>
+
+    <h3>Useful Modules for Linux Administration</h3>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>Module</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>os</td>
+            <td>Interact with operating system features.</td>
+        </tr>
+        <tr>
+            <td>sys</td>
+            <td>Access interpreter and command-line information.</td>
+        </tr>
+        <tr>
+            <td>subprocess</td>
+            <td>Run external programs and commands.</td>
+        </tr>
+        <tr>
+            <td>shutil</td>
+            <td>High-level file and directory operations.</td>
+        </tr>
+        <tr>
+            <td>pathlib</td>
+            <td>Work with filesystem paths.</td>
+        </tr>
+        <tr>
+            <td>datetime</td>
+            <td>Work with dates and times.</td>
+        </tr>
+        <tr>
+            <td>logging</td>
+            <td>Create application logs.</td>
+        </tr>
+        <tr>
+            <td>json</td>
+            <td>Read and write JSON data.</td>
+        </tr>
+        <tr>
+            <td>re</td>
+            <td>Work with regular expressions.</td>
+        </tr>
+    </table>
+    </div>
+
+    <h3>Example: os Module</h3>
+
+<pre><code>import os
+
+print("Current directory:", os.getcwd())
+print("Operating system:", os.name)
+print("Files:", os.listdir("."))</code></pre>
+
+    <h3>Example: pathlib Module</h3>
+
+<pre><code>from pathlib import Path
+
+directory = Path("/var/log")
+
+if directory.exists():
+    print("Directory exists")
+
+    for item in directory.iterdir():
+        print(item.name)</code></pre>
+</section>
+
+<section class="section" id="exceptions">
+    <h2>12. Exception Handling</h2>
+
+    <p>
+        Exception handling allows programs to handle errors
+        without terminating unexpectedly.
+    </p>
+
+    <h3>try and except</h3>
+
+<pre><code>try:
+    number = int(input("Enter a number: "))
+    print(number)
+
+except ValueError:
+    print("Please enter a valid integer")</code></pre>
+
+    <h3>try-except-else-finally</h3>
+
+<pre><code>try:
+    number = int("100")
+
+except ValueError:
+    print("Invalid value")
+
+else:
+    print("Conversion successful")
+
+finally:
+    print("Program completed")</code></pre>
+
+    <h3>Handle File Errors</h3>
+
+<pre><code>try:
+    with open("system.txt", "r") as file:
+        print(file.read())
+
+except FileNotFoundError:
+    print("File does not exist")
+
+except PermissionError:
+    print("Permission denied")</code></pre>
+</section>
+
+<section class="section" id="linux">
+    <h2>13. Python for Linux Administration</h2>
+
+    <p>
+        Python can interact with Linux files, directories,
+        system information and external commands.
+    </p>
+
+    <h3>Check Current Working Directory</h3>
+
+<pre><code>import os
+
+print(os.getcwd())</code></pre>
+
+    <h3>List Files and Directories</h3>
+
+<pre><code>import os
+
+for item in os.listdir("/var/log"):
+    print(item)</code></pre>
+
+    <h3>Check Whether a File Exists</h3>
+
+<pre><code>from pathlib import Path
+
+file_path = Path("/etc/hosts")
+
+if file_path.exists():
+    print("File exists")
+else:
+    print("File not found")</code></pre>
+
+    <h3>Get File Information</h3>
+
+<pre><code>from pathlib import Path
+
+file_path = Path("/etc/hosts")
+
+if file_path.exists():
+    print("File size:", file_path.stat().st_size)
+    print("Is file:", file_path.is_file())
+    print("Is directory:", file_path.is_dir())</code></pre>
+
+    <h3>Create a Directory</h3>
+
+<pre><code>from pathlib import Path
+
+directory = Path("linux_reports")
+
+directory.mkdir(exist_ok=True)
+
+print("Directory ready")</code></pre>
+
+    <h3>Get Environment Variables</h3>
+
+<pre><code>import os
+
+print("HOME:", os.environ.get("HOME"))
+print("USER:", os.environ.get("USER"))
+print("PATH:", os.environ.get("PATH"))</code></pre>
+</section>
+
+<section class="section" id="subprocess">
+    <h2>14. Subprocess Module</h2>
+
+    <p>
+        The subprocess module allows Python programs to start
+        external processes and interact with their output.
+        It is particularly useful for Linux administration.
+    </p>
+
+    <h3>Run a Linux Command</h3>
+
+<pre><code>import subprocess
+
+result = subprocess.run(
+    ["hostname"],
+    capture_output=True,
+    text=True,
+    check=True
+)
+
+print(result.stdout)</code></pre>
+
+    <h3>Check Disk Usage</h3>
+
+<pre><code>import subprocess
+
+result = subprocess.run(
+    ["df", "-h"],
+    capture_output=True,
+    text=True,
+    check=True
+)
+
+print(result.stdout)</code></pre>
+
+    <h3>Check System Uptime</h3>
+
+<pre><code>import subprocess
+
+result = subprocess.run(
+    ["uptime"],
+    capture_output=True,
+    text=True,
+    check=True
+)
+
+print(result.stdout)</code></pre>
+
+    <h3>Handle Command Errors</h3>
+
+<pre><code>import subprocess
+
+try:
+    result = subprocess.run(
+        ["systemctl", "is-active", "sshd"],
+        capture_output=True,
+        text=True,
+        check=True
+    )
+
+    print("Service status:", result.stdout.strip())
+
+except subprocess.CalledProcessError as error:
+    print("Command failed:", error.returncode)</code></pre>
+
+    <div class="warning">
+        Use argument lists instead of building shell command strings
+        from user input. Avoid shell=True unless there is a clear,
+        carefully reviewed reason. Administrative commands may require
+        permissions and should be tested in a safe environment.
+    </div>
+</section>
+
+<section class="section" id="automation">
+    <h2>15. Linux Automation Using Python</h2>
+
+    <p>
+        Python can help automate routine Linux administration
+        tasks such as checking disk usage, reading logs,
+        generating reports and monitoring system information.
+    </p>
+
+    <h3>Example 1: Disk Usage Report</h3>
+
+<pre><code>import shutil
+
+total, used, free = shutil.disk_usage("/")
+
+total_gb = total / (1024 ** 3)
+used_gb = used / (1024 ** 3)
+free_gb = free / (1024 ** 3)
+
+print(f"Total: {total_gb:.2f} GB")
+print(f"Used:  {used_gb:.2f} GB")
+print(f"Free:  {free_gb:.2f} GB")</code></pre>
+
+    <h3>Example 2: Check Memory Information</h3>
+
+<pre><code>from pathlib import Path
+
+meminfo = Path("/proc/meminfo")
+
+if meminfo.exists():
+    with meminfo.open("r") as file:
+        for line in file:
+            if line.startswith(("MemTotal:", "MemAvailable:")):
+                print(line.strip())</code></pre>
+
+    <h3>Example 3: Check Hostname</h3>
+
+<pre><code>import socket
+
+hostname = socket.gethostname()
+
+print("System hostname:", hostname)</code></pre>
+
+    <h3>Example 4: Create a Timestamped Report</h3>
+
+<pre><code>from datetime import datetime
+from pathlib import Path
+
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+report = Path(f"system_report_{timestamp}.txt")
+
+with report.open("w") as file:
+    file.write("Linux System Report\n")
+    file.write(f"Generated: {datetime.now()}\n")
+
+print("Report created:", report)</code></pre>
+
+    <h3>Example 5: Logging</h3>
+
+<pre><code>import logging
+
+logging.basicConfig(
+    filename="linux_admin.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logging.info("Linux administration script started")
+logging.warning("Example warning message")
+logging.error("Example error message")</code></pre>
+
+    <div class="note">
+        These examples are suitable starting points for learning.
+        Review file paths, permissions and expected output before
+        using scripts on important systems.
+    </div>
+</section>
+
+<section class="section" id="practical-labs">
+    <h2>16. Practical Labs</h2>
+
+    <p>
+        Practice these tasks in your Linux virtual machine.
+        Start with basic scripts and gradually combine multiple
+        Python concepts.
+    </p>
+
+    <h3>Lab 1: Display System Information</h3>
+
+    <p><strong>Objective:</strong> Display the hostname and current working directory.</p>
+
+<pre><code>import os
+import socket
+
+print("Hostname:", socket.gethostname())
+print("Working Directory:", os.getcwd())</code></pre>
+
+    <h3>Lab 2: Create a Directory and File</h3>
+
+    <p><strong>Objective:</strong> Create a directory and a report file inside it.</p>
+
+<pre><code>from pathlib import Path
+
+directory = Path("admin_reports")
+directory.mkdir(exist_ok=True)
+
+report = directory / "report.txt"
+
+with report.open("w") as file:
+    file.write("Linux Administration Report\n")
+    file.write("Status: Completed\n")
+
+print("Report created successfully")</code></pre>
+
+    <h3>Lab 3: Read a Log File</h3>
+
+    <p><strong>Objective:</strong> Read a log file line by line.</p>
+
+<pre><code>from pathlib import Path
+
+log_file = Path("/var/log/dnf.log")
+
+try:
+    with log_file.open("r") as file:
+        for line in file:
+            print(line.strip())
+
+except FileNotFoundError:
+    print("Log file not found")
+
+except PermissionError:
+    print("Permission denied")</code></pre>
+
+    <h3>Lab 4: Check Disk Usage</h3>
+
+    <p><strong>Objective:</strong> Display disk usage and identify high usage.</p>
+
+<pre><code>import shutil
+
+total, used, free = shutil.disk_usage("/")
+
+usage_percent = (used / total) * 100
+
+print(f"Disk usage: {usage_percent:.2f}%")
+
+if usage_percent >= 90:
+    print("Critical: Disk usage is high")
+elif usage_percent >= 80:
+    print("Warning: Disk usage is increasing")
+else:
+    print("Disk usage is normal")</code></pre>
+
+    <h3>Lab 5: Run a System Command</h3>
+
+    <p><strong>Objective:</strong> Execute a Linux command and display its output.</p>
+
+<pre><code>import subprocess
+
+commands = ["hostname", "uptime", "df", "-h"]
+
+for command in commands:
+    print(f"\nRunning: {command}")
+
+    try:
+        result = subprocess.run(
+            [command],
+            capture_output=True,
+            text=True,
+            check=True
+        )
+
+        print(result.stdout)
+
+    except subprocess.CalledProcessError as error:
+        print("Command failed:", error.returncode)</code></pre>
+
+    <div class="warning">
+        Lab 5 demonstrates running individual commands.
+        Commands requiring arguments, such as df -h, should be
+        passed as separate list elements: ["df", "-h"].
+    </div>
+</section>
+
+<section class="section" id="best-practices">
+    <h2>17. Python Best Practices for Linux Administrators</h2>
+
+    <ul>
+        <li>Use Python 3 for new scripts.</li>
+        <li>Use meaningful variable and function names.</li>
+        <li>Follow consistent indentation.</li>
+        <li>Use functions to avoid repeated code.</li>
+        <li>Handle expected exceptions properly.</li>
+        <li>Use pathlib for filesystem path operations.</li>
+        <li>Use subprocess safely for external commands.</li>
+        <li>Use logging instead of relying only on print statements.</li>
+        <li>Validate user input before processing it.</li>
+        <li>Test scripts before using them on production systems.</li>
+        <li>Avoid hardcoding passwords and other secrets.</li>
+        <li>Use virtual environments for project dependencies.</li>
+    </ul>
+
+    <h3>Virtual Environment Basics</h3>
+
+    <p>A virtual environment keeps project-specific Python packages separate.</p>
+
+<pre><code>python3 -m venv myenv
+
+source myenv/bin/activate
+
+python -m pip install package_name
+
+deactivate</code></pre>
+
+    <div class="note">
+        On RHEL-family systems, some Python packages may be managed
+        by the distribution package manager. Use virtual environments
+        for project-specific dependencies rather than modifying the
+        system Python installation.
+    </div>
+</section>
+
+<section class="section" id="interview">
+    <h2>18. Python Interview Questions</h2>
+
+    <h3>1. What is Python?</h3>
+    <p>Python is a high-level, interpreted, general-purpose programming language.</p>
+
+    <h3>2. What is a variable?</h3>
+    <p>A variable is a name that refers to a value stored in a program.</p>
+
+    <h3>3. What is the difference between a list and a tuple?</h3>
+    <p>A list is mutable, while a tuple is immutable.</p>
+
+    <h3>4. What is a dictionary?</h3>
+    <p>A dictionary stores data as key-value pairs.</p>
+
+    <h3>5. What is a function?</h3>
+    <p>A function is a reusable block of code designed to perform a task.</p>
+
+    <h3>6. What is exception handling?</h3>
+    <p>It is a way to handle runtime errors using constructs such as try and except.</p>
+
+    <h3>7. What is the purpose of the os module?</h3>
+    <p>It provides functions for interacting with operating system features.</p>
+
+    <h3>8. What is the subprocess module?</h3>
+    <p>It allows Python programs to execute and manage external processes.</p>
+
+    <h3>9. What is file handling?</h3>
+    <p>File handling means reading, writing, appending and managing files through a program.</p>
+
+    <h3>10. Why is Python useful for Linux administrators?</h3>
+    <p>It helps automate repetitive tasks, process logs, manage files and collect system information.</p>
+
+    <h3>11. What is a virtual environment?</h3>
+    <p>It is an isolated Python environment for managing project dependencies.</p>
+
+    <h3>12. What is the difference between == and =?</h3>
+    <p>= assigns a value, while == compares two values.</p>
+</section>
+
+<section class="section" id="quiz">
+    <h2>19. Python Knowledge Quiz</h2>
+
+    <p>Test your understanding of Python fundamentals and Linux automation.</p>
+
+    <form id="pythonQuiz">
+
+        <div class="quiz-question">
+            <p>1. Which command displays the installed Python 3 version?</p>
+            <label><input type="radio" name="q1" value="a"> python3 --version</label>
+            <label><input type="radio" name="q1" value="b"> python3 --install</label>
+            <label><input type="radio" name="q1" value="c"> python3 --remove</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>2. Which data type stores True or False?</p>
+            <label><input type="radio" name="q2" value="a"> str</label>
+            <label><input type="radio" name="q2" value="b"> bool</label>
+            <label><input type="radio" name="q2" value="c"> float</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>3. Which keyword defines a function?</p>
+            <label><input type="radio" name="q3" value="a"> function</label>
+            <label><input type="radio" name="q3" value="b"> define</label>
+            <label><input type="radio" name="q3" value="c"> def</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>4. Which collection is immutable?</p>
+            <label><input type="radio" name="q4" value="a"> List</label>
+            <label><input type="radio" name="q4" value="b"> Tuple</label>
+            <label><input type="radio" name="q4" value="c"> Dictionary</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>5. Which module is commonly used to run external Linux commands?</p>
+            <label><input type="radio" name="q5" value="a"> subprocess</label>
+            <label><input type="radio" name="q5" value="b"> math</label>
+            <label><input type="radio" name="q5" value="c"> random</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>6. Which mode opens a file for appending?</p>
+            <label><input type="radio" name="q6" value="a"> r</label>
+            <label><input type="radio" name="q6" value="b"> w</label>
+            <label><input type="radio" name="q6" value="c"> a</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>7. Which statement handles exceptions?</p>
+            <label><input type="radio" name="q7" value="a"> try-except</label>
+            <label><input type="radio" name="q7" value="b"> for-while</label>
+            <label><input type="radio" name="q7" value="c"> import-export</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>8. Which module provides filesystem path objects?</p>
+            <label><input type="radio" name="q8" value="a"> pathlib</label>
+            <label><input type="radio" name="q8" value="b"> socket</label>
+            <label><input type="radio" name="q8" value="c"> random</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>9. Which function displays output in Python?</p>
+            <label><input type="radio" name="q9" value="a"> input()</label>
+            <label><input type="radio" name="q9" value="b"> print()</label>
+            <label><input type="radio" name="q9" value="c"> output()</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>10. Which command creates a Python virtual environment?</p>
+            <label><input type="radio" name="q10" value="a"> python3 -m venv myenv</label>
+            <label><input type="radio" name="q10" value="b"> python3 --virtual myenv</label>
+            <label><input type="radio" name="q10" value="c"> python3 -m install myenv</label>
+        </div>
+
+        <button type="button" class="btn quiz-button" onclick="checkQuiz()">
+            Submit Quiz
+        </button>
+
+        <p id="quiz-result" aria-live="polite"></p>
+
+    </form>
+</section>
+
+<div class="navigation">
+    <a href="../boot-management/index.html" class="btn btn-secondary">
+        ← Previous: Boot Management
+    </a>
+
+    <a href="../automation/index.html" class="btn">
+        Next: Linux Automation →
+    </a>
+</div>
+
+</main>
+</div>
+</div>
+
+<footer>
+    <p>© 2026 TuxTrail | Learn Linux. Practice. Automate. Grow.</p>
+    <p>Built for aspiring Linux administrators and IT professionals.</p>
+</footer>
+
+<script>
+function checkQuiz() {
+    const answers = {
+        q1: "a",
+        q2: "b",
+        q3: "c",
+        q4: "b",
+        q5: "a",
+        q6: "c",
+        q7: "a",
+        q8: "a",
+        q9: "b",
+        q10: "a"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quiz-result");
+
+    if (unanswered > 0) {
+        result.textContent =
+            "Please answer all questions. " +
+            unanswered + " question(s) remaining.";
+        return;
+    }
+
+    result.textContent =
+        "Your Score: " + score + "/10 — " +
+        (score >= 8 ? "Excellent work!" :
+         score >= 5 ? "Good effort! Keep practicing." :
+         "Keep learning and try again!");
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script>
+
+</body>
+</html>
