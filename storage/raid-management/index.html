@@ -1,1107 +1,1047 @@
-\<!DOCTYPE html>
-
-\<html lang="en">
-
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-\<title>Linux RAID Management | TuxTrail\</title>
-
-\<meta name="description" content="Learn Linux RAID management, RAID levels, mdadm, software RAID, monitoring, recovery, troubleshooting and practical administration.">
-
-\<style>
-\* {
-&#x20;   box-sizing: border-box;
-&#x20;   margin: 0;
-&#x20;   padding: 0;
-}
-
-html {
-&#x20;   scroll-behavior: smooth;
-&#x20;   scroll-padding-top: 20px;
-}
-
-body {
-&#x20;   font-family: Arial, sans-serif;
-&#x20;   background: #f4f6f9;
-&#x20;   color: #222;
-&#x20;   line-height: 1.7;
-}
-
-header {
-&#x20;   background: #172554;
-&#x20;   color: white;
-&#x20;   padding: 28px 8%;
-}
-
-header h1 {
-&#x20;   font-size: 30px;
-}
-
-header p {
-&#x20;   color: #dbeafe;
-&#x20;   margin-top: 5px;
-}
-
-nav {
-&#x20;   background: #1e3a8a;
-&#x20;   padding: 14px 8%;
-&#x20;   display: flex;
-&#x20;   flex-wrap: wrap;
-&#x20;   gap: 18px;
-}
-
-nav a {
-&#x20;   color: white;
-&#x20;   text-decoration: none;
-&#x20;   font-weight: bold;
-&#x20;   font-size: 14px;
-}
-
-nav a\:hover {
-&#x20;   color: #93c5fd;
-}
-
-.container {
-&#x20;   width: 90%;
-&#x20;   max-width: 1100px;
-&#x20;   margin: 30px auto;
-}
-
-.card {
-&#x20;   background: white;
-&#x20;   padding: 25px;
-&#x20;   margin-bottom: 22px;
-&#x20;   border-radius: 10px;
-&#x20;   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-h2 {
-&#x20;   color: #1e3a8a;
-&#x20;   margin-bottom: 15px;
-&#x20;   border-bottom: 2px solid #dbeafe;
-&#x20;   padding-bottom: 7px;
-}
-
-h3 {
-&#x20;   color: #1d4ed8;
-&#x20;   margin: 18px 0 8px;
-}
-
-p {
-&#x20;   margin-bottom: 12px;
-}
-
-ul, ol {
-&#x20;   margin: 10px 0 15px 25px;
-}
-
-li {
-&#x20;   margin-bottom: 6px;
-}
-
-code {
-&#x20;   background: #e5e7eb;
-&#x20;   padding: 2px 5px;
-&#x20;   border-radius: 4px;
-&#x20;   color: #991b1b;
-}
-
-pre {
-&#x20;   background: #111827;
-&#x20;   color: #e5e7eb;
-&#x20;   padding: 17px;
-&#x20;   border-radius: 8px;
-&#x20;   overflow-x: auto;
-&#x20;   margin: 12px 0;
-&#x20;   line-height: 1.6;
-}
-
-pre code {
-&#x20;   background: none;
-&#x20;   color: inherit;
-&#x20;   padding: 0;
-}
-
-table {
-&#x20;   width: 100%;
-&#x20;   border-collapse: collapse;
-&#x20;   margin: 15px 0;
-}
-
-th, td {
-&#x20;   border: 1px solid #d1d5db;
-&#x20;   padding: 11px;
-&#x20;   text-align: left;
-}
-
-th {
-&#x20;   background: #dbeafe;
-&#x20;   color: #172554;
-}
-
-.note {
-&#x20;   background: #eff6ff;
-&#x20;   border-left: 5px solid #2563eb;
-&#x20;   padding: 15px;
-&#x20;   margin: 15px 0;
-&#x20;   border-radius: 5px;
-}
-
-.warning {
-&#x20;   background: #fef2f2;
-&#x20;   border-left: 5px solid #dc2626;
-&#x20;   padding: 15px;
-&#x20;   margin: 15px 0;
-&#x20;   border-radius: 5px;
-}
-
-.success {
-&#x20;   background: #f0fdf4;
-&#x20;   border-left: 5px solid #16a34a;
-&#x20;   padding: 15px;
-&#x20;   margin: 15px 0;
-&#x20;   border-radius: 5px;
-}
-
-.toc a {
-&#x20;   display: block;
-&#x20;   color: #1d4ed8;
-&#x20;   text-decoration: none;
-&#x20;   padding: 5px 0;
-}
-
-.toc a\:hover {
-&#x20;   text-decoration: underline;
-}
-
-button {
-&#x20;   background: #1e40af;
-&#x20;   color: white;
-&#x20;   border: none;
-&#x20;   padding: 9px 16px;
-&#x20;   border-radius: 5px;
-&#x20;   cursor: pointer;
-&#x20;   margin-top: 8px;
-}
-
-button\:hover {
-&#x20;   background: #1e3a8a;
-}
-
-.answer {
-&#x20;   display: none;
-&#x20;   background: #f0fdf4;
-&#x20;   padding: 12px;
-&#x20;   margin-top: 10px;
-&#x20;   border-left: 4px solid #16a34a;
-}
-
-footer {
-&#x20;   background: #172554;
-&#x20;   color: white;
-&#x20;   text-align: center;
-&#x20;   padding: 22px;
-&#x20;   margin-top: 40px;
-}
-
-footer p {
-&#x20;   margin: 0;
-}
-
-@media(max-width: 600px) {
-&#x20;   header, nav {
-&#x20;       padding-left: 5%;
-&#x20;       padding-right: 5%;
-&#x20;   }
-
-&#x20;   header h1 {
-&#x20;       font-size: 24px;
-&#x20;   }
-
-&#x20;   .container {
-&#x20;       width: 94%;
-&#x20;   }
-
-&#x20;   .card {
-&#x20;       padding: 17px;
-&#x20;   }
-
-&#x20;   table {
-&#x20;       font-size: 13px;
-&#x20;   }
-
-&#x20;   th, td {
-&#x20;       padding: 7px;
-&#x20;   }
-}
-\</style>
-
-\</head>
-
-\<body>
-
-\<header>
-&#x20;   \<h1>TuxTrail | RAID Management\</h1>
-&#x20;   \<p>Learn Linux RAID administration from fundamentals to practical troubleshooting.\</p>
-\</header>
-
-\<!-- MAIN NAVIGATION -->
-
-\<nav>
-&#x20;   \<a href="../../index.html">Home\</a>
-&#x20;   \<a href="../../fundamentals/index.html">Fundamentals\</a>
-&#x20;   \<a href="../index.html">Storage\</a>
-&#x20;   \<a href="../lvm/index.html">LVM\</a>
-&#x20;   \<a href="../raid-management/index.html">RAID Management\</a>
-&#x20;   \<a href="../backup-recovery/index.html">Backup & Recovery\</a>
-&#x20;   \<a href="../../networking/index.html">Networking\</a>
-&#x20;   \<a href="../../permissions/index.html">Permissions\</a>
-&#x20;   \<a href="../../process-management/index.html">Process Management\</a>
-&#x20;   \<a href="../../log-management/index.html">Log Management\</a>
-\</nav>
-
-\<div class="container">
-
-\<!-- INTRODUCTION -->
-
-\<section class="card">
-&#x20;   \<h2>Introduction to RAID\</h2>
-
-```
-<p>
-    RAID stands for <strong>Redundant Array of Independent Disks</strong>.
-    It combines multiple physical storage devices into one logical
-    storage system.
-</p>
-
-<p>
-    RAID is commonly used in servers and storage systems to improve
-    performance, provide redundancy, or achieve both.
-</p>
-
-<h3>Why is RAID used?</h3>
-
-<ul>
-    <li>Improve storage performance.</li>
-    <li>Provide protection against certain disk failures.</li>
-    <li>Combine multiple disks into a logical storage unit.</li>
-    <li>Improve storage availability.</li>
-    <li>Support enterprise storage requirements.</li>
-</ul>
-
-<div class="note">
-    RAID is not a replacement for backups. RAID protects against
-    certain disk failures, but it cannot protect against accidental
-    deletion, malware, or every type of data loss.
-</div>
-```
-
-\</section>
-
-\<!-- TABLE OF CONTENTS -->
-
-\<section class="card toc">
-&#x20;   \<h2>Table of Contents\</h2>
-
-```
-<a href="#basics">1. RAID Fundamentals</a>
-<a href="#types">2. Types of RAID</a>
-<a href="#levels">3. RAID Levels</a>
-<a href="#comparison">4. RAID Comparison</a>
-<a href="#software">5. Software RAID in Linux</a>
-<a href="#mdadm">6. Introduction to mdadm</a>
-<a href="#commands">7. Important RAID Commands</a>
-<a href="#monitoring">8. RAID Monitoring</a>
-<a href="#failure">9. Disk Failure Concepts</a>
-<a href="#recovery">10. RAID Recovery</a>
-<a href="#filesystem">11. Filesystem and Mounting</a>
-<a href="#troubleshooting">12. Troubleshooting</a>
-<a href="#bestpractices">13. Best Practices</a>
-<a href="#lab">14. Practical Lab</a>
-<a href="#interview">15. Interview Questions</a>
-<a href="#quiz">16. MCQ Practice</a>
-```
-
-\</section>
-
-\<!-- BASICS -->
-
-\<section class="card" id="basics">
-&#x20;   \<h2>1. RAID Fundamentals\</h2>
-
-```
-<p>
-    RAID combines multiple physical disks into a logical array.
-    The operating system can use this array as a storage device.
-</p>
-
-<h3>Important RAID Concepts</h3>
-
-<ul>
-    <li><strong>Array:</strong> A group of disks working together.</li>
-    <li><strong>Striping:</strong> Distributing data across multiple disks.</li>
-    <li><strong>Mirroring:</strong> Keeping duplicate copies of data.</li>
-    <li><strong>Parity:</strong> Information used to reconstruct data after certain disk failures.</li>
-    <li><strong>Rebuild:</strong> Reconstructing redundant data after replacing a failed member.</li>
-    <li><strong>Degraded Array:</strong> An array operating with a missing or unavailable member.</li>
-    <li><strong>Hot Spare:</strong> An available disk that can be used when a member fails.</li>
-</ul>
-
-<h3>RAID vs Normal Storage</h3>
-
-<table>
-    <tr>
-        <th>Normal Storage</th>
-        <th>RAID Storage</th>
-    </tr>
-    <tr>
-        <td>Uses an individual disk.</td>
-        <td>Combines multiple disks into an array.</td>
-    </tr>
-    <tr>
-        <td>Performance depends on the individual device.</td>
-        <td>Some RAID levels improve performance.</td>
-    </tr>
-    <tr>
-        <td>No RAID-level redundancy.</td>
-        <td>Some RAID levels provide redundancy.</td>
-    </tr>
-</table>
-```
-
-\</section>
-
-\<!-- TYPES -->
-
-\<section class="card" id="types">
-&#x20;   \<h2>2. Types of RAID\</h2>
-
-```
-<h3>Hardware RAID</h3>
-
-<p>
-    Hardware RAID is managed by a dedicated RAID controller.
-    The controller manages physical disks and presents logical
-    storage devices to the operating system.
-</p>
-
-<ul>
-    <li>Uses a dedicated RAID controller.</li>
-    <li>Management may happen through controller firmware or utilities.</li>
-    <li>Operating system generally sees a logical disk.</li>
-</ul>
-
-<h3>Software RAID</h3>
-
-<p>
-    Software RAID is managed by the operating system rather than
-    a dedicated RAID controller.
-</p>
-
-<ul>
-    <li>Linux supports software RAID through the MD subsystem.</li>
-    <li><code>mdadm</code> is used to manage Linux software RAID.</li>
-    <li>Array administration is performed using Linux commands.</li>
-</ul>
-
-<div class="note">
-    This module focuses mainly on Linux software RAID using mdadm.
-</div>
-```
-
-\</section>
-
-\<!-- RAID LEVELS -->
-
-\<section class="card" id="levels">
-&#x20;   \<h2>3. RAID Levels\</h2>
-
-```
-<h3>RAID 0 - Striping</h3>
-
-<p>
-    RAID 0 distributes data across two or more disks.
-    It can improve performance but provides no disk-failure redundancy.
-</p>
-
-<ul>
-    <li>Minimum disks: 2</li>
-    <li>Usable capacity: Total capacity of member disks, assuming equal sizes.</li>
-    <li>Fault tolerance: None.</li>
-    <li>Purpose: Performance.</li>
-</ul>
-
-<div class="warning">
-    If one member disk fails, the RAID 0 array cannot provide the complete data.
-</div>
-
-<h3>RAID 1 - Mirroring</h3>
-
-<p>
-    RAID 1 stores duplicate copies of data on separate disks.
-</p>
-
-<ul>
-    <li>Minimum disks: 2</li>
-    <li>Usable capacity: Approximately the capacity of one disk in a two-disk mirror.</li>
-    <li>Fault tolerance: One disk failure in a two-disk mirror.</li>
-    <li>Purpose: Redundancy and availability.</li>
-</ul>
-
-<h3>RAID 5 - Distributed Parity</h3>
-
-<p>
-    RAID 5 distributes data and parity information across all member disks.
-</p>
-
-<ul>
-    <li>Minimum disks: 3</li>
-    <li>Usable capacity: Approximately (number of disks - 1) × smallest disk capacity.</li>
-    <li>Fault tolerance: One disk failure.</li>
-    <li>Purpose: Capacity and redundancy.</li>
-</ul>
-
-<h3>RAID 6 - Double Distributed Parity</h3>
-
-<p>
-    RAID 6 stores two sets of parity information, allowing the array
-    to tolerate two member disk failures.
-</p>
-
-<ul>
-    <li>Minimum disks: 4</li>
-    <li>Usable capacity: Approximately (number of disks - 2) × smallest disk capacity.</li>
-    <li>Fault tolerance: Two disk failures.</li>
-    <li>Purpose: Higher fault tolerance.</li>
-</ul>
-
-<h3>RAID 10 - Mirroring and Striping</h3>
-
-<p>
-    RAID 10 combines mirroring and striping. Data is striped across
-    mirrored disk pairs.
-</p>
-
-<ul>
-    <li>Minimum disks: 4</li>
-    <li>Usable capacity: Approximately half of total raw capacity.</li>
-    <li>Fault tolerance: Depends on which disks fail.</li>
-    <li>Purpose: Performance and redundancy.</li>
-</ul>
-```
-
-\</section>
-
-\<!-- COMPARISON -->
-
-\<section class="card" id="comparison">
-&#x20;   \<h2>4. RAID Comparison Table\</h2>
-
-```
-<table>
-    <tr>
-        <th>RAID Level</th>
-        <th>Minimum Disks</th>
-        <th>Redundancy</th>
-        <th>Main Purpose</th>
-    </tr>
-    <tr>
-        <td>RAID 0</td>
-        <td>2</td>
-        <td>No</td>
-        <td>Performance</td>
-    </tr>
-    <tr>
-        <td>RAID 1</td>
-        <td>2</td>
-        <td>Yes</td>
-        <td>Mirroring</td>
-    </tr>
-    <tr>
-        <td>RAID 5</td>
-        <td>3</td>
-        <td>One disk</td>
-        <td>Capacity and redundancy</td>
-    </tr>
-    <tr>
-        <td>RAID 6</td>
-        <td>4</td>
-        <td>Two disks</td>
-        <td>Higher redundancy</td>
-    </tr>
-    <tr>
-        <td>RAID 10</td>
-        <td>4</td>
-        <td>Yes</td>
-        <td>Performance and redundancy</td>
-    </tr>
-</table>
-
-<div class="note">
-    Actual performance depends on hardware, workload, disk type,
-    RAID implementation, and configuration.
-</div>
-```
-
-\</section>
-
-\<!-- SOFTWARE RAID -->
-
-\<section class="card" id="software">
-&#x20;   \<h2>5. Software RAID in Linux\</h2>
-
-```
-<p>
-    Linux software RAID is implemented through the Multiple Device
-    (MD) subsystem.
-</p>
-
-<p>RAID arrays are commonly represented by device names such as:</p>
-
-<pre><code>/dev/md0
-```
-
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Linux RAID Management | TuxTrail</title>
+
+    <meta name="description" content="Learn Linux RAID management, RAID levels, mdadm, software RAID, monitoring, recovery, troubleshooting and practical administration.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 28px 8%;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        header p {
+            color: #dbeafe;
+            margin-top: 5px;
+        }
+
+        nav {
+            background: #1e3a8a;
+            padding: 14px 8%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 7px;
+        }
+
+        h3 {
+            color: #1d4ed8;
+            margin: 18px 0 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul,
+        ol {
+            margin: 10px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        code {
+            background: #e5e7eb;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 17px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #d1d5db;
+            padding: 11px;
+            text-align: left;
+        }
+
+        th {
+            background: #dbeafe;
+            color: #172554;
+        }
+
+        .note {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #fef2f2;
+            border-left: 5px solid #dc2626;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #f0fdf4;
+            border-left: 5px solid #16a34a;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .toc a {
+            display: block;
+            color: #1d4ed8;
+            text-decoration: none;
+            padding: 5px 0;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #1e3a8a;
+        }
+
+        .answer {
+            display: none;
+            background: #f0fdf4;
+            padding: 12px;
+            margin-top: 10px;
+            border-left: 4px solid #16a34a;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            header,
+            nav {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TuxTrail | RAID Management</h1>
+        <p>Learn Linux RAID administration from fundamentals to practical troubleshooting.</p>
+    </header>
+
+    <!-- MAIN NAVIGATION -->
+
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../fundamentals/index.html">Fundamentals</a>
+        <a href="../index.html">Storage</a>
+        <a href="../lvm/index.html">LVM</a>
+        <a href="./index.html">RAID Management</a>
+        <a href="../backup-recovery/index.html">Backup & Recovery</a>
+        <a href="../../networking/index.html">Networking</a>
+        <a href="../../permissions/index.html">Permissions</a>
+        <a href="../../process-management/index.html">Process Management</a>
+        <a href="../../log-management/index.html">Log Management</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- INTRODUCTION -->
+
+        <section class="card">
+            <h2>Introduction to RAID</h2>
+
+            <p>
+                RAID stands for <strong>Redundant Array of Independent Disks</strong>.
+                It combines multiple physical storage devices into one logical
+                storage system.
+            </p>
+
+            <p>
+                RAID is commonly used in servers and storage systems to improve
+                performance, provide redundancy, or achieve both.
+            </p>
+
+            <h3>Why is RAID used?</h3>
+
+            <ul>
+                <li>Improve storage performance.</li>
+                <li>Provide protection against certain disk failures.</li>
+                <li>Combine multiple disks into a logical storage unit.</li>
+                <li>Improve storage availability.</li>
+                <li>Support enterprise storage requirements.</li>
+            </ul>
+
+            <div class="note">
+                RAID is not a replacement for backups. RAID protects against
+                certain disk failures, but it cannot protect against accidental
+                deletion, malware, or every type of data loss.
+            </div>
+        </section>
+
+        <!-- TABLE OF CONTENTS -->
+
+        <section class="card toc">
+            <h2>Table of Contents</h2>
+
+            <a href="#basics">1. RAID Fundamentals</a>
+            <a href="#types">2. Types of RAID</a>
+            <a href="#levels">3. RAID Levels</a>
+            <a href="#comparison">4. RAID Comparison</a>
+            <a href="#software">5. Software RAID in Linux</a>
+            <a href="#mdadm">6. Introduction to mdadm</a>
+            <a href="#commands">7. Important RAID Commands</a>
+            <a href="#monitoring">8. RAID Monitoring</a>
+            <a href="#failure">9. Disk Failure Concepts</a>
+            <a href="#recovery">10. RAID Recovery</a>
+            <a href="#filesystem">11. Filesystem and Mounting</a>
+            <a href="#troubleshooting">12. Troubleshooting</a>
+            <a href="#bestpractices">13. Best Practices</a>
+            <a href="#lab">14. Practical Lab</a>
+            <a href="#interview">15. Interview Questions</a>
+            <a href="#quiz">16. MCQ Practice</a>
+        </section>
+
+        <!-- BASICS -->
+
+        <section class="card" id="basics">
+            <h2>1. RAID Fundamentals</h2>
+
+            <p>
+                RAID combines multiple physical disks into a logical array.
+                The operating system can use this array as a storage device.
+            </p>
+
+            <h3>Important RAID Concepts</h3>
+
+            <ul>
+                <li><strong>Array:</strong> A group of disks working together.</li>
+                <li><strong>Striping:</strong> Distributing data across multiple disks.</li>
+                <li><strong>Mirroring:</strong> Keeping duplicate copies of data.</li>
+                <li><strong>Parity:</strong> Information used to reconstruct data after certain disk failures.</li>
+                <li><strong>Rebuild:</strong> Reconstructing redundant data after replacing a failed member.</li>
+                <li><strong>Degraded Array:</strong> An array operating with a missing or unavailable member.</li>
+                <li><strong>Hot Spare:</strong> An available disk that can be used when a member fails.</li>
+            </ul>
+
+            <h3>RAID vs Normal Storage</h3>
+
+            <table>
+                <tr>
+                    <th>Normal Storage</th>
+                    <th>RAID Storage</th>
+                </tr>
+                <tr>
+                    <td>Uses an individual disk.</td>
+                    <td>Combines multiple disks into an array.</td>
+                </tr>
+                <tr>
+                    <td>Performance depends on the individual device.</td>
+                    <td>Some RAID levels improve performance.</td>
+                </tr>
+                <tr>
+                    <td>No RAID-level redundancy.</td>
+                    <td>Some RAID levels provide redundancy.</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- TYPES -->
+
+        <section class="card" id="types">
+            <h2>2. Types of RAID</h2>
+
+            <h3>Hardware RAID</h3>
+
+            <p>
+                Hardware RAID is managed by a dedicated RAID controller.
+                The controller manages physical disks and presents logical
+                storage devices to the operating system.
+            </p>
+
+            <ul>
+                <li>Uses a dedicated RAID controller.</li>
+                <li>Management may happen through controller firmware or utilities.</li>
+                <li>The operating system generally sees a logical disk.</li>
+            </ul>
+
+            <h3>Software RAID</h3>
+
+            <p>
+                Software RAID is managed by the operating system rather than
+                a dedicated RAID controller.
+            </p>
+
+            <ul>
+                <li>Linux supports software RAID through the MD subsystem.</li>
+                <li><code>mdadm</code> is used to manage Linux software RAID.</li>
+                <li>Array administration is performed using Linux commands.</li>
+            </ul>
+
+            <div class="note">
+                This module focuses mainly on Linux software RAID using mdadm.
+            </div>
+        </section>
+
+        <!-- RAID LEVELS -->
+
+        <section class="card" id="levels">
+            <h2>3. RAID Levels</h2>
+
+            <h3>RAID 0 - Striping</h3>
+
+            <p>
+                RAID 0 distributes data across two or more disks.
+                It can improve performance but provides no disk-failure redundancy.
+            </p>
+
+            <ul>
+                <li>Minimum disks: 2</li>
+                <li>Usable capacity: Total capacity of member disks, assuming equal sizes.</li>
+                <li>Fault tolerance: None.</li>
+                <li>Purpose: Performance.</li>
+            </ul>
+
+            <div class="warning">
+                If one member disk fails, the RAID 0 array cannot provide the complete data.
+            </div>
+
+            <h3>RAID 1 - Mirroring</h3>
+
+            <p>
+                RAID 1 stores duplicate copies of data on separate disks.
+            </p>
+
+            <ul>
+                <li>Minimum disks: 2</li>
+                <li>Usable capacity: Approximately the capacity of one disk in a two-disk mirror.</li>
+                <li>Fault tolerance: One disk failure in a two-disk mirror.</li>
+                <li>Purpose: Redundancy and availability.</li>
+            </ul>
+
+            <h3>RAID 5 - Distributed Parity</h3>
+
+            <p>
+                RAID 5 distributes data and parity information across all member disks.
+            </p>
+
+            <ul>
+                <li>Minimum disks: 3</li>
+                <li>Usable capacity: Approximately (number of disks - 1) × smallest disk capacity.</li>
+                <li>Fault tolerance: One disk failure.</li>
+                <li>Purpose: Capacity and redundancy.</li>
+            </ul>
+
+            <h3>RAID 6 - Double Distributed Parity</h3>
+
+            <p>
+                RAID 6 stores two sets of parity information, allowing the array
+                to tolerate two member disk failures.
+            </p>
+
+            <ul>
+                <li>Minimum disks: 4</li>
+                <li>Usable capacity: Approximately (number of disks - 2) × smallest disk capacity.</li>
+                <li>Fault tolerance: Two disk failures.</li>
+                <li>Purpose: Higher fault tolerance.</li>
+            </ul>
+
+            <h3>RAID 10 - Mirroring and Striping</h3>
+
+            <p>
+                RAID 10 combines mirroring and striping. Data is striped across
+                mirrored disk pairs.
+            </p>
+
+            <ul>
+                <li>Minimum disks: 4</li>
+                <li>Usable capacity: Approximately half of total raw capacity.</li>
+                <li>Fault tolerance: Depends on which disks fail.</li>
+                <li>Purpose: Performance and redundancy.</li>
+            </ul>
+        </section>
+
+        <!-- COMPARISON -->
+
+        <section class="card" id="comparison">
+            <h2>4. RAID Comparison Table</h2>
+
+            <table>
+                <tr>
+                    <th>RAID Level</th>
+                    <th>Minimum Disks</th>
+                    <th>Redundancy</th>
+                    <th>Main Purpose</th>
+                </tr>
+                <tr>
+                    <td>RAID 0</td>
+                    <td>2</td>
+                    <td>No</td>
+                    <td>Performance</td>
+                </tr>
+                <tr>
+                    <td>RAID 1</td>
+                    <td>2</td>
+                    <td>Yes</td>
+                    <td>Mirroring</td>
+                </tr>
+                <tr>
+                    <td>RAID 5</td>
+                    <td>3</td>
+                    <td>One disk</td>
+                    <td>Capacity and redundancy</td>
+                </tr>
+                <tr>
+                    <td>RAID 6</td>
+                    <td>4</td>
+                    <td>Two disks</td>
+                    <td>Higher redundancy</td>
+                </tr>
+                <tr>
+                    <td>RAID 10</td>
+                    <td>4</td>
+                    <td>Yes</td>
+                    <td>Performance and redundancy</td>
+                </tr>
+            </table>
+
+            <div class="note">
+                Actual performance depends on hardware, workload, disk type,
+                RAID implementation, and configuration.
+            </div>
+        </section>
+
+        <!-- SOFTWARE RAID -->
+
+        <section class="card" id="software">
+            <h2>5. Software RAID in Linux</h2>
+
+            <p>
+                Linux software RAID is implemented through the Multiple Device
+                (MD) subsystem.
+            </p>
+
+            <p>RAID arrays are commonly represented by device names such as:</p>
+
+            <pre><code>/dev/md0
 /dev/md1
-/dev/md2\</code>\</pre>
+/dev/md2</code></pre>
 
-```
-<h3>Linux RAID Components</h3>
+            <h3>Linux RAID Components</h3>
 
-<ul>
-    <li><strong>MD subsystem:</strong> Kernel component managing software RAID arrays.</li>
-    <li><strong>mdadm:</strong> Command-line utility for RAID administration.</li>
-    <li><strong>Member devices:</strong> Disks or partitions belonging to the array.</li>
-    <li><strong>MD device:</strong> Logical device representing the RAID array.</li>
-</ul>
-```
+            <ul>
+                <li><strong>MD subsystem:</strong> Kernel component managing software RAID arrays.</li>
+                <li><strong>mdadm:</strong> Command-line utility for RAID administration.</li>
+                <li><strong>Member devices:</strong> Disks or partitions belonging to the array.</li>
+                <li><strong>MD device:</strong> Logical device representing the RAID array.</li>
+            </ul>
+        </section>
 
-\</section>
+        <!-- MDADM -->
 
-\<!-- MDADM -->
+        <section class="card" id="mdadm">
+            <h2>6. Introduction to mdadm</h2>
 
-\<section class="card" id="mdadm">
-&#x20;   \<h2>6. Introduction to mdadm\</h2>
+            <p>
+                <code>mdadm</code> is a Linux command-line utility used to
+                manage software RAID devices.
+            </p>
 
-```
-<p>
-    <code>mdadm</code> is a Linux command-line utility used to
-    manage software RAID devices.
-</p>
+            <h3>Check mdadm version</h3>
 
-<h3>Check mdadm version</h3>
+            <pre><code>mdadm --version</code></pre>
 
-<pre><code>mdadm --version</code></pre>
+            <h3>Install mdadm</h3>
 
-<h3>Install mdadm</h3>
+            <p>RHEL-based distributions:</p>
 
-<p>RHEL-based distributions:</p>
+            <pre><code>sudo dnf install mdadm</code></pre>
 
-<pre><code>sudo dnf install mdadm</code></pre>
+            <p>Debian or Ubuntu:</p>
 
-<p>Debian or Ubuntu:</p>
+            <pre><code>sudo apt update
+sudo apt install mdadm</code></pre>
 
-<pre><code>sudo apt update
-```
+            <h3>Important mdadm Options</h3>
 
-sudo apt install mdadm\</code>\</pre>
+            <table>
+                <tr>
+                    <th>Option</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>--create</td>
+                    <td>Create an array.</td>
+                </tr>
+                <tr>
+                    <td>--detail</td>
+                    <td>Display detailed array information.</td>
+                </tr>
+                <tr>
+                    <td>--examine</td>
+                    <td>Inspect RAID metadata on a member device.</td>
+                </tr>
+                <tr>
+                    <td>--assemble</td>
+                    <td>Assemble an existing array.</td>
+                </tr>
+                <tr>
+                    <td>--manage</td>
+                    <td>Perform supported management operations.</td>
+                </tr>
+                <tr>
+                    <td>--stop</td>
+                    <td>Stop an array.</td>
+                </tr>
+            </table>
+        </section>
 
-```
-<h3>Important mdadm Options</h3>
+        <!-- COMMANDS -->
 
-<table>
-    <tr>
-        <th>Option</th>
-        <th>Purpose</th>
-    </tr>
-    <tr>
-        <td>--create</td>
-        <td>Create an array.</td>
-    </tr>
-    <tr>
-        <td>--detail</td>
-        <td>Display detailed array information.</td>
-    </tr>
-    <tr>
-        <td>--examine</td>
-        <td>Inspect RAID metadata on a member device.</td>
-    </tr>
-    <tr>
-        <td>--assemble</td>
-        <td>Assemble an existing array.</td>
-    </tr>
-    <tr>
-        <td>--manage</td>
-        <td>Perform supported management operations.</td>
-    </tr>
-    <tr>
-        <td>--stop</td>
-        <td>Stop an array.</td>
-    </tr>
-</table>
-```
+        <section class="card" id="commands">
+            <h2>7. Important RAID Commands</h2>
 
-\</section>
+            <h3>View block devices</h3>
+            <pre><code>lsblk</code></pre>
 
-\<!-- COMMANDS -->
+            <h3>View RAID status</h3>
+            <pre><code>cat /proc/mdstat</code></pre>
 
-\<section class="card" id="commands">
-&#x20;   \<h2>7. Important RAID Commands\</h2>
+            <h3>Display detailed array information</h3>
+            <pre><code>sudo mdadm --detail /dev/md0</code></pre>
 
-```
-<h3>View block devices</h3>
-<pre><code>lsblk</code></pre>
+            <h3>Examine member metadata</h3>
+            <pre><code>sudo mdadm --examine /dev/sdb1</code></pre>
 
-<h3>View RAID status</h3>
-<pre><code>cat /proc/mdstat</code></pre>
+            <h3>Display RAID configuration</h3>
+            <p>RHEL-based systems commonly use:</p>
+            <pre><code>cat /etc/mdadm.conf</code></pre>
 
-<h3>Display detailed array information</h3>
-<pre><code>sudo mdadm --detail /dev/md0</code></pre>
+            <p>Debian-based systems commonly use:</p>
+            <pre><code>cat /etc/mdadm/mdadm.conf</code></pre>
 
-<h3>Examine member metadata</h3>
-<pre><code>sudo mdadm --examine /dev/sdb1</code></pre>
+            <h3>Display filesystem information</h3>
+            <pre><code>lsblk -f
+blkid</code></pre>
 
-<h3>Display RAID configuration</h3>
-<pre><code>cat /etc/mdadm.conf</code></pre>
+            <h3>Check kernel storage messages</h3>
+            <pre><code>sudo journalctl -k</code></pre>
 
-<p>On Debian-based systems:</p>
-<pre><code>cat /etc/mdadm/mdadm.conf</code></pre>
+            <div class="note">
+                Device names are examples. Always verify the actual device
+                names on your system before performing storage operations.
+            </div>
+        </section>
 
-<h3>Display filesystem information</h3>
-<pre><code>lsblk -f
-```
+        <!-- MONITORING -->
 
-blkid\</code>\</pre>
+        <section class="card" id="monitoring">
+            <h2>8. RAID Monitoring</h2>
 
-```
-<h3>Check kernel storage messages</h3>
-<pre><code>sudo journalctl -k</code></pre>
+            <p>
+                RAID monitoring helps administrators identify array problems,
+                missing disks, and rebuild progress.
+            </p>
 
-<div class="note">
-    Device names are examples. Always verify the actual device
-    names on your system before performing storage operations.
-</div>
-```
+            <h3>Check RAID status</h3>
+            <pre><code>cat /proc/mdstat</code></pre>
 
-\</section>
+            <h3>Example healthy RAID 1 output</h3>
 
-\<!-- MONITORING -->
-
-\<section class="card" id="monitoring">     \<h2>8. RAID Monitoring\</h2>
-
-```
-<p>
-    RAID monitoring helps administrators identify array problems,
-    missing disks, and rebuild progress.
-</p>
-
-<h3>Check RAID status</h3>
-<pre><code>cat /proc/mdstat</code></pre>
-
-<h3>Example healthy RAID 1 output</h3>
-
-<pre><code>Personalities : [raid1]
-```
-
+            <pre><code>Personalities : [raid1]
 md0 : active raid1 sdb1[0] sdc1[1]
 1047552 blocks super 1.2 [2/2] [UU]
 
-unused devices: \<none>\</code>\</pre>
+unused devices: &lt;none&gt;</code></pre>
 
-```
-<h3>Understanding RAID status symbols</h3>
+            <h3>Understanding RAID status symbols</h3>
 
-<ul>
-    <li><code>[UU]</code> - Both members of a two-disk array are present.</li>
-    <li><code>[U_]</code> - One member is missing or unavailable.</li>
-    <li><code>[_U]</code> - The other member is missing or unavailable.</li>
-</ul>
+            <ul>
+                <li><code>[UU]</code> - Both members of a two-disk array are present.</li>
+                <li><code>[U_]</code> - One member is missing or unavailable.</li>
+                <li><code>[_U]</code> - The other member is missing or unavailable.</li>
+            </ul>
 
-<h3>Detailed RAID information</h3>
-<pre><code>sudo mdadm --detail /dev/md0</code></pre>
+            <h3>Detailed RAID information</h3>
+            <pre><code>sudo mdadm --detail /dev/md0</code></pre>
 
-<h3>What should administrators monitor?</h3>
+            <h3>What should administrators monitor?</h3>
 
-<ul>
-    <li>Array state.</li>
-    <li>Member disk availability.</li>
-    <li>Rebuild progress.</li>
-    <li>Disk health and system logs.</li>
-    <li>RAID alerts and notifications.</li>
-</ul>
-```
+            <ul>
+                <li>Array state.</li>
+                <li>Member disk availability.</li>
+                <li>Rebuild progress.</li>
+                <li>Disk health and system logs.</li>
+                <li>RAID alerts and notifications.</li>
+            </ul>
+        </section>
 
-\</section>
+        <!-- FAILURE -->
 
-\<!-- FAILURE -->
+        <section class="card" id="failure">
+            <h2>9. Disk Failure Concepts</h2>
 
-\<section class="card" id="failure">     \<h2>9. Disk Failure Concepts\</h2>
+            <p>
+                A RAID member may become unavailable because of hardware problems,
+                connection issues, or other device errors.
+            </p>
 
-```
-<p>
-    A RAID member may become unavailable because of hardware problems,
-    connection issues, or other device errors.
-</p>
+            <h3>Common warning signs</h3>
 
-<h3>Common warning signs</h3>
+            <ul>
+                <li>Array reports a degraded state.</li>
+                <li>A member disk is marked faulty.</li>
+                <li>RAID status shows a missing member.</li>
+                <li>System logs report storage errors.</li>
+                <li>Rebuild activity starts after a replacement is introduced.</li>
+            </ul>
 
-<ul>
-    <li>Array reports a degraded state.</li>
-    <li>A member disk is marked faulty.</li>
-    <li>RAID status shows a missing member.</li>
-    <li>System logs report storage errors.</li>
-    <li>Rebuild activity starts after a replacement is introduced.</li>
-</ul>
+            <div class="warning">
+                Never assume a disk is faulty based only on its device name.
+                Check array metadata, disk health, system logs, and hardware
+                mapping before taking action.
+            </div>
+        </section>
 
-<div class="warning">
-    Never assume a disk is faulty based only on its device name.
-    Check array metadata, disk health, system logs, and hardware
-    mapping before taking action.
-</div>
-```
+        <!-- RECOVERY -->
 
-\</section>
+        <section class="card" id="recovery">
+            <h2>10. RAID Recovery</h2>
 
-\<!-- RECOVERY -->
+            <p>
+                RAID recovery is the process of restoring an array to a healthy
+                state after a member becomes unavailable.
+            </p>
 
-\<section class="card" id="recovery">     \<h2>10. RAID Recovery\</h2>
+            <h3>Common Recovery Stages</h3>
 
-```
-<p>
-    RAID recovery is the process of restoring an array to a healthy
-    state after a member becomes unavailable.
-</p>
+            <ol>
+                <li>Identify the array's current condition.</li>
+                <li>Inspect the array and member-device metadata.</li>
+                <li>Determine which physical device is affected.</li>
+                <li>Check backups and protect important data.</li>
+                <li>Follow the distribution and hardware-specific recovery procedure.</li>
+                <li>Monitor the array until its expected healthy state returns.</li>
+            </ol>
 
-<h3>Common Recovery Stages</h3>
+            <h3>Important Recovery Terms</h3>
 
-<ol>
-    <li>Identify the array's current condition.</li>
-    <li>Inspect the array and member-device metadata.</li>
-    <li>Determine which physical device is affected.</li>
-    <li>Check backups and protect important data.</li>
-    <li>Follow the distribution and hardware-specific recovery procedure.</li>
-    <li>Monitor the array until its expected healthy state returns.</li>
-</ol>
+            <ul>
+                <li><strong>Rebuild:</strong> Reconstructing redundant data on a replacement member.</li>
+                <li><strong>Resync:</strong> Synchronizing data between array members.</li>
+                <li><strong>Degraded:</strong> Array operating without all expected members.</li>
+                <li><strong>Spare:</strong> An available device that may replace a failed member.</li>
+            </ul>
 
-<h3>Important Recovery Terms</h3>
+            <div class="note">
+                Recovery depends on RAID level, array state, metadata, and
+                distribution. Never blindly assemble or modify an array when
+                its original state is uncertain.
+            </div>
+        </section>
 
-<ul>
-    <li><strong>Rebuild:</strong> Reconstructing redundant data on a replacement member.</li>
-    <li><strong>Resync:</strong> Synchronizing data between array members.</li>
-    <li><strong>Degraded:</strong> Array operating without all expected members.</li>
-    <li><strong>Spare:</strong> An available device that may replace a failed member.</li>
-</ul>
+        <!-- FILESYSTEM -->
 
-<div class="note">
-    Recovery depends on RAID level, array state, metadata, and
-    distribution. Never blindly assemble or modify an array when
-    its original state is uncertain.
-</div>
-```
+        <section class="card" id="filesystem">
+            <h2>11. Filesystem and Mounting</h2>
 
-\</section>
+            <p>
+                After a RAID array has been created and verified, a filesystem
+                can be placed on the logical MD device.
+            </p>
 
-\<!-- FILESYSTEM -->
+            <h3>Example filesystem creation</h3>
+            <pre><code>sudo mkfs.xfs /dev/md0</code></pre>
 
-\<section class="card" id="filesystem">     \<h2>11. Filesystem and Mounting\</h2>
+            <h3>Create a mount point</h3>
+            <pre><code>sudo mkdir -p /data</code></pre>
 
-```
-<p>
-    After a RAID array has been created and verified, a filesystem
-    can be placed on the logical MD device.
-</p>
+            <h3>Mount the filesystem</h3>
+            <pre><code>sudo mount /dev/md0 /data</code></pre>
 
-<h3>Example filesystem creation</h3>
-<pre><code>sudo mkfs.xfs /dev/md0</code></pre>
+            <h3>Verify mounting</h3>
+            <pre><code>df -hT
+findmnt /data</code></pre>
 
-<h3>Create a mount point</h3>
-<pre><code>sudo mkdir -p /data</code></pre>
+            <h3>Permanent Mounting</h3>
 
-<h3>Mount the filesystem</h3>
-<pre><code>sudo mount /dev/md0 /data</code></pre>
+            <p>
+                Use the filesystem UUID in <code>/etc/fstab</code> rather than
+                relying on an unstable device name.
+            </p>
 
-<h3>Verify mounting</h3>
-<pre><code>df -hT
-```
+            <h3>Find UUID</h3>
+            <pre><code>sudo blkid /dev/md0</code></pre>
 
-findmnt /data\</code>\</pre>
+            <h3>Example fstab entry</h3>
+            <pre><code>UUID=your-filesystem-uuid /data xfs defaults 0 0</code></pre>
 
-```
-<h3>Permanent Mounting</h3>
+            <div class="warning">
+                Back up /etc/fstab and verify the entry before rebooting.
+                An incorrect entry can cause boot problems.
+            </div>
+        </section>
 
-<p>
-    Use the filesystem UUID in <code>/etc/fstab</code> rather than
-    relying on an unstable device name.
-</p>
+        <!-- TROUBLESHOOTING -->
 
-<h3>Find UUID</h3>
-<pre><code>sudo blkid /dev/md0</code></pre>
+        <section class="card" id="troubleshooting">
+            <h2>12. RAID Troubleshooting</h2>
 
-<h3>Example fstab entry</h3>
-<pre><code>UUID=your-filesystem-uuid /data xfs defaults 0 0</code></pre>
+            <table>
+                <tr>
+                    <th>Problem</th>
+                    <th>Useful Checks</th>
+                </tr>
+                <tr>
+                    <td>Array not visible</td>
+                    <td>lsblk, cat /proc/mdstat</td>
+                </tr>
+                <tr>
+                    <td>Array degraded</td>
+                    <td>mdadm --detail /dev/md0</td>
+                </tr>
+                <tr>
+                    <td>Member metadata issue</td>
+                    <td>mdadm --examine /dev/sdb1</td>
+                </tr>
+                <tr>
+                    <td>Filesystem not mounted</td>
+                    <td>blkid, findmnt, df -hT</td>
+                </tr>
+                <tr>
+                    <td>Storage errors</td>
+                    <td>journalctl -k</td>
+                </tr>
+            </table>
 
-<div class="warning">
-    Back up /etc/fstab and verify the entry before rebooting.
-    An incorrect entry can cause boot problems.
-</div>
-```
+            <h3>Useful Troubleshooting Commands</h3>
 
-\</section>
-
-\<!-- TROUBLESHOOTING -->
-
-\<section class="card" id="troubleshooting">
-&#x20;   \<h2>12. RAID Troubleshooting\</h2>
-
-```
-<table>
-    <tr>
-        <th>Problem</th>
-        <th>Useful Checks</th>
-    </tr>
-    <tr>
-        <td>Array not visible</td>
-        <td>lsblk, cat /proc/mdstat</td>
-    </tr>
-    <tr>
-        <td>Array degraded</td>
-        <td>mdadm --detail /dev/md0</td>
-    </tr>
-    <tr>
-        <td>Member metadata issue</td>
-        <td>mdadm --examine /dev/sdb1</td>
-    </tr>
-    <tr>
-        <td>Filesystem not mounted</td>
-        <td>blkid, findmnt, df -hT</td>
-    </tr>
-    <tr>
-        <td>Storage errors</td>
-        <td>journalctl -k</td>
-    </tr>
-</table>
-
-<h3>Useful Troubleshooting Commands</h3>
-
-<pre><code>lsblk -f
-```
-
+            <pre><code>lsblk -f
 cat /proc/mdstat
 sudo mdadm --detail /dev/md0
 sudo journalctl -k
-sudo dmesg\</code>\</pre>
+sudo dmesg</code></pre>
+        </section>
 
-\</section>
+        <!-- BEST PRACTICES -->
 
-\<!-- BEST PRACTICES -->
+        <section class="card" id="bestpractices">
+            <h2>13. RAID Best Practices</h2>
 
-\<section class="card" id="bestpractices">
-&#x20;   \<h2>13. RAID Best Practices\</h2>
+            <ul>
+                <li>Always maintain independent backups.</li>
+                <li>Monitor RAID health regularly.</li>
+                <li>Use compatible disks and verify their capacity.</li>
+                <li>Keep records of RAID configuration and device mapping.</li>
+                <li>Understand the fault tolerance of the selected RAID level.</li>
+                <li>Test recovery procedures in a lab environment.</li>
+                <li>Keep important system and storage logs.</li>
+                <li>Never remove a member without understanding the array state.</li>
+            </ul>
 
-```
-<ul>
-    <li>Always maintain independent backups.</li>
-    <li>Monitor RAID health regularly.</li>
-    <li>Use compatible disks and verify their capacity.</li>
-    <li>Keep records of RAID configuration and device mapping.</li>
-    <li>Understand the fault tolerance of the selected RAID level.</li>
-    <li>Test recovery procedures in a lab environment.</li>
-    <li>Keep important system and storage logs.</li>
-    <li>Never remove a member without understanding the array state.</li>
-</ul>
+            <div class="success">
+                Best practice: RAID improves availability, while backups protect
+                against data loss. A reliable server environment needs both.
+            </div>
+        </section>
 
-<div class="success">
-    Best practice: RAID improves availability, while backups protect
-    against data loss. A reliable server environment needs both.
-</div>
-```
+        <!-- PRACTICAL LAB -->
 
-\</section>
+        <section class="card" id="lab">
+            <h2>14. Practical Lab</h2>
 
-\<!-- PRACTICAL LAB -->
+            <h3>Lab 1: Explore RAID Information</h3>
 
-\<section class="card" id="lab">
-&#x20;   \<h2>14. Practical Lab\</h2>
-
-```
-<h3>Lab 1: Explore RAID Information</h3>
-
-<pre><code>lsblk
-```
-
+            <pre><code>lsblk
 cat /proc/mdstat
-mdadm --version\</code>\</pre>
+mdadm --version</code></pre>
 
-```
-<h3>Lab 2: Inspect an Existing Array</h3>
+            <h3>Lab 2: Inspect an Existing Array</h3>
 
-<pre><code>sudo mdadm --detail /dev/md0
-```
+            <pre><code>sudo mdadm --detail /dev/md0
+sudo mdadm --examine /dev/sdb1</code></pre>
 
-sudo mdadm --examine /dev/sdb1\</code>\</pre>
+            <h3>Lab 3: Verify Filesystem and Mount Information</h3>
 
-```
-<h3>Lab 3: Verify Filesystem and Mount Information</h3>
-
-<pre><code>lsblk -f
-```
-
+            <pre><code>lsblk -f
 df -hT
-findmnt\</code>\</pre>
+findmnt</code></pre>
 
-```
-<h3>Lab 4: RAID Monitoring</h3>
+            <h3>Lab 4: RAID Monitoring</h3>
 
-<p>
-    Observe the output of <code>/proc/mdstat</code> and learn how
-    healthy, degraded, and rebuilding arrays are represented.
-</p>
+            <p>
+                Observe the output of <code>/proc/mdstat</code> and learn how
+                healthy, degraded, and rebuilding arrays are represented.
+            </p>
 
-<div class="warning">
-    <strong>Lab Safety:</strong> Creating or modifying RAID arrays
-    can overwrite storage metadata and data. Use a disposable VM
-    with dedicated virtual disks. Never experiment with your
-    computer's OS disk or personal files.
-</div>
-```
+            <div class="warning">
+                <strong>Lab Safety:</strong> Creating or modifying RAID arrays
+                can overwrite storage metadata and data. Use a disposable VM
+                with dedicated virtual disks. Never experiment with your
+                computer's OS disk or personal files.
+            </div>
+        </section>
 
-\</section>
+        <!-- INTERVIEW -->
 
-\<!-- INTERVIEW -->
+        <section class="card" id="interview">
+            <h2>15. RAID Interview Questions</h2>
 
-\<section class="card" id="interview">
-&#x20;   \<h2>15. RAID Interview Questions\</h2>
+            <h3>Q1. What is RAID?</h3>
+            <p>RAID combines multiple physical storage devices into a logical array to provide performance, redundancy, or both.</p>
 
-```
-<h3>Q1. What is RAID?</h3>
-<p>RAID combines multiple physical storage devices into a logical array to provide performance, redundancy, or both.</p>
+            <h3>Q2. What is the full form of RAID?</h3>
+            <p>Redundant Array of Independent Disks.</p>
 
-<h3>Q2. What is the full form of RAID?</h3>
-<p>Redundant Array of Independent Disks.</p>
+            <h3>Q3. What is striping?</h3>
+            <p>Striping distributes data across multiple disks.</p>
 
-<h3>Q3. What is striping?</h3>
-<p>Striping distributes data across multiple disks.</p>
+            <h3>Q4. What is mirroring?</h3>
+            <p>Mirroring maintains duplicate copies of data on separate disks.</p>
 
-<h3>Q4. What is mirroring?</h3>
-<p>Mirroring maintains duplicate copies of data on separate disks.</p>
+            <h3>Q5. Which RAID level provides no redundancy?</h3>
+            <p>RAID 0.</p>
 
-<h3>Q5. Which RAID level provides no redundancy?</h3>
-<p>RAID 0.</p>
+            <h3>Q6. Which RAID level uses mirroring?</h3>
+            <p>RAID 1.</p>
 
-<h3>Q6. Which RAID level uses mirroring?</h3>
-<p>RAID 1.</p>
+            <h3>Q7. What is the minimum number of disks for RAID 5?</h3>
+            <p>Three disks.</p>
 
-<h3>Q7. What is the minimum number of disks for RAID 5?</h3>
-<p>Three disks.</p>
+            <h3>Q8. How many disk failures can RAID 6 tolerate?</h3>
+            <p>Two member disk failures.</p>
 
-<h3>Q8. How many disk failures can RAID 6 tolerate?</h3>
-<p>Two member disk failures.</p>
+            <h3>Q9. What is mdadm?</h3>
+            <p>A Linux command-line utility for managing software RAID arrays.</p>
 
-<h3>Q9. What is mdadm?</h3>
-<p>A Linux command-line utility for managing software RAID arrays.</p>
+            <h3>Q10. How do you check RAID status?</h3>
+            <p><code>cat /proc/mdstat</code></p>
 
-<h3>Q10. How do you check RAID status?</h3>
-<p><code>cat /proc/mdstat</code></p>
+            <h3>Q11. What is a degraded RAID array?</h3>
+            <p>An array missing one or more expected members and potentially operating with reduced redundancy.</p>
 
-<h3>Q11. What is a degraded RAID array?</h3>
-<p>An array missing one or more expected members and potentially operating with reduced redundancy.</p>
+            <h3>Q12. Is RAID a replacement for backup?</h3>
+            <p>No. RAID does not protect against every form of data loss.</p>
+        </section>
 
-<h3>Q12. Is RAID a replacement for backup?</h3>
-<p>No. RAID does not protect against every form of data loss.</p>
-```
+        <!-- MCQ PRACTICE -->
 
-\</section>
+        <section class="card" id="quiz">
+            <h2>16. RAID MCQ Practice</h2>
 
-\<!-- MCQ -->
+            <p><strong>1. What does RAID stand for?</strong></p>
+            <p>A. Random Array of Internal Disks</p>
+            <p>B. Redundant Array of Independent Disks</p>
+            <p>C. Rapid Access Internal Device</p>
+            <p>D. Redundant Access Internet Device</p>
+            <button type="button" onclick="toggleAnswer('a1')">Show Answer</button>
+            <div class="answer" id="a1">Correct Answer: B. Redundant Array of Independent Disks.</div>
 
-\<section class="card" id="quiz">
-&#x20;   \<h2>16. RAID MCQ Practice\</h2>
+            <hr><br>
 
-```
-<p><strong>1. What does RAID stand for?</strong></p>
-<p>A. Random Array of Internal Disks</p>
-<p>B. Redundant Array of Independent Disks</p>
-<p>C. Rapid Access Internal Device</p>
-<p>D. Redundant Access Internet Device</p>
-<button type="button" onclick="toggleAnswer('a1')">Show Answer</button>
-<div class="answer" id="a1">Correct Answer: B. Redundant Array of Independent Disks.</div>
+            <p><strong>2. Which RAID level uses striping without redundancy?</strong></p>
+            <p>A. RAID 1</p>
+            <p>B. RAID 5</p>
+            <p>C. RAID 0</p>
+            <p>D. RAID 6</p>
+            <button type="button" onclick="toggleAnswer('a2')">Show Answer</button>
+            <div class="answer" id="a2">Correct Answer: C. RAID 0.</div>
 
-<hr><br>
+            <hr><br>
 
-<p><strong>2. Which RAID level uses striping without redundancy?</strong></p>
-<p>A. RAID 1</p>
-<p>B. RAID 5</p>
-<p>C. RAID 0</p>
-<p>D. RAID 6</p>
-<button type="button" onclick="toggleAnswer('a2')">Show Answer</button>
-<div class="answer" id="a2">Correct Answer: C. RAID 0.</div>
+            <p><strong>3. Which RAID level uses mirroring?</strong></p>
+            <p>A. RAID 0</p>
+            <p>B. RAID 1</p>
+            <p>C. RAID 5</p>
+            <p>D. RAID 6</p>
+            <button type="button" onclick="toggleAnswer('a3')">Show Answer</button>
+            <div class="answer" id="a3">Correct Answer: B. RAID 1.</div>
 
-<hr><br>
+            <hr><br>
 
-<p><strong>3. Which RAID level uses mirroring?</strong></p>
-<p>A. RAID 0</p>
-<p>B. RAID 1</p>
-<p>C. RAID 5</p>
-<p>D. RAID 6</p>
-<button type="button" onclick="toggleAnswer('a3')">Show Answer</button>
-<div class="answer" id="a3">Correct Answer: B. RAID 1.</div>
+            <p><strong>4. Which command displays software RAID status?</strong></p>
+            <p>A. free -h</p>
+            <p>B. cat /proc/mdstat</p>
+            <p>C. ip addr</p>
+            <p>D. hostnamectl</p>
+            <button type="button" onclick="toggleAnswer('a4')">Show Answer</button>
+            <div class="answer" id="a4">Correct Answer: B. cat /proc/mdstat.</div>
 
-<hr><br>
+            <hr><br>
 
-<p><strong>4. Which command displays software RAID status?</strong></p>
-<p>A. free -h</p>
-<p>B. cat /proc/mdstat</p>
-<p>C. ip addr</p>
-<p>D. hostnamectl</p>
-<button type="button" onclick="toggleAnswer('a4')">Show Answer</button>
-<div class="answer" id="a4">Correct Answer: B. cat /proc/mdstat.</div>
+            <p><strong>5. Which utility manages Linux software RAID?</strong></p>
+            <p>A. fdisk</p>
+            <p>B. chmod</p>
+            <p>C. mdadm</p>
+            <p>D. useradd</p>
+            <button type="button" onclick="toggleAnswer('a5')">Show Answer</button>
+            <div class="answer" id="a5">Correct Answer: C. mdadm.</div>
 
-<hr><br>
+            <hr><br>
 
-<p><strong>5. Which utility manages Linux software RAID?</strong></p>
-<p>A. fdisk</p>
-<p>B. chmod</p>
-<p>C. mdadm</p>
-<p>D. useradd</p>
-<button type="button" onclick="toggleAnswer('a5')">Show Answer</button>
-<div class="answer" id="a5">Correct Answer: C. mdadm.</div>
+            <p><strong>6. How many disk failures can RAID 6 tolerate?</strong></p>
+            <p>A. Zero</p>
+            <p>B. One</p>
+            <p>C. Two</p>
+            <p>D. All disks</p>
+            <button type="button" onclick="toggleAnswer('a6')">Show Answer</button>
+            <div class="answer" id="a6">Correct Answer: C. Two.</div>
 
-<hr><br>
+            <hr><br>
 
-<p><strong>6. How many disk failures can RAID 6 tolerate?</strong></p>
-<p>A. Zero</p>
-<p>B. One</p>
-<p>C. Two</p>
-<p>D. All disks</p>
-<button type="button" onclick="toggleAnswer('a6')">Show Answer</button>
-<div class="answer" id="a6">Correct Answer: C. Two.</div>
+            <p><strong>7. What does a degraded array indicate?</strong></p>
+            <p>A. All disks are new</p>
+            <p>B. One or more expected members are unavailable</p>
+            <p>C. Filesystem is full</p>
+            <p>D. RAID is not installed</p>
+            <button type="button" onclick="toggleAnswer('a7')">Show Answer</button>
+            <div class="answer" id="a7">Correct Answer: B. One or more expected members are unavailable.</div>
 
-<hr><br>
+            <hr><br>
 
-<p><strong>7. What does a degraded array indicate?</strong></p>
-<p>A. All disks are new</p>
-<p>B. One or more expected members are unavailable</p>
-<p>C. Filesystem is full</p>
-<p>D. RAID is not installed</p>
-<button type="button" onclick="toggleAnswer('a7')">Show Answer</button>
-<div class="answer" id="a7">Correct Answer: B. One or more expected members are unavailable.</div>
+            <p><strong>8. Is RAID a backup solution?</strong></p>
+            <p>A. Yes</p>
+            <p>B. No</p>
+            <button type="button" onclick="toggleAnswer('a8')">Show Answer</button>
+            <div class="answer" id="a8">Correct Answer: B. No. RAID does not replace independent backups.</div>
+        </section>
 
-<hr><br>
+    </div>
 
-<p><strong>8. Is RAID a backup solution?</strong></p>
-<p>A. Yes</p>
-<p>B. No</p>
-<button type="button" onclick="toggleAnswer('a8')">Show Answer</button>
-<div class="answer" id="a8">Correct Answer: B. No. RAID does not replace independent backups.</div>
-```
+    <footer>
+        <p>© 2026 TuxTrail | Learn Linux. Practice Linux. Master Linux.</p>
+    </footer>
 
-\</section>
+    <script>
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
 
-\</div>
+            if (!answer) return;
 
-\<footer>     \<p>© 2026 TuxTrail | Learn Linux. Practice Linux. Master Linux.\</p> \</footer>
+            answer.style.display =
+                answer.style.display === "block" ? "none" : "block";
+        }
+    </script>
 
-\<script> function toggleAnswer(id) {     const answer = document.getElementById(id);      if (!answer) return;      answer.style.display =         answer.style.display === "block" ? "none" : "block"; } \</script>
-
-\</body> \</html>
+</body>
+</html>
