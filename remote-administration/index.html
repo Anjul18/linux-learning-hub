@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux SSH & Remote Administration | TuxTrail</title>
+
+<meta name="description" content="Learn Linux SSH and remote administration, SSH configuration, key-based authentication, SCP, SFTP, rsync, remote server management and troubleshooting.">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    line-height: 1.7;
+}
+
+header {
+    background: #111827;
+    padding: 22px 8%;
+    border-bottom: 1px solid #263449;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 27px;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-right: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(135deg, #10243e, #0b1120);
+}
+
+.hero h2 {
+    font-size: 38px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.badge {
+    display: inline-block;
+    background: #164e63;
+    color: #67e8f9;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+h3 {
+    color: #38bdf8;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+h4 {
+    color: #7dd3fc;
+    margin: 18px 0 10px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.card {
+    background: #111c2e;
+    border: 1px solid #263449;
+    padding: 23px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.command {
+    background: #020617;
+    border-left: 4px solid #38bdf8;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 12px 0;
+    overflow-x: auto;
+}
+
+code {
+    color: #67e8f9;
+    font-family: Consolas, monospace;
+}
+
+pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #67e8f9;
+    font-family: Consolas, monospace;
+}
+
+.note {
+    background: #172554;
+    border-left: 4px solid #60a5fa;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #422006;
+    border-left: 4px solid #f59e0b;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #334155;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #172554;
+    color: #7dd3fc;
+}
+
+td {
+    color: #cbd5e1;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.quiz-question {
+    margin-bottom: 25px;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+    color: #67e8f9;
+    font-weight: bold;
+}
+
+.next-button {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    margin-top: 12px;
+}
+
+.next-button:hover {
+    background: #0369a1;
+}
+
+footer {
+    background: #111827;
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    border-top: 1px solid #263449;
+}
+
+footer a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 TuxTrail</h1>
+    <p>Linux Learning Platform</p>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../index.html">Modules</a>
+        <a href="#topics">Topics</a>
+        <a href="#labs">Practical Labs</a>
+        <a href="#quiz">Quiz</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>SSH & Remote Administration</h2>
+
+    <p>
+        Learn how to securely access and manage remote Linux servers.
+        Understand SSH, key-based authentication, SCP, SFTP, rsync,
+        SSH configuration and remote troubleshooting.
+    </p>
+
+    <span class="badge">Advanced Level</span>
+</div>
+
+<main class="container">
+
+<section>
+    <h3>📘 Introduction to SSH & Remote Administration</h3>
+
+    <div class="card">
+        <p>
+            Remote administration allows a Linux administrator to
+            access and manage another computer or server over a network
+            without physically sitting in front of it.
+        </p>
+
+        <p>
+            SSH (Secure Shell) is a network protocol that provides
+            encrypted communication between a client and a remote server.
+        </p>
+
+        <h4>Responsibilities of a Remote Linux Administrator</h4>
+
+        <ul>
+            <li>Accessing remote Linux servers.</li>
+            <li>Managing users and permissions remotely.</li>
+            <li>Executing commands on remote systems.</li>
+            <li>Transferring files securely.</li>
+            <li>Managing SSH authentication.</li>
+            <li>Monitoring remote services.</li>
+            <li>Troubleshooting remote connectivity.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="topics">
+    <h3>🎯 Learning Objectives</h3>
+
+    <div class="grid">
+        <div class="card">
+            <h4>SSH</h4>
+            <p>Understand secure remote login and communication.</p>
+        </div>
+
+        <div class="card">
+            <h4>SSH Server</h4>
+            <p>Install, configure and manage the SSH service.</p>
+        </div>
+
+        <div class="card">
+            <h4>SSH Keys</h4>
+            <p>Understand public-key and private-key authentication.</p>
+        </div>
+
+        <div class="card">
+            <h4>SCP</h4>
+            <p>Transfer files securely between Linux systems.</p>
+        </div>
+
+        <div class="card">
+            <h4>SFTP</h4>
+            <p>Manage remote files through secure file transfer.</p>
+        </div>
+
+        <div class="card">
+            <h4>Rsync</h4>
+            <p>Synchronize files and directories between systems.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>1. Understanding SSH</h3>
+
+    <div class="card">
+        <p>
+            SSH stands for Secure Shell. It is used to establish
+            an encrypted connection between two computers over a network.
+        </p>
+
+        <h4>Important SSH Features</h4>
+
+        <ul>
+            <li>Encrypted communication.</li>
+            <li>Remote command execution.</li>
+            <li>Secure file transfer.</li>
+            <li>Password-based authentication.</li>
+            <li>Public-key authentication.</li>
+            <li>Port forwarding and tunnelling.</li>
+        </ul>
+
+        <h4>Default SSH Port</h4>
+
+        <div class="command">
+            <code>22/TCP</code>
+        </div>
+
+        <h4>SSH Connection Syntax</h4>
+
+        <div class="command">
+            <code>ssh username@server_ip</code>
+        </div>
+
+        <h4>Example</h4>
+
+        <div class="command">
+            <code>ssh admin@192.168.1.100</code>
+        </div>
+
+        <p>
+            This command attempts to connect to the server at
+            192.168.1.100 using the username admin.
+        </p>
+
+        <div class="note">
+            Replace the example username and IP address with the
+            actual account and address of a server you are authorized
+            to access.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>2. Understanding SSH Client and Server</h3>
+
+    <div class="card">
+        <p>
+            SSH communication involves two main components:
+            an SSH client and an SSH server.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <h4>SSH Client</h4>
+                <p>
+                    The SSH client runs on the system from which
+                    the administrator initiates a remote connection.
+                </p>
+                <div class="command">
+                    <code>ssh username@server_ip</code>
+                </div>
+            </div>
+
+            <div class="card">
+                <h4>SSH Server</h4>
+                <p>
+                    The SSH server runs on the remote system and
+                    accepts authorized SSH connection requests.
+                </p>
+                <div class="command">
+                    <code>sshd</code>
+                </div>
+            </div>
+        </div>
+
+        <h4>Common SSH Packages on RHEL</h4>
+
+        <div class="command">
+            <code>openssh-clients</code>
+        </div>
+
+        <div class="command">
+            <code>openssh-server</code>
+        </div>
+
+        <p>
+            The client package provides SSH client utilities.
+            The server package provides the SSH daemon.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h3>3. Installing and Managing the SSH Server</h3>
+
+    <div class="card">
+        <p>
+            On RHEL-based systems, the SSH server is provided by
+            the openssh-server package.
+        </p>
+
+        <h4>Install SSH Server on RHEL</h4>
+
+        <div class="command">
+            <code>sudo dnf install openssh-server -y</code>
+        </div>
+
+        <h4>Check SSH Service Status</h4>
+
+        <div class="command">
+            <code>sudo systemctl status sshd</code>
+        </div>
+
+        <h4>Start SSH Service</h4>
+
+        <div class="command">
+            <code>sudo systemctl start sshd</code>
+        </div>
+
+        <h4>Enable SSH at Boot</h4>
+
+        <div class="command">
+            <code>sudo systemctl enable sshd</code>
+        </div>
+
+        <h4>Enable and Start SSH Together</h4>
+
+        <div class="command">
+            <code>sudo systemctl enable --now sshd</code>
+        </div>
+
+        <h4>Restart SSH Service</h4>
+
+        <div class="command">
+            <code>sudo systemctl restart sshd</code>
+        </div>
+
+        <h4>Check SSH Service Logs</h4>
+
+        <div class="command">
+            <code>sudo journalctl -u sshd</code>
+        </div>
+
+        <div class="note">
+            On RHEL, the service name is normally sshd.
+            Some other Linux distributions use the service name ssh.
+        </div>
+
+        <div class="warning">
+            Restarting SSH can interrupt remote sessions.
+            Keep an existing recovery session available when changing
+            SSH settings on a remote server.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>4. SSH Configuration File</h3>
+
+    <div class="card">
+        <p>
+            The SSH server configuration file controls how the
+            SSH daemon accepts and manages incoming connections.
+        </p>
+
+        <h4>Server Configuration File</h4>
+
+        <div class="command">
+            <code>/etc/ssh/sshd_config</code>
+        </div>
+
+        <h4>Client Configuration File</h4>
+
+        <div class="command">
+            <code>/etc/ssh/ssh_config</code>
+        </div>
+
+        <h4>Open Server Configuration File</h4>
+
+        <div class="command">
+            <code>sudo vi /etc/ssh/sshd_config</code>
+        </div>
+
+        <h4>Important SSH Configuration Directives</h4>
+
+        <table>
+            <tr>
+                <th>Directive</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Port</td>
+                <td>Specifies the SSH listening port.</td>
+            </tr>
+            <tr>
+                <td>PermitRootLogin</td>
+                <td>Controls direct root login.</td>
+            </tr>
+            <tr>
+                <td>PasswordAuthentication</td>
+                <td>Controls password-based authentication.</td>
+            </tr>
+            <tr>
+                <td>PubkeyAuthentication</td>
+                <td>Controls public-key authentication.</td>
+            </tr>
+            <tr>
+                <td>AllowUsers</td>
+                <td>Specifies users allowed to log in.</td>
+            </tr>
+            <tr>
+                <td>MaxAuthTries</td>
+                <td>Sets the maximum authentication attempts per connection.</td>
+            </tr>
+        </table>
+
+        <h4>Check SSH Configuration Syntax</h4>
+
+        <div class="command">
+            <code>sudo sshd -t</code>
+        </div>
+
+        <h4>Display Effective SSH Configuration</h4>
+
+        <div class="command">
+            <code>sudo sshd -T</code>
+        </div>
+
+        <div class="warning">
+            Always validate the configuration with sshd -t before
+            reloading or restarting SSH. Incorrect settings can prevent
+            remote access. Keep a recovery method available.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>5. SSH Password-Based Authentication</h3>
+
+    <div class="card">
+        <p>
+            Password-based authentication allows a user to connect
+            to a remote server by providing a valid username and password.
+        </p>
+
+        <h4>Connection Example</h4>
+
+        <div class="command">
+            <code>ssh user1@192.168.1.100</code>
+        </div>
+
+        <p>
+            The server checks the supplied credentials before
+            granting access.
+        </p>
+
+        <h4>Advantages</h4>
+
+        <ul>
+            <li>Simple to understand and use.</li>
+            <li>No key generation is required.</li>
+            <li>Suitable for basic learning environments.</li>
+        </ul>
+
+        <h4>Limitations</h4>
+
+        <ul>
+            <li>Users must enter passwords when prompted.</li>
+            <li>Weak passwords can create security risks.</li>
+            <li>Repeated password entry can be inconvenient.</li>
+        </ul>
+
+        <div class="note">
+            Use strong, unique passwords and follow the security
+            policy of the server administrator.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>6. SSH Key-Based Authentication</h3>
+
+    <div class="card">
+        <p>
+            SSH key-based authentication uses a cryptographic key pair
+            instead of relying on a password for every login.
+        </p>
+
+        <h4>Two Important Keys</h4>
+
+        <ul>
+            <li>
+                <strong>Private Key:</strong> Kept securely on the
+                client system. Never share it.
+            </li>
+            <li>
+                <strong>Public Key:</strong> Added to the authorized
+                keys list on the remote server.
+            </li>
+        </ul>
+
+        <h4>Generate an Ed25519 SSH Key Pair</h4>
+
+        <div class="command">
+            <code>ssh-keygen -t ed25519</code>
+        </div>
+
+        <p>
+            Follow the prompts to choose a key file location and,
+            optionally, a passphrase.
+        </p>
+
+        <h4>Default Key Files</h4>
+
+        <div class="command">
+            <code>~/.ssh/id_ed25519</code>
+        </div>
+
+        <div class="command">
+            <code>~/.ssh/id_ed25519.pub</code>
+        </div>
+
+        <h4>Copy the Public Key to a Remote Server</h4>
+
+        <div class="command">
+            <code>ssh-copy-id user1@192.168.1.100</code>
+        </div>
+
+        <h4>Connect Using SSH</h4>
+
+        <div class="command">
+            <code>ssh user1@192.168.1.100</code>
+        </div>
+
+        <h4>Display the Public Key</h4>
+
+        <div class="command">
+            <code>cat ~/.ssh/id_ed25519.pub</code>
+        </div>
+
+        <div class="warning">
+            Never share or upload your private key. Only the public
+            key should be copied to the remote server.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>7. Understanding SSH File Permissions</h3>
+
+    <div class="card">
+        <p>
+            SSH checks permissions on important key files and
+            directories. Incorrect permissions can cause
+            authentication problems.
+        </p>
+
+        <h4>Set Permissions on the SSH Directory</h4>
+
+        <div class="command">
+            <code>chmod 700 ~/.ssh</code>
+        </div>
+
+        <h4>Set Permissions on the Private Key</h4>
+
+        <div class="command">
+            <code>chmod 600 ~/.ssh/id_ed25519</code>
+        </div>
+
+        <h4>Set Permissions on authorized_keys</h4>
+
+        <div class="command">
+            <code>chmod 600 ~/.ssh/authorized_keys</code>
+        </div>
+
+        <h4>Set Permissions on the Public Key</h4>
+
+        <div class="command">
+            <code>chmod 644 ~/.ssh/id_ed25519.pub</code>
+        </div>
+
+        <table>
+            <tr>
+                <th>File or Directory</th>
+                <th>Recommended Permission</th>
+            </tr>
+            <tr>
+                <td>~/.ssh</td>
+                <td>700</td>
+            </tr>
+            <tr>
+                <td>Private key</td>
+                <td>600</td>
+            </tr>
+            <tr>
+                <td>authorized_keys</td>
+                <td>600</td>
+            </tr>
+            <tr>
+                <td>Public key</td>
+                <td>644</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            These commands apply to the current user's SSH files.
+            Run them as that user rather than changing permissions
+            on unrelated accounts.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>8. Secure Copy (SCP)</h3>
+
+    <div class="card">
+        <p>
+            SCP stands for Secure Copy Protocol. It is used to
+            transfer files securely between local and remote systems
+            over SSH.
+        </p>
+
+        <h4>Copy a Local File to a Remote Server</h4>
+
+        <div class="command">
+            <code>scp file.txt user1@192.168.1.100:/home/user1/</code>
+        </div>
+
+        <h4>Copy a Remote File to the Local System</h4>
+
+        <div class="command">
+            <code>scp user1@192.168.1.100:/home/user1/file.txt .</code>
+        </div>
+
+        <h4>Copy a Directory to a Remote Server</h4>
+
+        <div class="command">
+            <code>scp -r backup/ user1@192.168.1.100:/home/user1/</code>
+        </div>
+
+        <h4>Copy a File Using a Custom SSH Port</h4>
+
+        <div class="command">
+            <code>scp -P 2222 file.txt user1@192.168.1.100:/home/user1/</code>
+        </div>
+
+        <h4>Preserve File Modification Times and Permissions</h4>
+
+        <div class="command">
+            <code>scp -p file.txt user1@192.168.1.100:/home/user1/</code>
+        </div>
+
+        <div class="note">
+            SCP uses an uppercase P for specifying a custom port.
+            The lowercase p option preserves file attributes.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>9. SFTP (SSH File Transfer Protocol)</h3>
+
+    <div class="card">
+        <p>
+            SFTP stands for SSH File Transfer Protocol.
+            It allows users to securely transfer and manage
+            files on a remote server.
+        </p>
+
+        <h4>Connect to a Remote Server</h4>
+
+        <div class="command">
+            <code>sftp user1@192.168.1.100</code>
+        </div>
+
+        <h4>Common SFTP Commands</h4>
+
+        <table>
+            <tr>
+                <th>Command</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>pwd</td>
+                <td>Display remote working directory.</td>
+            </tr>
+            <tr>
+                <td>lpwd</td>
+                <td>Display local working directory.</td>
+            </tr>
+            <tr>
+                <td>ls</td>
+                <td>List remote files.</td>
+            </tr>
+            <tr>
+                <td>lls</td>
+                <td>List local files.</td>
+            </tr>
+            <tr>
+                <td>cd</td>
+                <td>Change remote directory.</td>
+            </tr>
+            <tr>
+                <td>lcd</td>
+                <td>Change local directory.</td>
+            </tr>
+            <tr>
+                <td>get</td>
+                <td>Download a remote file.</td>
+            </tr>
+            <tr>
+                <td>put</td>
+                <td>Upload a local file.</td>
+            </tr>
+            <tr>
+                <td>mkdir</td>
+                <td>Create a remote directory.</td>
+            </tr>
+            <tr>
+                <td>exit</td>
+                <td>Close the SFTP session.</td>
+            </tr>
+        </table>
+
+        <h4>Download a File</h4>
+
+        <div class="command">
+            <code>get report.txt</code>
+        </div>
+
+        <h4>Upload a File</h4>
+
+        <div class="command">
+            <code>put report.txt</code>
+        </div>
+
+        <h4>Download a Directory Recursively</h4>
+
+        <div class="command">
+            <code>get -r backup</code>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>10. Rsync for Remote File Synchronization</h3>
+
+    <div class="card">
+        <p>
+            Rsync is a utility used to synchronize files and
+            directories between local and remote systems.
+            It can transfer only the data needed to update
+            the destination.
+        </p>
+
+        <h4>Check Rsync Version</h4>
+
+        <div class="command">
+            <code>rsync --version</code>
+        </div>
+
+        <h4>Synchronize a Local Directory to a Remote Server</h4>
+
+        <div class="command">
+            <code>rsync -av /data/ user1@192.168.1.100:/backup/</code>
+        </div>
+
+        <h4>Synchronize a Remote Directory to the Local System</h4>
+
+        <div class="command">
+            <code>rsync -av user1@192.168.1.100:/backup/ /data/</code>
+        </div>
+
+        <h4>Display Transfer Progress</h4>
+
+        <div class="command">
+            <code>rsync -av --progress /data/ user1@192.168.1.100:/backup/</code>
+        </div>
+
+        <h4>Perform a Dry Run</h4>
+
+        <div class="command">
+            <code>rsync -av --dry-run /data/ user1@192.168.1.100:/backup/</code>
+        </div>
+
+        <h4>Use Rsync Over SSH on a Custom Port</h4>
+
+        <div class="command">
+            <code>rsync -av -e "ssh -p 2222" /data/ user1@192.168.1.100:/backup/</code>
+        </div>
+
+        <h4>Important Rsync Options</h4>
+
+        <table>
+            <tr>
+                <th>Option</th>
+                <th>Meaning</th>
+            </tr>
+            <tr>
+                <td>-a</td>
+                <td>Archive mode; preserves important file attributes.</td>
+            </tr>
+            <tr>
+                <td>-v</td>
+                <td>Verbose output.</td>
+            </tr>
+            <tr>
+                <td>-r</td>
+                <td>Copy directories recursively.</td>
+            </tr>
+            <tr>
+                <td>-z</td>
+                <td>Compress data during transfer.</td>
+            </tr>
+            <tr>
+                <td>--progress</td>
+                <td>Show transfer progress.</td>
+            </tr>
+            <tr>
+                <td>--dry-run</td>
+                <td>Preview changes without transferring files.</td>
+            </tr>
+        </table>
+
+        <div class="warning">
+            Be careful with rsync --delete. It can remove destination
+            files that are not present in the source. Always inspect
+            the planned changes with --dry-run first.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>11. Remote Command Execution</h3>
+
+    <div class="card">
+        <p>
+            SSH can execute commands directly on a remote system
+            without opening an interactive shell session.
+        </p>
+
+        <h4>Check Remote Hostname</h4>
+
+        <div class="command">
+            <code>ssh user1@192.168.1.100 hostname</code>
+        </div>
+
+        <h4>Check Remote System Uptime</h4>
+
+        <div class="command">
+            <code>ssh user1@192.168.1.100 uptime</code>
+        </div>
+
+        <h4>Check Remote Disk Usage</h4>
+
+        <div class="command">
+            <code>ssh user1@192.168.1.100 df -h</code>
+        </div>
+
+        <h4>Check Remote Memory Usage</h4>
+
+        <div class="command">
+            <code>ssh user1@192.168.1.100 free -h</code>
+        </div>
+
+        <h4>Check Remote Service Status</h4>
+
+        <div class="command">
+            <code>ssh user1@192.168.1.100 systemctl status sshd</code>
+        </div>
+
+        <p>
+            These examples execute commands on the remote server
+            and display the output on the local terminal.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h3>12. SSH Troubleshooting</h3>
+
+    <div class="card">
+        <h4>Problem 1: Connection Refused</h4>
+
+        <p>
+            Possible causes include an inactive SSH service,
+            an incorrect port or a service that is not listening.
+        </p>
+
+        <div class="command">
+            <pre>sudo systemctl status sshd
+sudo ss -tulnp | grep ':22'</pre>
+        </div>
+
+        <h4>Problem 2: Connection Timed Out</h4>
+
+        <p>
+            Check network connectivity, routing and firewall
+            rules between the client and server.
+        </p>
+
+        <div class="command">
+            <pre>ip route
+ping -c 4 192.168.1.100</pre>
+        </div>
+
+        <h4>Problem 3: Permission Denied</h4>
+
+        <p>
+            Check the username, authentication method,
+            authorized public key and file permissions.
+        </p>
+
+        <div class="command">
+            <pre>ls -ld ~/.ssh
+ls -l ~/.ssh/
+sudo journalctl -u sshd -n 50</pre>
+        </div>
+
+        <h4>Problem 4: SSH Service Not Starting</h4>
+
+        <div class="command">
+            <pre>sudo sshd -t
+sudo systemctl status sshd
+sudo journalctl -u sshd -n 50</pre>
+        </div>
+
+        <h4>Problem 5: DNS Name Not Resolving</h4>
+
+        <div class="command">
+            <code>getent hosts server.example.com</code>
+        </div>
+
+        <h4>Problem 6: Debug an SSH Connection</h4>
+
+        <div class="command">
+            <code>ssh -v user1@192.168.1.100</code>
+        </div>
+
+        <p>
+            The verbose option displays additional information
+            about the SSH connection process.
+        </p>
+    </div>
+</section>
+
+<section id="labs">
+    <h3>🧪 Practical SSH & Remote Administration Labs</h3>
+
+    <div class="card">
+        <h4>Lab 1: Install and Start SSH Server</h4>
+
+        <p>
+            Objective: Install the SSH server and verify its status
+            on a RHEL-based Linux system.
+        </p>
+
+        <div class="command">
+            <pre>sudo dnf install openssh-server -y
+sudo systemctl enable --now sshd
+sudo systemctl status sshd</pre>
+        </div>
+
+        <p>Expected learning: Understand SSH server installation and service management.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 2: Connect to Another Linux System</h4>
+
+        <p>
+            Objective: Establish an SSH connection between two
+            Linux systems that you are authorized to administer.
+        </p>
+
+        <div class="command">
+            <code>ssh username@server_ip</code>
+        </div>
+
+        <p>Expected learning: Understand remote login.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 3: Generate an SSH Key Pair</h4>
+
+        <p>Objective: Create an Ed25519 SSH key pair.</p>
+
+        <div class="command">
+            <pre>ssh-keygen -t ed25519
+ls -la ~/.ssh/</pre>
+        </div>
+
+        <p>Expected learning: Understand public and private keys.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 4: Transfer a File Using SCP</h4>
+
+        <p>Objective: Copy a test file to an authorized remote server.</p>
+
+        <div class="command">
+            <code>scp test.txt username@server_ip:/home/username/</code>
+        </div>
+
+        <p>Expected learning: Understand secure file transfer.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 5: Practice SFTP</h4>
+
+        <p>Objective: Connect to a remote system and inspect files.</p>
+
+        <div class="command">
+            <pre>sftp username@server_ip
+pwd
+ls
+lpwd
+exit</pre>
+        </div>
+
+        <p>Expected learning: Understand interactive secure file transfer.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 6: Synchronize Files Using Rsync</h4>
+
+        <p>Objective: Preview a directory synchronization.</p>
+
+        <div class="command">
+            <code>rsync -av --dry-run /data/ username@server_ip:/backup/</code>
+        </div>
+
+        <p>Expected learning: Understand rsync synchronization and dry-run mode.</p>
+    </div>
+
+    <div class="warning">
+        Use systems and accounts you own or have permission to administer.
+        Check IP addresses and destination paths before transferring files.
+    </div>
+</section>
+
+<section>
+    <h3>💼 SSH & Remote Administration Interview Questions</h3>
+
+    <div class="card">
+        <ol>
+            <li>What is SSH in Linux?</li>
+            <li>What is the default SSH port?</li>
+            <li>What is the difference between an SSH client and server?</li>
+            <li>What is the SSH daemon?</li>
+            <li>How do you install the SSH server in RHEL?</li>
+            <li>How do you check the SSH service status?</li>
+            <li>What is the purpose of sshd_config?</li>
+            <li>What is password-based authentication?</li>
+            <li>What is SSH key-based authentication?</li>
+            <li>What is the difference between a public key and a private key?</li>
+            <li>What is the purpose of ssh-keygen?</li>
+            <li>What does ssh-copy-id do?</li>
+            <li>What is the purpose of the authorized_keys file?</li>
+            <li>What is SCP?</li>
+            <li>What is the difference between SCP and SFTP?</li>
+            <li>What is rsync used for?</li>
+            <li>What does rsync -av do?</li>
+            <li>How do you execute a command on a remote server?</li>
+            <li>How do you troubleshoot an SSH connection failure?</li>
+            <li>How do you validate SSH server configuration?</li>
+        </ol>
+    </div>
+</section>
+
+<section id="quiz">
+    <h3>📝 Knowledge Test</h3>
+
+    <div class="card">
+        <form id="quizForm">
+
+            <div class="quiz-question">
+                <p><strong>1. What does SSH stand for?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Secure Shell</label>
+                <label><input type="radio" name="q1" value="b"> System Shell Host</label>
+                <label><input type="radio" name="q1" value="c"> Secure System Hardware</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. What is the default SSH port?</strong></p>
+                <label><input type="radio" name="q2" value="a"> 21</label>
+                <label><input type="radio" name="q2" value="b"> 22</label>
+                <label><input type="radio" name="q2" value="c"> 80</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. What is the SSH server service name on RHEL?</strong></p>
+                <label><input type="radio" name="q3" value="a"> sshd</label>
+                <label><input type="radio" name="q3" value="b"> networkd</label>
+                <label><input type="radio" name="q3" value="c"> crond</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>4. Which file contains SSH server configuration?</strong></p>
+                <label><input type="radio" name="q4" value="a"> /etc/ssh/sshd_config</label>
+                <label><input type="radio" name="q4" value="b"> /etc/passwd</label>
+                <label><input type="radio" name="q4" value="c"> /etc/fstab</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>5. Which command generates an SSH key pair?</strong></p>
+                <label><input type="radio" name="q5" value="a"> ssh-keygen</label>
+                <label><input type="radio" name="q5" value="b"> ssh-copy</label>
+                <label><input type="radio" name="q5" value="c"> key-create</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>6. Which file stores authorized public keys?</strong></p>
+                <label><input type="radio" name="q6" value="a"> authorized_keys</label>
+                <label><input type="radio" name="q6" value="b"> id_ed25519</label>
+                <label><input type="radio" name="q6" value="c"> ssh_config</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>7. Which command securely copies a file to a remote server?</strong></p>
+                <label><input type="radio" name="q7" value="a"> scp</label>
+                <label><input type="radio" name="q7" value="b"> mkdir</label>
+                <label><input type="radio" name="q7" value="c"> chmod</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>8. Which command starts an SFTP session?</strong></p>
+                <label><input type="radio" name="q8" value="a"> sftp user@server</label>
+                <label><input type="radio" name="q8" value="b"> ftp-start</label>
+                <label><input type="radio" name="q8" value="c"> ssh-start</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>9. Which option performs an rsync preview?</strong></p>
+                <label><input type="radio" name="q9" value="a"> --dry-run</label>
+                <label><input type="radio" name="q9" value="b"> --delete-all</label>
+                <label><input type="radio" name="q9" value="c"> --remove</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>10. Which command validates SSH server configuration syntax?</strong></p>
+                <label><input type="radio" name="q10" value="a"> sshd -t</label>
+                <label><input type="radio" name="q10" value="b"> sshd -r</label>
+                <label><input type="radio" name="q10" value="c"> sshd -p</label>
+            </div>
+
+            <button type="button" onclick="checkQuiz()">Submit Answers</button>
+        </form>
+
+        <div id="result" aria-live="polite"></div>
+    </div>
+</section>
+
+<section>
+    <h3>🎓 Module Completion</h3>
+
+    <div class="card">
+        <p>
+            Congratulations on completing SSH & Remote Administration!
+        </p>
+
+        <p>
+            You have learned how to access remote Linux servers,
+            manage SSH services, configure key-based authentication,
+            transfer files using SCP and SFTP, and synchronize
+            directories using rsync.
+        </p>
+
+        <p>
+            Continue to Linux Security to learn about Linux security
+            fundamentals, permissions, authentication and system protection.
+        </p>
+
+        <a class="next-button" href="../security/index.html">
+            Next Module → Linux Security
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 TuxTrail | Learn Linux. Build Skills. Master Technology.</p>
+    <p><a href="../index.html">Back to Homepage</a></p>
+</footer>
+
+<script>
+function checkQuiz() {
+    const answers = {
+        q1: "a",
+        q2: "b",
+        q3: "a",
+        q4: "a",
+        q5: "a",
+        q6: "a",
+        q7: "a",
+        q8: "a",
+        q9: "a",
+        q10: "a"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (unanswered > 0) {
+        result.textContent =
+            "Please answer all questions. " +
+            unanswered + " question(s) remaining.";
+        return;
+    }
+
+    result.textContent = "Your Score: " + score + "/10";
+
+    if (score >= 8) {
+        result.textContent += " — Excellent work!";
+    } else if (score >= 5) {
+        result.textContent += " — Good effort! Keep learning.";
+    } else {
+        result.textContent += " — Revise the module and try again.";
+    }
+}
+</script>
+
+</body>
+</html>
