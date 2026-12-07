@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ansible Automation | TuxTrail</title>
+
+<meta name="description" content="Learn Ansible automation from beginner to advanced. Explore installation, inventory, YAML, playbooks, roles, variables, handlers, Ansible Vault and practical automation labs.">
+
+<style>
+:root {
+    --primary: #2563eb;
+    --secondary: #1e40af;
+    --background: #f4f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #111827;
+    --success: #16a34a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.header-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.header-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header-links a:hover {
+    color: #60a5fa;
+}
+
+.hero {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 65px 7%;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 850px;
+    color: #dbeafe;
+    font-size: 17px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.badge {
+    background: rgba(255,255,255,0.15);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.sidebar {
+    background: var(--card);
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.sidebar h3 {
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.sidebar a {
+    display: block;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    text-decoration: none;
+    color: var(--text);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+.content {
+    min-width: 0;
+}
+
+.section {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    scroll-margin-top: 20px;
+}
+
+.section h2 {
+    color: #1e40af;
+    font-size: 25px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 10px;
+}
+
+.section h3 {
+    margin: 20px 0 10px;
+    color: #334155;
+}
+
+.section p {
+    margin-bottom: 12px;
+}
+
+.section ul,
+.section ol {
+    padding-left: 24px;
+    margin: 10px 0 15px;
+}
+
+.section li {
+    margin-bottom: 7px;
+}
+
+code {
+    font-family: Consolas, Monaco, monospace;
+}
+
+pre {
+    background: var(--code-bg);
+    color: #e5e7eb;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre;
+}
+
+.inline-code {
+    background: #e0e7ff;
+    color: #1e40af;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.note {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.success {
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.info-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+}
+
+.info-card h3 {
+    color: var(--primary);
+    margin: 0 0 8px;
+}
+
+.info-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+footer {
+    background: #111827;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+footer a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.back-top {
+    display: inline-block;
+    margin-top: 15px;
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        max-height: none;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .hero {
+        padding: 45px 5%;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">🐧 TuxTrail</a>
+
+    <nav class="header-links">
+        <a href="../index.html">Home</a>
+        <a href="../automation/index.html">Automation</a>
+        <a href="../kubernetes/index.html">Kubernetes</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>⚙️ Ansible Automation</h1>
+
+    <p>
+        Master configuration management and IT automation using Ansible.
+        Learn inventory management, SSH connectivity, YAML, playbooks,
+        roles, variables, handlers and real-world automation.
+    </p>
+
+    <div class="badges">
+        <span class="badge">Advanced</span>
+        <span class="badge">DevOps</span>
+        <span class="badge">Configuration Management</span>
+        <span class="badge">Hands-on Labs</span>
+    </div>
+</section>
+
+<div class="container">
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>📚 Ansible Topics</h3>
+
+    <a href="#introduction">1. Introduction</a>
+    <a href="#architecture">2. Architecture</a>
+    <a href="#installation">3. Installation</a>
+    <a href="#ssh">4. SSH Configuration</a>
+    <a href="#inventory">5. Inventory</a>
+    <a href="#adhoc">6. Ad-hoc Commands</a>
+    <a href="#yaml">7. YAML Basics</a>
+    <a href="#playbooks">8. Playbooks</a>
+    <a href="#variables">9. Variables</a>
+    <a href="#facts">10. Ansible Facts</a>
+    <a href="#handlers">11. Handlers</a>
+    <a href="#conditionals">12. Conditionals & Loops</a>
+    <a href="#templates">13. Templates</a>
+    <a href="#roles">14. Roles</a>
+    <a href="#vault">15. Ansible Vault</a>
+    <a href="#modules">16. Important Modules</a>
+    <a href="#commands">17. Important Commands</a>
+    <a href="#labs">18. Practical Labs</a>
+    <a href="#troubleshooting">19. Troubleshooting</a>
+    <a href="#interview">20. Interview Questions</a>
+</aside>
+
+<main class="content">
+
+<section class="section" id="introduction">
+<h2>1. Introduction to Ansible</h2>
+
+<p>
+Ansible is an open-source automation tool used for configuration
+management, application deployment, orchestration and IT infrastructure
+automation.
+</p>
+
+<h3>Why do we use Ansible?</h3>
+
+<ul>
+    <li>Automate repetitive administrative tasks.</li>
+    <li>Install and configure software on multiple servers.</li>
+    <li>Manage users, groups and permissions.</li>
+    <li>Deploy applications automatically.</li>
+    <li>Manage infrastructure consistently.</li>
+    <li>Reduce manual configuration errors.</li>
+</ul>
+
+<h3>Important Features</h3>
+
+<div class="card-grid">
+    <div class="info-card">
+        <h3>Agentless</h3>
+        <p>Managed Linux nodes generally communicate through SSH without requiring an Ansible agent.</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Simple</h3>
+        <p>Uses readable YAML syntax for automation playbooks.</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Idempotent</h3>
+        <p>Repeated execution generally maintains the desired state without unnecessary changes.</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Open Source</h3>
+        <p>Provides a large collection of modules and community resources.</p>
+    </div>
+</div>
+
+<h3>Ansible vs Manual Administration</h3>
+
+<table>
+<tr>
+<th>Manual Administration</th>
+<th>Ansible Automation</th>
+</tr>
+<tr>
+<td>Configure servers individually.</td>
+<td>Configure multiple servers together.</td>
+</tr>
+<tr>
+<td>More repetitive work.</td>
+<td>Automates repetitive tasks.</td>
+</tr>
+<tr>
+<td>More chances of human error.</td>
+<td>Consistent configuration.</td>
+</tr>
+<tr>
+<td>Time-consuming.</td>
+<td>Faster execution for repeated tasks.</td>
+</tr>
+</table>
+</section>
+
+<section class="section" id="architecture">
+<h2>2. Ansible Architecture</h2>
+
+<p>Ansible generally follows a control-node and managed-node architecture.</p>
+
+<h3>Main Components</h3>
+
+<ul>
+    <li><strong>Control Node:</strong> Machine where Ansible is installed and automation is executed.</li>
+    <li><strong>Managed Nodes:</strong> Remote systems managed by Ansible.</li>
+    <li><strong>Inventory:</strong> Contains information about managed hosts.</li>
+    <li><strong>Modules:</strong> Perform specific tasks on managed nodes.</li>
+    <li><strong>Playbooks:</strong> YAML files containing automation instructions.</li>
+    <li><strong>Plugins:</strong> Extend Ansible functionality.</li>
+    <li><strong>Roles:</strong> Organize automation content into reusable structures.</li>
+</ul>
+
+<h3>Basic Workflow</h3>
+
+<pre>
+Administrator
+     |
+     v
+Control Node
+(Ansible Installed)
+     |
+     | SSH Connection
+     |
+     +-------------------+
+     |                   |
+     v                   v
+Managed Node 1       Managed Node 2
+     |                   |
+     v                   v
+Execute Tasks         Execute Tasks
+</pre>
+
+<div class="note">
+<strong>Important:</strong> Ansible commonly uses SSH for Linux managed nodes.
+Windows managed nodes generally use WinRM or supported alternatives.
+</div>
+</section>
+
+<section class="section" id="installation">
+<h2>3. Ansible Installation</h2>
+
+<p>Install Ansible on a supported Linux control node.</p>
+
+<h3>Step 1: Check Python</h3>
+
+<pre>
+python3 --version
+</pre>
+
+<h3>Step 2: Install Ansible on RHEL-compatible systems</h3>
+
+<p>On supported RHEL systems, configure the appropriate repositories first.</p>
+
+<pre>
+sudo dnf install ansible-core -y
+</pre>
+
+<h3>Alternative: Install using pip</h3>
+
+<pre>
+python3 -m pip install --user ansible
+</pre>
+
+<h3>Step 3: Verify Installation</h3>
+
+<pre>
+ansible --version
+</pre>
+
+<h3>Step 4: Check Configuration</h3>
+
+<pre>
+ansible-config list
+</pre>
+
+<div class="note">
+Package availability and installation procedures can vary depending on
+your Linux distribution and repository configuration.
+</div>
+</section>
+
+<section class="section" id="ssh">
+<h2>4. SSH Configuration</h2>
+
+<p>
+Ansible uses SSH to communicate with Linux managed nodes.
+The control node must be able to connect to the managed nodes.
+</p>
+
+<h3>Check SSH Connectivity</h3>
+
+<pre>
+ssh username@192.168.1.101
+</pre>
+
+<h3>Generate SSH Key Pair</h3>
+
+<pre>
+ssh-keygen -t ed25519
+</pre>
+
+<h3>Copy Public Key to Managed Node</h3>
+
+<pre>
+ssh-copy-id username@192.168.1.101
+</pre>
+
+<h3>Test Passwordless SSH</h3>
+
+<pre>
+ssh username@192.168.1.101
+</pre>
+
+<h3>Check SSH Service on Managed Node</h3>
+
+<pre>
+sudo systemctl status sshd
+</pre>
+
+<div class="warning">
+Never share private SSH keys. Use appropriate permissions and protect
+credentials. Passwordless SSH should be configured only for authorized systems.
+</div>
+</section>
+
+<section class="section" id="inventory">
+<h2>5. Inventory Management</h2>
+
+<p>
+Inventory is a file that defines the managed hosts and their groups.
+Ansible supports INI and YAML inventory formats.
+</p>
+
+<h3>Default Inventory Location</h3>
+
+<pre>
+/etc/ansible/hosts
+</pre>
+
+<h3>Create a Custom Inventory</h3>
+
+<pre>
+vim inventory.ini
+</pre>
+
+<h3>INI Inventory Example</h3>
+
+<pre>
+[webservers]
+192.168.1.101
+192.168.1.102
+
+[dbservers]
+192.168.1.103
+
+[production:children]
+webservers
+dbservers
+</pre>
+
+<h3>Inventory with Variables</h3>
+
+<pre>
+[webservers]
+web1 ansible_host=192.168.1.101
+web2 ansible_host=192.168.1.102
+
+[webservers:vars]
+ansible_user=admin
+ansible_port=22
+</pre>
+
+<h3>Check Inventory</h3>
+
+<pre>
+ansible-inventory -i inventory.ini --list
+
+ansible-inventory -i inventory.ini --graph
+
+ansible all -i inventory.ini --list-hosts
+</pre>
+
+<div class="note">
+Inventory groups allow you to manage multiple servers using a single
+group name.
+</div>
+</section>
+
+<section class="section" id="adhoc">
+<h2>6. Ansible Ad-hoc Commands</h2>
+
+<p>
+Ad-hoc commands are used to execute individual tasks without creating
+a playbook.
+</p>
+
+<h3>Basic Syntax</h3>
+
+<pre>
+ansible [host-pattern] -i inventory.ini -m [module] -a "[arguments]"
+</pre>
+
+<h3>Check Connectivity</h3>
+
+<pre>
+ansible all -i inventory.ini -m ping
+</pre>
+
+<h3>Check Uptime</h3>
+
+<pre>
+ansible all -i inventory.ini -m command -a "uptime"
+</pre>
+
+<h3>Check Disk Usage</h3>
+
+<pre>
+ansible all -i inventory.ini -m command -a "df -h"
+</pre>
+
+<h3>Create a Directory</h3>
+
+<pre>
+ansible all -i inventory.ini -m file -a "path=/opt/demo state=directory mode=0755"
+</pre>
+
+<h3>Install Apache on RHEL-compatible Systems</h3>
+
+<pre>
+ansible webservers -i inventory.ini -b -m dnf -a "name=httpd state=present"
+</pre>
+
+<h3>Start Apache</h3>
+
+<pre>
+ansible webservers -i inventory.ini -b -m service -a "name=httpd state=started enabled=yes"
+</pre>
+
+<h3>Copy a File</h3>
+
+<pre>
+ansible all -i inventory.ini -m copy -a "src=hello.txt dest=/tmp/hello.txt"
+</pre>
+
+<h3>Useful Ad-hoc Options</h3>
+
+<table>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+<tr><td>-i</td><td>Specify inventory file.</td></tr>
+<tr><td>-m</td><td>Specify module.</td></tr>
+<tr><td>-a</td><td>Provide module arguments.</td></tr>
+<tr><td>-b</td><td>Become another user, usually root.</td></tr>
+<tr><td>-K</td><td>Ask for privilege escalation password.</td></tr>
+<tr><td>-u</td><td>Specify remote username.</td></tr>
+<tr><td>-v</td><td>Increase output verbosity.</td></tr>
+<tr><td>--check</td><td>Run in check mode where supported.</td></tr>
+</table>
+</section>
+
+<section class="section" id="yaml">
+<h2>7. YAML Basics</h2>
+
+<p>
+YAML stands for YAML Ain't Markup Language. Ansible playbooks use YAML
+to define automation tasks.
+</p>
+
+<h3>Important YAML Rules</h3>
+
+<ul>
+    <li>Use spaces instead of tabs for indentation.</li>
+    <li>Use key-value pairs.</li>
+    <li>Lists use hyphens.</li>
+    <li>Indentation determines structure.</li>
+    <li>Use colons to separate keys and values.</li>
+</ul>
+
+<h3>Key-Value Example</h3>
+
+<pre>
+name: Anjul
+age: 20
+course: Linux Administration
+</pre>
+
+<h3>List Example</h3>
+
+<pre>
+packages:
+  - httpd
+  - vim
+  - git
+</pre>
+
+<h3>Dictionary Example</h3>
+
+<pre>
+employee:
+  name: Anjul
+  department: IT
+  role: Linux Administrator
+</pre>
+
+<div class="warning">
+Incorrect indentation is one of the most common causes of YAML parsing errors.
+</div>
+</section>
+
+<section class="section" id="playbooks">
+<h2>8. Ansible Playbooks</h2>
+
+<p>
+A playbook is a YAML file that defines one or more plays.
+Each play targets hosts and contains tasks to execute.
+</p>
+
+<h3>Create a Playbook</h3>
+
+<pre>
+vim install-apache.yml
+</pre>
+
+<h3>Example: Install and Start Apache</h3>
+
+<pre>
+---
+- name: Configure Apache Web Server
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Start Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
+</pre>
+
+<h3>Execute Playbook</h3>
+
+<pre>
+ansible-playbook -i inventory.ini install-apache.yml
+</pre>
+
+<h3>Check Playbook Syntax</h3>
+
+<pre>
+ansible-playbook --syntax-check install-apache.yml
+</pre>
+
+<h3>Dry Run</h3>
+
+<pre>
+ansible-playbook -i inventory.ini install-apache.yml --check
+</pre>
+
+<h3>Limit Execution to a Group</h3>
+
+<pre>
+ansible-playbook -i inventory.ini install-apache.yml --limit webservers
+</pre>
+
+<h3>Execute Specific Tasks</h3>
+
+<pre>
+ansible-playbook -i inventory.ini install-apache.yml --list-tasks
+</pre>
+
+<div class="success">
+Best Practice: Prefer fully qualified collection names such as
+<code>ansible.builtin.dnf</code> and <code>ansible.builtin.service</code>.
+</div>
+</section>
+
+<section class="section" id="variables">
+<h2>9. Ansible Variables</h2>
+
+<p>
+Variables store reusable values that can be used throughout playbooks.
+</p>
+
+<h3>Example</h3>
+
+<pre>
+---
+- name: Variable Example
+  hosts: all
+
+  vars:
+    username: anjul
+    package_name: vim
+
+  tasks:
+    - name: Display username
+      ansible.builtin.debug:
+        msg: "Username is {{ username }}"
+
+    - name: Install package
+      become: true
+      ansible.builtin.package:
+        name: "{{ package_name }}"
+        state: present
+</pre>
+
+<h3>Common Variable Locations</h3>
+
+<ul>
+    <li>Playbook variables using <code>vars</code>.</li>
+    <li>Separate variable files.</li>
+    <li>Inventory variables.</li>
+    <li>Group variables.</li>
+    <li>Host variables.</li>
+    <li>Command-line variables using <code>-e</code>.</li>
+</ul>
+
+<h3>External Variable File</h3>
+
+<pre>
+# vars.yml
+
+username: anjul
+department: IT
+</pre>
+
+<h3>Use Variable File</h3>
+
+<pre>
+ansible-playbook -i inventory.ini site.yml -e @vars.yml
+</pre>
+
+<h3>Command-line Variable</h3>
+
+<pre>
+ansible-playbook -i inventory.ini site.yml -e "username=anjul"
+</pre>
+</section>
+
+<section class="section" id="facts">
+<h2>10. Ansible Facts</h2>
+
+<p>
+Facts are system information automatically gathered from managed nodes.
+They provide information about the target machines.
+</p>
+
+<h3>Examples of Facts</h3>
+
+<ul>
+    <li>Hostname</li>
+    <li>Operating system</li>
+    <li>IP addresses</li>
+    <li>Memory information</li>
+    <li>Processor information</li>
+    <li>Network interfaces</li>
+</ul>
+
+<h3>Gather Facts</h3>
+
+<pre>
+ansible all -i inventory.ini -m ansible.builtin.setup
+</pre>
+
+<h3>Display Facts in a Playbook</h3>
+
+<pre>
+---
+- name: Display Server Information
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Display hostname
+      ansible.builtin.debug:
+        var: ansible_hostname
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        var: ansible_distribution
+
+    - name: Display IP address
+      ansible.builtin.debug:
+        var: ansible_default_ipv4.address
+</pre>
+
+<div class="note">
+The <code>gather_facts</code> option is enabled by default in a normal play
+unless disabled or otherwise configured.
+</div>
+</section>
+
+<section class="section" id="handlers">
+<h2>11. Ansible Handlers</h2>
+
+<p>
+Handlers are special tasks that run when notified by another task.
+They commonly perform actions such as restarting a service after
+configuration changes.
+</p>
+
+<h3>Example</h3>
+
+<pre>
+---
+- name: Configure Apache
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Update Apache configuration
+      ansible.builtin.copy:
+        src: httpd.conf
+        dest: /etc/httpd/conf/httpd.conf
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Restart Apache
+
+  handlers:
+    - name: Restart Apache
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
+</pre>
+
+<h3>Important Points</h3>
+
+<ul>
+    <li>Handlers execute only when notified.</li>
+    <li>Handlers normally execute at the end of the play.</li>
+    <li>Repeated notifications generally trigger a handler once per play.</li>
+    <li>Handlers are useful for service restarts and reloads.</li>
+</ul>
+</section>
+
+<section class="section" id="conditionals">
+<h2>12. Conditionals and Loops</h2>
+
+<h3>Conditionals Using When</h3>
+
+<pre>
+---
+- name: Conditional Example
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Install Apache on Red Hat systems
+      become: true
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+      when: ansible_os_family == "RedHat"
+</pre>
+
+<h3>Loops Using Loop</h3>
+
+<pre>
+---
+- name: Create Multiple Users
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - user1
+        - user2
+        - user3
+</pre>
+
+<h3>Loop for Installing Packages</h3>
+
+<pre>
+---
+- name: Install Packages
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.package:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - vim
+        - git
+        - curl
+</pre>
+</section>
+
+<section class="section" id="templates">
+<h2>13. Ansible Templates</h2>
+
+<p>
+Ansible templates use Jinja2 syntax to generate configuration files
+dynamically using variables and expressions.
+</p>
+
+<h3>Create a Template</h3>
+
+<pre>
+vim index.html.j2
+</pre>
+
+<h3>Template Example</h3>
+
+<pre>
+<html>
+<head>
+    <title>{{ website_title }}</title>
+</head>
+<body>
+    <h1>Welcome to {{ website_title }}</h1>
+    <p>Managed by Ansible</p>
+</body>
+</html>
+</pre>
+
+<h3>Use Template Module</h3>
+
+<pre>
+---
+- name: Deploy Website
+  hosts: webservers
+  become: true
+
+  vars:
+    website_title: TuxTrail
+
+  tasks:
+    - name: Deploy HTML template
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+</pre>
+
+<div class="note">
+The template module processes Jinja2 expressions on the control node
+and transfers the rendered file to the managed node.
+</div>
+</section>
+
+<section class="section" id="roles">
+<h2>14. Ansible Roles</h2>
+
+<p>
+Roles provide a structured and reusable way to organize playbooks,
+tasks, variables, handlers, templates and files.
+</p>
+
+<h3>Create Role Structure</h3>
+
+<pre>
+ansible-galaxy role init apache
+</pre>
+
+<h3>Typical Directory Structure</h3>
+
+<pre>
+apache/
+├── defaults/
+│   └── main.yml
+├── files/
+├── handlers/
+│   └── main.yml
+├── meta/
+│   └── main.yml
+├── tasks/
+│   └── main.yml
+├── templates/
+├── tests/
+│   ├── inventory
+│   └── test.yml
+└── vars/
+    └── main.yml
+</pre>
+
+<h3>Example tasks/main.yml</h3>
+
+<pre>
+---
+- name: Install Apache
+  become: true
+  ansible.builtin.dnf:
+    name: httpd
+    state: present
+
+- name: Start Apache
+  become: true
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true
+</pre>
+
+<h3>Use a Role in a Playbook</h3>
+
+<pre>
+---
+- name: Configure Web Servers
+  hosts: webservers
+  become: true
+
+  roles:
+    - apache
+</pre>
+
+<h3>Role Advantages</h3>
+
+<ul>
+    <li>Code reusability.</li>
+    <li>Better organization.</li>
+    <li>Easy maintenance.</li>
+    <li>Reusable automation across multiple projects.</li>
+</ul>
+</section>
+
+<section class="section" id="vault">
+<h2>15. Ansible Vault</h2>
+
+<p>
+Ansible Vault is used to encrypt sensitive information such as passwords,
+API tokens and secret variables.
+</p>
+
+<h3>Create Encrypted File</h3>
+
+<pre>
+ansible-vault create secrets.yml
+</pre>
+
+<h3>Encrypt Existing File</h3>
+
+<pre>
+ansible-vault encrypt secrets.yml
+</pre>
+
+<h3>View Encrypted File</h3>
+
+<pre>
+ansible-vault view secrets.yml
+</pre>
+
+<h3>Edit Encrypted File</h3>
+
+<pre>
+ansible-vault edit secrets.yml
+</pre>
+
+<h3>Decrypt File</h3>
+
+<pre>
+ansible-vault decrypt secrets.yml
+</pre>
+
+<h3>Change Vault Password</h3>
+
+<pre>
+ansible-vault rekey secrets.yml
+</pre>
+
+<h3>Execute Playbook Using Vault</h3>
+
+<pre>
+ansible-playbook -i inventory.ini site.yml --ask-vault-pass
+</pre>
+
+<div class="warning">
+Never store unencrypted passwords, private keys or other sensitive
+credentials in public repositories.
+</div>
+</section>
+
+<section class="section" id="modules">
+<h2>16. Important Ansible Modules</h2>
+
+<table>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+<tr><td>ping</td><td>Check Ansible connectivity.</td></tr>
+<tr><td>command</td><td>Execute commands on managed nodes.</td></tr>
+<tr><td>shell</td><td>Execute commands through a shell.</td></tr>
+<tr><td>copy</td><td>Copy files to managed nodes.</td></tr>
+<tr><td>file</td><td>Manage files, directories and permissions.</td></tr>
+<tr><td>user</td><td>Manage user accounts.</td></tr>
+<tr><td>group</td><td>Manage groups.</td></tr>
+<tr><td>package</td><td>Manage packages using the system package manager.</td></tr>
+<tr><td>dnf</td><td>Manage DNF packages.</td></tr>
+<tr><td>apt</td><td>Manage APT packages.</td></tr>
+<tr><td>service</td><td>Manage services.</td></tr>
+<tr><td>systemd_service</td><td>Manage systemd services.</td></tr>
+<tr><td>template</td><td>Deploy Jinja2 templates.</td></tr>
+<tr><td>debug</td><td>Display messages and variable values.</td></tr>
+<tr><td>setup</td><td>Gather system facts.</td></tr>
+<tr><td>cron</td><td>Manage cron jobs.</td></tr>
+<tr><td>mount</td><td>Manage mounted filesystems.</td></tr>
+<tr><td>firewalld</td><td>Manage firewalld settings.</td></tr>
+</table>
+
+<div class="note">
+Use <code>ansible-doc</code> to explore module documentation and
+supported parameters.
+</div>
+</section>
+
+<section class="section" id="commands">
+<h2>17. Important Ansible Commands</h2>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+<tr>
+<td><code>ansible --version</code></td>
+<td>Display Ansible version.</td>
+</tr>
+<tr>
+<td><code>ansible-config dump</code></td>
+<td>Display active configuration values.</td>
+</tr>
+<tr>
+<td><code>ansible-config list</code></td>
+<td>List configuration options.</td>
+</tr>
+<tr>
+<td><code>ansible-inventory --list</code></td>
+<td>Display inventory information.</td>
+</tr>
+<tr>
+<td><code>ansible-inventory --graph</code></td>
+<td>Display inventory groups.</td>
+</tr>
+<tr>
+<td><code>ansible-doc -l</code></td>
+<td>List available module documentation.</td>
+</tr>
+<tr>
+<td><code>ansible-doc copy</code></td>
+<td>Display copy module documentation.</td>
+</tr>
+<tr>
+<td><code>ansible-playbook site.yml</code></td>
+<td>Execute a playbook.</td>
+</tr>
+<tr>
+<td><code>ansible-playbook site.yml --check</code></td>
+<td>Run in check mode where supported.</td>
+</tr>
+<tr>
+<td><code>ansible-playbook site.yml --syntax-check</code></td>
+<td>Validate playbook syntax.</td>
+</tr>
+<tr>
+<td><code>ansible-galaxy role init web</code></td>
+<td>Create a role structure.</td>
+</tr>
+<tr>
+<td><code>ansible-vault --help</code></td>
+<td>Display Vault commands.</td>
+</tr>
+</table>
+</section>
+
+<section class="section" id="labs">
+<h2>18. Practical Ansible Labs</h2>
+
+<h3>Lab 1: Connectivity Testing</h3>
+
+<p><strong>Objective:</strong> Verify connectivity between the control node and managed nodes.</p>
+
+<pre>
+ansible all -i inventory.ini -m ansible.builtin.ping
+</pre>
+
+<h3>Lab 2: Create Multiple Users</h3>
+
+<p><strong>Objective:</strong> Create three Linux users using one playbook.</p>
+
+<pre>
+---
+- name: User Management
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - anjul
+        - arjun
+        - sunny
+</pre>
+
+<h3>Lab 3: Install and Start Apache</h3>
+
+<p><strong>Objective:</strong> Install Apache and enable its service.</p>
+
+<pre>
+---
+- name: Apache Configuration
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Enable and start Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
+</pre>
+
+<h3>Lab 4: Create Directory and File</h3>
+
+<p><strong>Objective:</strong> Create a directory and a file remotely.</p>
+
+<pre>
+---
+- name: File Management
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create directory
+      ansible.builtin.file:
+        path: /opt/ansible-lab
+        state: directory
+        mode: '0755'
+
+    - name: Create file
+      ansible.builtin.copy:
+        content: "Managed by Ansible"
+        dest: /opt/ansible-lab/info.txt
+        mode: '0644'
+</pre>
+
+<h3>Lab 5: Schedule a Cron Job</h3>
+
+<p><strong>Objective:</strong> Schedule a recurring task on managed nodes.</p>
+
+<pre>
+---
+- name: Configure Cron
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Schedule backup task
+      ansible.builtin.cron:
+        name: Daily backup
+        minute: "30"
+        hour: "23"
+        job: "/usr/bin/echo Backup task executed"
+</pre>
+
+<div class="success">
+Practice Tip: Execute each lab in a test environment first.
+Verify the result directly on the managed nodes.
+</div>
+</section>
+
+<section class="section" id="troubleshooting">
+<h2>19. Ansible Troubleshooting</h2>
+
+<h3>Problem 1: SSH Connection Failed</h3>
+
+<p><strong>Possible causes:</strong></p>
+
+<ul>
+    <li>Incorrect IP address.</li>
+    <li>SSH service is not running.</li>
+    <li>Incorrect username.</li>
+    <li>Firewall blocking SSH.</li>
+    <li>Incorrect SSH key permissions.</li>
+</ul>
+
+<p><strong>Useful commands:</strong></p>
+
+<pre>
+ping 192.168.1.101
+
+ssh username@192.168.1.101
+
+sudo systemctl status sshd
+
+ansible all -i inventory.ini -m ping -vvv
+</pre>
+
+<h3>Problem 2: Permission Denied</h3>
+
+<p>Check remote user permissions and privilege escalation settings.</p>
+
+<pre>
+ansible all -i inventory.ini -b -K -m command -a "whoami"
+</pre>
+
+<h3>Problem 3: YAML Syntax Error</h3>
+
+<p>Check indentation, quotation marks, colons and list formatting.</p>
+
+<pre>
+ansible-playbook site.yml --syntax-check
+</pre>
+
+<h3>Problem 4: Host Not Found</h3>
+
+<p>Verify inventory entries and group names.</p>
+
+<pre>
+ansible-inventory -i inventory.ini --graph
+</pre>
+
+<h3>Problem 5: Package Installation Failed</h3>
+
+<p>Check repository configuration and package availability.</p>
+
+<pre>
+sudo dnf repolist
+
+sudo dnf search httpd
+</pre>
+
+<h3>Problem 6: Module Not Found</h3>
+
+<p>Check module documentation and installed collections.</p>
+
+<pre>
+ansible-doc -l
+
+ansible-galaxy collection list
+</pre>
+</section>
+
+<section class="section" id="interview">
+<h2>20. Ansible Interview Questions</h2>
+
+<h3>Q1. What is Ansible?</h3>
+<p>Ansible is an open-source automation tool used for configuration management, application deployment and orchestration.</p>
+
+<h3>Q2. Is Ansible agentless?</h3>
+<p>Yes. Ansible generally manages Linux nodes over SSH without requiring a dedicated agent.</p>
+
+<h3>Q3. What is an inventory?</h3>
+<p>An inventory defines the hosts and groups that Ansible manages.</p>
+
+<h3>Q4. What is a playbook?</h3>
+<p>A playbook is a YAML file containing plays and tasks that define automation.</p>
+
+<h3>Q5. What is an ad-hoc command?</h3>
+<p>An ad-hoc command executes an individual task without requiring a playbook.</p>
+
+<h3>Q6. What is a module?</h3>
+<p>A module performs a particular operation, such as creating users or installing packages.</p>
+
+<h3>Q7. What is idempotency?</h3>
+<p>Idempotency means repeatedly applying the same desired configuration generally does not create additional changes after the desired state is reached.</p>
+
+<h3>Q8. What are handlers?</h3>
+<p>Handlers are tasks that execute when notified by another task.</p>
+
+<h3>Q9. What are Ansible roles?</h3>
+<p>Roles organize reusable automation content into a standard directory structure.</p>
+
+<h3>Q10. What is Ansible Vault?</h3>
+<p>Ansible Vault encrypts sensitive data used in Ansible projects.</p>
+
+<h3>Q11. What is the difference between command and shell modules?</h3>
+<p>The command module executes commands without shell processing. The shell module executes commands through a shell and supports shell features such as pipes and redirection.</p>
+
+<h3>Q12. What is privilege escalation?</h3>
+<p>Privilege escalation allows Ansible to execute tasks as another user, commonly root, using the become mechanism.</p>
+
+<h3>Q13. What is the purpose of facts?</h3>
+<p>Facts provide information about managed systems, including operating system and network details.</p>
+
+<h3>Q14. What is YAML?</h3>
+<p>YAML is a human-readable data serialization language used to define Ansible playbooks.</p>
+
+<h3>Q15. What is Ansible Galaxy?</h3>
+<p>Ansible Galaxy is a platform and command-line tool used to discover, share and manage Ansible roles and collections.</p>
+
+</section>
+
+<section class="section">
+<h2>🎯 Final Learning Checklist</h2>
+
+<ul>
+    <li>Understand Ansible architecture.</li>
+    <li>Install Ansible on a control node.</li>
+    <li>Configure SSH authentication.</li>
+    <li>Create and manage inventory files.</li>
+    <li>Execute ad-hoc commands.</li>
+    <li>Understand YAML syntax.</li>
+    <li>Create and execute playbooks.</li>
+    <li>Work with variables and facts.</li>
+    <li>Use handlers and conditionals.</li>
+    <li>Understand templates and roles.</li>
+    <li>Encrypt sensitive information using Vault.</li>
+    <li>Complete all five practical labs.</li>
+    <li>Troubleshoot SSH and playbook errors.</li>
+</ul>
+
+<div class="success">
+<strong>Congratulations!</strong> You have completed the Ansible learning
+module of TuxTrail. Continue practising automation on multiple Linux
+virtual machines to strengthen your DevOps skills.
+</div>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+    <p>🐧 <strong>TuxTrail</strong> | Linux & DevOps Learning Platform</p>
+    <p>Learn Linux. Master Automation. Build Your Future.</p>
+    <a href="../index.html" class="back-top">← Back to Home</a>
+    <br>
+    <a href="#" class="back-top">↑ Back to Top</a>
+</footer>
+
+</body>
+</html>
