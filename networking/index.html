@@ -1,0 +1,1123 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+\<title>Linux Networking | TuxTrail\</title>
+
+\<meta name="description" content="Learn Linux networking, IP addressing, DNS, DHCP, routing, network configuration, troubleshooting and practical Linux networking labs.">
+
+\<style>
+\* {
+&#x20;   box-sizing: border-box;
+&#x20;   margin: 0;
+&#x20;   padding: 0;
+}
+
+body {
+&#x20;   font-family: Arial, sans-serif;
+&#x20;   background: #0b1120;
+&#x20;   color: #e5e7eb;
+&#x20;   line-height: 1.7;
+}
+
+header {
+&#x20;   background: #111827;
+&#x20;   padding: 22px 8%;
+&#x20;   border-bottom: 1px solid #263449;
+}
+
+header h1 {
+&#x20;   color: #38bdf8;
+&#x20;   font-size: 27px;
+}
+
+header p {
+&#x20;   color: #94a3b8;
+&#x20;   font-size: 14px;
+}
+
+nav {
+&#x20;   margin-top: 12px;
+}
+
+nav a {
+&#x20;   color: #cbd5e1;
+&#x20;   text-decoration: none;
+&#x20;   margin-right: 18px;
+&#x20;   font-size: 14px;
+}
+
+nav a\:hover {
+&#x20;   color: #38bdf8;
+}
+
+.hero {
+&#x20;   padding: 65px 8%;
+&#x20;   background: linear-gradient(135deg, #10243e, #0b1120);
+}
+
+.hero h2 {
+&#x20;   font-size: 38px;
+&#x20;   color: #38bdf8;
+&#x20;   margin-bottom: 15px;
+}
+
+.hero p {
+&#x20;   max-width: 750px;
+&#x20;   color: #cbd5e1;
+&#x20;   font-size: 17px;
+}
+
+.badge {
+&#x20;   display: inline-block;
+&#x20;   background: #164e63;
+&#x20;   color: #67e8f9;
+&#x20;   padding: 5px 14px;
+&#x20;   border-radius: 20px;
+&#x20;   margin-top: 18px;
+&#x20;   font-size: 13px;
+}
+
+.container {
+&#x20;   max-width: 1150px;
+&#x20;   margin: auto;
+&#x20;   padding: 35px 20px;
+}
+
+section {
+&#x20;   margin-bottom: 45px;
+}
+
+h3 {
+&#x20;   color: #38bdf8;
+&#x20;   font-size: 25px;
+&#x20;   margin-bottom: 18px;
+}
+
+h4 {
+&#x20;   color: #7dd3fc;
+&#x20;   margin: 18px 0 10px;
+}
+
+p {
+&#x20;   color: #cbd5e1;
+&#x20;   margin-bottom: 12px;
+}
+
+ul, ol {
+&#x20;   padding-left: 25px;
+&#x20;   color: #cbd5e1;
+}
+
+li {
+&#x20;   margin-bottom: 7px;
+}
+
+.card {
+&#x20;   background: #111c2e;
+&#x20;   border: 1px solid #263449;
+&#x20;   padding: 23px;
+&#x20;   border-radius: 12px;
+&#x20;   margin-bottom: 18px;
+}
+
+.grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+&#x20;   gap: 18px;
+}
+
+.command {
+&#x20;   background: #020617;
+&#x20;   border-left: 4px solid #38bdf8;
+&#x20;   padding: 15px;
+&#x20;   border-radius: 6px;
+&#x20;   margin: 12px 0;
+&#x20;   overflow-x: auto;
+}
+
+code {
+&#x20;   color: #67e8f9;
+&#x20;   font-family: Consolas, monospace;
+}
+
+pre {
+&#x20;   white-space: pre-wrap;
+&#x20;   word-break: break-word;
+}
+
+.note {
+&#x20;   background: #172554;
+&#x20;   border-left: 4px solid #60a5fa;
+&#x20;   padding: 15px;
+&#x20;   border-radius: 6px;
+&#x20;   margin: 15px 0;
+}
+
+.warning {
+&#x20;   background: #422006;
+&#x20;   border-left: 4px solid #f59e0b;
+&#x20;   padding: 15px;
+&#x20;   border-radius: 6px;
+&#x20;   margin: 15px 0;
+}
+
+table {
+&#x20;   width: 100%;
+&#x20;   border-collapse: collapse;
+&#x20;   margin-top: 15px;
+&#x20;   overflow-wrap: anywhere;
+}
+
+th, td {
+&#x20;   border: 1px solid #334155;
+&#x20;   padding: 12px;
+&#x20;   text-align: left;
+}
+
+th {
+&#x20;   background: #172554;
+&#x20;   color: #7dd3fc;
+}
+
+td {
+&#x20;   color: #cbd5e1;
+}
+
+button {
+&#x20;   background: #0284c7;
+&#x20;   color: white;
+&#x20;   padding: 10px 18px;
+&#x20;   border: none;
+&#x20;   border-radius: 6px;
+&#x20;   cursor: pointer;
+&#x20;   margin-top: 10px;
+}
+
+button\:hover {
+&#x20;   background: #0369a1;
+}
+
+.quiz-question {
+&#x20;   margin-bottom: 25px;
+}
+
+.quiz-question label {
+&#x20;   display: block;
+&#x20;   margin: 8px 0;
+&#x20;   color: #cbd5e1;
+&#x20;   cursor: pointer;
+}
+
+\#result {
+&#x20;   margin-top: 20px;
+&#x20;   color: #67e8f9;
+&#x20;   font-weight: bold;
+}
+
+footer {
+&#x20;   background: #111827;
+&#x20;   text-align: center;
+&#x20;   padding: 25px;
+&#x20;   color: #94a3b8;
+&#x20;   border-top: 1px solid #263449;
+}
+
+footer a {
+&#x20;   color: #38bdf8;
+&#x20;   text-decoration: none;
+}
+
+@media(max-width:600px) {
+&#x20;   .hero h2 {
+&#x20;       font-size: 29px;
+&#x20;   }
+
+&#x20;   nav a {
+&#x20;       display: inline-block;
+&#x20;       margin-bottom: 8px;
+&#x20;   }
+
+&#x20;   .container {
+&#x20;       padding: 25px 15px;
+&#x20;   }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<header>
+&#x20;   \<h1>🐧 TuxTrail\</h1>
+&#x20;   \<p>Linux Learning Platform\</p>
+
+```
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../index.html">Modules</a>
+    <a href="#topics">Topics</a>
+    <a href="#labs">Practical Labs</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+```
+
+\</header>
+
+\<div class="hero">
+&#x20;   \<h2>Linux Networking\</h2>
+
+```
+<p>
+    Learn how Linux systems communicate across networks.
+    Understand IP addressing, DNS, DHCP, routing, network
+    configuration and troubleshooting through practical examples.
+</p>
+
+<span class="badge">Intermediate Level</span>
+```
+
+\</div>
+
+\<main class="container">
+
+\<section>
+&#x20;   \<h3>📘 Introduction to Linux Networking\</h3>
+
+```
+<div class="card">
+    <p>
+        Linux networking is the process of connecting Linux
+        systems with other computers, servers and network devices
+        to exchange information.
+    </p>
+
+    <p>
+        A Linux system administrator must understand how to
+        configure network interfaces, assign IP addresses,
+        manage routes, resolve domain names and troubleshoot
+        connectivity problems.
+    </p>
+
+    <h4>Why is Linux Networking Important?</h4>
+
+    <ul>
+        <li>Connecting Linux servers to local and external networks.</li>
+        <li>Managing communication between servers and clients.</li>
+        <li>Configuring IP addresses and network interfaces.</li>
+        <li>Managing DNS and DHCP services.</li>
+        <li>Troubleshooting network connectivity.</li>
+        <li>Supporting cloud infrastructure and data centers.</li>
+    </ul>
+</div>
+```
+
+\</section>
+
+\<section id="topics">
+&#x20;   \<h3>🎯 Learning Objectives\</h3>
+
+```
+<div class="grid">
+
+    <div class="card">
+        <h4>IP Addressing</h4>
+        <p>Understand IPv4, IPv6, subnet masks and gateways.</p>
+    </div>
+
+    <div class="card">
+        <h4>DNS</h4>
+        <p>Learn how domain names are translated into IP addresses.</p>
+    </div>
+
+    <div class="card">
+        <h4>DHCP</h4>
+        <p>Understand automatic IP address assignment.</p>
+    </div>
+
+    <div class="card">
+        <h4>Routing</h4>
+        <p>Understand how packets travel between networks.</p>
+    </div>
+
+    <div class="card">
+        <h4>Network Configuration</h4>
+        <p>Configure network interfaces and connectivity.</p>
+    </div>
+
+    <div class="card">
+        <h4>Troubleshooting</h4>
+        <p>Identify and resolve common network problems.</p>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>1. Understanding IP Addressing\</h3>
+
+```
+<div class="card">
+    <p>
+        An IP address is a unique logical address assigned to
+        a network interface. It identifies a device on an IP network.
+    </p>
+
+    <h4>Types of IP Addresses</h4>
+
+    <ul>
+        <li><strong>IPv4:</strong> Uses a 32-bit address.</li>
+        <li><strong>IPv6:</strong> Uses a 128-bit address.</li>
+        <li><strong>Private IP:</strong> Used inside private networks.</li>
+        <li><strong>Public IP:</strong> Used for communication across the internet.</li>
+        <li><strong>Static IP:</strong> Configured manually or reserved.</li>
+        <li><strong>Dynamic IP:</strong> Assigned automatically, commonly through DHCP.</li>
+    </ul>
+
+    <h4>Example IPv4 Address</h4>
+
+    <div class="command">
+        <code>192.168.1.10/24</code>
+    </div>
+
+    <p>
+        Here, 192.168.1.10 is the IP address and /24 represents
+        the network prefix length.
+    </p>
+
+    <h4>Private IPv4 Address Ranges</h4>
+
+    <table>
+        <tr>
+            <th>Class</th>
+            <th>Private IP Range</th>
+        </tr>
+        <tr>
+            <td>Class A</td>
+            <td>10.0.0.0 - 10.255.255.255</td>
+        </tr>
+        <tr>
+            <td>Class B</td>
+            <td>172.16.0.0 - 172.31.255.255</td>
+        </tr>
+        <tr>
+            <td>Class C</td>
+            <td>192.168.0.0 - 192.168.255.255</td>
+        </tr>
+    </table>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>2. Network Interfaces\</h3>
+
+```
+<div class="card">
+    <p>
+        A network interface is the connection point through
+        which a Linux system communicates with a network.
+    </p>
+
+    <h4>Common Interface Names</h4>
+
+    <ul>
+        <li>eth0 - Traditional Ethernet naming.</li>
+        <li>ens33 - Common predictable Ethernet interface name.</li>
+        <li>enp0s3 - Another predictable Ethernet name.</li>
+        <li>wlan0 - Traditional wireless interface name.</li>
+    </ul>
+
+    <h4>View Network Interfaces</h4>
+
+    <div class="command">
+        <code>ip link show</code>
+    </div>
+
+    <h4>View IP Addresses</h4>
+
+    <div class="command">
+        <code>ip addr show</code>
+    </div>
+
+    <h4>View a Specific Interface</h4>
+
+    <div class="command">
+        <code>ip addr show ens33</code>
+    </div>
+
+    <h4>Bring an Interface Up</h4>
+
+    <div class="command">
+        <code>sudo ip link set ens33 up</code>
+    </div>
+
+    <h4>Bring an Interface Down</h4>
+
+    <div class="command">
+        <code>sudo ip link set ens33 down</code>
+    </div>
+
+    <div class="note">
+        Interface names vary depending on the Linux distribution
+        and hardware. Always check your actual interface name first.
+    </div>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>3. Static IP Configuration\</h3>
+
+```
+<div class="card">
+    <p>
+        A static IP address is manually configured and remains
+        assigned until the configuration is changed.
+    </p>
+
+    <h4>Temporary IP Configuration</h4>
+
+    <div class="command">
+        <code>sudo ip addr add 192.168.1.50/24 dev ens33</code>
+    </div>
+
+    <h4>Remove an IP Address</h4>
+
+    <div class="command">
+        <code>sudo ip addr del 192.168.1.50/24 dev ens33</code>
+    </div>
+
+    <h4>Verify Configuration</h4>
+
+    <div class="command">
+        <code>ip addr show ens33</code>
+    </div>
+
+    <div class="warning">
+        IP addresses configured using the ip command are generally
+        temporary and may disappear after a reboot or network
+        reconfiguration. Use NetworkManager or your distribution's
+        network configuration system for persistent settings.
+    </div>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>4. Understanding DNS\</h3>
+
+```
+<div class="card">
+    <p>
+        DNS stands for Domain Name System. It translates human-readable
+        domain names into IP addresses.
+    </p>
+
+    <p>
+        For example, when a user accesses example.com, DNS helps
+        the system discover the IP address associated with that domain.
+    </p>
+
+    <h4>Common DNS Record Types</h4>
+
+    <table>
+        <tr>
+            <th>Record</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>A</td>
+            <td>Maps a hostname to an IPv4 address.</td>
+        </tr>
+        <tr>
+            <td>AAAA</td>
+            <td>Maps a hostname to an IPv6 address.</td>
+        </tr>
+        <tr>
+            <td>CNAME</td>
+            <td>Creates an alias for another hostname.</td>
+        </tr>
+        <tr>
+            <td>MX</td>
+            <td>Identifies mail servers for a domain.</td>
+        </tr>
+        <tr>
+            <td>NS</td>
+            <td>Identifies authoritative name servers.</td>
+        </tr>
+        <tr>
+            <td>PTR</td>
+            <td>Used for reverse DNS lookups.</td>
+        </tr>
+    </table>
+
+    <h4>Check DNS Configuration</h4>
+
+    <div class="command">
+        <code>cat /etc/resolv.conf</code>
+    </div>
+
+    <h4>Test DNS Resolution</h4>
+
+    <div class="command">
+        <code>nslookup example.com</code>
+    </div>
+
+    <div class="command">
+        <code>dig example.com</code>
+    </div>
+
+    <h4>Resolve a Domain Name</h4>
+
+    <div class="command">
+        <code>getent hosts example.com</code>
+    </div>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>5. Understanding DHCP\</h3>
+
+```
+<div class="card">
+    <p>
+        DHCP stands for Dynamic Host Configuration Protocol.
+        It automatically provides network configuration to
+        client devices.
+    </p>
+
+    <h4>Information Provided by DHCP</h4>
+
+    <ul>
+        <li>IP address</li>
+        <li>Subnet mask or prefix length</li>
+        <li>Default gateway</li>
+        <li>DNS server addresses</li>
+        <li>Lease duration</li>
+    </ul>
+
+    <h4>DHCP DORA Process</h4>
+
+    <table>
+        <tr>
+            <th>Step</th>
+            <th>Explanation</th>
+        </tr>
+        <tr>
+            <td>Discover</td>
+            <td>Client searches for available DHCP servers.</td>
+        </tr>
+        <tr>
+            <td>Offer</td>
+            <td>DHCP server offers an IP address.</td>
+        </tr>
+        <tr>
+            <td>Request</td>
+            <td>Client requests the offered configuration.</td>
+        </tr>
+        <tr>
+            <td>Acknowledge</td>
+            <td>Server confirms the lease.</td>
+        </tr>
+    </table>
+
+    <h4>DHCP Client Management</h4>
+
+    <p>
+        On systems using NetworkManager, connection profiles
+        can be configured to obtain IP settings automatically.
+    </p>
+
+    <div class="command">
+        <code>nmcli connection show</code>
+    </div>
+
+    <div class="command">
+        <code>nmcli device show</code>
+    </div>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>6. Default Gateway\</h3>
+
+```
+<div class="card">
+    <p>
+        A default gateway is the router or network device that
+        forwards traffic from a local network to destinations
+        outside that network when no more specific route exists.
+    </p>
+
+    <h4>Example</h4>
+
+    <div class="command">
+        <pre>
+```
+
+Linux Server: 192.168.1.10
+Gateway:      192.168.1.1
+DNS Server:   8.8.8.8\</pre>
+\</div>
+
+```
+    <h4>View Default Gateway</h4>
+
+    <div class="command">
+        <code>ip route</code>
+    </div>
+
+    <h4>Example Output</h4>
+
+    <div class="command">
+        <code>default via 192.168.1.1 dev ens33</code>
+    </div>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>7. Routing Fundamentals\</h3>
+
+```
+<div class="card">
+    <p>
+        Routing is the process of selecting a path for network
+        packets to travel from their source to their destination.
+    </p>
+
+    <h4>Types of Routing</h4>
+
+    <ul>
+        <li><strong>Static Routing:</strong> Routes configured manually.</li>
+        <li><strong>Dynamic Routing:</strong> Routes learned through routing protocols.</li>
+        <li><strong>Default Routing:</strong> A route used when no more specific route matches.</li>
+    </ul>
+
+    <h4>View Routing Table</h4>
+
+    <div class="command">
+        <code>ip route show</code>
+    </div>
+
+    <h4>Add a Static Route</h4>
+
+    <div class="command">
+        <code>sudo ip route add 10.10.10.0/24 via 192.168.1.1</code>
+    </div>
+
+    <h4>Delete a Static Route</h4>
+
+    <div class="command">
+        <code>sudo ip route del 10.10.10.0/24</code>
+    </div>
+
+    <div class="warning">
+        The ip route commands modify the active routing table.
+        Persistent route configuration depends on your distribution
+        and network management system.
+    </div>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>8. Important Network Configuration Files\</h3>
+
+```
+<div class="card">
+    <table>
+        <tr>
+            <th>File</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>/etc/hosts</td>
+            <td>Local hostname-to-IP mappings.</td>
+        </tr>
+        <tr>
+            <td>/etc/resolv.conf</td>
+            <td>DNS resolver configuration.</td>
+        </tr>
+        <tr>
+            <td>/etc/hostname</td>
+            <td>System hostname configuration on many distributions.</td>
+        </tr>
+        <tr>
+            <td>/etc/nsswitch.conf</td>
+            <td>Controls name-service lookup order.</td>
+        </tr>
+        <tr>
+            <td>/etc/NetworkManager/</td>
+            <td>NetworkManager configuration files.</td>
+        </tr>
+    </table>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>9. Essential Linux Networking Commands\</h3>
+
+```
+<div class="card">
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><code>ip addr</code></td>
+            <td>Display IP addresses.</td>
+        </tr>
+        <tr>
+            <td><code>ip link</code></td>
+            <td>Display network interfaces.</td>
+        </tr>
+        <tr>
+            <td><code>ip route</code></td>
+            <td>Display routing information.</td>
+        </tr>
+        <tr>
+            <td><code>ping</code></td>
+            <td>Test network reachability.</td>
+        </tr>
+        <tr>
+            <td><code>traceroute</code></td>
+            <td>Trace the network path.</td>
+        </tr>
+        <tr>
+            <td><code>tracepath</code></td>
+            <td>Trace network paths.</td>
+        </tr>
+        <tr>
+            <td><code>ss -tulnp</code></td>
+            <td>Display listening sockets and processes where permitted.</td>
+        </tr>
+        <tr>
+            <td><code>dig</code></td>
+            <td>Perform DNS queries.</td>
+        </tr>
+        <tr>
+            <td><code>nslookup</code></td>
+            <td>Query DNS information.</td>
+        </tr>
+        <tr>
+            <td><code>hostname -I</code></td>
+            <td>Display assigned IP addresses.</td>
+        </tr>
+        <tr>
+            <td><code>curl</code></td>
+            <td>Transfer data using supported network protocols.</td>
+        </tr>
+        <tr>
+            <td><code>ethtool</code></td>
+            <td>Display or configure supported Ethernet settings.</td>
+        </tr>
+    </table>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>10. Network Troubleshooting\</h3>
+
+```
+<div class="card">
+    <p>
+        Network troubleshooting involves identifying and fixing
+        problems that prevent systems from communicating.
+    </p>
+
+    <h4>Problem 1: No IP Address</h4>
+    <div class="command">
+        <code>ip addr show</code>
+    </div>
+    <p>Check whether the interface has an assigned IP address.</p>
+
+    <h4>Problem 2: Gateway Connectivity Failure</h4>
+    <div class="command">
+        <code>ip route</code>
+        <code>ping -c 4 192.168.1.1</code>
+    </div>
+    <p>Verify the default route and gateway reachability.</p>
+
+    <h4>Problem 3: DNS Resolution Failure</h4>
+    <div class="command">
+        <code>dig example.com</code>
+    </div>
+    <p>Check DNS configuration and name resolution.</p>
+
+    <h4>Problem 4: Network Interface Down</h4>
+    <div class="command">
+        <code>ip link show</code>
+    </div>
+    <p>Check the interface state and network connection.</p>
+
+    <h4>Problem 5: Check Listening Ports</h4>
+    <div class="command">
+        <code>sudo ss -tulnp</code>
+    </div>
+    <p>Check whether expected network services are listening.</p>
+</div>
+```
+
+\</section>
+
+\<section id="labs">
+&#x20;   \<h3>🧪 Practical Networking Labs\</h3>
+
+```
+<div class="card">
+    <h4>Lab 1: Check Network Information</h4>
+
+    <p>Objective: Identify your Linux system's network configuration.</p>
+
+    <div class="command">
+        <pre>ip addr show
+```
+
+ip route show
+hostname -I
+cat /etc/resolv.conf\</pre>
+\</div>
+
+```
+    <p>Expected learning: IP address, interface, gateway and DNS information.</p>
+</div>
+
+<div class="card">
+    <h4>Lab 2: Test Network Connectivity</h4>
+
+    <p>Objective: Test communication with a remote host.</p>
+
+    <div class="command">
+        <pre>ping -c 4 8.8.8.8
+```
+
+ping -c 4 example.com\</pre>
+\</div>
+
+```
+    <p>Expected learning: Understand basic IP connectivity and DNS resolution.</p>
+</div>
+
+<div class="card">
+    <h4>Lab 3: Configure a Temporary IP Address</h4>
+
+    <p>Objective: Assign an IP address to a network interface.</p>
+
+    <div class="command">
+        <pre>ip link show
+```
+
+sudo ip addr add 192.168.1.50/24 dev ens33
+ip addr show ens33\</pre>
+\</div>
+
+```
+    <p>Expected learning: Understand interface configuration.</p>
+
+    <div class="warning">
+        Replace ens33 with your actual interface name. Use a suitable
+        unused address for your network to avoid IP conflicts.
+    </div>
+</div>
+
+<div class="card">
+    <h4>Lab 4: Explore the Routing Table</h4>
+
+    <p>Objective: Understand how Linux selects network routes.</p>
+
+    <div class="command">
+        <pre>ip route
+```
+
+ip route get 8.8.8.8\</pre>
+\</div>
+
+```
+    <p>Expected learning: Identify the route and outgoing interface.</p>
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>💼 Linux Networking Interview Questions\</h3>
+
+```
+<div class="card">
+    <ol>
+        <li>What is an IP address?</li>
+        <li>What is the difference between IPv4 and IPv6?</li>
+        <li>What is the difference between static and dynamic IP?</li>
+        <li>What is DNS and why is it required?</li>
+        <li>Explain the DHCP DORA process.</li>
+        <li>What is a default gateway?</li>
+        <li>What is the purpose of the /etc/hosts file?</li>
+        <li>How do you check the IP address in Linux?</li>
+        <li>How do you check the routing table?</li>
+        <li>What is the difference between static and dynamic routing?</li>
+        <li>What is the purpose of the ping command?</li>
+        <li>How do you troubleshoot DNS problems?</li>
+        <li>What is a subnet mask?</li>
+        <li>What is the purpose of the ip link command?</li>
+        <li>How do you identify listening ports in Linux?</li>
+    </ol>
+</div>
+```
+
+\</section>
+
+\<section id="quiz">
+&#x20;   \<h3>📝 Knowledge Test\</h3>
+
+```
+<div class="card">
+
+    <form id="quizForm">
+
+        <div class="quiz-question">
+            <p><strong>1. What does DNS stand for?</strong></p>
+
+            <label><input type="radio" name="q1" value="a"> Dynamic Network System</label>
+            <label><input type="radio" name="q1" value="b"> Domain Name System</label>
+            <label><input type="radio" name="q1" value="c"> Data Network Service</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>2. Which command displays IP addresses?</strong></p>
+
+            <label><input type="radio" name="q2" value="a"> ip addr</label>
+            <label><input type="radio" name="q2" value="b"> mkdir</label>
+            <label><input type="radio" name="q2" value="c"> chmod</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>3. What does DHCP provide?</strong></p>
+
+            <label><input type="radio" name="q3" value="a"> File permissions</label>
+            <label><input type="radio" name="q3" value="b"> Automatic network configuration</label>
+            <label><input type="radio" name="q3" value="c"> Disk partitions</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>4. Which command displays the routing table?</strong></p>
+
+            <label><input type="radio" name="q4" value="a"> ip route</label>
+            <label><input type="radio" name="q4" value="b"> ls -l</label>
+            <label><input type="radio" name="q4" value="c"> useradd</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>5. What is the purpose of a default gateway?</strong></p>
+
+            <label><input type="radio" name="q5" value="a"> Store passwords</label>
+            <label><input type="radio" name="q5" value="b"> Forward traffic to other networks</label>
+            <label><input type="radio" name="q5" value="c"> Manage files</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>6. Which DNS record maps a hostname to an IPv4 address?</strong></p>
+
+            <label><input type="radio" name="q6" value="a"> MX</label>
+            <label><input type="radio" name="q6" value="b"> PTR</label>
+            <label><input type="radio" name="q6" value="c"> A</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>7. Which command can test network connectivity?</strong></p>
+
+            <label><input type="radio" name="q7" value="a"> ping</label>
+            <label><input type="radio" name="q7" value="b"> touch</label>
+            <label><input type="radio" name="q7" value="c"> passwd</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>8. What is the IPv4 address length?</strong></p>
+
+            <label><input type="radio" name="q8" value="a"> 64 bits</label>
+            <label><input type="radio" name="q8" value="b"> 32 bits</label>
+            <label><input type="radio" name="q8" value="c"> 128 bits</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>9. Which file contains local hostname mappings?</strong></p>
+
+            <label><input type="radio" name="q9" value="a"> /etc/passwd</label>
+            <label><input type="radio" name="q9" value="b"> /etc/hosts</label>
+            <label><input type="radio" name="q9" value="c"> /etc/fstab</label>
+        </div>
+
+        <div class="quiz-question">
+            <p><strong>10. What does the DHCP DORA process begin with?</strong></p>
+
+            <label><input type="radio" name="q10" value="a"> Request</label>
+            <label><input type="radio" name="q10" value="b"> Acknowledge</label>
+            <label><input type="radio" name="q10" value="c"> Discover</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Submit Answers</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+```
+
+\</section>
+
+\<section>
+&#x20;   \<h3>🎓 Module Completion\</h3>
+
+```
+<div class="card">
+    <p>
+        Congratulations on completing the Linux Networking module!
+    </p>
+
+    <p>
+        You have learned the fundamentals of IP addressing, DNS,
+        DHCP, routing, network interfaces and troubleshooting.
+    </p>
+
+    <p>
+        Continue to Network Administration to learn advanced
+        Linux network management using NetworkManager, nmcli,
+        ip and ss.
+    </p>
+
+    <a href="../network-administration/index.html">
+        <button type="button">Next Module → Network Administration</button>
+    </a>
+</div>
+```
+
+\</section>
+
+\</main>
+
+\<footer>     \<p>© 2026 TuxTrail | Learn Linux. Build Skills. Master Technology.\</p>     \<p>\<a href="../index.html">Back to Homepage\</a>\</p> \</footer>
+
+\<script> function checkQuiz() {      const answers = {         q1: "b",         q2: "a",         q3: "b",         q4: "a",         q5: "b",         q6: "c",         q7: "a",         q8: "b",         q9: "b",         q10: "c"     };      let score = 0;     let unanswered = 0;      for (let question in answers) {          const selected = document.querySelector(             'input[name="' + question + '"]\:checked'         );          if (!selected) {             unanswered++;         } else if (selected.value === answers[question]) {             score++;         }     }      const result = document.getElementById("result");      if (unanswered > 0) {         result.textContent =             "Please answer all questions. " +             unanswered + " question(s) remaining.";         return;     }      result.textContent =         "Your Score: " + score + "/10";      if (score >= 8) {         result.textContent += " — Excellent work!";     } else if (score >= 5) {         result.textContent += " — Good effort! Keep learning.";     } else {         result.textContent += " — Revise the module and try again.";     } } \</script>
+
+\</body> \</html>
