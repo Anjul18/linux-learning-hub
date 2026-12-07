@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,6 +35,7 @@ header {
 }
 
 header h1 {
+    color: white;
     font-size: 30px;
 }
 
@@ -217,9 +217,16 @@ footer {
     display: inline-block;
     margin: 20px 0;
     font-weight: bold;
+    color: #1e40af;
+    text-decoration: none;
+}
+
+.back:hover {
+    text-decoration: underline;
 }
 
 @media(max-width: 600px) {
+
     header {
         padding: 22px;
     }
@@ -235,6 +242,7 @@ footer {
     table {
         font-size: 13px;
     }
+
 }
 
 </style>
@@ -252,6 +260,7 @@ footer {
     <a href="../fundamentals/index.html">Fundamentals</a>
     <a href="../permissions/index.html">Permissions</a>
     <a href="../networking/index.html">Networking</a>
+    <a href="../shell-scripting/index.html">Shell Scripting</a>
     <a href="../process-management/index.html">Process Management</a>
     <a href="../log-management/index.html">Log Management</a>
 </nav>
@@ -619,7 +628,12 @@ stored and accessed on a storage device.
 
 <h3>Create a Filesystem</h3>
 
-<pre><code>mkfs.xfs /dev/sdb1
+<p>Choose the appropriate command for the filesystem you want. These are alternatives, not commands to run one after another on the same partition.</p>
+
+<pre><code># Create an XFS filesystem
+mkfs.xfs /dev/sdb1
+
+# OR create an EXT4 filesystem
 mkfs.ext4 /dev/sdb1</code></pre>
 
 <h3>Check Filesystem Information</h3>
@@ -630,7 +644,10 @@ file -s /dev/sdb1</code></pre>
 
 <h3>Filesystem Checking Tools</h3>
 
-<pre><code>fsck -N /dev/sdb1
+<pre><code># Display the check command that would be run
+fsck -N /dev/sdb1
+
+# Non-modifying XFS inspection
 xfs_repair -n /dev/sdb1</code></pre>
 
 <p>
@@ -736,9 +753,10 @@ entries used during system boot and filesystem mounting.
 
 <pre><code>mkdir -p /data</code></pre>
 
-<h3>Step 3: Edit fstab</h3>
+<h3>Step 3: Back Up and Edit fstab</h3>
 
-<pre><code>vi /etc/fstab</code></pre>
+<pre><code>cp /etc/fstab /etc/fstab.backup
+vi /etc/fstab</code></pre>
 
 <h3>Example fstab Entry</h3>
 
@@ -1066,9 +1084,7 @@ lvs</code></pre>
 
 <pre><code>/dev/datavg/datalv</code></pre>
 
-<p>
-Here:
-</p>
+<p>Here:</p>
 
 <ul>
 <li><code>datavg</code> is the Volume Group name.</li>
@@ -1141,8 +1157,13 @@ df -hT /data</code></pre>
 
 <h3>Filesystem Growth Commands</h3>
 
-<pre><code>xfs_growfs /data
-resize2fs /dev/datavg/datalv</code></pre>
+<p>For XFS:</p>
+
+<pre><code>xfs_growfs /data</code></pre>
+
+<p>For EXT4:</p>
+
+<pre><code>resize2fs /dev/datavg/datalv</code></pre>
 
 <div class="note">
 XFS is normally grown while mounted. EXT4 can be grown while mounted
@@ -1511,7 +1532,7 @@ when properly unmounted.</p>
 <li>grep</li>
 </ol>
 
-<button onclick="toggleAnswer('a1')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a1')">Show Answer</button>
 <div class="answer" id="a1">
 <strong>Correct Answer: B - lsblk</strong>
 </div>
@@ -1527,7 +1548,7 @@ when properly unmounted.</p>
 <li>/etc/group</li>
 </ol>
 
-<button onclick="toggleAnswer('a2')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a2')">Show Answer</button>
 <div class="answer" id="a2">
 <strong>Correct Answer: C - /etc/fstab</strong>
 </div>
@@ -1543,7 +1564,7 @@ when properly unmounted.</p>
 <li>Permanent Volume</li>
 </ol>
 
-<button onclick="toggleAnswer('a3')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a3')">Show Answer</button>
 <div class="answer" id="a3">
 <strong>Correct Answer: B - Physical Volume</strong>
 </div>
@@ -1559,7 +1580,7 @@ when properly unmounted.</p>
 <li>df</li>
 </ol>
 
-<button onclick="toggleAnswer('a4')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a4')">Show Answer</button>
 <div class="answer" id="a4">
 <strong>Correct Answer: A - vgs</strong>
 </div>
@@ -1575,7 +1596,7 @@ when properly unmounted.</p>
 <li>VFAT</li>
 </ol>
 
-<button onclick="toggleAnswer('a5')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a5')">Show Answer</button>
 <div class="answer" id="a5">
 <strong>Correct Answer: B - XFS</strong>
 </div>
@@ -1591,7 +1612,7 @@ when properly unmounted.</p>
 <li>pwd</li>
 </ol>
 
-<button onclick="toggleAnswer('a6')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a6')">Show Answer</button>
 <div class="answer" id="a6">
 <strong>Correct Answer: A - df -i</strong>
 </div>
@@ -1607,7 +1628,7 @@ when properly unmounted.</p>
 <li>mkfs</li>
 </ol>
 
-<button onclick="toggleAnswer('a7')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a7')">Show Answer</button>
 <div class="answer" id="a7">
 <strong>Correct Answer: C - pvcreate</strong>
 </div>
@@ -1623,7 +1644,7 @@ when properly unmounted.</p>
 <li>umount</li>
 </ol>
 
-<button onclick="toggleAnswer('a8')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a8')">Show Answer</button>
 <div class="answer" id="a8">
 <strong>Correct Answer: A - vgextend</strong>
 </div>
@@ -1639,7 +1660,7 @@ when properly unmounted.</p>
 <li>id</li>
 </ol>
 
-<button onclick="toggleAnswer('a9')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a9')">Show Answer</button>
 <div class="answer" id="a9">
 <strong>Correct Answer: B - df -h</strong>
 </div>
@@ -1655,7 +1676,7 @@ when properly unmounted.</p>
 <li>fdisk -l</li>
 </ol>
 
-<button onclick="toggleAnswer('a10')">Show Answer</button>
+<button type="button" onclick="toggleAnswer('a10')">Show Answer</button>
 <div class="answer" id="a10">
 <strong>Correct Answer: A - swapon --show</strong>
 </div>
@@ -1689,4 +1710,3 @@ function toggleAnswer(id) {
 
 </body>
 </html>
-```
