@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Security | TuxTrail</title>
+
+<meta name="description" content="Learn Linux security from beginner to advanced. Explore file permissions, sudo, SELinux, firewalld, SSH security, system hardening, auditing and security best practices.">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fc;
+    color: #222;
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    background: #101b35;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+header nav a:hover {
+    color: #60a5fa;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg, #101b35, #1e40af);
+    color: white;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
+    color: #dbeafe;
+}
+
+.badge {
+    display: inline-block;
+    background: #2563eb;
+    padding: 7px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.section-title {
+    font-size: 29px;
+    color: #101b35;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #555;
+    font-size: 14px;
+}
+
+.card .number {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* CONTENT BOX */
+
+.content-box {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.content-box h3 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+.content-box ul {
+    padding-left: 22px;
+}
+
+.content-box li {
+    margin-bottom: 8px;
+}
+
+/* CODE */
+
+pre {
+    background: #101b35;
+    color: #93c5fd;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: Consolas, Monaco, monospace;
+}
+
+.inline-code {
+    background: #e5e7eb;
+    padding: 3px 7px;
+    border-radius: 4px;
+    color: #1e40af;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #101b35;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+/* NOTICE */
+
+.notice {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 6px;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left: 5px solid #f97316;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 6px;
+}
+
+/* LESSON LINKS */
+
+.lesson-list {
+    list-style: none;
+}
+
+.lesson-list li {
+    background: white;
+    margin-bottom: 12px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.lesson-list li a {
+    text-decoration: none;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.lesson-list li a:hover {
+    color: #2563eb;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101b35;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+}
+
+footer a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🐧 TuxTrail</div>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#topics">Topics</a>
+        <a href="#commands">Commands</a>
+        <a href="#labs">Labs</a>
+        <a href="#interview">Interview</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <span class="badge">Intermediate to Advanced</span>
+
+    <h1>🔐 Linux Security</h1>
+
+    <p>
+        Learn how to secure Linux systems, manage permissions,
+        configure firewalls, protect SSH connections, understand
+        SELinux and implement essential security practices.
+    </p>
+
+    <a href="#topics" class="btn">Explore Security Topics →</a>
+
+</section>
+
+
+<!-- OVERVIEW -->
+
+<section class="container" id="overview">
+
+    <h2 class="section-title">About Linux Security</h2>
+
+    <p class="section-description">
+        Linux security involves protecting operating systems,
+        user accounts, files, services and network connections
+        from unauthorized access and potential threats.
+    </p>
+
+    <div class="content-box">
+
+        <h3>Why is Linux Security Important?</h3>
+
+        <ul>
+            <li>Protects sensitive files and system information.</li>
+            <li>Prevents unauthorized access to user accounts.</li>
+            <li>Controls access to system resources.</li>
+            <li>Protects network services and remote connections.</li>
+            <li>Helps detect suspicious system activities.</li>
+            <li>Improves overall server reliability and security.</li>
+        </ul>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>What You Will Learn</h3>
+
+        <ul>
+            <li>Linux security fundamentals.</li>
+            <li>User and group security.</li>
+            <li>File permissions and access control.</li>
+            <li>Sudo and privilege management.</li>
+            <li>SELinux administration.</li>
+            <li>Firewalld configuration.</li>
+            <li>SSH security fundamentals.</li>
+            <li>System hardening and auditing.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- TOPICS -->
+
+<section class="container" id="topics">
+
+    <h2 class="section-title">Linux Security Topics</h2>
+
+    <p class="section-description">
+        Follow these topics to build your Linux security knowledge
+        step by step.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="number">🔐</div>
+            <h3>1. Security Fundamentals</h3>
+            <p>
+                Understand Linux security principles, authentication,
+                authorization, confidentiality, integrity and availability.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">👤</div>
+            <h3>2. User & Group Security</h3>
+            <p>
+                Learn account management, group permissions,
+                password policies and access restrictions.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">📁</div>
+            <h3>3. File Security</h3>
+            <p>
+                Understand file ownership, permissions, special
+                permissions, ACL and secure file access.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">🛡️</div>
+            <h3>4. Sudo & Privilege Management</h3>
+            <p>
+                Learn sudo, sudoers configuration, least privilege
+                and controlled administrative access.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">🔒</div>
+            <h3>5. SELinux</h3>
+            <p>
+                Understand Security-Enhanced Linux, enforcing modes,
+                contexts, policies and troubleshooting.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">🔥</div>
+            <h3>6. Firewalld</h3>
+            <p>
+                Learn firewall zones, services, ports, rules
+                and permanent firewall configurations.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">🌐</div>
+            <h3>7. SSH Security</h3>
+            <p>
+                Understand secure remote administration, SSH
+                authentication and secure server configuration.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">⚙️</div>
+            <h3>8. System Hardening</h3>
+            <p>
+                Learn security updates, service management,
+                secure configurations and system protection.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">📊</div>
+            <h3>9. Security Auditing</h3>
+            <p>
+                Understand auditd, authentication logs,
+                security events and system monitoring.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">🔍</div>
+            <h3>10. Security Troubleshooting</h3>
+            <p>
+                Identify permission problems, SELinux denials,
+                firewall issues and authentication failures.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">🔑</div>
+            <h3>11. Password Security</h3>
+            <p>
+                Understand password policies, account expiration,
+                password aging and authentication controls.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">📋</div>
+            <h3>12. Security Best Practices</h3>
+            <p>
+                Learn regular patching, access reviews,
+                backups, auditing and security maintenance.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECURITY FUNDAMENTALS -->
+
+<section class="container">
+
+    <h2 class="section-title">1. Linux Security Fundamentals</h2>
+
+    <div class="content-box">
+
+        <h3>Three Important Security Principles</h3>
+
+        <p><strong>Confidentiality:</strong> Information should only be accessible to authorized users.</p>
+
+        <p><strong>Integrity:</strong> Information should remain accurate and protected from unauthorized modification.</p>
+
+        <p><strong>Availability:</strong> Systems and information should remain accessible when required.</p>
+
+        <br>
+
+        <h3>Important Security Concepts</h3>
+
+        <ul>
+            <li>Authentication: Verifying the identity of a user.</li>
+            <li>Authorization: Determining what an authenticated user can access.</li>
+            <li>Accounting: Recording user and system activities.</li>
+            <li>Least Privilege: Giving users only the permissions they need.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- PERMISSIONS -->
+
+<section class="container">
+
+    <h2 class="section-title">2. Linux File Security & Permissions</h2>
+
+    <div class="content-box">
+
+        <h3>Understanding Linux Permissions</h3>
+
+        <p>
+            Linux uses three basic permission categories:
+        </p>
+
+        <ul>
+            <li><strong>Owner (u):</strong> The file owner.</li>
+            <li><strong>Group (g):</strong> Users belonging to the file's group.</li>
+            <li><strong>Others (o):</strong> All remaining users.</li>
+        </ul>
+
+        <br>
+
+        <h3>Permission Types</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Permission</th>
+                    <th>Symbol</th>
+                    <th>Numeric Value</th>
+                </tr>
+
+                <tr>
+                    <td>Read</td>
+                    <td>r</td>
+                    <td>4</td>
+                </tr>
+
+                <tr>
+                    <td>Write</td>
+                    <td>w</td>
+                    <td>2</td>
+                </tr>
+
+                <tr>
+                    <td>Execute</td>
+                    <td>x</td>
+                    <td>1</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <h3>Important Commands</h3>
+
+        <pre><code># Display permissions
+ls -l
+
+# Change permissions
+chmod 755 file.txt
+
+# Change ownership
+chown user1 file.txt
+
+# Change group ownership
+chgrp developers file.txt
+
+# Change owner and group
+chown user1:developers file.txt
+
+# Display detailed file information
+stat file.txt
+
+# Display ACL permissions
+getfacl file.txt
+
+# Set ACL permissions
+setfacl -m u:user1:rw file.txt</code></pre>
+
+    </div>
+
+</section>
+
+
+<!-- SUDO -->
+
+<section class="container">
+
+    <h2 class="section-title">3. Sudo & Privilege Management</h2>
+
+    <div class="content-box">
+
+        <h3>What is Sudo?</h3>
+
+        <p>
+            Sudo allows authorized users to execute commands
+            with elevated privileges, usually as the root user.
+        </p>
+
+        <h3>Important Commands</h3>
+
+        <pre><code># Check current user
+whoami
+
+# Display sudo permissions
+sudo -l
+
+# Execute command with elevated privileges
+sudo command
+
+# Edit sudoers configuration safely
+sudo visudo
+
+# Display user groups
+groups
+
+# Display detailed user information
+id
+
+# Switch to another user
+su - username</code></pre>
+
+        <div class="notice">
+            <strong>Important:</strong>
+            Always use visudo to modify sudoers configuration.
+            It checks the configuration for syntax errors.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SELINUX -->
+
+<section class="container">
+
+    <h2 class="section-title">4. SELinux Administration</h2>
+
+    <div class="content-box">
+
+        <h3>What is SELinux?</h3>
+
+        <p>
+            SELinux stands for Security-Enhanced Linux.
+            It provides Mandatory Access Control (MAC) to
+            control how processes interact with files,
+            directories and system resources.
+        </p>
+
+        <h3>SELinux Modes</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Mode</th>
+                    <th>Description</th>
+                </tr>
+
+                <tr>
+                    <td>Enforcing</td>
+                    <td>Enforces SELinux security policies.</td>
+                </tr>
+
+                <tr>
+                    <td>Permissive</td>
+                    <td>Records policy violations without enforcing them.</td>
+                </tr>
+
+                <tr>
+                    <td>Disabled</td>
+                    <td>SELinux protection is not active.</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <h3>Important Commands</h3>
+
+        <pre><code># Check SELinux status
+sestatus
+
+# Display current mode
+getenforce
+
+# Display SELinux file contexts
+ls -Z
+
+# Display process security contexts
+ps -eZ
+
+# Display file context rules
+semanage fcontext -l
+
+# Restore default file contexts
+restorecon -Rv /var/www/html
+
+# Display recent SELinux alerts
+sudo ausearch -m AVC -ts recent</code></pre>
+
+        <div class="notice">
+            SELinux is particularly important in RHEL,
+            Rocky Linux, AlmaLinux and other SELinux-based
+            enterprise Linux environments.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FIREWALLD -->
+
+<section class="container">
+
+    <h2 class="section-title">5. Firewalld Administration</h2>
+
+    <div class="content-box">
+
+        <h3>What is Firewalld?</h3>
+
+        <p>
+            Firewalld is a firewall management service used
+            to control incoming and outgoing network traffic
+            through firewall rules and zones.
+        </p>
+
+        <h3>Important Firewalld Commands</h3>
+
+        <pre><code># Check firewall status
+sudo systemctl status firewalld
+
+# Start firewall
+sudo systemctl start firewalld
+
+# Enable firewall at boot
+sudo systemctl enable firewalld
+
+# Display firewall state
+sudo firewall-cmd --state
+
+# List active zones
+sudo firewall-cmd --get-active-zones
+
+# Display current firewall rules
+sudo firewall-cmd --list-all
+
+# Display available services
+sudo firewall-cmd --get-services
+
+# Allow HTTP service permanently
+sudo firewall-cmd --permanent --add-service=http
+
+# Allow HTTPS service permanently
+sudo firewall-cmd --permanent --add-service=https
+
+# Reload firewall configuration
+sudo firewall-cmd --reload
+
+# Display permanent rules
+sudo firewall-cmd --permanent --list-all</code></pre>
+
+        <div class="warning">
+            Before changing firewall rules on a remote server,
+            verify that your SSH access will remain available.
+            Incorrect firewall changes can disconnect remote sessions.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SSH -->
+
+<section class="container">
+
+    <h2 class="section-title">6. SSH Security</h2>
+
+    <div class="content-box">
+
+        <h3>What is SSH?</h3>
+
+        <p>
+            SSH stands for Secure Shell. It provides encrypted
+            communication for remotely accessing and managing
+            Linux systems.
+        </p>
+
+        <h3>Important SSH Commands</h3>
+
+        <pre><code># Check SSH service status
+sudo systemctl status sshd
+
+# Start SSH service
+sudo systemctl start sshd
+
+# Enable SSH service at boot
+sudo systemctl enable sshd
+
+# Restart SSH service
+sudo systemctl restart sshd
+
+# Check SSH configuration syntax
+sudo sshd -t
+
+# Display SSH client version
+ssh -V
+
+# Connect to a remote server
+ssh username@server_ip
+
+# Copy a file securely
+scp file.txt username@server_ip:/home/username/</code></pre>
+
+        <h3>SSH Security Concepts</h3>
+
+        <ul>
+            <li>SSH key-based authentication.</li>
+            <li>Secure SSH configuration.</li>
+            <li>Access restrictions for remote users.</li>
+            <li>Strong authentication practices.</li>
+            <li>Regular SSH service updates.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- SYSTEM HARDENING -->
+
+<section class="container">
+
+    <h2 class="section-title">7. Linux System Hardening</h2>
+
+    <div class="content-box">
+
+        <h3>What is System Hardening?</h3>
+
+        <p>
+            System hardening is the process of reducing
+            security risks by configuring a Linux system
+            according to security best practices.
+        </p>
+
+        <h3>Important Hardening Practices</h3>
+
+        <ul>
+            <li>Install security updates regularly.</li>
+            <li>Remove unnecessary software and packages.</li>
+            <li>Disable unused services.</li>
+            <li>Use strong authentication policies.</li>
+            <li>Configure appropriate file permissions.</li>
+            <li>Enable and maintain firewall protection.</li>
+            <li>Monitor system logs regularly.</li>
+            <li>Maintain reliable backups.</li>
+            <li>Review administrative access.</li>
+            <li>Keep SELinux enabled where supported.</li>
+        </ul>
+
+        <h3>Useful Commands</h3>
+
+        <pre><code># List running services
+systemctl list-units --type=service --state=running
+
+# List enabled services
+systemctl list-unit-files --type=service --state=enabled
+
+# Check failed services
+systemctl --failed
+
+# Check listening ports
+ss -tulnp
+
+# Check system uptime
+uptime
+
+# Check logged-in users
+who
+
+# Check recent login history
+last
+
+# Check failed login records
+sudo lastb</code></pre>
+
+    </div>
+
+</section>
+
+
+<!-- AUDITING -->
+
+<section class="container">
+
+    <h2 class="section-title">8. Linux Security Auditing</h2>
+
+    <div class="content-box">
+
+        <h3>What is Security Auditing?</h3>
+
+        <p>
+            Security auditing involves monitoring and
+            reviewing system activities to identify
+            unauthorized access, configuration issues
+            and suspicious events.
+        </p>
+
+        <h3>Important Linux Logs</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Log File</th>
+                    <th>Purpose</th>
+                </tr>
+
+                <tr>
+                    <td>/var/log/secure</td>
+                    <td>Authentication and security events on RHEL-based systems.</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/messages</td>
+                    <td>General system messages on RHEL-based systems.</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/auth.log</td>
+                    <td>Authentication events on Debian-based systems.</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/audit/audit.log</td>
+                    <td>Audit events recorded by auditd.</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <h3>Important Commands</h3>
+
+        <pre><code># Display system logs
+journalctl
+
+# Display recent system logs
+journalctl -n 50
+
+# Display logs for SSH service
+journalctl -u sshd
+
+# Display authentication log
+sudo less /var/log/secure
+
+# Check auditd status
+sudo systemctl status auditd
+
+# Display audit rules
+sudo auditctl -l
+
+# Search audit records
+sudo ausearch -m USER_LOGIN</code></pre>
+
+        <div class="notice">
+            Log file locations can differ depending on
+            the Linux distribution and its logging configuration.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECURITY TROUBLESHOOTING -->
+
+<section class="container">
+
+    <h2 class="section-title">9. Security Troubleshooting</h2>
+
+    <div class="content-box">
+
+        <h3>Common Linux Security Problems</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Problem</th>
+                    <th>Possible Investigation</th>
+                </tr>
+
+                <tr>
+                    <td>Permission denied</td>
+                    <td>Check ls -l, id and getfacl.</td>
+                </tr>
+
+                <tr>
+                    <td>SSH connection failure</td>
+                    <td>Check sshd status, logs and firewall rules.</td>
+                </tr>
+
+                <tr>
+                    <td>Service inaccessible</td>
+                    <td>Check listening ports and firewall configuration.</td>
+                </tr>
+
+                <tr>
+                    <td>SELinux denial</td>
+                    <td>Check ausearch and SELinux contexts.</td>
+                </tr>
+
+                <tr>
+                    <td>Sudo access failure</td>
+                    <td>Check sudo -l and sudoers configuration.</td>
+                </tr>
+
+                <tr>
+                    <td>Account login failure</td>
+                    <td>Check account status, password policy and logs.</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMMAND REFERENCE -->
+
+<section class="container" id="commands">
+
+    <h2 class="section-title">Important Linux Security Commands</h2>
+
+    <p class="section-description">
+        Quick command reference for Linux system administrators.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <tr>
+                <th>Command</th>
+                <th>Purpose</th>
+            </tr>
+
+            <tr>
+                <td>ls -l</td>
+                <td>Display file permissions.</td>
+            </tr>
+
+            <tr>
+                <td>chmod</td>
+                <td>Modify file permissions.</td>
+            </tr>
+
+            <tr>
+                <td>chown</td>
+                <td>Change file ownership.</td>
+            </tr>
+
+            <tr>
+                <td>getfacl</td>
+                <td>Display ACL permissions.</td>
+            </tr>
+
+            <tr>
+                <td>setfacl</td>
+                <td>Modify ACL permissions.</td>
+            </tr>
+
+            <tr>
+                <td>sudo -l</td>
+                <td>Display sudo privileges.</td>
+            </tr>
+
+            <tr>
+                <td>visudo</td>
+                <td>Safely edit sudoers configuration.</td>
+            </tr>
+
+            <tr>
+                <td>sestatus</td>
+                <td>Display SELinux status.</td>
+            </tr>
+
+            <tr>
+                <td>getenforce</td>
+                <td>Display SELinux mode.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd</td>
+                <td>Manage firewalld rules.</td>
+            </tr>
+
+            <tr>
+                <td>sshd -t</td>
+                <td>Validate SSH server configuration.</td>
+            </tr>
+
+            <tr>
+                <td>ss -tulnp</td>
+                <td>Display listening network sockets.</td>
+            </tr>
+
+            <tr>
+                <td>journalctl</td>
+                <td>View system logs.</td>
+            </tr>
+
+            <tr>
+                <td>auditctl</td>
+                <td>Manage kernel audit rules.</td>
+            </tr>
+
+            <tr>
+                <td>ausearch</td>
+                <td>Search audit records.</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- PRACTICAL LABS -->
+
+<section class="container" id="labs">
+
+    <h2 class="section-title">Linux Security Practical Labs</h2>
+
+    <p class="section-description">
+        Practice these tasks in your Linux virtual machine
+        to develop real system administration skills.
+    </p>
+
+    <div class="content-box">
+
+        <h3>Lab 1: File Permission Management</h3>
+
+        <ol>
+            <li>Create a directory named security_lab.</li>
+            <li>Create a file named confidential.txt.</li>
+            <li>Assign appropriate permissions to the file.</li>
+            <li>Change the file ownership.</li>
+            <li>Verify permissions using ls -l.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 2: Sudo Privilege Management</h3>
+
+        <ol>
+            <li>Create a new administrative user.</li>
+            <li>Configure authorized sudo access.</li>
+            <li>Verify the user's sudo privileges.</li>
+            <li>Test authorized administrative access.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 3: SELinux Administration</h3>
+
+        <ol>
+            <li>Check SELinux status.</li>
+            <li>Identify the current SELinux mode.</li>
+            <li>Explore file security contexts.</li>
+            <li>Inspect SELinux audit messages.</li>
+            <li>Practice restoring default file contexts.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 4: Firewalld Management</h3>
+
+        <ol>
+            <li>Check firewalld service status.</li>
+            <li>Identify active firewall zones.</li>
+            <li>Display currently allowed services.</li>
+            <li>Practice adding a test service rule.</li>
+            <li>Verify firewall configuration.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 5: SSH Security</h3>
+
+        <ol>
+            <li>Check SSH service status.</li>
+            <li>Inspect the SSH server configuration.</li>
+            <li>Validate SSH configuration syntax.</li>
+            <li>Explore SSH authentication methods.</li>
+            <li>Review SSH authentication logs.</li>
+        </ol>
+
+    </div>
+
+    <div class="warning">
+        Perform security configuration experiments only on
+        systems you own or are authorized to administer.
+        Keep a recovery method available before modifying
+        authentication, firewall or access-control settings.
+    </div>
+
+</section>
+
+
+<!-- INTERVIEW QUESTIONS -->
+
+<section class="container" id="interview">
+
+    <h2 class="section-title">Linux Security Interview Questions</h2>
+
+    <div class="content-box">
+
+        <h3>Beginner Level</h3>
+
+        <ol>
+            <li>What is Linux security?</li>
+            <li>What is authentication?</li>
+            <li>What is authorization?</li>
+            <li>Explain Linux file permissions.</li>
+            <li>What is the purpose of sudo?</li>
+            <li>What is the difference between chmod and chown?</li>
+            <li>What is the purpose of the /etc/passwd file?</li>
+            <li>What is the purpose of the /etc/shadow file?</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Intermediate Level</h3>
+
+        <ol>
+            <li>What is SELinux?</li>
+            <li>Explain SELinux enforcing and permissive modes.</li>
+            <li>What is the difference between DAC and MAC?</li>
+            <li>What is firewalld?</li>
+            <li>Explain firewalld zones.</li>
+            <li>What is SSH key-based authentication?</li>
+            <li>What is the purpose of visudo?</li>
+            <li>What is the difference between ACL and standard permissions?</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Advanced Level</h3>
+
+        <ol>
+            <li>How does SELinux enforce access control?</li>
+            <li>How would you troubleshoot an SELinux denial?</li>
+            <li>How do you investigate failed SSH authentication?</li>
+            <li>What is Linux system hardening?</li>
+            <li>How does auditd help system administrators?</li>
+            <li>How would you investigate unexpected permission changes?</li>
+            <li>What is the principle of least privilege?</li>
+            <li>How would you secure a Linux production server?</li>
+        </ol>
+
+    </div>
+
+</section>
+
+
+<!-- BEST PRACTICES -->
+
+<section class="container">
+
+    <h2 class="section-title">Linux Security Best Practices</h2>
+
+    <div class="content-box">
+
+        <ul>
+            <li>Keep Linux systems updated.</li>
+            <li>Use strong and unique passwords.</li>
+            <li>Follow the principle of least privilege.</li>
+            <li>Review user accounts regularly.</li>
+            <li>Use SSH securely.</li>
+            <li>Configure firewalld appropriately.</li>
+            <li>Keep SELinux enabled where supported.</li>
+            <li>Monitor authentication and system logs.</li>
+            <li>Audit important system activities.</li>
+            <li>Maintain regular backups.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>TuxTrail 🐧</h2>
+
+    <p>Learn Linux. Build Skills. Become a Better Administrator.</p>
+
+    <br>
+
+    <p>
+        <a href="../index.html">← Back to TuxTrail Homepage</a>
+    </p>
+
+    <br>
+
+    <p>© 2026 TuxTrail. All Rights Reserved.</p>
+
+</footer>
+
+
+</body>
+</html>
