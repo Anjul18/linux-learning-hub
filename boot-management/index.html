@@ -1,0 +1,1301 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Boot Management | TuxTrail</title>
+
+<meta name="description" content="Learn Linux boot management including BIOS, UEFI, GRUB2, MBR, GPT, kernel, initramfs, systemd targets, boot recovery and troubleshooting.">
+
+<style>
+:root {
+    --bg: #0b1120;
+    --card: #151f32;
+    --card2: #1b2940;
+    --text: #e5edf8;
+    --muted: #9aabc2;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --border: #293b55;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: #101b2d;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.logo span {
+    color: white;
+}
+
+header a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+header a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(135deg, #10223b, #101827);
+    border-bottom: 1px solid var(--border);
+}
+
+.badge {
+    display: inline-block;
+    background: #123b55;
+    color: #7dd3fc;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 750px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 30px;
+    padding: 35px 5%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.sidebar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 9px 10px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: var(--card2);
+    color: var(--accent);
+}
+
+.content {
+    min-width: 0;
+}
+
+section {
+    margin-bottom: 35px;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    font-size: 25px;
+    color: var(--accent);
+    margin-bottom: 15px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+h3 {
+    margin: 18px 0 10px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+pre {
+    background: #080e19;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 12px 0;
+    color: #a7f3d0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.note {
+    background: #132d3c;
+    border-left: 4px solid var(--accent);
+    padding: 15px;
+    margin: 15px 0;
+    color: #c7d9ec;
+    border-radius: 5px;
+}
+
+.warning {
+    background: #382b18;
+    border-left: 4px solid #f59e0b;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fcdba0;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: var(--card);
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: var(--card2);
+    color: var(--accent);
+}
+
+td {
+    color: var(--muted);
+}
+
+button {
+    background: var(--accent);
+    color: #06111e;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.question {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.answer {
+    display: none;
+    color: var(--green);
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    header {
+        padding: 15px 5%;
+    }
+}
+
+@media(max-width: 500px) {
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .container {
+        padding: 25px 4%;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🐧 Tux<span>Trail</span></div>
+    <a href="../index.html">← Back to Main Learning Hub</a>
+</header>
+
+<div class="hero">
+    <span class="badge">AUTOMATION & ADVANCED LINUX</span>
+    <h1>Linux <span>Boot Management</span></h1>
+    <p>
+        Understand the Linux boot process, BIOS, UEFI, GRUB2,
+        kernel initialization, initramfs, systemd targets,
+        recovery modes and boot troubleshooting.
+    </p>
+</div>
+
+<div class="container">
+
+<aside class="sidebar">
+    <h3>📚 Course Contents</h3>
+    <a href="#introduction">Introduction</a>
+    <a href="#boot-process">Linux Boot Process</a>
+    <a href="#bios">BIOS</a>
+    <a href="#uefi">UEFI</a>
+    <a href="#mbr-gpt">MBR vs GPT</a>
+    <a href="#grub">GRUB2</a>
+    <a href="#kernel">Linux Kernel</a>
+    <a href="#initramfs">Initramfs</a>
+    <a href="#systemd">Systemd</a>
+    <a href="#targets">Systemd Targets</a>
+    <a href="#runlevel">Runlevels</a>
+    <a href="#commands">Boot Commands</a>
+    <a href="#recovery">Recovery Concepts</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#labs">Practical Labs</a>
+    <a href="#interview">Interview Questions</a>
+    <a href="#quiz">Knowledge Test</a>
+</aside>
+
+<main class="content">
+
+<section id="introduction">
+<h2>1. Introduction to Linux Boot Management</h2>
+
+<p>
+Boot management is the process of starting a computer and
+loading the operating system into memory.
+</p>
+
+<p>
+When a Linux machine starts, several components work together
+to initialize hardware, load the kernel and start system services.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>BIOS</h3>
+<p>Traditional firmware interface used during system startup.</p>
+</div>
+
+<div class="card">
+<h3>UEFI</h3>
+<p>Modern firmware interface that supports EFI boot applications.</p>
+</div>
+
+<div class="card">
+<h3>GRUB2</h3>
+<p>Bootloader commonly used to load the Linux kernel.</p>
+</div>
+
+<div class="card">
+<h3>Kernel</h3>
+<p>Core of Linux that manages hardware and system resources.</p>
+</div>
+
+<div class="card">
+<h3>Initramfs</h3>
+<p>Temporary initial root filesystem used during early boot.</p>
+</div>
+
+<div class="card">
+<h3>Systemd</h3>
+<p>Service manager and initialization system used by many Linux distributions.</p>
+</div>
+
+</div>
+</section>
+
+<section id="boot-process">
+<h2>2. Linux Boot Process</h2>
+
+<p>
+The Linux boot process generally follows these stages.
+Exact details vary depending on firmware, bootloader and distribution.
+</p>
+
+<div class="card">
+<h3>Step 1: Power On</h3>
+<p>The computer receives power and firmware begins initialization.</p>
+</div>
+
+<div class="card">
+<h3>Step 2: POST</h3>
+<p>Power-On Self-Test checks essential hardware components.</p>
+</div>
+
+<div class="card">
+<h3>Step 3: BIOS or UEFI</h3>
+<p>Firmware identifies a bootable device and starts its bootloader.</p>
+</div>
+
+<div class="card">
+<h3>Step 4: Bootloader</h3>
+<p>GRUB2 presents available boot entries and loads the selected kernel.</p>
+</div>
+
+<div class="card">
+<h3>Step 5: Kernel</h3>
+<p>The Linux kernel initializes memory management, hardware and drivers.</p>
+</div>
+
+<div class="card">
+<h3>Step 6: Initramfs</h3>
+<p>The temporary initial filesystem helps locate and mount the real root filesystem.</p>
+</div>
+
+<div class="card">
+<h3>Step 7: Systemd</h3>
+<p>The initialization system starts services and reaches the configured target.</p>
+</div>
+
+<div class="note">
+<strong>Boot sequence:</strong><br>
+Power On → POST → BIOS/UEFI → Bootloader → Kernel →
+Initramfs → Root Filesystem → Systemd → Target
+</div>
+</section>
+
+<section id="bios">
+<h2>3. BIOS (Basic Input/Output System)</h2>
+
+<p>
+BIOS is traditional motherboard firmware that initializes
+hardware and begins the boot process.
+</p>
+
+<h3>Important BIOS functions</h3>
+
+<ul>
+<li>Performs hardware initialization.</li>
+<li>Performs POST checks.</li>
+<li>Identifies bootable storage devices.</li>
+<li>Starts the bootloader from the selected boot device.</li>
+</ul>
+
+<h3>BIOS characteristics</h3>
+
+<ul>
+<li>Traditional firmware interface.</li>
+<li>Typically associated with MBR booting.</li>
+<li>Uses legacy boot mechanisms.</li>
+<li>Generally operates in 16-bit real mode initially.</li>
+</ul>
+</section>
+
+<section id="uefi">
+<h2>4. UEFI (Unified Extensible Firmware Interface)</h2>
+
+<p>
+UEFI is a modern firmware interface designed to replace
+traditional BIOS functionality.
+</p>
+
+<h3>UEFI features</h3>
+
+<ul>
+<li>Supports GPT partitioned disks.</li>
+<li>Uses an EFI System Partition (ESP).</li>
+<li>Supports Secure Boot.</li>
+<li>Can load EFI applications directly.</li>
+<li>Supports firmware boot entries.</li>
+</ul>
+
+<h3>Check whether the system uses UEFI</h3>
+
+<pre><code>ls /sys/firmware/efi</code></pre>
+
+<p>If the directory exists, the currently running system was booted in UEFI mode.</p>
+
+<h3>Check UEFI boot entries</h3>
+
+<pre><code>sudo efibootmgr -v</code></pre>
+
+<div class="note">
+The efibootmgr utility may need to be installed.
+It requires a UEFI environment and appropriate permissions.
+</div>
+</section>
+
+<section id="mbr-gpt">
+<h2>5. MBR vs GPT</h2>
+
+<p>
+MBR and GPT are partition table formats used to organize
+partitions on storage devices.
+</p>
+
+<table>
+<tr>
+<th>Feature</th>
+<th>MBR</th>
+<th>GPT</th>
+</tr>
+
+<tr>
+<td>Full form</td>
+<td>Master Boot Record</td>
+<td>GUID Partition Table</td>
+</tr>
+
+<tr>
+<td>Partition limit</td>
+<td>Four primary entries</td>
+<td>Typically 128 entries on many operating systems</td>
+</tr>
+
+<tr>
+<td>Disk size</td>
+<td>Approximately 2 TiB limit with standard 512-byte sectors</td>
+<td>Supports much larger disks</td>
+</tr>
+
+<tr>
+<td>Partition information</td>
+<td>Stored mainly at the beginning of the disk</td>
+<td>Primary and backup partition tables</td>
+</tr>
+
+<tr>
+<td>Modern systems</td>
+<td>Legacy boot support</td>
+<td>Commonly used with UEFI</td>
+</tr>
+</table>
+
+<h3>Check partition table information</h3>
+
+<pre><code>sudo fdisk -l
+lsblk</code></pre>
+
+<h3>Check GPT or MBR using parted</h3>
+
+<pre><code>sudo parted -l</code></pre>
+
+<div class="note">
+GPT is generally preferred for modern systems because it supports
+large disks and provides redundant partition-table information.
+</div>
+</section>
+
+<section id="grub">
+<h2>6. GRUB2 Bootloader</h2>
+
+<p>
+GRUB2 stands for GRand Unified Bootloader version 2.
+It is a commonly used Linux bootloader.
+</p>
+
+<h3>Functions of GRUB2</h3>
+
+<ul>
+<li>Displays available operating systems and kernels.</li>
+<li>Loads the selected Linux kernel.</li>
+<li>Passes boot parameters to the kernel.</li>
+<li>Supports multiple operating systems.</li>
+<li>Provides boot entries for recovery and troubleshooting.</li>
+</ul>
+
+<h3>Important GRUB files</h3>
+
+<table>
+<tr><th>Path</th><th>Purpose</th></tr>
+<tr><td><code>/etc/default/grub</code></td><td>Main GRUB configuration settings.</td></tr>
+<tr><td><code>/etc/grub.d/</code></td><td>Scripts used to generate GRUB configuration.</td></tr>
+<tr><td><code>/boot/grub2/grub.cfg</code></td><td>GRUB configuration commonly used by RHEL-based BIOS installations.</td></tr>
+<tr><td><code>/boot/grub2/</code></td><td>GRUB files on many RHEL-based systems.</td></tr>
+<tr><td><code>/boot/grub/</code></td><td>Common GRUB directory on Debian-based systems.</td></tr>
+</table>
+
+<h3>Check installed kernel versions</h3>
+
+<pre><code>ls -lh /boot/vmlinuz*</code></pre>
+
+<h3>Check GRUB configuration</h3>
+
+<pre><code>sudo grubby --info=ALL</code></pre>
+
+<h3>Check the default kernel</h3>
+
+<pre><code>sudo grubby --default-kernel</code></pre>
+
+<h3>Generate GRUB configuration</h3>
+
+<p>On RHEL-based systems, the usual configuration destinations are:</p>
+
+<pre><code># BIOS-based installation
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+
+# UEFI-based RHEL installation
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg</code></pre>
+
+<p>On Debian-based systems:</p>
+
+<pre><code>sudo update-grub</code></pre>
+
+<div class="warning">
+On UEFI installations, do not blindly overwrite the EFI-side
+GRUB configuration or run bootloader installation commands.
+Use the distribution's documented procedure and verify the
+actual bootloader configuration path first.
+</div>
+</section>
+
+<section id="kernel">
+<h2>7. Linux Kernel</h2>
+
+<p>
+The Linux kernel is the core component of the operating system.
+It communicates with hardware and manages system resources.
+</p>
+
+<h3>Kernel responsibilities</h3>
+
+<ul>
+<li>Process management.</li>
+<li>Memory management.</li>
+<li>Device management.</li>
+<li>Filesystem management.</li>
+<li>Networking.</li>
+<li>System calls.</li>
+</ul>
+
+<h3>Check kernel version</h3>
+
+<pre><code>uname -r</code></pre>
+
+<h3>Display detailed kernel information</h3>
+
+<pre><code>uname -a</code></pre>
+
+<h3>List installed kernels on RHEL-based systems</h3>
+
+<pre><code>rpm -q kernel</code></pre>
+
+<h3>Check loaded kernel modules</h3>
+
+<pre><code>lsmod</code></pre>
+
+<h3>Display kernel messages</h3>
+
+<pre><code>dmesg</code></pre>
+
+<h3>Load a kernel module</h3>
+
+<pre><code>sudo modprobe module_name</code></pre>
+
+<p>Replace module_name with an actual available module.</p>
+</section>
+
+<section id="initramfs">
+<h2>8. Initramfs</h2>
+
+<p>
+Initramfs means Initial RAM Filesystem. It provides a temporary
+root filesystem during the early Linux boot process.
+</p>
+
+<h3>Why is initramfs needed?</h3>
+
+<ul>
+<li>Loads essential drivers.</li>
+<li>Helps discover storage devices.</li>
+<li>Supports LVM and RAID activation.</li>
+<li>Helps locate and mount the real root filesystem.</li>
+</ul>
+
+<h3>Check initramfs files</h3>
+
+<pre><code>ls -lh /boot/initramfs*</code></pre>
+
+<h3>Rebuild initramfs on RHEL-based systems</h3>
+
+<pre><code>sudo dracut -f</code></pre>
+
+<h3>Rebuild initramfs on Debian-based systems</h3>
+
+<pre><code>sudo update-initramfs -u</code></pre>
+
+<div class="warning">
+Rebuilding initramfs changes boot-related files. Do not experiment
+on a production system without verifying the correct kernel,
+available boot space and recovery options.
+</div>
+</section>
+
+<section id="systemd">
+<h2>9. Systemd Initialization</h2>
+
+<p>
+Systemd is an initialization system and service manager used by
+many modern Linux distributions.
+</p>
+
+<h3>Important responsibilities</h3>
+
+<ul>
+<li>Starts system services.</li>
+<li>Manages service dependencies.</li>
+<li>Controls system targets.</li>
+<li>Manages mounts and devices.</li>
+<li>Maintains system logs through journald.</li>
+</ul>
+
+<h3>Check systemd version</h3>
+
+<pre><code>systemctl --version</code></pre>
+
+<h3>Check the current default target</h3>
+
+<pre><code>systemctl get-default</code></pre>
+
+<h3>Check the current system state</h3>
+
+<pre><code>systemctl is-system-running</code></pre>
+
+<h3>Display the boot time</h3>
+
+<pre><code>systemd-analyze</code></pre>
+
+<h3>Display service startup analysis</h3>
+
+<pre><code>systemd-analyze blame</code></pre>
+</section>
+
+<section id="targets">
+<h2>10. Systemd Targets</h2>
+
+<p>
+Targets group system services and represent different operating
+states of a Linux system.
+</p>
+
+<table>
+<tr><th>Target</th><th>Purpose</th></tr>
+<tr><td><code>poweroff.target</code></td><td>Shuts down the system.</td></tr>
+<tr><td><code>rescue.target</code></td><td>Provides a minimal recovery environment.</td></tr>
+<tr><td><code>multi-user.target</code></td><td>Multi-user non-graphical environment.</td></tr>
+<tr><td><code>graphical.target</code></td><td>Graphical multi-user environment.</td></tr>
+<tr><td><code>reboot.target</code></td><td>Reboots the system.</td></tr>
+<tr><td><code>emergency.target</code></td><td>Minimal emergency environment.</td></tr>
+</table>
+
+<h3>Change the default target</h3>
+
+<pre><code># Set graphical target
+sudo systemctl set-default graphical.target
+
+# Set multi-user target
+sudo systemctl set-default multi-user.target</code></pre>
+
+<h3>Check current target</h3>
+
+<pre><code>systemctl get-default</code></pre>
+
+<h3>View target dependencies</h3>
+
+<pre><code>systemctl list-dependencies graphical.target</code></pre>
+
+<div class="warning">
+Changing the default target affects future boots.
+Changing targets during an active session can stop services or
+terminate graphical sessions. Understand the consequences first.
+</div>
+</section>
+
+<section id="runlevel">
+<h2>11. Linux Runlevels</h2>
+
+<p>
+Traditional SysV init systems used runlevels to represent
+different system operating states.
+</p>
+
+<table>
+<tr><th>Runlevel</th><th>Meaning</th></tr>
+<tr><td>0</td><td>Halt / Power off</td></tr>
+<tr><td>1</td><td>Single-user mode</td></tr>
+<tr><td>2</td><td>Multi-user mode; meaning varies by distribution</td></tr>
+<tr><td>3</td><td>Multi-user text mode</td></tr>
+<tr><td>4</td><td>Unused or custom</td></tr>
+<tr><td>5</td><td>Graphical multi-user mode</td></tr>
+<tr><td>6</td><td>Reboot</td></tr>
+</table>
+
+<h3>Runlevel equivalents in systemd</h3>
+
+<table>
+<tr><th>Runlevel</th><th>Systemd Target</th></tr>
+<tr><td>0</td><td>poweroff.target</td></tr>
+<tr><td>1</td><td>rescue.target</td></tr>
+<tr><td>3</td><td>multi-user.target</td></tr>
+<tr><td>5</td><td>graphical.target</td></tr>
+<tr><td>6</td><td>reboot.target</td></tr>
+</table>
+
+<h3>Check current runlevel compatibility information</h3>
+
+<pre><code>runlevel</code></pre>
+
+<div class="note">
+Modern systemd distributions use targets instead of traditional
+SysV runlevels, although compatibility mappings are available.
+</div>
+</section>
+
+<section id="commands">
+<h2>12. Important Boot Management Commands</h2>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>uname -r</code></td><td>Check kernel version.</td></tr>
+<tr><td><code>lsblk</code></td><td>List block devices.</td></tr>
+<tr><td><code>findmnt</code></td><td>Display mounted filesystems.</td></tr>
+<tr><td><code>systemctl get-default</code></td><td>Check default target.</td></tr>
+<tr><td><code>systemctl list-units</code></td><td>List loaded systemd units.</td></tr>
+<tr><td><code>journalctl -b</code></td><td>View current boot logs.</td></tr>
+<tr><td><code>journalctl -b -1</code></td><td>View previous boot logs if available.</td></tr>
+<tr><td><code>systemd-analyze</code></td><td>Analyze boot performance.</td></tr>
+<tr><td><code>efibootmgr -v</code></td><td>Display UEFI boot entries.</td></tr>
+<tr><td><code>grubby --info=ALL</code></td><td>Display kernel boot entries on supported RHEL systems.</td></tr>
+<tr><td><code>cat /proc/cmdline</code></td><td>Display kernel command-line parameters.</td></tr>
+</table>
+</section>
+
+<section id="recovery">
+<h2>13. Linux Boot Recovery Concepts</h2>
+
+<p>
+Boot recovery is the process of diagnosing and recovering a Linux
+system when normal startup fails.
+</p>
+
+<h3>Common boot problems</h3>
+
+<div class="card">
+<h3>GRUB-related problems</h3>
+<p>
+Possible causes include incorrect bootloader configuration,
+missing boot entries or unavailable boot files.
+</p>
+</div>
+
+<div class="card">
+<h3>Kernel-related problems</h3>
+<p>
+Possible causes include kernel incompatibility, missing drivers
+or kernel initialization errors.
+</p>
+</div>
+
+<div class="card">
+<h3>Filesystem-related problems</h3>
+<p>
+Possible causes include incorrect filesystem configuration,
+missing devices or filesystem errors.
+</p>
+</div>
+
+<div class="card">
+<h3>Service-related problems</h3>
+<p>
+A failed essential service or dependency may prevent the system
+from reaching its expected target.
+</p>
+</div>
+
+<h3>Useful diagnostic commands</h3>
+
+<pre><code># View current boot logs
+journalctl -b
+
+# View kernel messages
+dmesg
+
+# View failed systemd units
+systemctl --failed
+
+# Check mounted filesystems
+findmnt
+
+# Check disk devices
+lsblk
+
+# Check kernel version
+uname -r</code></pre>
+
+<div class="note">
+Recovery procedures depend on the Linux distribution, firmware
+mode, filesystem and encryption configuration.
+</div>
+</section>
+
+<section id="troubleshooting">
+<h2>14. Boot Troubleshooting</h2>
+
+<div class="card">
+<h3>Problem 1: System takes too long to boot</h3>
+
+<p>Check total boot time:</p>
+
+<pre><code>systemd-analyze</code></pre>
+
+<p>Identify services with longer startup times:</p>
+
+<pre><code>systemd-analyze blame</code></pre>
+
+<p>Inspect the boot critical chain:</p>
+
+<pre><code>systemd-analyze critical-chain</code></pre>
+</div>
+
+<div class="card">
+<h3>Problem 2: A service fails during boot</h3>
+
+<pre><code>systemctl --failed
+
+systemctl status service_name
+
+journalctl -u service_name -b</code></pre>
+</div>
+
+<div class="card">
+<h3>Problem 3: Incorrect default target</h3>
+
+<pre><code>systemctl get-default</code></pre>
+
+<p>Review the configured target before changing it.</p>
+</div>
+
+<div class="card">
+<h3>Problem 4: Previous boot failure investigation</h3>
+
+<pre><code>journalctl -b -1</code></pre>
+
+<p>
+Previous boot logs are available only if they were retained,
+for example through persistent journald storage.
+</p>
+</div>
+
+<div class="card">
+<h3>Problem 5: Kernel messages need investigation</h3>
+
+<pre><code>dmesg -T</code></pre>
+</div>
+
+<div class="warning">
+Never modify GRUB configuration, partition tables or initramfs
+files on a production server without a verified recovery plan.
+</div>
+</section>
+
+<section id="labs">
+<h2>15. Practical Linux Boot Management Labs</h2>
+
+<div class="card">
+<h3>Lab 1: Identify the Linux boot mode</h3>
+
+<pre><code>ls /sys/firmware/efi
+
+sudo efibootmgr -v</code></pre>
+
+<p>
+Determine whether the system was booted in UEFI mode.
+The second command is relevant to UEFI systems.
+</p>
+</div>
+
+<div class="card">
+<h3>Lab 2: Identify the running kernel</h3>
+
+<pre><code>uname -r
+
+uname -a
+
+ls -lh /boot/vmlinuz*</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 3: Analyze system boot time</h3>
+
+<pre><code>systemd-analyze
+
+systemd-analyze blame
+
+systemd-analyze critical-chain</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 4: Identify failed services</h3>
+
+<pre><code>systemctl --failed
+
+journalctl -b</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 5: Explore systemd targets</h3>
+
+<pre><code>systemctl get-default
+
+systemctl list-units --type=target
+
+systemctl list-dependencies multi-user.target</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 6: Explore boot files</h3>
+
+<pre><code>ls -lah /boot
+
+ls -lah /boot/grub2
+
+cat /proc/cmdline</code></pre>
+
+<p>
+Some paths vary between distributions and firmware configurations.
+</p>
+</div>
+
+</section>
+
+<section id="interview">
+<h2>16. Linux Boot Management Interview Questions</h2>
+
+<div class="question">
+<strong>Q1. What is the Linux boot process?</strong>
+<p class="answer">It is the sequence of operations that initializes hardware, loads the kernel and starts the operating system.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q2. What is POST?</strong>
+<p class="answer">Power-On Self-Test is a firmware diagnostic process that checks essential hardware during startup.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q3. What is GRUB2?</strong>
+<p class="answer">GRUB2 is a bootloader that loads the Linux kernel and supports multiple boot entries.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q4. Difference between BIOS and UEFI?</strong>
+<p class="answer">BIOS is the traditional firmware interface. UEFI is a modern firmware interface with features such as EFI boot applications and Secure Boot.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q5. What is initramfs?</strong>
+<p class="answer">It is a temporary initial root filesystem used during early kernel startup.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q6. What is the Linux kernel?</strong>
+<p class="answer">The kernel is the core of Linux and manages hardware, memory, processes and system resources.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q7. What is systemd?</strong>
+<p class="answer">Systemd is an initialization system and service manager used by many Linux distributions.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q8. What is graphical.target?</strong>
+<p class="answer">It represents a multi-user system state with graphical login facilities.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q9. How do you check the kernel version?</strong>
+<p class="answer">Use uname -r.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q10. How do you check failed systemd services?</strong>
+<p class="answer">Use systemctl --failed.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+</section>
+
+<section id="quiz">
+<h2>17. Boot Management Knowledge Test</h2>
+
+<p>Select the correct answer.</p>
+
+<div class="question">
+<p><strong>1. Which component performs POST?</strong></p>
+<label><input type="radio" name="q1" value="a"> GRUB</label><br>
+<label><input type="radio" name="q1" value="b"> Firmware</label><br>
+<label><input type="radio" name="q1" value="c"> systemd</label>
+</div>
+
+<div class="question">
+<p><strong>2. Which command displays the kernel version?</strong></p>
+<label><input type="radio" name="q2" value="a"> uname -r</label><br>
+<label><input type="radio" name="q2" value="b"> lsblk</label><br>
+<label><input type="radio" name="q2" value="c"> whoami</label>
+</div>
+
+<div class="question">
+<p><strong>3. What is the purpose of GRUB2?</strong></p>
+<label><input type="radio" name="q3" value="a"> Manage users</label><br>
+<label><input type="radio" name="q3" value="b"> Load the kernel</label><br>
+<label><input type="radio" name="q3" value="c"> Manage packages</label>
+</div>
+
+<div class="question">
+<p><strong>4. Which partition table is commonly used with UEFI?</strong></p>
+<label><input type="radio" name="q4" value="a"> MBR</label><br>
+<label><input type="radio" name="q4" value="b"> GPT</label><br>
+<label><input type="radio" name="q4" value="c"> FAT16</label>
+</div>
+
+<div class="question">
+<p><strong>5. What is initramfs?</strong></p>
+<label><input type="radio" name="q5" value="a"> A bootloader</label><br>
+<label><input type="radio" name="q5" value="b"> A temporary initial root filesystem</label><br>
+<label><input type="radio" name="q5" value="c"> A package manager</label>
+</div>
+
+<div class="question">
+<p><strong>6. Which command checks the default systemd target?</strong></p>
+<label><input type="radio" name="q6" value="a"> systemctl get-default</label><br>
+<label><input type="radio" name="q6" value="b"> systemctl status</label><br>
+<label><input type="radio" name="q6" value="c"> uname -a</label>
+</div>
+
+<div class="question">
+<p><strong>7. Which target represents a graphical multi-user environment?</strong></p>
+<label><input type="radio" name="q7" value="a"> poweroff.target</label><br>
+<label><input type="radio" name="q7" value="b"> graphical.target</label><br>
+<label><input type="radio" name="q7" value="c"> rescue.target</label>
+</div>
+
+<div class="question">
+<p><strong>8. Which command displays failed systemd units?</strong></p>
+<label><input type="radio" name="q8" value="a"> systemctl --failed</label><br>
+<label><input type="radio" name="q8" value="b"> systemctl get-default</label><br>
+<label><input type="radio" name="q8" value="c"> lsmod</label>
+</div>
+
+<div class="question">
+<p><strong>9. Which command displays the current boot logs?</strong></p>
+<label><input type="radio" name="q9" value="a"> journalctl -b</label><br>
+<label><input type="radio" name="q9" value="b"> df -h</label><br>
+<label><input type="radio" name="q9" value="c"> passwd</label>
+</div>
+
+<div class="question">
+<p><strong>10. Which command analyzes system boot performance?</strong></p>
+<label><input type="radio" name="q10" value="a"> systemd-analyze</label><br>
+<label><input type="radio" name="q10" value="b"> fdisk</label><br>
+<label><input type="radio" name="q10" value="c"> useradd</label>
+</div>
+
+<button onclick="checkQuiz()">Submit Answers</button>
+
+<h3 id="result"></h3>
+
+</section>
+
+<section>
+<h2>18. Module Summary</h2>
+
+<ul>
+<li>BIOS and UEFI firmware.</li>
+<li>POST and hardware initialization.</li>
+<li>MBR and GPT partition tables.</li>
+<li>GRUB2 bootloader.</li>
+<li>Linux kernel and initramfs.</li>
+<li>Systemd initialization.</li>
+<li>Systemd targets and runlevels.</li>
+<li>Boot analysis and troubleshooting.</li>
+<li>Linux recovery concepts.</li>
+</ul>
+
+<div class="note">
+Congratulations! You have completed the Linux Boot Management module.
+Practice the labs and review the boot process before moving forward.
+</div>
+
+<a href="../python-linux/index.html">
+<button>Next Module: Python for Linux →</button>
+</a>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+<p>🐧 TuxTrail | Learn Linux. Practice Linux. Master Linux.</p>
+<p>© 2026 TuxTrail. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleAnswer(button) {
+    const answer = button.previousElementSibling;
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+        button.textContent = "Show Answer";
+    } else {
+        answer.style.display = "block";
+        button.textContent = "Hide Answer";
+    }
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "b",
+        q5: "b",
+        q6: "a",
+        q7: "b",
+        q8: "a",
+        q9: "a",
+        q10: "a"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (unanswered > 0) {
+        result.textContent =
+            "Please answer all questions. " +
+            unanswered + " question(s) remaining.";
+
+        result.style.color = "#f59e0b";
+        return;
+    }
+
+    result.textContent =
+        "Your Score: " + score + "/10 " +
+        (score === 10 ? "Excellent work!" : "Keep practicing!");
+
+    result.style.color =
+        score === 10 ? "#22c55e" : "#38bdf8";
+}
+</script>
+
+</body>
+</html>
+```
