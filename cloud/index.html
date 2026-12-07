@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cloud Computing | TuxTrail</title>
+
+<meta name="description" content="Learn cloud computing from beginner to advanced. Explore AWS, Azure, Google Cloud, cloud architecture, virtual machines, storage, networking, IAM, security and practical cloud labs.">
+
+<meta name="keywords" content="Cloud Computing, AWS, Azure, Google Cloud, Linux Cloud Administration, Cloud Engineer, Cloud Architecture, TuxTrail">
+
+<meta name="author" content="TuxTrail">
+
+<style>
+:root {
+    --bg: #080d18;
+    --card: #111a2b;
+    --card-hover: #17243a;
+    --border: #25344c;
+    --text: #e8eef8;
+    --muted: #9aabc3;
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --green: #34d399;
+    --orange: #fb923c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    min-height: 70px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0c1424;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.back-home {
+    padding: 9px 17px;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    color: var(--primary);
+}
+
+/* HERO */
+
+.hero {
+    padding: 85px 8% 75px;
+    background:
+        radial-gradient(circle at top right, #12365a 0%, transparent 40%),
+        linear-gradient(135deg, #0c172b, #101c32);
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #142c45;
+    border: 1px solid #245477;
+    color: var(--primary);
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #07111e;
+}
+
+.btn-primary:hover {
+    background: #7dd3fc;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* MAIN LAYOUT */
+
+.container {
+    width: 85%;
+    max-width: 1400px;
+    margin: 55px auto;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 35px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    height: fit-content;
+    position: sticky;
+    top: 95px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.sidebar h3 {
+    font-size: 15px;
+    margin-bottom: 17px;
+    color: var(--primary);
+}
+
+.sidebar a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 9px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #192a42;
+    color: var(--primary);
+}
+
+/* CONTENT */
+
+.section {
+    margin-bottom: 55px;
+    scroll-margin-top: 100px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 span {
+    color: var(--primary);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* INFO BOX */
+
+.info-box {
+    background: linear-gradient(135deg, #112a40, #152039);
+    border: 1px solid #245477;
+    padding: 23px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.info-box h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.info-box p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: var(--card-hover);
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.level {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.beginner {
+    background: #123c30;
+    color: var(--green);
+}
+
+.intermediate {
+    background: #3a2c16;
+    color: #fbbf24;
+}
+
+.advanced {
+    background: #38203d;
+    color: #d8b4fe;
+}
+
+.card a {
+    display: inline-block;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* CLOUD PROVIDERS */
+
+.providers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.provider {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    padding: 25px 15px;
+    transition: 0.3s;
+}
+
+.provider:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.provider-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.provider h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.provider p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* TERMINAL */
+
+.terminal {
+    background: #050a12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.terminal-header {
+    padding: 12px 17px;
+    background: #17243a;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.terminal pre {
+    padding: 20px;
+    overflow-x: auto;
+    color: #86efac;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* LABS */
+
+.lab-card {
+    background: linear-gradient(135deg, #14243b, #111a2b);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.lab-card h3 {
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+.lab-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ROADMAP */
+
+.roadmap {
+    border-left: 2px solid var(--primary);
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.roadmap-item {
+    position: relative;
+    margin-bottom: 27px;
+}
+
+.roadmap-item::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--primary);
+    border-radius: 50%;
+    left: -32px;
+    top: 7px;
+}
+
+.roadmap-item h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.roadmap-item p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* NOTICE */
+
+.notice {
+    padding: 20px;
+    background: #25200f;
+    border: 1px solid #73551d;
+    border-radius: 10px;
+    color: #fcd34d;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0c1424;
+    border-top: 1px solid var(--border);
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+footer a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .container {
+        width: 90%;
+        grid-template-columns: 210px 1fr;
+        gap: 22px;
+    }
+
+    .providers {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a:not(.back-home) {
+        display: none;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .container {
+        display: block;
+        width: 90%;
+        margin: 35px auto;
+    }
+
+    .sidebar {
+        position: static;
+        margin-bottom: 35px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="../index.html" class="logo">
+        Tux<span>Trail</span>
+    </a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#topics">Topics</a>
+        <a href="#providers">Cloud Providers</a>
+        <a href="#labs">Labs</a>
+        <a href="../index.html" class="back-home">← Back to Home</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> / Cloud Computing
+    </div>
+
+    <span class="hero-tag">☁️ Cloud Technologies</span>
+
+    <h1>
+        Master <span>Cloud Computing</span>
+    </h1>
+
+    <p>
+        Learn cloud computing from fundamentals to advanced concepts.
+        Understand cloud architecture, AWS, Azure, Google Cloud,
+        virtual machines, cloud storage, networking, security and
+        real-world cloud administration.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#topics" class="btn btn-primary">
+            Start Learning →
+        </a>
+
+        <a href="#roadmap" class="btn btn-outline">
+            View Learning Roadmap
+        </a>
+    </div>
+
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h3>☁️ Cloud Learning</h3>
+
+        <a href="#introduction">Cloud Introduction</a>
+        <a href="#topics">Learning Topics</a>
+        <a href="#providers">Cloud Providers</a>
+        <a href="#architecture">Cloud Architecture</a>
+        <a href="#services">Cloud Services</a>
+        <a href="#commands">Cloud CLI Basics</a>
+        <a href="#security">Cloud Security</a>
+        <a href="#labs">Practical Labs</a>
+        <a href="#roadmap">Learning Roadmap</a>
+
+        <hr style="border:0;border-top:1px solid #25344c;margin:18px 0;">
+
+        <h3>Other Modules</h3>
+
+        <a href="../index.html">← Main Dashboard</a>
+
+        <a href="../networking/index.html">
+            Linux Networking
+        </a>
+
+        <a href="../automation/index.html">
+            Automation
+        </a>
+
+        <a href="../troubleshooting/index.html">
+            Troubleshooting
+        </a>
+
+    </aside>
+
+
+    <!-- PAGE CONTENT -->
+
+    <main>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="section" id="introduction">
+
+            <div class="section-heading">
+                <h2>What is <span>Cloud Computing?</span></h2>
+                <p>Understand the foundation of modern cloud infrastructure.</p>
+            </div>
+
+            <div class="info-box">
+
+                <h3>Cloud Computing Explained</h3>
+
+                <p>
+                    Cloud computing is the delivery of computing resources
+                    such as servers, storage, databases, networking and
+                    software over the internet. Instead of purchasing and
+                    maintaining physical infrastructure, organizations
+                    can use resources provided by cloud service providers.
+                </p>
+
+                <br>
+
+                <p>
+                    Cloud computing allows businesses to scale resources,
+                    improve availability, reduce infrastructure management
+                    overhead and access computing services on demand.
+                </p>
+
+            </div>
+
+            <div class="grid">
+
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>On-Demand Resources</h3>
+                    <p>
+                        Access computing resources whenever required
+                        without manually purchasing physical hardware.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3>Scalability</h3>
+                    <p>
+                        Increase or decrease resources according to
+                        application and business requirements.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🌍</div>
+                    <h3>Global Availability</h3>
+                    <p>
+                        Deploy applications across different geographical
+                        regions and availability zones.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3>Cost Management</h3>
+                    <p>
+                        Pay for many cloud services based on usage,
+                        configuration and pricing models.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING TOPICS -->
+
+        <section class="section" id="topics">
+
+            <div class="section-heading">
+                <h2>Cloud Computing <span>Learning Topics</span></h2>
+                <p>
+                    Follow these modules to build your cloud computing
+                    knowledge step by step.
+                </p>
+            </div>
+
+
+            <div class="grid">
+
+
+                <div class="card">
+
+                    <div class="card-icon">☁️</div>
+
+                    <span class="level beginner">Beginner</span>
+
+                    <h3>Cloud Fundamentals</h3>
+
+                    <p>
+                        Introduction to cloud computing, characteristics,
+                        advantages, limitations and cloud terminology.
+                    </p>
+
+                    <a href="#introduction">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🏗️</div>
+
+                    <span class="level beginner">Beginner</span>
+
+                    <h3>Cloud Deployment Models</h3>
+
+                    <p>
+                        Understand public cloud, private cloud,
+                        hybrid cloud and multi-cloud environments.
+                    </p>
+
+                    <a href="#architecture">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🧩</div>
+
+                    <span class="level beginner">Beginner</span>
+
+                    <h3>Cloud Service Models</h3>
+
+                    <p>
+                        Learn IaaS, PaaS and SaaS with practical
+                        examples and real-world use cases.
+                    </p>
+
+                    <a href="#services">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🖥️</div>
+
+                    <span class="level intermediate">Intermediate</span>
+
+                    <h3>Virtual Machines & Compute</h3>
+
+                    <p>
+                        Understand cloud instances, virtual machines,
+                        CPU, memory, images and compute resources.
+                    </p>
+
+                    <a href="#services">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">💾</div>
+
+                    <span class="level intermediate">Intermediate</span>
+
+                    <h3>Cloud Storage</h3>
+
+                    <p>
+                        Learn object storage, block storage,
+                        file storage, snapshots and backup concepts.
+                    </p>
+
+                    <a href="#services">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🌐</div>
+
+                    <span class="level intermediate">Intermediate</span>
+
+                    <h3>Cloud Networking</h3>
+
+                    <p>
+                        Understand VPC, subnets, routing tables,
+                        firewalls, security groups and gateways.
+                    </p>
+
+                    <a href="#architecture">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🔐</div>
+
+                    <span class="level intermediate">Intermediate</span>
+
+                    <h3>IAM & Access Management</h3>
+
+                    <p>
+                        Learn users, groups, roles, permissions,
+                        policies and identity-based access control.
+                    </p>
+
+                    <a href="#security">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">📊</div>
+
+                    <span class="level intermediate">Intermediate</span>
+
+                    <h3>Cloud Monitoring</h3>
+
+                    <p>
+                        Monitor CPU, memory, storage, network activity,
+                        logs, metrics and cloud infrastructure health.
+                    </p>
+
+                    <a href="#services">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🛡️</div>
+
+                    <span class="level advanced">Advanced</span>
+
+                    <h3>Cloud Security</h3>
+
+                    <p>
+                        Understand encryption, access control,
+                        network security, compliance and secure architecture.
+                    </p>
+
+                    <a href="#security">Explore →</a>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🔄</div>
+
+                    <span class="level advanced">Advanced</span>
+
+                    <h3>High Availability & Backup</h3>
+
+                    <p>
+                        Learn redundancy, disaster recovery,
+                        backup strategies and fault tolerance.
+                    </p>
+
+                    <a href="#labs">Explore →</a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOUD PROVIDERS -->
+
+        <section class="section" id="providers">
+
+            <div class="section-heading">
+
+                <h2>Major <span>Cloud Providers</span></h2>
+
+                <p>
+                    Explore the three widely used cloud platforms
+                    in the IT industry.
+                </p>
+
+            </div>
+
+
+            <div class="providers">
+
+
+                <div class="provider">
+
+                    <div class="provider-icon">🟠</div>
+
+                    <h3>Amazon Web Services</h3>
+
+                    <p>
+                        AWS provides compute, storage, networking,
+                        databases, security and many other cloud services.
+                    </p>
+
+                    <br>
+
+                    <a href="https://aws.amazon.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline">
+                        Official Website →
+                    </a>
+
+                </div>
+
+
+                <div class="provider">
+
+                    <div class="provider-icon">🔵</div>
+
+                    <h3>Microsoft Azure</h3>
+
+                    <p>
+                        Azure provides cloud infrastructure,
+                        virtual machines, networking, identity
+                        and enterprise cloud services.
+                    </p>
+
+                    <br>
+
+                    <a href="https://azure.microsoft.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline">
+                        Official Website →
+                    </a>
+
+                </div>
+
+
+                <div class="provider">
+
+                    <div class="provider-icon">🔴</div>
+
+                    <h3>Google Cloud</h3>
+
+                    <p>
+                        Google Cloud provides computing,
+                        storage, networking, data analytics
+                        and cloud infrastructure services.
+                    </p>
+
+                    <br>
+
+                    <a href="https://cloud.google.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline">
+                        Official Website →
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOUD ARCHITECTURE -->
+
+        <section class="section" id="architecture">
+
+            <div class="section-heading">
+
+                <h2>Cloud <span>Architecture</span></h2>
+
+                <p>
+                    Understand the components that build a cloud environment.
+                </p>
+
+            </div>
+
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <div class="card-icon">🌍</div>
+
+                    <h3>Regions</h3>
+
+                    <p>
+                        A region is a separate geographical area
+                        where a cloud provider operates its infrastructure.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🏢</div>
+
+                    <h3>Availability Zones</h3>
+
+                    <p>
+                        Availability zones are isolated infrastructure
+                        locations within a cloud region, designed to
+                        improve resilience.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🔗</div>
+
+                    <h3>Virtual Private Cloud</h3>
+
+                    <p>
+                        A logically isolated virtual network
+                        where cloud resources can communicate securely.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🚪</div>
+
+                    <h3>Gateways</h3>
+
+                    <p>
+                        Gateways connect networks and provide
+                        controlled communication between different
+                        network environments.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOUD SERVICES -->
+
+        <section class="section" id="services">
+
+            <div class="section-heading">
+
+                <h2>Important Cloud <span>Services</span></h2>
+
+                <p>
+                    Learn the major service categories used by
+                    cloud administrators and engineers.
+                </p>
+
+            </div>
+
+
+            <div class="grid">
+
+
+                <div class="card">
+
+                    <div class="card-icon">🖥️</div>
+
+                    <h3>Compute Services</h3>
+
+                    <p>
+                        Virtual machines, cloud instances,
+                        containers and serverless computing.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">💽</div>
+
+                    <h3>Storage Services</h3>
+
+                    <p>
+                        Object, block and file storage,
+                        backups and snapshots.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🌐</div>
+
+                    <h3>Networking Services</h3>
+
+                    <p>
+                        Virtual networks, subnets, routing,
+                        DNS, load balancers and firewalls.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🗄️</div>
+
+                    <h3>Database Services</h3>
+
+                    <p>
+                        Managed relational databases,
+                        NoSQL databases and database backups.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">📈</div>
+
+                    <h3>Monitoring Services</h3>
+
+                    <p>
+                        Metrics, logs, alerts, performance
+                        monitoring and resource utilization.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">⚙️</div>
+
+                    <h3>Automation Services</h3>
+
+                    <p>
+                        Infrastructure automation,
+                        configuration management and
+                        infrastructure as code.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOUD CLI -->
+
+        <section class="section" id="commands">
+
+            <div class="section-heading">
+
+                <h2>Cloud CLI <span>Basics</span></h2>
+
+                <p>
+                    Get familiar with command-line tools
+                    used to interact with cloud platforms.
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <h3>What is Cloud CLI?</h3>
+
+                <p>
+                    A Cloud Command Line Interface allows administrators
+                    and engineers to manage cloud resources through
+                    terminal commands instead of relying only on
+                    graphical interfaces.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>AWS CLI Examples</h3>
+
+                <p>
+                    These examples assume AWS CLI is installed
+                    and configured with appropriate permissions.
+                </p>
+
+                <div class="terminal">
+
+                    <div class="terminal-header">
+                        Terminal — AWS CLI
+                    </div>
+
+                    <pre>
+# Check AWS CLI version
+aws --version
+
+# Check configured identity
+aws sts get-caller-identity
+
+# List available S3 buckets
+aws s3 ls
+
+# List EC2 instances
+aws ec2 describe-instances
+
+# List configured AWS profiles
+aws configure list-profiles
+                    </pre>
+
+                </div>
+
+            </div>
+
+
+            <div class="card" style="margin-top:18px;">
+
+                <h3>Azure CLI Examples</h3>
+
+                <p>
+                    These examples assume Azure CLI is installed
+                    and you have signed in.
+                </p>
+
+                <div class="terminal">
+
+                    <div class="terminal-header">
+                        Terminal — Azure CLI
+                    </div>
+
+                    <pre>
+# Check Azure CLI version
+az version
+
+# Sign in to Azure
+az login
+
+# Show current account
+az account show
+
+# List resource groups
+az group list
+
+# List virtual machines
+az vm list
+                    </pre>
+
+                </div>
+
+            </div>
+
+
+            <div class="card" style="margin-top:18px;">
+
+                <h3>Google Cloud CLI Examples</h3>
+
+                <p>
+                    These examples assume Google Cloud CLI is installed
+                    and authentication is configured.
+                </p>
+
+                <div class="terminal">
+
+                    <div class="terminal-header">
+                        Terminal — Google Cloud CLI
+                    </div>
+
+                    <pre>
+# Check Google Cloud CLI version
+gcloud version
+
+# Sign in to Google Cloud
+gcloud auth login
+
+# Display active configuration
+gcloud config list
+
+# List projects
+gcloud projects list
+
+# List compute instances
+gcloud compute instances list
+                    </pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY -->
+
+        <section class="section" id="security">
+
+            <div class="section-heading">
+
+                <h2>Cloud <span>Security</span></h2>
+
+                <p>
+                    Learn how to protect cloud infrastructure,
+                    applications and data.
+                </p>
+
+            </div>
+
+
+            <div class="grid">
+
+
+                <div class="card">
+
+                    <div class="card-icon">🔑</div>
+
+                    <h3>Identity & Access Management</h3>
+
+                    <p>
+                        Control who can access cloud resources
+                        and what actions they are permitted to perform.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🔒</div>
+
+                    <h3>Encryption</h3>
+
+                    <p>
+                        Protect sensitive information using
+                        encryption at rest and in transit.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🧱</div>
+
+                    <h3>Network Security</h3>
+
+                    <p>
+                        Secure cloud networks using firewalls,
+                        network rules and controlled access.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">🛡️</div>
+
+                    <h3>Shared Responsibility Model</h3>
+
+                    <p>
+                        Understand the security responsibilities
+                        shared between cloud providers and customers.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="notice">
+
+                <strong>Important:</strong> Follow the principle
+                of least privilege. Give users and applications
+                only the permissions they actually need.
+                Never expose cloud credentials or access keys
+                in public repositories.
+
+            </div>
+
+        </section>
+
+
+        <!-- PRACTICAL LABS -->
+
+        <section class="section" id="labs">
+
+            <div class="section-heading">
+
+                <h2>Cloud <span>Practical Labs</span></h2>
+
+                <p>
+                    Develop practical cloud administration skills
+                    through guided exercises.
+                </p>
+
+            </div>
+
+
+            <div class="lab-card">
+
+                <h3>🧪 Lab 01 — Create a Cloud Account</h3>
+
+                <p>
+                    Understand cloud account creation, account
+                    verification, billing settings and security basics.
+                </p>
+
+            </div>
+
+
+            <div class="lab-card">
+
+                <h3>🧪 Lab 02 — Launch a Virtual Machine</h3>
+
+                <p>
+                    Explore a cloud provider's compute service,
+                    select an operating system image and understand
+                    CPU, RAM and instance configurations.
+                </p>
+
+            </div>
+
+
+            <div class="lab-card">
+
+                <h3>🧪 Lab 03 — Configure Cloud Networking</h3>
+
+                <p>
+                    Study virtual networks, subnets, IP addressing,
+                    routing and network security rules.
+                </p>
+
+            </div>
+
+
+            <div class="lab-card">
+
+                <h3>🧪 Lab 04 — Create Cloud Storage</h3>
+
+                <p>
+                    Understand object storage, upload files,
+                    configure access permissions and explore
+                    storage management.
+                </p>
+
+            </div>
+
+
+            <div class="lab-card">
+
+                <h3>🧪 Lab 05 — Configure IAM</h3>
+
+                <p>
+                    Create an identity, assign appropriate
+                    permissions and understand role-based
+                    access management.
+                </p>
+
+            </div>
+
+
+            <div class="lab-card">
+
+                <h3>🧪 Lab 06 — Cloud Monitoring</h3>
+
+                <p>
+                    Explore monitoring dashboards, resource
+                    metrics, logs and alerting concepts.
+                </p>
+
+            </div>
+
+
+            <div class="lab-card">
+
+                <h3>🧪 Lab 07 — Cloud Backup & Recovery</h3>
+
+                <p>
+                    Understand backup policies, snapshots,
+                    restoration and disaster recovery planning.
+                </p>
+
+            </div>
+
+
+            <div class="notice">
+
+                <strong>Lab Safety:</strong>
+                Cloud services can generate charges.
+                Use free-tier eligible resources where available,
+                review pricing before deployment and remove
+                unused resources after completing a lab.
+
+            </div>
+
+        </section>
+
+
+        <!-- ROADMAP -->
+
+        <section class="section" id="roadmap">
+
+            <div class="section-heading">
+
+                <h2>Cloud Engineer <span>Learning Roadmap</span></h2>
+
+                <p>
+                    A structured learning path for developing
+                    cloud engineering skills.
+                </p>
+
+            </div>
+
+
+            <div class="roadmap">
+
+
+                <div class="roadmap-item">
+
+                    <h3>01. Linux Fundamentals</h3>
+
+                    <p>
+                        Learn Linux commands, user management,
+                        permissions, processes, storage and networking.
+                    </p>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <h3>02. Networking Fundamentals</h3>
+
+                    <p>
+                        Understand IP addressing, DNS, DHCP,
+                        routing, subnetting, firewalls and TCP/IP.
+                    </p>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <h3>03. Cloud Fundamentals</h3>
+
+                    <p>
+                        Learn cloud architecture, service models,
+                        deployment models and cloud terminology.
+                    </p>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <h3>04. Learn a Cloud Platform</h3>
+
+                    <p>
+                        Start with AWS, Microsoft Azure or
+                        Google Cloud. Learn compute, storage,
+                        networking and IAM.
+                    </p>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <h3>05. Automation & Scripting</h3>
+
+                    <p>
+                        Practice Bash scripting, Python basics
+                        and configuration management using Ansible.
+                    </p>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <h3>06. Containers & DevOps</h3>
+
+                    <p>
+                        Understand Docker, Kubernetes,
+                        CI/CD pipelines and deployment workflows.
+                    </p>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <h3>07. Infrastructure as Code</h3>
+
+                    <p>
+                        Learn Terraform and infrastructure
+                        provisioning through code.
+                    </p>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <h3>08. Practical Cloud Projects</h3>
+
+                    <p>
+                        Build projects involving virtual machines,
+                        cloud networking, monitoring, security
+                        and automated deployments.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL SECTION -->
+
+        <section class="section">
+
+            <div class="info-box">
+
+                <h3>🚀 Your Cloud Journey Starts Here</h3>
+
+                <p>
+                    Cloud computing is an important part of modern
+                    IT infrastructure. Combine Linux, networking,
+                    automation and cloud technologies to develop
+                    practical skills for cloud administration
+                    and engineering roles.
+                </p>
+
+                <br>
+
+                <a href="../index.html" class="btn btn-primary">
+                    Back to TuxTrail Dashboard →
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>TuxTrail</h3>
+
+    <p>
+        Learn Linux. Master Infrastructure. Build Your IT Career.
+    </p>
+
+    <br>
+
+    <p>
+        <a href="../index.html">Home</a>
+        &nbsp; | &nbsp;
+        <a href="#topics">Cloud Topics</a>
+        &nbsp; | &nbsp;
+        <a href="#labs">Practical Labs</a>
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 TuxTrail. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
