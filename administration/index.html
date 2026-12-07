@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Server Administration | TuxTrail</title>
+
+<meta name="description" content="Learn Linux server administration from beginner to advanced. Master systemd, services, SSH, server monitoring, performance management, logs, troubleshooting and practical administration labs.">
+
+<style>
+:root {
+    --bg: #0b1120;
+    --card: #152238;
+    --card2: #1b2b43;
+    --accent: #2496ed;
+    --accent2: #38bdf8;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #293b53;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: var(--accent2);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #7dd3fc;
+}
+
+header {
+    background: #111827;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent2);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: var(--accent2);
+}
+
+.hero {
+    padding: 85px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #101d35, #12345a, #0b1120);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 15px;
+    color: white;
+}
+
+.hero h1 span {
+    color: var(--accent2);
+}
+
+.hero p {
+    max-width: 780px;
+    margin: auto;
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.badge {
+    background: #1e3a5f;
+    border: 1px solid #315b85;
+    padding: 7px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+    color: #bae6fd;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    color: #7dd3fc;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.25s;
+}
+
+.topic-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.topic-card .icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.topic-card h3 {
+    color: #7dd3fc;
+    margin-bottom: 8px;
+}
+
+.topic-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.command {
+    background: #080e19;
+    border: 1px solid #26364c;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 14px 0;
+    overflow-x: auto;
+}
+
+.command pre {
+    color: #86efac;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+    white-space: pre;
+    line-height: 1.8;
+}
+
+.command-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--accent2);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.copy-btn {
+    background: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 11px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.copy-btn:hover {
+    background: var(--accent);
+}
+
+.note {
+    background: #102d27;
+    border-left: 4px solid var(--success);
+    padding: 16px;
+    border-radius: 7px;
+    margin: 18px 0;
+    color: #bbf7d0;
+}
+
+.warning {
+    background: #332511;
+    border-left: 4px solid var(--warning);
+    padding: 16px;
+    border-radius: 7px;
+    margin: 18px 0;
+    color: #fde68a;
+}
+
+.info {
+    background: #10263d;
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    border-radius: 7px;
+    margin: 18px 0;
+    color: #bae6fd;
+}
+
+.danger {
+    background: #351719;
+    border-left: 4px solid var(--danger);
+    padding: 16px;
+    border-radius: 7px;
+    margin: 18px 0;
+    color: #fecaca;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 12px 0;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+code {
+    color: #86efac;
+    background: #080e19;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: Consolas, Monaco, monospace;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    min-width: 550px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #1e3a5f;
+    color: #bae6fd;
+}
+
+td {
+    color: #cbd5e1;
+    background: var(--card);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.lab {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.lab h3 {
+    color: #7dd3fc;
+    margin-bottom: 10px;
+}
+
+.lab strong {
+    color: var(--success);
+}
+
+.faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    background: transparent;
+    color: #7dd3fc;
+    border: none;
+    text-align: left;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.faq-question:hover {
+    background: var(--card2);
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 18px 18px;
+    color: #cbd5e1;
+}
+
+.quiz-question {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.quiz-question h3 {
+    margin-bottom: 12px;
+    color: #7dd3fc;
+    font-size: 16px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 9px;
+    margin: 5px 0;
+    background: #1b2b43;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.quiz-question label:hover {
+    background: #263d5b;
+}
+
+.quiz-question input {
+    margin-right: 8px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 22px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #1478c5;
+    color: white;
+}
+
+#quiz-result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--success);
+}
+
+.module-navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.module-navigation a {
+    display: inline-block;
+    background: #1e3a5f;
+    padding: 12px 18px;
+    border-radius: 7px;
+    border: 1px solid #315b85;
+}
+
+footer {
+    background: #111827;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    margin-top: 40px;
+}
+
+footer a {
+    color: var(--accent2);
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 60px 18px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">🐧 Tux<span>Trail</span></a>
+
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html">Modules</a></li>
+            <li><a href="#topics">Topics</a></li>
+            <li><a href="#commands">Commands</a></li>
+            <li><a href="#labs">Labs</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Linux <span>Server Administration</span></h1>
+
+    <p>
+        Learn how to configure, manage, monitor and maintain Linux servers.
+        Develop practical server administration skills using real-world
+        Linux commands, services, SSH, system monitoring and troubleshooting.
+    </p>
+
+    <div class="badges">
+        <span class="badge">Advanced Level</span>
+        <span class="badge">Practical Learning</span>
+        <span class="badge">Linux Administration</span>
+        <span class="badge">Server Management</span>
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="container" id="introduction">
+
+    <h2 class="section-title">📖 Introduction to Server Administration</h2>
+
+    <div class="card">
+
+        <h3>What is Linux Server Administration?</h3>
+
+        <p>
+            Linux Server Administration is the process of installing,
+            configuring, managing, securing, monitoring and troubleshooting
+            Linux-based servers.
+        </p>
+
+        <p>
+            A Linux Server Administrator ensures that server resources,
+            applications, services and network connectivity work properly.
+        </p>
+
+        <h3>Responsibilities of a Linux Server Administrator</h3>
+
+        <ul>
+            <li>Installing and configuring Linux servers.</li>
+            <li>Managing system services and background processes.</li>
+            <li>Configuring SSH for remote administration.</li>
+            <li>Monitoring CPU, memory and disk utilization.</li>
+            <li>Managing server logs and troubleshooting errors.</li>
+            <li>Maintaining server availability and performance.</li>
+            <li>Managing software packages and updates.</li>
+            <li>Performing backup and recovery operations.</li>
+            <li>Managing network connectivity and hostname configuration.</li>
+            <li>Maintaining server security and access permissions.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- LEARNING ROADMAP -->
+
+<section class="container" id="topics">
+
+    <h2 class="section-title">🗺️ Server Administration Roadmap</h2>
+
+    <p class="section-description">
+        Important topics you should understand to become a Linux Server Administrator.
+    </p>
+
+    <div class="grid">
+
+        <div class="topic-card">
+            <div class="icon">⚙️</div>
+            <h3>Systemd & Services</h3>
+            <p>Understand systemd, service management, targets and system startup.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">🔐</div>
+            <h3>SSH Administration</h3>
+            <p>Learn remote server access, SSH configuration and authentication.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">📊</div>
+            <h3>Server Monitoring</h3>
+            <p>Monitor CPU, RAM, disk utilization, processes and system load.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">📋</div>
+            <h3>Log Management</h3>
+            <p>Understand journalctl, system logs and troubleshooting techniques.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">🌐</div>
+            <h3>Network Administration</h3>
+            <p>Manage IP addresses, DNS, hostname and network connectivity.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">📦</div>
+            <h3>Package Management</h3>
+            <p>Install, update, remove and manage Linux software packages.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">💾</div>
+            <h3>Storage Management</h3>
+            <p>Manage filesystems, partitions, mounts and storage utilization.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">🛡️</div>
+            <h3>Server Security</h3>
+            <p>Understand permissions, firewalls, SSH security and access control.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">🔧</div>
+            <h3>Troubleshooting</h3>
+            <p>Identify and resolve common Linux server problems.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">⏱️</div>
+            <h3>Time Synchronization</h3>
+            <p>Configure system time, timezone and NTP synchronization.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">📁</div>
+            <h3>Backup & Recovery</h3>
+            <p>Understand backup strategies, recovery and data protection.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="icon">🚀</div>
+            <h3>Performance Management</h3>
+            <p>Analyze system load and identify performance bottlenecks.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SYSTEMD -->
+
+<section class="container" id="systemd">
+
+    <h2 class="section-title">⚙️ 1. Systemd & Service Management</h2>
+
+    <div class="card">
+
+        <h3>What is systemd?</h3>
+
+        <p>
+            Systemd is a system and service manager used by many modern
+            Linux distributions. It manages services, system startup,
+            dependencies and system targets.
+        </p>
+
+        <h3>Important systemd commands</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check system status
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>systemctl status</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check a service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>systemctl status sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Start a service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl start sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Stop a service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl stop sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Restart a service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl restart sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Reload service configuration
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl reload sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Enable service at boot
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl enable sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Disable service at boot
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl disable sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Enable and start service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl enable --now sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                List active services
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>systemctl list-units --type=service</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                List failed services
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>systemctl --failed</pre>
+        </div>
+
+        <div class="note">
+            <strong>Important:</strong>
+            <code>start</code> starts a service immediately.
+            <code>enable</code> configures it to start automatically
+            during boot. These are different operations.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SSH -->
+
+<section class="container" id="ssh">
+
+    <h2 class="section-title">🔐 2. SSH Remote Administration</h2>
+
+    <div class="card">
+
+        <h3>What is SSH?</h3>
+
+        <p>
+            SSH (Secure Shell) is a network protocol that allows administrators
+            to securely connect to and manage remote Linux servers.
+        </p>
+
+        <h3>Important SSH commands</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Install SSH server on RHEL
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo dnf install openssh-server -y</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Start SSH service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl enable --now sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check SSH status
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo systemctl status sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Connect to remote server
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ssh username@192.168.1.100</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Copy file to remote server
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>scp file.txt username@192.168.1.100:/home/username/</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Copy directory to remote server
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>scp -r directory/ username@192.168.1.100:/home/username/</pre>
+        </div>
+
+        <h3>SSH Configuration File</h3>
+
+        <p>
+            The main SSH server configuration file is:
+        </p>
+
+        <div class="command">
+            <div class="command-header">
+                SSH configuration
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>/etc/ssh/sshd_config</pre>
+        </div>
+
+        <h3>Important SSH configuration parameters</h3>
+
+        <ul>
+            <li><code>Port</code> - Defines the SSH listening port.</li>
+            <li><code>PermitRootLogin</code> - Controls direct root login.</li>
+            <li><code>PasswordAuthentication</code> - Controls password authentication.</li>
+            <li><code>PubkeyAuthentication</code> - Controls public key authentication.</li>
+            <li><code>AllowUsers</code> - Specifies permitted users.</li>
+        </ul>
+
+        <div class="warning">
+            Always validate SSH configuration before reloading the service.
+            Keep an existing administrative session open while testing changes
+            to avoid losing remote access.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MONITORING -->
+
+<section class="container" id="monitoring">
+
+    <h2 class="section-title">📊 3. Server Monitoring</h2>
+
+    <div class="card">
+
+        <h3>What is server monitoring?</h3>
+
+        <p>
+            Server monitoring is the process of checking system resources
+            and performance to ensure that a server is working correctly.
+        </p>
+
+        <h3>CPU Monitoring</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Display CPU and process information
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>top</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Interactive process monitoring
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>htop</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                CPU information
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>lscpu</pre>
+        </div>
+
+        <h3>Memory Monitoring</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check RAM usage
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>free -h</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display memory information
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>cat /proc/meminfo</pre>
+        </div>
+
+        <h3>Disk Monitoring</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check filesystem usage
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>df -h</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check directory size
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>du -sh /var/log</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display block devices
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>lsblk</pre>
+        </div>
+
+        <h3>Load Monitoring</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check system load
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>uptime</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display running processes
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ps aux</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display system activity
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>vmstat 2 5</pre>
+        </div>
+
+        <div class="note">
+            <strong>Administrator Tip:</strong>
+            Monitor CPU, memory, disk space and system load regularly.
+            High resource utilization may indicate a performance problem.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOG MANAGEMENT -->
+
+<section class="container" id="logs">
+
+    <h2 class="section-title">📋 4. Server Log Management</h2>
+
+    <div class="card">
+
+        <h3>What are system logs?</h3>
+
+        <p>
+            System logs contain information about operating system events,
+            authentication, services, applications and errors.
+            Administrators use logs to investigate problems.
+        </p>
+
+        <h3>Important log directories</h3>
+
+        <ul>
+            <li><code>/var/log/</code> - Main system log directory.</li>
+            <li><code>/var/log/messages</code> - General system messages on many RHEL systems.</li>
+            <li><code>/var/log/secure</code> - Authentication and security-related events on RHEL.</li>
+            <li><code>/var/log/cron</code> - Cron-related events on systems that maintain this file.</li>
+            <li><code>/var/log/audit/</code> - Audit logs when auditd is configured.</li>
+        </ul>
+
+        <h3>Important commands</h3>
+
+        <div class="command">
+            <div class="command-header">
+                View system journal
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>journalctl</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                View recent logs
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>journalctl -n 50</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Follow live logs
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>journalctl -f</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                View logs for a service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>journalctl -u sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                View logs from current boot
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>journalctl -b</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                View kernel messages
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>dmesg</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                View last log entries
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>tail -f /var/log/messages</pre>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NETWORK ADMINISTRATION -->
+
+<section class="container" id="network">
+
+    <h2 class="section-title">🌐 5. Server Network Administration</h2>
+
+    <div class="card">
+
+        <h3>Important network commands</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Display IP addresses
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ip addr</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display routing table
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ip route</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check network connections
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ss -tulnp</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check DNS resolution
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>getent hosts google.com</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Test network connectivity
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ping -c 4 8.8.8.8</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display hostname
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>hostnamectl</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Change hostname
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo hostnamectl set-hostname server01</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display listening ports
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo ss -lntup</pre>
+        </div>
+
+        <div class="info">
+            These commands are useful when investigating server connectivity,
+            DNS problems, routing issues and services that are not listening
+            on their expected ports.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PACKAGE MANAGEMENT -->
+
+<section class="container" id="packages">
+
+    <h2 class="section-title">📦 6. Package Management</h2>
+
+    <div class="card">
+
+        <h3>RHEL / CentOS / Rocky Linux / AlmaLinux</h3>
+
+        <p>
+            DNF is the package manager used by modern RHEL-based distributions.
+        </p>
+
+        <div class="command">
+            <div class="command-header">
+                Install a package
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo dnf install httpd -y</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Remove a package
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo dnf remove httpd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Update packages
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo dnf update</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Search for packages
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>dnf search nginx</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display installed packages
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>dnf list installed</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Find package information
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>dnf info httpd</pre>
+        </div>
+
+        <h3>Ubuntu / Debian</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Update package information
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo apt update</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Install a package
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo apt install nginx</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Upgrade packages
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo apt upgrade</pre>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TIME -->
+
+<section class="container" id="time">
+
+    <h2 class="section-title">⏱️ 7. Time & NTP Administration</h2>
+
+    <div class="card">
+
+        <h3>What is NTP?</h3>
+
+        <p>
+            Network Time Protocol (NTP) is used to synchronize system clocks
+            with time servers over a network.
+        </p>
+
+        <div class="command">
+            <div class="command-header">
+                Check current date and time
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>date</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display timezone information
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>timedatectl</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                List available timezones
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>timedatectl list-timezones</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Set timezone
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo timedatectl set-timezone Asia/Kolkata</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check NTP synchronization
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>timedatectl status</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Enable network time synchronization
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>sudo timedatectl set-ntp true</pre>
+        </div>
+
+        <div class="note">
+            Chrony is commonly used for NTP synchronization on RHEL systems.
+            Its services are generally named <code>chronyd</code>.
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check Chrony status
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>chronyc tracking</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display time sources
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>chronyc sources -v</pre>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROCESS MANAGEMENT -->
+
+<section class="container" id="processes">
+
+    <h2 class="section-title">🔄 8. Process Management</h2>
+
+    <div class="card">
+
+        <h3>What is a process?</h3>
+
+        <p>
+            A process is an instance of a running program.
+            Linux administrators monitor processes to manage resources
+            and troubleshoot applications.
+        </p>
+
+        <div class="command">
+            <div class="command-header">
+                Display all processes
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ps aux</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Search for a process
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>pgrep sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display process tree
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>pstree</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display process details
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ps -ef</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Display process resource usage
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>top</pre>
+        </div>
+
+        <h3>Process signals</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Send a termination request
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>kill -TERM PID</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Send a hangup signal
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>kill -HUP PID</pre>
+        </div>
+
+        <div class="note">
+            Always identify the correct process before sending signals.
+            Prefer graceful termination where possible.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BACKUP -->
+
+<section class="container" id="backup">
+
+    <h2 class="section-title">💾 9. Server Backup & Recovery</h2>
+
+    <div class="card">
+
+        <h3>What is server backup?</h3>
+
+        <p>
+            Server backup is the process of creating copies of important
+            system files and data so they can be restored when necessary.
+        </p>
+
+        <h3>Important backup commands</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Create a compressed archive
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>tar -czvf backup.tar.gz /home/user/data</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Extract an archive
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>tar -xzvf backup.tar.gz</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Synchronize directories
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>rsync -av /home/user/data/ /backup/data/</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Copy files to a remote server
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>scp backup.tar.gz user@192.168.1.100:/backup/</pre>
+        </div>
+
+        <div class="warning">
+            A backup is useful only when it can be restored successfully.
+            Regularly test recovery procedures and protect backup copies
+            from unauthorized access.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TROUBLESHOOTING -->
+
+<section class="container" id="troubleshooting">
+
+    <h2 class="section-title">🔧 10. Server Troubleshooting</h2>
+
+    <p class="section-description">
+        Common Linux server problems and commands used to investigate them.
+    </p>
+
+    <div class="card">
+
+        <h3>Problem 1: Service is not starting</h3>
+
+        <p><strong>Investigation commands:</strong></p>
+
+        <div class="command">
+            <div class="command-header">
+                Check service status
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>systemctl status httpd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Inspect service logs
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>journalctl -u httpd -n 50</pre>
+        </div>
+
+        <h3>Problem 2: Server disk is full</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check filesystem usage
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>df -h</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Identify large directories
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>du -xhd1 /var</pre>
+        </div>
+
+        <h3>Problem 3: High memory utilization</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check memory usage
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>free -h</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Identify memory-intensive processes
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ps aux --sort=-%mem | head</pre>
+        </div>
+
+        <h3>Problem 4: Network connectivity issue</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check interfaces
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ip addr</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check routing
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ip route</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Test connectivity
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ping -c 4 8.8.8.8</pre>
+        </div>
+
+        <h3>Problem 5: SSH connection failure</h3>
+
+        <div class="command">
+            <div class="command-header">
+                Check SSH service
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>systemctl status sshd</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check listening ports
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>ss -lntp</pre>
+        </div>
+
+        <div class="command">
+            <div class="command-header">
+                Check SSH logs
+                <button class="copy-btn">Copy</button>
+            </div>
+            <pre>journalctl -u sshd</pre>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRACTICAL LABS -->
+
+<section class="container" id="labs">
+
+    <h2 class="section-title">🧪 Practical Server Administration Labs</h2>
+
+    <p class="section-description">
+        Practice these tasks on your RHEL, Rocky Linux or Ubuntu virtual machine.
+    </p>
+
+    <div class="lab">
+
+        <h3>Lab 1: Service Management</h3>
+
+        <strong>Objective:</strong>
+
+        <p>Install and manage the Apache web server.</p>
+
+        <ol>
+            <li>Install the Apache package.</li>
+            <li>Check the Apache service status.</li>
+            <li>Start the Apache service.</li>
+            <li>Enable Apache during system startup.</li>
+            <li>Verify the service is running.</li>
+            <li>Inspect the service logs.</li>
+        </ol>
+
+        <strong>Expected package:</strong>
+        <code>httpd</code> on RHEL-based systems.
+        <code>apache2</code> on Ubuntu.
+
+    </div>
+
+    <div class="lab">
+
+        <h3>Lab 2: SSH Configuration</h3>
+
+        <strong>Objective:</strong>
+
+        <p>Configure SSH remote administration between two Linux virtual machines.</p>
+
+        <ol>
+            <li>Install OpenSSH Server.</li>
+            <li>Start the SSH service.</li>
+            <li>Find the server IP address.</li>
+            <li>Connect from another Linux machine.</li>
+            <li>Transfer a test file using SCP.</li>
+            <li>Check SSH logs.</li>
+        </ol>
+
+    </div>
+
+    <div class="lab">
+
+        <h3>Lab 3: Server Monitoring</h3>
+
+        <strong>Objective:</strong>
+
+        <p>Monitor the server's resource utilization.</p>
+
+        <ol>
+            <li>Check CPU information.</li>
+            <li>Check available RAM.</li>
+            <li>Check disk utilization.</li>
+            <li>Identify running processes.</li>
+            <li>Check system uptime and load average.</li>
+            <li>Prepare a short resource utilization report.</li>
+        </ol>
+
+    </div>
+
+    <div class="lab">
+
+        <h3>Lab 4: Log Investigation</h3>
+
+        <strong>Objective:</strong>
+
+        <p>Investigate service-related errors using system logs.</p>
+
+        <ol>
+            <li>Display the latest system logs.</li>
+            <li>View logs for the SSH service.</li>
+            <li>Filter logs from the current boot.</li>
+            <li>Identify failed system services.</li>
+            <li>Investigate the cause of a failed service.</li>
+        </ol>
+
+    </div>
+
+    <div class="lab">
+
+        <h3>Lab 5: Server Backup</h3>
+
+        <strong>Objective:</strong>
+
+        <p>Create and verify a backup of a test directory.</p>
+
+        <ol>
+            <li>Create a test directory.</li>
+            <li>Add sample files.</li>
+            <li>Create a compressed tar archive.</li>
+            <li>Verify the archive contents.</li>
+            <li>Extract the archive into a separate directory.</li>
+            <li>Compare the original and restored files.</li>
+        </ol>
+
+    </div>
+
+    <div class="lab">
+
+        <h3>Lab 6: Complete Server Troubleshooting</h3>
+
+        <strong>Objective:</strong>
+
+        <p>Investigate a simulated server problem.</p>
+
+        <ol>
+            <li>Identify failed services.</li>
+            <li>Check CPU and memory utilization.</li>
+            <li>Check filesystem utilization.</li>
+            <li>Inspect relevant system logs.</li>
+            <li>Check network connectivity.</li>
+            <li>Document the issue and its resolution.</li>
+        </ol>
+
+    </div>
+
+</section>
+
+
+<!-- QUICK REFERENCE -->
+
+<section class="container" id="reference">
+
+    <h2 class="section-title">📚 Important Command Quick Reference</h2>
+
+    <div class="card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>systemctl status</td><td>Check system or service status</td></tr>
+                    <tr><td>systemctl restart</td><td>Restart a service</td></tr>
+                    <tr><td>systemctl enable</td><td>Enable service at boot</td></tr>
+                    <tr><td>journalctl</td><td>View system journal logs</td></tr>
+                    <tr><td>journalctl -u</td><td>View logs for a service</td></tr>
+                    <tr><td>top</td><td>Monitor processes and CPU</td></tr>
+                    <tr><td>free -h</td><td>Check memory utilization</td></tr>
+                    <tr><td>df -h</td><td>Check filesystem utilization</td></tr>
+                    <tr><td>du -sh</td><td>Check directory size</td></tr>
+                    <tr><td>uptime</td><td>Check uptime and load average</td></tr>
+                    <tr><td>ps aux</td><td>Display running processes</td></tr>
+                    <tr><td>ss -tulnp</td><td>Display listening ports and sockets</td></tr>
+                    <tr><td>ip addr</td><td>Display IP addresses</td></tr>
+                    <tr><td>ip route</td><td>Display routing information</td></tr>
+                    <tr><td>hostnamectl</td><td>Manage hostname information</td></tr>
+                    <tr><td>timedatectl</td><td>Manage date and timezone settings</td></tr>
+                    <tr><td>chronyc tracking</td><td>Check Chrony synchronization</td></tr>
+                    <tr><td>dnf install</td><td>Install software packages</td></tr>
+                    <tr><td>rsync -av</td><td>Synchronize files and directories</td></tr>
+                    <tr><td>scp</td><td>Securely transfer files</td></tr>
+                    <tr><td>tar -czvf</td><td>Create compressed archives</td></tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="container" id="faq">
+
+    <h2 class="section-title">❓ Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            1. What is Linux Server Administration?
+        </button>
+        <div class="faq-answer">
+            Linux Server Administration involves configuring, maintaining,
+            monitoring, securing and troubleshooting Linux servers.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            2. What is the difference between systemctl start and enable?
+        </button>
+        <div class="faq-answer">
+            Start runs a service immediately. Enable configures the service
+            to start automatically during system boot.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            3. What is SSH used for?
+        </button>
+        <div class="faq-answer">
+            SSH provides secure remote access to Linux systems over a network.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            4. How do you check RAM utilization?
+        </button>
+        <div class="faq-answer">
+            Use the free -h command to display memory utilization in
+            human-readable units.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            5. How do you check failed services?
+        </button>
+        <div class="faq-answer">
+            Use systemctl --failed to display failed systemd units.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            6. What is journalctl?
+        </button>
+        <div class="faq-answer">
+            Journalctl is used to view and investigate logs collected
+            by the systemd journal.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            7. What is NTP?
+        </button>
+        <div class="faq-answer">
+            Network Time Protocol is used to synchronize system clocks
+            with network time sources.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            8. Which command checks disk utilization?
+        </button>
+        <div class="faq-answer">
+            The df -h command displays filesystem disk usage in
+            human-readable format.
+        </div>
+    </div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="container" id="quiz">
+
+    <h2 class="section-title">📝 Server Administration Knowledge Test</h2>
+
+    <p class="section-description">
+        Test your understanding of Linux server administration.
+    </p>
+
+    <form id="quiz-form">
+
+        <div class="quiz-question">
+            <h3>1. Which command manages systemd services?</h3>
+
+            <label><input type="radio" name="q1" value="a"> service-manager</label>
+            <label><input type="radio" name="q1" value="b"> systemctl</label>
+            <label><input type="radio" name="q1" value="c"> processctl</label>
+            <label><input type="radio" name="q1" value="d"> initconfig</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>2. Which command checks memory utilization?</h3>
+
+            <label><input type="radio" name="q2" value="a"> df -h</label>
+            <label><input type="radio" name="q2" value="b"> lsblk</label>
+            <label><input type="radio" name="q2" value="c"> free -h</label>
+            <label><input type="radio" name="q2" value="d"> ip addr</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>3. Which protocol is used for secure remote administration?</h3>
+
+            <label><input type="radio" name="q3" value="a"> FTP</label>
+            <label><input type="radio" name="q3" value="b"> HTTP</label>
+            <label><input type="radio" name="q3" value="c"> SSH</label>
+            <label><input type="radio" name="q3" value="d"> DHCP</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>4. Which command displays failed systemd units?</h3>
+
+            <label><input type="radio" name="q4" value="a"> systemctl --failed</label>
+            <label><input type="radio" name="q4" value="b"> systemctl --running</label>
+            <label><input type="radio" name="q4" value="c"> systemctl --stop</label>
+            <label><input type="radio" name="q4" value="d"> systemctl --error</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>5. Which command displays system journal logs?</h3>
+
+            <label><input type="radio" name="q5" value="a"> logctl</label>
+            <label><input type="radio" name="q5" value="b"> journalctl</label>
+            <label><input type="radio" name="q5" value="c"> syslog</label>
+            <label><input type="radio" name="q5" value="d"> systemlog</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>6. Which command checks filesystem utilization?</h3>
+
+            <label><input type="radio" name="q6" value="a"> free -h</label>
+            <label><input type="radio" name="q6" value="b"> top</label>
+            <label><input type="radio" name="q6" value="c"> df -h</label>
+            <label><input type="radio" name="q6" value="d"> uptime</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>7. Which command displays listening network ports?</h3>
+
+            <label><input type="radio" name="q7" value="a"> ss -lntup</label>
+            <label><input type="radio" name="q7" value="b"> ls -l</label>
+            <label><input type="radio" name="q7" value="c"> df -h</label>
+            <label><input type="radio" name="q7" value="d"> free -m</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>8. Which tool is commonly used for NTP on RHEL?</h3>
+
+            <label><input type="radio" name="q8" value="a"> rsync</label>
+            <label><input type="radio" name="q8" value="b"> Chrony</label>
+            <label><input type="radio" name="q8" value="c"> Apache</label>
+            <label><input type="radio" name="q8" value="d"> Samba</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>9. Which command displays system uptime?</h3>
+
+            <label><input type="radio" name="q9" value="a"> uptime</label>
+            <label><input type="radio" name="q9" value="b"> hostname</label>
+            <label><input type="radio" name="q9" value="c"> date</label>
+            <label><input type="radio" name="q9" value="d"> whoami</label>
+        </div>
+
+        <div class="quiz-question">
+            <h3>10. Which command securely copies files between systems?</h3>
+
+            <label><input type="radio" name="q10" value="a"> cp</label>
+            <label><input type="radio" name="q10" value="b"> mv</label>
+            <label><input type="radio" name="q10" value="c"> scp</label>
+            <label><input type="radio" name="q10" value="d"> mkdir</label>
+        </div>
+
+        <button type="submit" class="btn">Submit Quiz</button>
+
+        <button type="reset" class="btn" style="background:#475569;">
+            Reset Quiz
+        </button>
+
+        <div id="quiz-result" aria-live="polite"></div>
+
+    </form>
+
+</section>
+
+
+<!-- MODULE NAVIGATION -->
+
+<section class="container">
+
+    <h2 class="section-title">🚀 Continue Learning</h2>
+
+    <div class="card">
+
+        <p>
+            Continue exploring other Linux and DevOps modules
+            available on TuxTrail.
+        </p>
+
+        <div class="grid">
+
+            <div class="topic-card">
+                <h3>🐳 Docker</h3>
+                <p>Learn containerization and Docker fundamentals.</p>
+                <a href="../docker/index.html">Explore Docker →</a>
+            </div>
+
+            <div class="topic-card">
+                <h3>☸️ Kubernetes</h3>
+                <p>Learn container orchestration and cluster management.</p>
+                <a href="../kubernetes/index.html">Explore Kubernetes →</a>
+            </div>
+
+            <div class="topic-card">
+                <h3>🔗 Ansible</h3>
+                <p>Learn configuration management and automation.</p>
+                <a href="../ansible/index.html">Explore Ansible →</a>
+            </div>
+
+            <div class="topic-card">
+                <h3>☁️ Cloud Computing</h3>
+                <p>Understand cloud computing and cloud infrastructure.</p>
+                <a href="../cloud/index.html">Explore Cloud →</a>
+            </div>
+
+        </div>
+
+        <div class="module-navigation">
+            <a href="../index.html">← Back to Home</a>
+            <a href="../index.html">Explore All Modules →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <h3>🐧 TuxTrail</h3>
+
+    <p>Learn Linux. Build Skills. Become an Administrator.</p>
+
+    <p>
+        © 2026 TuxTrail | Linux Learning Platform
+    </p>
+
+    <p>
+        <a href="../index.html">Back to Homepage</a>
+    </p>
+
+</footer>
+
+
+<script>
+
+/* COPY COMMAND BUTTONS */
+
+document.querySelectorAll(".copy-btn").forEach(button => {
+
+    button.addEventListener("click", async function() {
+
+        const command = this.closest(".command").querySelector("pre").innerText;
+
+        try {
+
+            await navigator.clipboard.writeText(command);
+
+            const originalText = this.innerText;
+
+            this.innerText = "Copied!";
+
+            setTimeout(() => {
+                this.innerText = originalText;
+            }, 1500);
+
+        } catch (error) {
+
+            this.innerText = "Copy failed";
+
+            setTimeout(() => {
+                this.innerText = "Copy";
+            }, 1500);
+
+        }
+
+    });
+
+});
+
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const answer = this.nextElementSibling;
+
+        const isOpen = answer.style.display === "block";
+
+        document.querySelectorAll(".faq-answer").forEach(item => {
+            item.style.display = "none";
+        });
+
+        answer.style.display = isOpen ? "none" : "block";
+
+    });
+
+});
+
+
+/* QUIZ FUNCTIONALITY */
+
+const quizForm = document.getElementById("quiz-form");
+
+quizForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "c",
+        q4: "a",
+        q5: "b",
+        q6: "c",
+        q7: "a",
+        q8: "b",
+        q9: "a",
+        q10: "c"
+    };
+
+    let score = 0;
+
+    let attempted = 0;
+
+    for (const question in answers) {
+
+        const selected = quizForm.querySelector(
+            `input[name="${question}"]:checked`
+        );
+
+        if (selected) {
+
+            attempted++;
+
+            if (selected.value === answers[question]) {
+                score++;
+            }
+
+        }
+
+    }
+
+    const result = document.getElementById("quiz-result");
+
+    if (attempted < 10) {
+
+        result.style.color = "#fbbf24";
+
+        result.innerText =
+            "Please answer all 10 questions. Attempted: " +
+            attempted + "/10";
+
+        return;
+
+    }
+
+    let message = "";
+
+    if (score === 10) {
+        message = "Excellent! Perfect score!";
+    } else if (score >= 7) {
+        message = "Great work! You have a good understanding.";
+    } else if (score >= 5) {
+        message = "Good attempt! Revise the topics and try again.";
+    } else {
+        message = "Keep learning! Review the module and practice again.";
+    }
+
+    result.style.color = "#22c55e";
+
+    result.innerHTML =
+        "Your Score: " + score + "/10<br>" +
+        message;
+
+});
+
+
+/* RESET QUIZ RESULT */
+
+quizForm.addEventListener("reset", function() {
+
+    document.getElementById("quiz-result").innerText = "";
+
+});
+
+</script>
+
+</body>
+</html>
