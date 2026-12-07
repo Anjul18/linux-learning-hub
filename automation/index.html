@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Automation | TuxTrail</title>
+
+<meta name="description" content="Learn Linux automation, cron, crontab, anacron, shell scripting, Python automation, systemd timers and practical Linux administration tasks.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b1120;
+    --card: #151f32;
+    --card-hover: #1c2940;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #38bdf8;
+    --border: #263449;
+    --green: #4ade80;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    background: #101a2c;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 75px 8%;
+    text-align: center;
+    background: linear-gradient(135deg, #101e36, #0b1120);
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 15px;
+    background: #12334a;
+    color: var(--accent);
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 750px;
+    margin: auto;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    background: var(--card-hover);
+    border-color: var(--accent);
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: #12334a;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.topic {
+    margin-bottom: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.topic h3 {
+    color: var(--accent);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.topic p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.topic ul {
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.topic li {
+    margin-bottom: 7px;
+}
+
+code {
+    color: var(--green);
+    font-family: Consolas, monospace;
+}
+
+pre {
+    background: #080e19;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    overflow-x: auto;
+    margin: 15px 0;
+    color: var(--green);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.note {
+    border-left: 4px solid var(--accent);
+    padding: 13px 16px;
+    background: #10243a;
+    color: #cbd5e1;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.warning {
+    border-left: 4px solid #facc15;
+    padding: 13px 16px;
+    background: #292513;
+    color: #fde68a;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border: 1px solid var(--border);
+}
+
+th {
+    background: #1c2b40;
+    color: var(--accent);
+}
+
+td {
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #07111f;
+    padding: 11px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #7dd3fc;
+    transform: translateY(-2px);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: #101a2c;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer span {
+    color: var(--accent);
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .container {
+        padding: 40px 18px;
+    }
+
+    .topic {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">🐧 Tux<span>Trail</span></a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#topics">Topics</a>
+        <a href="#commands">Commands</a>
+        <a href="#labs">Practical Labs</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <span class="tag">⚙️ Automation & Advanced Linux</span>
+
+    <h1>Linux <span>Automation</span></h1>
+
+    <p>
+        Learn how to automate repetitive Linux administration tasks
+        using Cron, Crontab, Anacron, Shell Scripting, Python and
+        Systemd Timers through practical examples.
+    </p>
+
+    <a href="#topics" class="btn">Start Learning →</a>
+
+</section>
+
+<main class="container">
+
+<section id="topics">
+
+    <h2 class="section-title">⚙️ Automation Learning Path</h2>
+
+    <p class="section-description">
+        Follow these topics to understand Linux automation from
+        beginner to advanced administration.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">⏰</div>
+            <h3>Cron & Crontab</h3>
+            <p>
+                Schedule repetitive Linux tasks using cron jobs
+                and understand crontab configuration.
+            </p>
+            <span class="badge">Intermediate</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">📅</div>
+            <h3>Anacron</h3>
+            <p>
+                Schedule periodic jobs on systems that may not
+                remain running continuously.
+            </p>
+            <span class="badge">Intermediate</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">📜</div>
+            <h3>Shell Scripting</h3>
+            <p>
+                Automate administration tasks using Bash scripts,
+                conditions, loops and functions.
+            </p>
+            <span class="badge">Intermediate</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐍</div>
+            <h3>Python Automation</h3>
+            <p>
+                Use Python for file handling, system monitoring
+                and repetitive administrative tasks.
+            </p>
+            <span class="badge">Advanced</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Systemd Timers</h3>
+            <p>
+                Schedule services and tasks using systemd timer
+                units.
+            </p>
+            <span class="badge">Advanced</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔄</div>
+            <h3>Automation Projects</h3>
+            <p>
+                Build practical automation workflows for Linux
+                system administration.
+            </p>
+            <span class="badge">Practical</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="commands">
+
+    <h2 class="section-title">📚 Linux Automation Commands</h2>
+
+    <p class="section-description">
+        Important commands and examples used in Linux automation.
+    </p>
+
+    <div class="topic">
+
+        <h3>1. Cron & Crontab</h3>
+
+        <p>
+            Cron is a Linux service that executes scheduled tasks
+            automatically at specified times.
+        </p>
+
+        <pre><code># Display current user's cron jobs
+crontab -l
+
+# Edit current user's cron jobs
+crontab -e
+
+# Remove current user's cron jobs
+crontab -r
+
+# Edit another user's cron jobs (root required)
+crontab -u username -e
+
+# Display another user's cron jobs (root required)
+crontab -u username -l
+
+# Check cron service
+systemctl status crond
+
+# Enable cron at boot
+systemctl enable crond
+
+# Start cron service
+systemctl start crond</code></pre>
+
+        <div class="note">
+            On Debian and Ubuntu, the cron service is generally
+            named <code>cron</code>. On RHEL-based systems, it is
+            generally named <code>crond</code>.
+        </div>
+
+        <h3>Crontab Syntax</h3>
+
+        <pre><code>* * * * * command
+| | | | |
+| | | | └── Day of week (0-7)
+| | | └──── Month (1-12)
+| | └────── Day of month (1-31)
+| └──────── Hour (0-23)
+└────────── Minute (0-59)</code></pre>
+
+        <h3>Practical Cron Examples</h3>
+
+        <pre><code># Run every minute
+* * * * * /path/to/script.sh
+
+# Run every day at 2:30 AM
+30 2 * * * /path/to/backup.sh
+
+# Run every Sunday at 5 AM
+0 5 * * 0 /path/to/backup.sh
+
+# Run Monday to Friday at 11:30 PM
+30 23 * * 1-5 /path/to/script.sh
+
+# Run on the first day of every month
+0 0 1 * * /path/to/report.sh
+
+# Run every 15 minutes
+*/15 * * * * /path/to/script.sh</code></pre>
+
+        <div class="warning">
+            Always use the correct absolute path for scripts and
+            commands in cron jobs. Cron may have a limited PATH
+            environment compared with an interactive terminal.
+        </div>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>2. Anacron</h3>
+
+        <p>
+            Anacron is used to execute periodic jobs on systems
+            that do not run continuously. It can run missed jobs
+            when the system becomes available again.
+        </p>
+
+        <pre><code># Check Anacron configuration
+cat /etc/anacrontab
+
+# Run Anacron manually (root required)
+anacron -n
+
+# Display Anacron version
+anacron -V
+
+# Check Anacron service or timer
+systemctl status anacron.timer</code></pre>
+
+        <h3>Anacron Configuration Format</h3>
+
+        <pre><code>period_in_days delay_in_minutes job_identifier command</code></pre>
+
+        <h3>Example</h3>
+
+        <pre><code>1 5 daily-backup /usr/local/bin/backup.sh
+7 10 weekly-cleanup /usr/local/bin/cleanup.sh</code></pre>
+
+        <p>
+            The first example schedules a daily job with a
+            five-minute delay. The second schedules a weekly
+            job with a ten-minute delay.
+        </p>
+
+        <div class="note">
+            Anacron is not designed for minute-by-minute scheduling.
+            It is intended for periodic jobs measured in days.
+        </div>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>3. Shell Scripting Automation</h3>
+
+        <p>
+            Shell scripting allows administrators to automate
+            multiple Linux commands inside a single executable file.
+        </p>
+
+        <h3>Create a Script</h3>
+
+        <pre><code># Create a script
+vim backup.sh
+
+# Add the following code
+#!/bin/bash
+
+echo "Starting backup process..."
+
+DATE=$(date +%F)
+
+mkdir -p /tmp/linux-backup
+
+tar -czf "/tmp/linux-backup/backup-$DATE.tar.gz" /etc
+
+echo "Backup completed successfully!"
+
+# Give execute permission
+chmod +x backup.sh
+
+# Execute the script
+./backup.sh</code></pre>
+
+        <div class="warning">
+            This example creates an archive of /etc under /tmp.
+            Ensure sufficient storage space is available.
+        </div>
+
+        <h3>Useful Shell Scripting Concepts</h3>
+
+        <pre><code># Variables
+NAME="Linux"
+echo "$NAME"
+
+# Command substitution
+DATE=$(date)
+
+# Check command exit status
+echo $?
+
+# Conditional statement
+if [ -f /etc/passwd ]; then
+    echo "File exists"
+else
+    echo "File does not exist"
+fi
+
+# Loop
+for USER in root admin guest
+do
+    echo "$USER"
+done
+
+# Function
+greeting() {
+    echo "Welcome to Linux Automation"
+}
+
+greeting</code></pre>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>4. Python Automation</h3>
+
+        <p>
+            Python can automate file operations, directory
+            management, system information collection and
+            administrative workflows.
+        </p>
+
+        <h3>File and Directory Automation</h3>
+
+        <pre><code>#!/usr/bin/env python3
+
+import os
+import shutil
+
+source = "/etc/hostname"
+destination = "/tmp/hostname-backup"
+
+os.makedirs(destination, exist_ok=True)
+
+if os.path.isfile(source):
+    shutil.copy2(source, destination)
+    print("File copied successfully")
+else:
+    print("Source file not found")</code></pre>
+
+        <h3>System Information</h3>
+
+        <pre><code>#!/usr/bin/env python3
+
+import platform
+import os
+
+print("Operating System:", platform.system())
+print("Hostname:", platform.node())
+print("Architecture:", platform.machine())
+print("Current Directory:", os.getcwd())</code></pre>
+
+        <h3>Run Python Scripts</h3>
+
+        <pre><code># Check Python version
+python3 --version
+
+# Execute Python script
+python3 automation.py
+
+# Check script syntax
+python3 -m py_compile automation.py</code></pre>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>5. Systemd Timers</h3>
+
+        <p>
+            Systemd timers provide another method for scheduling
+            tasks in Linux using service and timer unit files.
+        </p>
+
+        <h3>Check Timers</h3>
+
+        <pre><code># List active timers
+systemctl list-timers
+
+# List all timers
+systemctl list-timers --all
+
+# Check a specific timer
+systemctl status backup.timer
+
+# View timer logs
+journalctl -u backup.service</code></pre>
+
+        <h3>Example Timer Configuration</h3>
+
+        <p>
+            Create a service file named
+            <code>/etc/systemd/system/backup.service</code>.
+        </p>
+
+        <pre><code>[Unit]
+Description=Linux Backup Task
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh</code></pre>
+
+        <p>
+            Create another file named
+            <code>/etc/systemd/system/backup.timer</code>.
+        </p>
+
+        <pre><code>[Unit]
+Description=Daily Backup Timer
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target</code></pre>
+
+        <h3>Enable the Timer</h3>
+
+        <pre><code># Reload systemd configuration
+systemctl daemon-reload
+
+# Enable and start the timer
+systemctl enable --now backup.timer
+
+# Check timer status
+systemctl status backup.timer
+
+# List scheduled timers
+systemctl list-timers</code></pre>
+
+        <div class="note">
+            The service and timer filenames must match.
+            In this example, backup.timer activates backup.service.
+        </div>
+
+    </div>
+
+</section>
+
+<section id="labs">
+
+    <h2 class="section-title">🧪 Practical Automation Labs</h2>
+
+    <p class="section-description">
+        Practice these real-world Linux administration scenarios.
+    </p>
+
+    <div class="topic">
+
+        <h3>Lab 1: Schedule a Daily Backup</h3>
+
+        <p><strong>Objective:</strong> Schedule an automatic backup
+        of the /etc directory every day at 2 AM.</p>
+
+        <pre><code># Create backup directory
+mkdir -p /backup
+
+# Edit cron jobs
+crontab -e
+
+# Add this entry
+0 2 * * * /usr/bin/tar -czf /backup/etc-backup-$(date +\%F).tar.gz /etc</code></pre>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Lab 2: Monitor Disk Usage Automatically</h3>
+
+        <p><strong>Objective:</strong> Save disk usage information
+        into a log file.</p>
+
+        <pre><code>#!/bin/bash
+
+DATE=$(date)
+
+echo "Disk Usage Report: $DATE" >> /var/log/disk-report.log
+
+df -h >> /var/log/disk-report.log
+
+echo "------------------------" >> /var/log/disk-report.log</code></pre>
+
+        <p>Save the file as <code>disk-monitor.sh</code>.</p>
+
+        <pre><code>chmod +x disk-monitor.sh
+
+sudo ./disk-monitor.sh</code></pre>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Lab 3: Automate User Information</h3>
+
+        <p><strong>Objective:</strong> Display information about
+        local Linux users.</p>
+
+        <pre><code>#!/bin/bash
+
+echo "Linux User Information"
+
+while IFS=: read -r USER PASSWORD UID GID INFO HOME SHELL
+do
+    echo "Username: $USER"
+    echo "UID: $UID"
+    echo "Home: $HOME"
+    echo "Shell: $SHELL"
+    echo "----------------------"
+done < /etc/passwd</code></pre>
+
+        <p>Save and execute:</p>
+
+        <pre><code>chmod +x user-info.sh
+./user-info.sh</code></pre>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">📊 Cron vs Anacron vs Systemd Timer</h2>
+
+    <p class="section-description">
+        Understand the differences between common Linux
+        scheduling mechanisms.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Cron</th>
+                    <th>Anacron</th>
+                    <th>Systemd Timer</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Scheduling</td>
+                    <td>Time-based</td>
+                    <td>Periodic</td>
+                    <td>Calendar or monotonic</td>
+                </tr>
+
+                <tr>
+                    <td>Minute-level jobs</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+
+                <tr>
+                    <td>Missed jobs</td>
+                    <td>Not by default</td>
+                    <td>Can run later</td>
+                    <td>With Persistent=true for calendar timers</td>
+                </tr>
+
+                <tr>
+                    <td>Configuration</td>
+                    <td>Crontab</td>
+                    <td>/etc/anacrontab</td>
+                    <td>.timer and .service files</td>
+                </tr>
+
+                <tr>
+                    <td>Common usage</td>
+                    <td>Scheduled commands</td>
+                    <td>Periodic maintenance</td>
+                    <td>Service scheduling</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">🎯 Important Interview Questions</h2>
+
+    <div class="topic">
+
+        <h3>Q1. What is Linux automation?</h3>
+        <p>
+            Linux automation is the process of executing repetitive
+            administrative tasks automatically using scripts,
+            scheduling tools and automation utilities.
+        </p>
+
+        <h3>Q2. What is Cron?</h3>
+        <p>
+            Cron is a time-based job scheduler used to execute
+            commands or scripts at predefined intervals.
+        </p>
+
+        <h3>Q3. What is Crontab?</h3>
+        <p>
+            Crontab is a file or utility used to manage scheduled
+            cron jobs for users.
+        </p>
+
+        <h3>Q4. What is Anacron?</h3>
+        <p>
+            Anacron schedules periodic jobs and can execute missed
+            jobs when the system becomes available.
+        </p>
+
+        <h3>Q5. What is the difference between Cron and Anacron?</h3>
+        <p>
+            Cron schedules jobs at specific times, whereas Anacron
+            is designed for periodic jobs and can handle missed
+            execution periods.
+        </p>
+
+        <h3>Q6. What is a Systemd Timer?</h3>
+        <p>
+            A systemd timer is a scheduling unit that activates
+            another systemd unit, commonly a service.
+        </p>
+
+        <h3>Q7. Why is Shell Scripting useful?</h3>
+        <p>
+            Shell scripting combines Linux commands into reusable
+            scripts to automate administrative tasks.
+        </p>
+
+        <h3>Q8. Why is Python used in Linux automation?</h3>
+        <p>
+            Python provides libraries and modules for automating
+            file management, system monitoring and other tasks.
+        </p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">🚀 What You Will Learn</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Task Scheduling</h3>
+            <p>Schedule repetitive administrative jobs automatically.</p>
+        </div>
+
+        <div class="card">
+            <h3>Script Automation</h3>
+            <p>Create reusable scripts for everyday Linux operations.</p>
+        </div>
+
+        <div class="card">
+            <h3>System Monitoring</h3>
+            <p>Automate system information and disk usage reports.</p>
+        </div>
+
+        <div class="card">
+            <h3>Administration</h3>
+            <p>Improve efficiency through automated Linux workflows.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section style="text-align:center;">
+
+    <h2 class="section-title">🐧 Keep Learning with TuxTrail</h2>
+
+    <p class="section-description">
+        Continue exploring Linux administration and build
+        your practical system administration skills.
+    </p>
+
+    <a href="../index.html" class="btn">← Back to Home</a>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 <span>TuxTrail</span> | Linux Learning Platform</p>
+    <p>Learn Linux. Practice Linux. Master Linux.</p>
+</footer>
+
+</body>
+</html>
