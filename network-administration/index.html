@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Network Administration | TuxTrail</title>
+
+<meta name="description" content="Learn Linux network administration, NetworkManager, nmcli, nmtui, ip, ss, interface management, routing and network troubleshooting.">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    line-height: 1.7;
+}
+
+header {
+    background: #111827;
+    padding: 22px 8%;
+    border-bottom: 1px solid #263449;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 27px;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-right: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(135deg, #10243e, #0b1120);
+}
+
+.hero h2 {
+    font-size: 38px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.badge {
+    display: inline-block;
+    background: #164e63;
+    color: #67e8f9;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+h3 {
+    color: #38bdf8;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+h4 {
+    color: #7dd3fc;
+    margin: 18px 0 10px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.card {
+    background: #111c2e;
+    border: 1px solid #263449;
+    padding: 23px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.command {
+    background: #020617;
+    border-left: 4px solid #38bdf8;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 12px 0;
+    overflow-x: auto;
+}
+
+code {
+    color: #67e8f9;
+    font-family: Consolas, monospace;
+}
+
+pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.note {
+    background: #172554;
+    border-left: 4px solid #60a5fa;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #422006;
+    border-left: 4px solid #f59e0b;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #334155;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #172554;
+    color: #7dd3fc;
+}
+
+td {
+    color: #cbd5e1;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.quiz-question {
+    margin-bottom: 25px;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+    color: #67e8f9;
+    font-weight: bold;
+}
+
+footer {
+    background: #111827;
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    border-top: 1px solid #263449;
+}
+
+footer a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 TuxTrail</h1>
+    <p>Linux Learning Platform</p>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../index.html">Modules</a>
+        <a href="#topics">Topics</a>
+        <a href="#labs">Practical Labs</a>
+        <a href="#quiz">Quiz</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Linux Network Administration</h2>
+
+    <p>
+        Master Linux network administration using NetworkManager,
+        nmcli, nmtui, ip and ss. Learn interface management,
+        routing, network configuration and troubleshooting
+        through practical administration tasks.
+    </p>
+
+    <span class="badge">Advanced Level</span>
+</div>
+
+<main class="container">
+
+<section>
+    <h3>📘 Introduction to Network Administration</h3>
+
+    <div class="card">
+        <p>
+            Linux Network Administration involves managing,
+            configuring, monitoring and troubleshooting network
+            connectivity on Linux systems.
+        </p>
+
+        <p>
+            A Linux administrator uses different command-line tools
+            and network management services to maintain reliable
+            communication between servers, clients and network devices.
+        </p>
+
+        <h4>Responsibilities of a Network Administrator</h4>
+
+        <ul>
+            <li>Managing network interfaces.</li>
+            <li>Configuring static and dynamic IP addresses.</li>
+            <li>Managing network connections.</li>
+            <li>Configuring default gateways and routes.</li>
+            <li>Managing DNS settings.</li>
+            <li>Monitoring network connections and listening ports.</li>
+            <li>Troubleshooting connectivity issues.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="topics">
+    <h3>🎯 Learning Objectives</h3>
+
+    <div class="grid">
+
+        <div class="card">
+            <h4>NetworkManager</h4>
+            <p>Understand Linux network management services.</p>
+        </div>
+
+        <div class="card">
+            <h4>nmcli</h4>
+            <p>Manage network connections using command-line tools.</p>
+        </div>
+
+        <div class="card">
+            <h4>nmtui</h4>
+            <p>Configure networks through a text-based interface.</p>
+        </div>
+
+        <div class="card">
+            <h4>ip Command</h4>
+            <p>Manage interfaces, addresses and routes.</p>
+        </div>
+
+        <div class="card">
+            <h4>ss Command</h4>
+            <p>Monitor sockets and network connections.</p>
+        </div>
+
+        <div class="card">
+            <h4>Troubleshooting</h4>
+            <p>Diagnose and resolve network problems.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h3>1. NetworkManager</h3>
+
+    <div class="card">
+        <p>
+            NetworkManager is a Linux service responsible for
+            managing network connections and network devices.
+        </p>
+
+        <p>
+            It supports Ethernet, Wi-Fi, VPN and other connection
+            types. It is commonly used in RHEL, Rocky Linux,
+            AlmaLinux, Fedora and other distributions.
+        </p>
+
+        <h4>Check NetworkManager Status</h4>
+
+        <div class="command">
+            <code>systemctl status NetworkManager</code>
+        </div>
+
+        <h4>Start NetworkManager</h4>
+
+        <div class="command">
+            <code>sudo systemctl start NetworkManager</code>
+        </div>
+
+        <h4>Stop NetworkManager</h4>
+
+        <div class="command">
+            <code>sudo systemctl stop NetworkManager</code>
+        </div>
+
+        <h4>Enable NetworkManager at Boot</h4>
+
+        <div class="command">
+            <code>sudo systemctl enable NetworkManager</code>
+        </div>
+
+        <h4>Restart NetworkManager</h4>
+
+        <div class="command">
+            <code>sudo systemctl restart NetworkManager</code>
+        </div>
+
+        <div class="warning">
+            Restarting NetworkManager can interrupt active network
+            connections, including remote administration sessions.
+            Avoid doing this remotely without a recovery plan.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>2. Introduction to nmcli</h3>
+
+    <div class="card">
+        <p>
+            nmcli stands for NetworkManager Command Line Interface.
+            It is used to configure and manage network connections
+            directly from the terminal.
+        </p>
+
+        <h4>Check nmcli Version</h4>
+
+        <div class="command">
+            <code>nmcli --version</code>
+        </div>
+
+        <h4>Display Network Devices</h4>
+
+        <div class="command">
+            <code>nmcli device status</code>
+        </div>
+
+        <h4>Display Network Connections</h4>
+
+        <div class="command">
+            <code>nmcli connection show</code>
+        </div>
+
+        <h4>Display Active Connections</h4>
+
+        <div class="command">
+            <code>nmcli connection show --active</code>
+        </div>
+
+        <h4>Display Device Information</h4>
+
+        <div class="command">
+            <code>nmcli device show</code>
+        </div>
+
+        <h4>Display Device-Specific Information</h4>
+
+        <div class="command">
+            <code>nmcli device show ens33</code>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>3. Managing Network Connections Using nmcli</h3>
+
+    <div class="card">
+
+        <h4>Display All Connections</h4>
+
+        <div class="command">
+            <code>nmcli connection show</code>
+        </div>
+
+        <h4>Activate a Connection</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection up "Wired connection 1"</code>
+        </div>
+
+        <h4>Deactivate a Connection</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection down "Wired connection 1"</code>
+        </div>
+
+        <h4>Create a New Ethernet Connection</h4>
+
+        <div class="command">
+            <pre>sudo nmcli connection add \
+type ethernet 
+ifname ens33 
+con-name office-network</pre>
+        </div>
+
+        <h4>Delete a Connection Profile</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection delete office-network</code>
+        </div>
+
+        <h4>Modify a Connection Name</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection modify office-network connection.id office-lan</code>
+        </div>
+
+        <div class="note">
+            A connection profile stores configuration settings.
+            A network device is the actual network interface.
+            One device can have multiple connection profiles.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>4. Static IP Configuration Using nmcli</h3>
+
+    <div class="card">
+        <p>
+            NetworkManager allows administrators to configure
+            persistent static IP settings using nmcli.
+        </p>
+
+        <h4>Example Configuration</h4>
+
+        <table>
+            <tr>
+                <th>Setting</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Connection</td>
+                <td>office-network</td>
+            </tr>
+            <tr>
+                <td>IP Address</td>
+                <td>192.168.1.50/24</td>
+            </tr>
+            <tr>
+                <td>Gateway</td>
+                <td>192.168.1.1</td>
+            </tr>
+            <tr>
+                <td>DNS</td>
+                <td>8.8.8.8</td>
+            </tr>
+        </table>
+
+        <h4>Configure Static IP</h4>
+
+        <div class="command">
+            <pre>sudo nmcli connection modify office-network \
+ipv4.method manual 
+ipv4.addresses 192.168.1.50/24 
+ipv4.gateway 192.168.1.1 
+ipv4.dns 8.8.8.8</pre>
+        </div>
+
+        <h4>Apply the Configuration</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection up office-network</code>
+        </div>
+
+        <h4>Verify IP Configuration</h4>
+
+        <div class="command">
+            <code>ip addr show ens33</code>
+        </div>
+
+        <div class="warning">
+            Use an IP address and gateway suitable for your actual
+            network. Replace office-network and ens33 with your
+            connection profile and interface names. Reapplying
+            settings may temporarily interrupt connectivity.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>5. DHCP Configuration Using nmcli</h3>
+
+    <div class="card">
+        <p>
+            DHCP allows a Linux system to obtain its IP configuration
+            automatically from a DHCP server.
+        </p>
+
+        <h4>Enable Automatic IPv4 Configuration</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection modify office-network ipv4.method auto</code>
+        </div>
+
+        <h4>Activate the Connection</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection up office-network</code>
+        </div>
+
+        <h4>Verify the Assigned IP</h4>
+
+        <div class="command">
+            <code>ip addr show</code>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>6. Understanding nmtui</h3>
+
+    <div class="card">
+        <p>
+            nmtui stands for NetworkManager Text User Interface.
+            It provides a menu-based interface for managing
+            network connections.
+        </p>
+
+        <h4>Start nmtui</h4>
+
+        <div class="command">
+            <code>sudo nmtui</code>
+        </div>
+
+        <h4>Main Options</h4>
+
+        <ul>
+            <li><strong>Edit a connection:</strong> Modify network settings.</li>
+            <li><strong>Activate a connection:</strong> Enable a connection profile.</li>
+            <li><strong>Set system hostname:</strong> Change the system hostname.</li>
+        </ul>
+
+        <h4>Benefits of nmtui</h4>
+
+        <ul>
+            <li>Easy-to-use text-based interface.</li>
+            <li>No need to remember every nmcli option.</li>
+            <li>Useful for server administration.</li>
+            <li>Can configure static IP and DNS settings.</li>
+        </ul>
+
+        <div class="note">
+            nmtui requires NetworkManager and may need to be installed
+            separately on some minimal Linux installations.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>7. Advanced ip Command</h3>
+
+    <div class="card">
+        <p>
+            The ip command is part of the iproute2 package.
+            It is used to manage interfaces, IP addresses,
+            routing tables and network-related settings.
+        </p>
+
+        <h4>Display Interfaces</h4>
+
+        <div class="command">
+            <code>ip link show</code>
+        </div>
+
+        <h4>Display IP Addresses</h4>
+
+        <div class="command">
+            <code>ip addr show</code>
+        </div>
+
+        <h4>Display IPv4 Addresses</h4>
+
+        <div class="command">
+            <code>ip -4 addr show</code>
+        </div>
+
+        <h4>Display IPv6 Addresses</h4>
+
+        <div class="command">
+            <code>ip -6 addr show</code>
+        </div>
+
+        <h4>Display Routing Table</h4>
+
+        <div class="command">
+            <code>ip route show</code>
+        </div>
+
+        <h4>Display Neighbour Table</h4>
+
+        <div class="command">
+            <code>ip neigh show</code>
+        </div>
+
+        <h4>Check Route to a Destination</h4>
+
+        <div class="command">
+            <code>ip route get 8.8.8.8</code>
+        </div>
+
+        <h4>Display Interface Statistics</h4>
+
+        <div class="command">
+            <code>ip -s link show</code>
+        </div>
+
+        <h4>Temporarily Assign an IP Address</h4>
+
+        <div class="command">
+            <code>sudo ip addr add 192.168.1.60/24 dev ens33</code>
+        </div>
+
+        <h4>Remove an IP Address</h4>
+
+        <div class="command">
+            <code>sudo ip addr del 192.168.1.60/24 dev ens33</code>
+        </div>
+
+        <div class="note">
+            Changes made directly through the ip command generally
+            modify the active network state. They are not a replacement
+            for persistent NetworkManager configuration.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>8. Understanding the ss Command</h3>
+
+    <div class="card">
+        <p>
+            ss stands for Socket Statistics. It displays information
+            about network sockets, listening ports and established
+            network connections.
+        </p>
+
+        <h4>Display All Connections</h4>
+
+        <div class="command">
+            <code>ss -a</code>
+        </div>
+
+        <h4>Display TCP Connections</h4>
+
+        <div class="command">
+            <code>ss -t</code>
+        </div>
+
+        <h4>Display UDP Connections</h4>
+
+        <div class="command">
+            <code>ss -u</code>
+        </div>
+
+        <h4>Display Listening Ports</h4>
+
+        <div class="command">
+            <code>ss -l</code>
+        </div>
+
+        <h4>Display Listening TCP Ports</h4>
+
+        <div class="command">
+            <code>ss -lt</code>
+        </div>
+
+        <h4>Display Listening UDP Ports</h4>
+
+        <div class="command">
+            <code>ss -lu</code>
+        </div>
+
+        <h4>Display Port Numbers and Processes</h4>
+
+        <div class="command">
+            <code>sudo ss -tulnp</code>
+        </div>
+
+        <h4>Display Established TCP Connections</h4>
+
+        <div class="command">
+            <code>ss -t state established</code>
+        </div>
+
+        <h4>Check a Specific Port</h4>
+
+        <div class="command">
+            <code>sudo ss -tulnp | grep ':22'</code>
+        </div>
+
+        <h4>Common TCP States</h4>
+
+        <table>
+            <tr>
+                <th>State</th>
+                <th>Meaning</th>
+            </tr>
+            <tr>
+                <td>LISTEN</td>
+                <td>Waiting for incoming connections.</td>
+            </tr>
+            <tr>
+                <td>ESTAB</td>
+                <td>Connection is established.</td>
+            </tr>
+            <tr>
+                <td>TIME-WAIT</td>
+                <td>Connection is waiting for final cleanup.</td>
+            </tr>
+            <tr>
+                <td>CLOSE-WAIT</td>
+                <td>Remote side has closed its connection.</td>
+            </tr>
+            <tr>
+                <td>SYN-SENT</td>
+                <td>Connection request has been sent.</td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h3>9. Interface Management</h3>
+
+    <div class="card">
+        <p>
+            Interface management involves monitoring and controlling
+            physical and virtual network interfaces.
+        </p>
+
+        <h4>Display Network Interfaces</h4>
+
+        <div class="command">
+            <code>ip link show</code>
+        </div>
+
+        <h4>Enable an Interface</h4>
+
+        <div class="command">
+            <code>sudo ip link set ens33 up</code>
+        </div>
+
+        <h4>Disable an Interface</h4>
+
+        <div class="command">
+            <code>sudo ip link set ens33 down</code>
+        </div>
+
+        <h4>Check Interface Statistics</h4>
+
+        <div class="command">
+            <code>ip -s link show ens33</code>
+        </div>
+
+        <h4>Display Ethernet Information</h4>
+
+        <div class="command">
+            <code>sudo ethtool ens33</code>
+        </div>
+
+        <div class="warning">
+            Disabling a network interface disconnects its network
+            communication. Do not disable the interface used by
+            your active remote session.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>10. Routing Table Management</h3>
+
+    <div class="card">
+        <p>
+            Linux maintains routing tables to determine where
+            network packets should be forwarded.
+        </p>
+
+        <h4>Display Routing Table</h4>
+
+        <div class="command">
+            <code>ip route</code>
+        </div>
+
+        <h4>Display Default Route</h4>
+
+        <div class="command">
+            <code>ip route show default</code>
+        </div>
+
+        <h4>Display Route for a Destination</h4>
+
+        <div class="command">
+            <code>ip route get 8.8.8.8</code>
+        </div>
+
+        <h4>Example Route Entry</h4>
+
+        <div class="command">
+            <code>default via 192.168.1.1 dev ens33</code>
+        </div>
+
+        <p>
+            This indicates that traffic without a more specific
+            matching route is sent through gateway 192.168.1.1
+            using ens33.
+        </p>
+
+        <h4>Temporary Static Route Example</h4>
+
+        <div class="command">
+            <code>sudo ip route add 10.10.10.0/24 via 192.168.1.1</code>
+        </div>
+
+        <h4>Remove the Route</h4>
+
+        <div class="command">
+            <code>sudo ip route del 10.10.10.0/24</code>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>11. DNS Configuration</h3>
+
+    <div class="card">
+        <p>
+            DNS configuration determines which DNS servers a
+            Linux system uses to resolve hostnames.
+        </p>
+
+        <h4>View DNS Configuration</h4>
+
+        <div class="command">
+            <code>cat /etc/resolv.conf</code>
+        </div>
+
+        <h4>Display NetworkManager DNS Information</h4>
+
+        <div class="command">
+            <code>nmcli device show</code>
+        </div>
+
+        <h4>Configure DNS Using nmcli</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection modify office-network ipv4.dns "8.8.8.8 1.1.1.1"</code>
+        </div>
+
+        <h4>Reapply Connection</h4>
+
+        <div class="command">
+            <code>sudo nmcli connection up office-network</code>
+        </div>
+
+        <h4>Test DNS Resolution</h4>
+
+        <div class="command">
+            <code>getent hosts example.com</code>
+        </div>
+
+        <div class="note">
+            On NetworkManager-managed systems, /etc/resolv.conf may
+            be generated or managed automatically. Prefer configuring
+            DNS through the active connection profile.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h3>12. Network Troubleshooting</h3>
+
+    <div class="card">
+
+        <h4>Problem 1: Network Interface Is Down</h4>
+
+        <div class="command">
+            <pre>ip link show
+nmcli device status</pre>
+        </div>
+
+        <p>Check interface state and NetworkManager device status.</p>
+
+        <h4>Problem 2: Connection Is Not Active</h4>
+
+        <div class="command">
+            <pre>nmcli connection show
+nmcli connection show --active</pre>
+        </div>
+
+        <p>Identify inactive connection profiles.</p>
+
+        <h4>Problem 3: No Default Gateway</h4>
+
+        <div class="command">
+            <code>ip route show default</code>
+        </div>
+
+        <p>Check whether the system has a default route.</p>
+
+        <h4>Problem 4: DNS Resolution Failure</h4>
+
+        <div class="command">
+            <pre>cat /etc/resolv.conf
+getent hosts example.com
+nmcli device show</pre>
+        </div>
+
+        <p>Check resolver configuration and DNS connectivity.</p>
+
+        <h4>Problem 5: Service Is Not Listening</h4>
+
+        <div class="command">
+            <code>sudo ss -tulnp</code>
+        </div>
+
+        <p>Check whether the expected service is listening.</p>
+
+        <h4>Problem 6: NetworkManager Service Issue</h4>
+
+        <div class="command">
+            <pre>systemctl status NetworkManager
+journalctl -u NetworkManager -n 50</pre>
+        </div>
+
+        <p>Check service status and recent logs.</p>
+
+    </div>
+</section>
+
+<section id="labs">
+    <h3>🧪 Practical Network Administration Labs</h3>
+
+    <div class="card">
+        <h4>Lab 1: NetworkManager Inspection</h4>
+
+        <p>Objective: Inspect NetworkManager and available connections.</p>
+
+        <div class="command">
+            <pre>systemctl status NetworkManager
+nmcli device status
+nmcli connection show
+nmcli connection show --active</pre>
+        </div>
+
+        <p>Expected learning: Understand devices and connection profiles.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 2: Configure a Static IP</h4>
+
+        <p>Objective: Create a static network connection.</p>
+
+        <div class="command">
+            <pre>nmcli connection show
+sudo nmcli connection modify office-network 
+ipv4.method manual 
+ipv4.addresses 192.168.1.50/24 
+ipv4.gateway 192.168.1.1 
+ipv4.dns 8.8.8.8</pre>
+        </div>
+
+        <p>Expected learning: Configure persistent IPv4 settings.</p>
+
+        <div class="warning">
+            Use an existing connection profile and suitable addresses
+            for your own network. Avoid applying this configuration
+            over a remote connection without a recovery plan.
+        </div>
+    </div>
+
+    <div class="card">
+        <h4>Lab 3: Monitor Network Sockets</h4>
+
+        <p>Objective: Identify listening ports and active connections.</p>
+
+        <div class="command">
+            <pre>ss -a
+ss -t
+ss -u
+sudo ss -tulnp</pre>
+        </div>
+
+        <p>Expected learning: Understand socket states and listening ports.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 4: Inspect Routing Information</h4>
+
+        <p>Objective: Understand the active routing table.</p>
+
+        <div class="command">
+            <pre>ip route
+ip route show default
+ip route get 8.8.8.8</pre>
+        </div>
+
+        <p>Expected learning: Identify gateways and route selection.</p>
+    </div>
+
+    <div class="card">
+        <h4>Lab 5: Network Troubleshooting</h4>
+
+        <p>Objective: Inspect network connectivity and service status.</p>
+
+        <div class="command">
+            <pre>ip addr show
+ip route
+nmcli device status
+getent hosts example.com
+sudo ss -tulnp</pre>
+        </div>
+
+        <p>Expected learning: Perform a basic network health inspection.</p>
+    </div>
+</section>
+
+<section>
+    <h3>💼 Network Administration Interview Questions</h3>
+
+    <div class="card">
+        <ol>
+            <li>What is NetworkManager in Linux?</li>
+            <li>What is the difference between nmcli and nmtui?</li>
+            <li>How do you check NetworkManager service status?</li>
+            <li>What is the difference between a network device and a connection profile?</li>
+            <li>How do you display active network connections?</li>
+            <li>How do you configure a static IP using nmcli?</li>
+            <li>How do you configure DHCP using nmcli?</li>
+            <li>What is the purpose of the ip command?</li>
+            <li>What is the difference between ip addr and ip link?</li>
+            <li>What does the ss command do?</li>
+            <li>What is the difference between ss -t and ss -u?</li>
+            <li>How do you identify listening ports?</li>
+            <li>How do you display the default gateway?</li>
+            <li>How do you check interface statistics?</li>
+            <li>How do you troubleshoot NetworkManager problems?</li>
+        </ol>
+    </div>
+</section>
+
+<section id="quiz">
+    <h3>📝 Knowledge Test</h3>
+
+    <div class="card">
+
+        <form id="quizForm">
+
+            <div class="quiz-question">
+                <p><strong>1. What does nmcli stand for?</strong></p>
+                <label><input type="radio" name="q1" value="a"> Network Management Command Line Interface</label>
+                <label><input type="radio" name="q1" value="b"> Network Mapping Command Line Interface</label>
+                <label><input type="radio" name="q1" value="c"> Network Monitoring Control Linux Interface</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Which command displays NetworkManager connection profiles?</strong></p>
+                <label><input type="radio" name="q2" value="a"> nmcli connection show</label>
+                <label><input type="radio" name="q2" value="b"> ip link set</label>
+                <label><input type="radio" name="q2" value="c"> chmod</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. What does nmtui provide?</strong></p>
+                <label><input type="radio" name="q3" value="a"> Graphical desktop</label>
+                <label><input type="radio" name="q3" value="b"> Text-based network configuration interface</label>
+                <label><input type="radio" name="q3" value="c"> File management interface</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>4. Which command displays listening TCP and UDP sockets?</strong></p>
+                <label><input type="radio" name="q4" value="a"> ss -tuln</label>
+                <label><input type="radio" name="q4" value="b"> ls -l</label>
+                <label><input type="radio" name="q4" value="c"> df -h</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>5. Which command displays interface statistics?</strong></p>
+                <label><input type="radio" name="q5" value="a"> ip -s link</label>
+                <label><input type="radio" name="q5" value="b"> pwd</label>
+                <label><input type="radio" name="q5" value="c"> whoami</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>6. Which command displays neighbour information?</strong></p>
+                <label><input type="radio" name="q6" value="a"> ip route</label>
+                <label><input type="radio" name="q6" value="b"> ip neigh</label>
+                <label><input type="radio" name="q6" value="c"> ip addr</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>7. Which command activates a NetworkManager profile?</strong></p>
+                <label><input type="radio" name="q7" value="a"> nmcli connection up</label>
+                <label><input type="radio" name="q7" value="b"> nmcli connection delete</label>
+                <label><input type="radio" name="q7" value="c"> nmcli device remove</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>8. What does the LISTEN state indicate?</strong></p>
+                <label><input type="radio" name="q8" value="a"> Connection is closed</label>
+                <label><input type="radio" name="q8" value="b"> Waiting for incoming connections</label>
+                <label><input type="radio" name="q8" value="c"> DNS failure</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>9. Which command displays the default route?</strong></p>
+                <label><input type="radio" name="q9" value="a"> ip route show default</label>
+                <label><input type="radio" name="q9" value="b"> ip neigh</label>
+                <label><input type="radio" name="q9" value="c"> ss -u</label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>10. Which service manages network connections?</strong></p>
+                <label><input type="radio" name="q10" value="a"> crond</label>
+                <label><input type="radio" name="q10" value="b"> NetworkManager</label>
+                <label><input type="radio" name="q10" value="c"> sshd</label>
+            </div>
+
+            <button type="button" onclick="checkQuiz()">Submit Answers</button>
+
+        </form>
+
+        <div id="result"></div>
+
+    </div>
+</section>
+
+<section>
+    <h3>🎓 Module Completion</h3>
+
+    <div class="card">
+
+        <p>
+            Congratulations on completing Linux Network Administration!
+        </p>
+
+        <p>
+            You have learned how to manage network connections,
+            configure IP addresses, inspect routing tables,
+            monitor sockets and troubleshoot Linux networking.
+        </p>
+
+        <p>
+            Continue to SSH & Remote Administration to learn
+            secure remote access, SSH configuration, SCP,
+            SFTP and Rsync.
+        </p>
+
+        <a href="../remote-administration/index.html">
+            <button type="button">Next Module → SSH & Remote Administration</button>
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 TuxTrail | Learn Linux. Build Skills. Master Technology.</p>
+    <p><a href="../index.html">Back to Homepage</a></p>
+</footer>
+
+<script>
+function checkQuiz() {
+
+    const answers = {
+        q1: "a",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "a",
+        q6: "b",
+        q7: "a",
+        q8: "b",
+        q9: "a",
+        q10: "b"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (let question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (unanswered > 0) {
+        result.textContent =
+            "Please answer all questions. " +
+            unanswered + " question(s) remaining.";
+        return;
+    }
+
+    result.textContent = "Your Score: " + score + "/10";
+
+    if (score >= 8) {
+        result.textContent += " — Excellent work!";
+    } else if (score >= 5) {
+        result.textContent += " — Good effort! Keep learning.";
+    } else {
+        result.textContent += " — Revise the module and try again.";
+    }
+}
+</script>
+
+</body>
+</html>
