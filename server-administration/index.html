@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>System Administration | TuxTrail</title>
+
+<meta name="description" content="Learn Linux system administration, user management, permissions, process management, services, package management and log management with TuxTrail.">
+
+<meta name="theme-color" content="#0f172a">
+
+<style>
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #26364d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --border: #334155;
+    --header: rgba(15, 23, 42, 0.95);
+}
+
+body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #eaf3fb;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0284c7;
+    --border: #cbd5e1;
+    --header: rgba(241, 245, 249, 0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.theme-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 85px 7% 70px;
+    text-align: center;
+    background: linear-gradient(135deg, #0f172a, #123456, #164e63);
+}
+
+.hero .tag {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: #7dd3fc;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #38bdf8;
+    color: #082f49;
+}
+
+.btn-primary:hover {
+    background: #7dd3fc;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    border: 1px solid #7dd3fc;
+    color: #e0f2fe;
+}
+
+.btn-secondary:hover {
+    background: rgba(56, 189, 248, 0.15);
+}
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section {
+    padding: 65px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.overview-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+.overview-card .icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.overview-card h3 {
+    margin-bottom: 8px;
+}
+
+.overview-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+}
+
+.module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    background: var(--card-hover);
+    border-color: var(--primary);
+}
+
+.module-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.module-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.module-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.level {
+    display: inline-block;
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.12);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 17px;
+    width: fit-content;
+}
+
+.module-link {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.module-link:hover {
+    text-decoration: underline;
+}
+
+.topics-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.topics-box h3 {
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.topics-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 13px;
+    list-style: none;
+}
+
+.topics-list li {
+    color: var(--muted);
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.topics-list li::before {
+    content: "✓ ";
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.learning-box {
+    background: linear-gradient(135deg, #123456, #164e63);
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.learning-box h2 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.learning-box p {
+    color: #cbd5e1;
+    max-width: 700px;
+    margin: 0 auto 22px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 7%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer a {
+    color: var(--primary);
+}
+
+@media (max-width: 700px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .section {
+        padding: 45px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">🐧 TuxTrail</a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#modules">Modules</a>
+        <a href="#topics">Topics</a>
+        <a href="#learning-path">Learning Path</a>
+        <button class="theme-btn" id="themeToggle" type="button">☀️ Light Mode</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <span class="tag">🐧 Linux System Administration</span>
+
+    <h1>Master Linux System Administration</h1>
+
+    <p>
+        Learn how to manage Linux users, permissions, processes, services,
+        software packages and system logs. Develop practical skills used
+        by Linux system administrators in real-world environments.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#modules" class="btn btn-primary">Explore Modules →</a>
+        <a href="#topics" class="btn btn-secondary">View Topics</a>
+    </div>
+</section>
+
+<main>
+
+<section class="section" id="overview">
+    <div class="container">
+
+        <h2 class="section-title">System Administration Overview</h2>
+
+        <p class="section-subtitle">
+            Linux system administration involves managing, configuring,
+            monitoring and maintaining Linux-based systems to ensure
+            reliable and secure operation.
+        </p>
+
+        <div class="overview-grid">
+
+            <div class="overview-card">
+                <div class="icon">👥</div>
+                <h3>User Management</h3>
+                <p>Create, modify and manage users and groups.</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="icon">🔐</div>
+                <h3>System Security</h3>
+                <p>Manage permissions, ownership and access controls.</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="icon">⚙️</div>
+                <h3>Process Management</h3>
+                <p>Monitor and control running processes.</p>
+            </div>
+
+            <div class="overview-card">
+                <div class="icon">📊</div>
+                <h3>System Monitoring</h3>
+                <p>Monitor services, packages and system logs.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="modules">
+    <div class="container">
+
+        <h2 class="section-title">System Administration Modules</h2>
+
+        <p class="section-subtitle">
+            Follow these modules to build your Linux administration
+            knowledge step by step.
+        </p>
+
+        <div class="modules-grid">
+
+            <div class="module-card">
+                <div class="module-icon">👤</div>
+                <h3>User Management</h3>
+                <p>
+                    Learn user creation, modification, deletion,
+                    group management, password policies and account administration.
+                </p>
+                <span class="level">Beginner to Intermediate</span>
+                <a href="../user-management/index.html" class="module-link">
+                    Explore User Management →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🔐</div>
+                <h3>Permissions & Ownership</h3>
+                <p>
+                    Understand Linux file permissions, ownership,
+                    special permissions, ACLs and access control.
+                </p>
+                <span class="level">Intermediate</span>
+                <a href="../permissions/index.html" class="module-link">
+                    Explore Permissions →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">⚙️</div>
+                <h3>Process Management</h3>
+                <p>
+                    Learn process monitoring, signals, priorities,
+                    background processes and process troubleshooting.
+                </p>
+                <span class="level">Intermediate</span>
+                <a href="../process-management/index.html" class="module-link">
+                    Explore Process Management →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🔄</div>
+                <h3>Service Management</h3>
+                <p>
+                    Manage Linux services using systemd, systemctl,
+                    service units and journalctl.
+                </p>
+                <span class="level">Intermediate</span>
+                <a href="../service-management/index.html" class="module-link">
+                    Explore Service Management →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📦</div>
+                <h3>Package Management</h3>
+                <p>
+                    Install, update, remove and manage software packages
+                    using DNF, YUM, RPM and APT.
+                </p>
+                <span class="level">Beginner to Intermediate</span>
+                <a href="../package-management/index.html" class="module-link">
+                    Explore Package Management →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📋</div>
+                <h3>Log Management</h3>
+                <p>
+                    Learn how to inspect system logs, troubleshoot
+                    errors and monitor events using Linux logging tools.
+                </p>
+                <span class="level">Intermediate</span>
+                <a href="../log-management/index.html" class="module-link">
+                    Explore Log Management →
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="topics">
+    <div class="container">
+
+        <h2 class="section-title">Important Topics to Learn</h2>
+
+        <p class="section-subtitle">
+            These are essential concepts for anyone learning Linux system administration.
+        </p>
+
+        <div class="topics-box">
+
+            <h3>Core System Administration Skills</h3>
+
+            <ul class="topics-list">
+                <li>Linux user and group administration</li>
+                <li>File ownership and permissions</li>
+                <li>SUID, SGID and Sticky Bit</li>
+                <li>Access Control Lists (ACL)</li>
+                <li>Process monitoring and management</li>
+                <li>Process signals and priorities</li>
+                <li>systemd and systemctl</li>
+                <li>Service configuration</li>
+                <li>RPM and DNF package management</li>
+                <li>APT package management</li>
+                <li>Repository configuration</li>
+                <li>System log analysis</li>
+                <li>journalctl and log files</li>
+                <li>System troubleshooting</li>
+                <li>Administrative privileges</li>
+                <li>System maintenance</li>
+            </ul>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="learning-path">
+    <div class="container">
+
+        <div class="learning-box">
+
+            <h2>Start Your System Administration Journey</h2>
+
+            <p>
+                Begin with user and group management, understand Linux
+                permissions, then move towards process management,
+                services, package management and log analysis.
+                Practice each topic to develop practical administration skills.
+            </p>
+
+            <a href="../user-management/index.html" class="btn btn-primary">
+                Start Learning →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>
+        © 2026 <a href="../index.html">TuxTrail</a>.
+        Learn Linux. Build Skills. Become an Administrator.
+    </p>
+</footer>
+
+<script>
+const themeToggle = document.getElementById("themeToggle");
+
+function updateThemeButton() {
+    themeToggle.textContent = document.body.classList.contains("light")
+        ? "🌙 Dark Mode"
+        : "☀️ Light Mode";
+}
+
+try {
+    const savedTheme = localStorage.getItem("tuxtrail-theme");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("light");
+    }
+} catch (error) {
+    console.warn("Theme preference could not be loaded.");
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener("click", function () {
+    document.body.classList.toggle("light");
+
+    const currentTheme = document.body.classList.contains("light")
+        ? "light"
+        : "dark";
+
+    try {
+        localStorage.setItem("tuxtrail-theme", currentTheme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
+    }
+
+    updateThemeButton();
+});
+</script>
+
+</body>
+</html>
