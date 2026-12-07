@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux LVM Management | TuxTrail</title>
+
+<meta name="description" content="Complete Linux LVM tutorial covering Physical Volumes, Volume Groups, Logical Volumes, extending, reducing, snapshots and troubleshooting.">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    color: white;
+    font-size: 30px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 12px 8%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.intro, .toc, .lesson {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.lesson {
+    box-shadow: 0 2px 8px #00000010;
+    scroll-margin-top: 20px;
+}
+
+h1 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #1e40af;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #334155;
+    margin: 18px 0 8px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+pre {
+    background: #111827;
+    color: #4ade80;
+    padding: 18px;
+    overflow-x: auto;
+    border-radius: 7px;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+p code, li code {
+    background: #e2e8f0;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #1e40af;
+}
+
+.note {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 14px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left: 4px solid #ea580c;
+    padding: 14px;
+    margin: 15px 0;
+}
+
+.success {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 14px;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #dbeafe;
+}
+
+.toc a {
+    display: block;
+    color: #1e40af;
+    text-decoration: none;
+    padding: 4px 0;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+button {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #172554;
+}
+
+.answer {
+    display: none;
+    background: #f0fdf4;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #172554;
+    color: white;
+}
+
+.back {
+    display: inline-block;
+    margin: 20px 0;
+    color: #1e40af;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 22px;
+    }
+
+    nav {
+        padding: 12px 20px;
+    }
+
+    .lesson {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 TuxTrail</h1>
+    <p>Complete Linux Learning Platform</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../fundamentals/index.html">Fundamentals</a>
+    <a href="../permissions/index.html">Permissions</a>
+    <a href="../networking/index.html">Networking</a>
+    <a href="../storage/index.html">Storage</a>
+    <a href="../shell-scripting/index.html">Shell Scripting</a>
+    <a href="../process-management/index.html">Process Management</a>
+    <a href="../log-management/index.html">Log Management</a>
+</nav>
+
+<div class="container">
+
+<div class="intro">
+
+<h1>Linux Logical Volume Management (LVM)</h1>
+
+<p>
+Logical Volume Management (LVM) is a flexible storage management
+technology used in Linux to manage physical storage devices.
+</p>
+
+<p>
+It allows administrators to combine multiple storage devices,
+create logical volumes, extend storage capacity and manage
+disk space more efficiently.
+</p>
+
+<div class="note">
+<strong>Learning objective:</strong>
+Understand PV, VG and LV, perform LVM administration,
+manage storage capacity and troubleshoot common LVM problems.
+</div>
+
+</div>
+
+<div class="toc">
+
+<h2>Course Contents</h2>
+
+<a href="#introduction">1. Introduction to LVM</a>
+<a href="#architecture">2. LVM Architecture</a>
+<a href="#requirements">3. LVM Requirements</a>
+<a href="#physical-volume">4. Physical Volume Management</a>
+<a href="#volume-group">5. Volume Group Management</a>
+<a href="#logical-volume">6. Logical Volume Management</a>
+<a href="#filesystem">7. Filesystem Creation and Mounting</a>
+<a href="#extend-vg">8. Extending Volume Groups</a>
+<a href="#extend-lv">9. Extending Logical Volumes</a>
+<a href="#reduce">10. Reducing Logical Volumes</a>
+<a href="#pvmove">11. Moving Data with pvmove</a>
+<a href="#remove">12. Removing LVM Components</a>
+<a href="#snapshot">13. LVM Snapshots</a>
+<a href="#thin">14. Thin Provisioning</a>
+<a href="#commands">15. Important LVM Commands</a>
+<a href="#troubleshooting">16. LVM Troubleshooting</a>
+<a href="#labs">17. Practical Labs</a>
+<a href="#interview">18. Interview Questions</a>
+<a href="#mcq">19. MCQs</a>
+
+</div>
+
+<!-- SECTION 1 -->
+
+<div class="lesson" id="introduction">
+
+<h2>1. Introduction to LVM</h2>
+
+<p>
+LVM stands for Logical Volume Manager.
+It is a storage management system that provides an abstraction
+layer between physical disks and filesystems.
+</p>
+
+<h3>Why Do We Need LVM?</h3>
+
+<ul>
+<li>Flexible disk space allocation.</li>
+<li>Easy expansion of logical volumes.</li>
+<li>Combining multiple physical disks into one storage pool.</li>
+<li>Creating snapshots.</li>
+<li>Managing storage without depending entirely on traditional partitions.</li>
+<li>Better storage administration in servers.</li>
+</ul>
+
+<h3>Traditional Partitioning vs LVM</h3>
+
+<table>
+<tr>
+<th>Traditional Partitioning</th>
+<th>LVM</th>
+</tr>
+<tr>
+<td>Partitions are created directly on disks.</td>
+<td>Logical volumes are created from volume groups.</td>
+</tr>
+<tr>
+<td>Expansion can require partition-level changes.</td>
+<td>Storage can be extended through the volume group.</td>
+</tr>
+<tr>
+<td>Less flexible storage allocation.</td>
+<td>More flexible storage allocation.</td>
+</tr>
+<tr>
+<td>Does not provide native LVM snapshots.</td>
+<td>Supports LVM snapshots.</td>
+</tr>
+</table>
+
+<div class="success">
+LVM is widely used in Linux server administration because it provides
+flexible storage management.
+</div>
+
+</div>
+
+<!-- SECTION 2 -->
+
+<div class="lesson" id="architecture">
+
+<h2>2. LVM Architecture</h2>
+
+<p>
+LVM consists of three main components:
+</p>
+
+<h3>1. Physical Volume (PV)</h3>
+
+<p>
+A Physical Volume is a disk or partition initialized for LVM.
+</p>
+
+<h3>2. Volume Group (VG)</h3>
+
+<p>
+A Volume Group combines one or more Physical Volumes into a storage pool.
+</p>
+
+<h3>3. Logical Volume (LV)</h3>
+
+<p>
+A Logical Volume is a virtual block device created from available
+space in a Volume Group.
+</p>
+
+<h3>LVM Architecture Diagram</h3>
+
+<pre><code>     /dev/sdb          /dev/sdc
+         |                 |
+         v                 v
+       PV                  PV
+         \                /
+          \              /
+           v            v
+          Volume Group (VG)
+                  |
+                  v
+           Logical Volume (LV)
+                  |
+                  v
+               Filesystem
+                  |
+                  v
+              Mount Point</code></pre>
+
+<h3>LVM Terminology</h3>
+
+<table>
+<tr>
+<th>Term</th>
+<th>Full Form</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>PV</td>
+<td>Physical Volume</td>
+<td>Physical storage initialized for LVM.</td>
+</tr>
+<tr>
+<td>VG</td>
+<td>Volume Group</td>
+<td>Storage pool containing PVs.</td>
+</tr>
+<tr>
+<td>LV</td>
+<td>Logical Volume</td>
+<td>Virtual storage device created from a VG.</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>Physical Extent</td>
+<td>Allocation unit inside a PV.</td>
+</tr>
+<tr>
+<td>LE</td>
+<td>Logical Extent</td>
+<td>Allocation unit inside an LV.</td>
+</tr>
+</table>
+
+<div class="note">
+Physical Extents are allocated from Physical Volumes.
+Logical Volumes are mapped to these extents.
+</div>
+
+</div>
+
+<!-- SECTION 3 -->
+
+<div class="lesson" id="requirements">
+
+<h2>3. LVM Requirements</h2>
+
+<p>
+Before working with LVM, administrators should identify available
+disks and confirm that the intended test disks are unused.
+</p>
+
+<h3>Check Available Disks</h3>
+
+<pre><code>lsblk
+lsblk -f
+fdisk -l</code></pre>
+
+<h3>Check LVM Utilities</h3>
+
+<pre><code>lvm version
+pvs
+vgs
+lvs</code></pre>
+
+<h3>Install LVM Tools</h3>
+
+<p>For RHEL, Rocky Linux and AlmaLinux:</p>
+
+<pre><code>sudo dnf install lvm2</code></pre>
+
+<p>For Ubuntu and Debian:</p>
+
+<pre><code>sudo apt update
+sudo apt install lvm2</code></pre>
+
+<div class="warning">
+LVM commands that initialize, format, extend or remove storage can
+affect existing data. Use disposable virtual disks in a test VM.
+Never assume a device name identifies your test disk.
+</div>
+
+</div>
+
+<!-- SECTION 4 -->
+
+<div class="lesson" id="physical-volume">
+
+<h2>4. Physical Volume Management</h2>
+
+<p>
+A Physical Volume is a storage device prepared for use by LVM.
+It may be a complete disk or a suitable partition.
+</p>
+
+<h3>Important PV Commands</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>pvcreate</td>
+<td>Initializes a device as a Physical Volume.</td>
+</tr>
+<tr>
+<td>pvs</td>
+<td>Displays a summary of Physical Volumes.</td>
+</tr>
+<tr>
+<td>pvdisplay</td>
+<td>Displays detailed PV information.</td>
+</tr>
+<tr>
+<td>pvscan</td>
+<td>Scans for Physical Volumes.</td>
+</tr>
+<tr>
+<td>pvremove</td>
+<td>Removes LVM metadata from a device.</td>
+</tr>
+</table>
+
+<h3>Inspect Physical Volumes</h3>
+
+<pre><code>pvs
+pvdisplay
+pvscan</code></pre>
+
+<h3>Understand PV Information</h3>
+
+<p>
+The pvs command commonly displays:
+</p>
+
+<ul>
+<li>PV: Physical Volume device name.</li>
+<li>VG: Volume Group name.</li>
+<li>Fmt: Metadata format.</li>
+<li>Attr: Physical Volume attributes.</li>
+<li>PSize: Total PV size.</li>
+<li>PFree: Available space.</li>
+</ul>
+
+<div class="note">
+A PV must belong to a Volume Group before its free extents
+can be allocated to logical volumes.
+</div>
+
+</div>
+
+<!-- SECTION 5 -->
+
+<div class="lesson" id="volume-group">
+
+<h2>5. Volume Group Management</h2>
+
+<p>
+A Volume Group combines one or more Physical Volumes into
+a shared storage pool.
+</p>
+
+<h3>Important VG Commands</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>vgcreate</td>
+<td>Creates a Volume Group.</td>
+</tr>
+<tr>
+<td>vgs</td>
+<td>Displays Volume Group summaries.</td>
+</tr>
+<tr>
+<td>vgdisplay</td>
+<td>Displays detailed VG information.</td>
+</tr>
+<tr>
+<td>vgscan</td>
+<td>Scans for Volume Groups.</td>
+</tr>
+<tr>
+<td>vgextend</td>
+<td>Adds a PV to an existing VG.</td>
+</tr>
+<tr>
+<td>vgreduce</td>
+<td>Removes a PV from a VG when safe.</td>
+</tr>
+<tr>
+<td>vgremove</td>
+<td>Removes a Volume Group.</td>
+</tr>
+</table>
+
+<h3>Inspect Volume Groups</h3>
+
+<pre><code>vgs
+vgdisplay
+vgscan</code></pre>
+
+<h3>Important VG Information</h3>
+
+<ul>
+<li>VG Name: Name of the Volume Group.</li>
+<li>VG Size: Total storage capacity.</li>
+<li>VG Free: Unallocated storage space.</li>
+<li>PV Count: Number of Physical Volumes.</li>
+<li>LV Count: Number of Logical Volumes.</li>
+</ul>
+
+<div class="note">
+VG Free shows how much space remains available for creating
+or extending logical volumes.
+</div>
+
+</div>
+
+<!-- SECTION 6 -->
+
+<div class="lesson" id="logical-volume">
+
+<h2>6. Logical Volume Management</h2>
+
+<p>
+A Logical Volume is a virtual block device created from the free
+space available in a Volume Group.
+</p>
+
+<h3>Important LV Commands</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>lvcreate</td>
+<td>Creates a Logical Volume.</td>
+</tr>
+<tr>
+<td>lvs</td>
+<td>Displays Logical Volume summaries.</td>
+</tr>
+<tr>
+<td>lvdisplay</td>
+<td>Displays detailed LV information.</td>
+</tr>
+<tr>
+<td>lvscan</td>
+<td>Scans Logical Volumes.</td>
+</tr>
+<tr>
+<td>lvextend</td>
+<td>Increases LV size.</td>
+</tr>
+<tr>
+<td>lvremove</td>
+<td>Removes a Logical Volume.</td>
+</tr>
+</table>
+
+<h3>Check Logical Volumes</h3>
+
+<pre><code>lvs
+lvdisplay
+lvscan</code></pre>
+
+<h3>Logical Volume Naming</h3>
+
+<p>Example device path:</p>
+
+<pre><code>/dev/datavg/datalv</code></pre>
+
+<ul>
+<li><code>datavg</code> is the Volume Group.</li>
+<li><code>datalv</code> is the Logical Volume.</li>
+</ul>
+
+<div class="note">
+Logical Volumes are normally used as block devices on which
+filesystems or other storage layers can be created.
+</div>
+
+</div>
+
+<!-- SECTION 7 -->
+
+<div class="lesson" id="filesystem">
+
+<h2>7. Filesystem Creation and Mounting</h2>
+
+<p>
+After creating a Logical Volume, a filesystem can be created on it
+and mounted to a directory.
+</p>
+
+<h3>Filesystem Types</h3>
+
+<ul>
+<li>XFS</li>
+<li>EXT4</li>
+<li>Btrfs</li>
+</ul>
+
+<h3>Filesystem Information</h3>
+
+<pre><code>lsblk -f
+blkid
+df -hT</code></pre>
+
+<h3>Mount Information</h3>
+
+<pre><code>findmnt
+mount
+df -h</code></pre>
+
+<h3>Permanent Mounting</h3>
+
+<p>
+The /etc/fstab file stores filesystem mounting configuration.
+UUIDs are generally preferred over device names.
+</p>
+
+<pre><code>blkid</code></pre>
+
+<p>Example configuration format:</p>
+
+<pre><code>UUID=your-filesystem-uuid /data xfs defaults 0 0</code></pre>
+
+<p>
+After editing fstab, validate the configuration before rebooting.
+</p>
+
+<pre><code>mount -a
+findmnt /data</code></pre>
+
+<div class="warning">
+Always back up /etc/fstab before editing it.
+Use the actual filesystem UUID and type; the example above is not
+a ready-to-use UUID.
+</div>
+
+</div>
+
+<!-- SECTION 8 -->
+
+<div class="lesson" id="extend-vg">
+
+<h2>8. Extending Volume Groups</h2>
+
+<p>
+A Volume Group can be extended by adding another unused
+Physical Volume.
+</p>
+
+<h3>Check Existing LVM Information</h3>
+
+<pre><code>pvs
+vgs
+lvs</code></pre>
+
+<h3>Understand VG Capacity</h3>
+
+<p>
+A Volume Group's capacity is based on the combined capacity
+of its Physical Volumes, less allocated storage and metadata.
+</p>
+
+<h3>Verify Available Capacity</h3>
+
+<pre><code>vgs -o vg_name,vg_size,vg_free,pv_count,lv_count
+pvs</code></pre>
+
+<div class="note">
+Adding another Physical Volume increases the storage pool available
+to the Volume Group. It does not automatically increase the size
+of existing Logical Volumes.
+</div>
+
+</div>
+
+<!-- SECTION 9 -->
+
+<div class="lesson" id="extend-lv">
+
+<h2>9. Extending Logical Volumes</h2>
+
+<p>
+Extending an LV increases its block-device capacity.
+The filesystem must also be grown to use the additional space.
+</p>
+
+<h3>Check Existing Capacity</h3>
+
+<pre><code>pvs
+vgs
+lvs
+df -hT</code></pre>
+
+<h3>Understand LV Extension</h3>
+
+<p>
+There are two separate capacity layers:
+</p>
+
+<ol>
+<li>Logical Volume size.</li>
+<li>Filesystem size.</li>
+</ol>
+
+<p>
+Increasing only the Logical Volume does not necessarily increase
+the filesystem's available capacity.
+</p>
+
+<h3>Check Filesystem Type</h3>
+
+<pre><code>findmnt -no SOURCE,FSTYPE,TARGET /data
+df -hT /data</code></pre>
+
+<h3>Filesystem Growth Concepts</h3>
+
+<table>
+<tr>
+<th>Filesystem</th>
+<th>Growth Tool</th>
+</tr>
+<tr>
+<td>XFS</td>
+<td>xfs_growfs</td>
+</tr>
+<tr>
+<td>EXT4</td>
+<td>resize2fs</td>
+</tr>
+</table>
+
+<p>
+The <code>lvextend -r</code> option can request both logical volume
+and supported filesystem growth together.
+</p>
+
+<div class="note">
+Always confirm that the Volume Group has enough free extents
+before planning an extension.
+</div>
+
+</div>
+
+<!-- SECTION 10 -->
+
+<div class="lesson" id="reduce">
+
+<h2>10. Reducing Logical Volumes</h2>
+
+<p>
+Reducing a Logical Volume decreases its allocated capacity.
+It is a high-risk storage operation because the filesystem must
+fit inside the reduced logical volume.
+</p>
+
+<h3>XFS Filesystem</h3>
+
+<div class="warning">
+XFS does not support shrinking. An XFS filesystem cannot be
+reduced in place. A migration to another appropriately sized
+filesystem is normally required.
+</div>
+
+<h3>EXT4 Filesystem</h3>
+
+<p>
+EXT4 supports shrinking when the correct offline procedure
+is followed.
+</p>
+
+<h3>Important Safety Requirements</h3>
+
+<ul>
+<li>Maintain a verified backup.</li>
+<li>Identify the filesystem type.</li>
+<li>Confirm the filesystem is suitable for shrinking.</li>
+<li>Perform required checks while following filesystem-specific procedures.</li>
+<li>Never reduce the LV before ensuring the filesystem fits.</li>
+<li>Verify the resulting filesystem and mount configuration.</li>
+</ul>
+
+<div class="warning">
+Reducing an LV incorrectly can cause permanent data loss.
+Practise only with disposable virtual disks and recoverable test data.
+</div>
+
+</div>
+
+<!-- SECTION 11 -->
+
+<div class="lesson" id="pvmove">
+
+<h2>11. Moving Data with pvmove</h2>
+
+<p>
+The pvmove command moves allocated physical extents from one
+Physical Volume to another within LVM.
+</p>
+
+<h3>Why Use pvmove?</h3>
+
+<ul>
+<li>Preparing to remove a PV from a Volume Group.</li>
+<li>Moving allocated extents away from a disk.</li>
+<li>Storage maintenance.</li>
+<li>Replacing a storage device.</li>
+</ul>
+
+<h3>Important Information</h3>
+
+<p>
+Before a PV can be removed from a Volume Group, any allocated
+extents on that PV must be handled appropriately.
+</p>
+
+<h3>Inspect LVM Allocation</h3>
+
+<pre><code>pvs
+vgs
+lvs
+pvdisplay</code></pre>
+
+<h3>Understand pvmove</h3>
+
+<p>
+pvmove performs data relocation between Physical Volumes.
+It requires enough suitable free space on the destination
+and careful planning.
+</p>
+
+<div class="warning">
+Do not attempt storage migration on a production system without
+a verified backup and maintenance plan.
+</div>
+
+</div>
+
+<!-- SECTION 12 -->
+
+<div class="lesson" id="remove">
+
+<h2>12. Removing LVM Components</h2>
+
+<p>
+LVM components must be handled in the correct dependency order.
+</p>
+
+<h3>Component Relationship</h3>
+
+<pre><code>Filesystem
+    |
+    v
+Logical Volume (LV)
+    |
+    v
+Volume Group (VG)
+    |
+    v
+Physical Volume (PV)</code></pre>
+
+<h3>Before Removing Anything</h3>
+
+<ul>
+<li>Identify the exact device and LVM names.</li>
+<li>Check mounted filesystems.</li>
+<li>Check whether applications are using the storage.</li>
+<li>Back up required data.</li>
+<li>Confirm that the storage is disposable.</li>
+</ul>
+
+<h3>Important Removal Commands</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>lvremove</td>
+<td>Removes a Logical Volume.</td>
+</tr>
+<tr>
+<td>vgremove</td>
+<td>Removes a Volume Group.</td>
+</tr>
+<tr>
+<td>pvremove</td>
+<td>Removes PV metadata.</td>
+</tr>
+</table>
+
+<div class="warning">
+These commands can destroy access to data. Do not run them
+on your operating-system disk or on storage containing files
+you want to keep.
+</div>
+
+</div>
+
+<!-- SECTION 13 -->
+
+<div class="lesson" id="snapshot">
+
+<h2>13. LVM Snapshots</h2>
+
+<p>
+An LVM snapshot records the state of a Logical Volume at a
+particular point in time.
+</p>
+
+<h3>Why Use Snapshots?</h3>
+
+<ul>
+<li>Short-term recovery support.</li>
+<li>Creating a point-in-time view of data.</li>
+<li>Supporting backup workflows.</li>
+<li>Testing changes against a captured state.</li>
+</ul>
+
+<h3>Important Snapshot Concepts</h3>
+
+<ul>
+<li>Origin LV: The original Logical Volume.</li>
+<li>Snapshot LV: The snapshot associated with the origin.</li>
+<li>Snapshot Capacity: Space reserved for snapshot changes.</li>
+<li>Snapshot Monitoring: Checking whether the snapshot is running out of space.</li>
+</ul>
+
+<div class="note">
+Traditional LVM snapshots use copy-on-write behavior.
+As blocks change, snapshot storage is used to preserve the required
+original block data.
+</div>
+
+<h3>Snapshot Limitations</h3>
+
+<ul>
+<li>Snapshots are not a replacement for independent backups.</li>
+<li>Snapshot capacity must be monitored.</li>
+<li>Performance can be affected by snapshot activity.</li>
+<li>Snapshots should not be kept indefinitely without planning.</li>
+</ul>
+
+</div>
+
+<!-- SECTION 14 -->
+
+<div class="lesson" id="thin">
+
+<h2>14. LVM Thin Provisioning</h2>
+
+<p>
+Thin provisioning allows logical volumes to be created with a virtual
+capacity larger than the physical space currently allocated to them.
+</p>
+
+<h3>Thin Pool</h3>
+
+<p>
+A thin pool is a storage pool that allocates physical space as
+data is written.
+</p>
+
+<h3>Thin Logical Volume</h3>
+
+<p>
+A thin LV receives a virtual size from the thin pool and consumes
+physical storage as data is written.
+</p>
+
+<h3>Benefits</h3>
+
+<ul>
+<li>Efficient storage allocation.</li>
+<li>Flexible virtual volume sizes.</li>
+<li>Useful for virtualization environments.</li>
+<li>Supports efficient snapshot workflows.</li>
+</ul>
+
+<div class="warning">
+Thin pools must be monitored carefully. If their data or metadata
+capacity is exhausted, writes can fail.
+</div>
+
+</div>
+
+<!-- SECTION 15 -->
+
+<div class="lesson" id="commands">
+
+<h2>15. Important LVM Commands Cheat Sheet</h2>
+
+<h3>Physical Volume Commands</h3>
+
+<pre><code>pvs
+pvdisplay
+pvscan</code></pre>
+
+<h3>Volume Group Commands</h3>
+
+<pre><code>vgs
+vgdisplay
+vgscan</code></pre>
+
+<h3>Logical Volume Commands</h3>
+
+<pre><code>lvs
+lvdisplay
+lvscan</code></pre>
+
+<h3>General LVM Information</h3>
+
+<pre><code>lsblk
+blkid
+lvm version</code></pre>
+
+<h3>Command Summary</h3>
+
+<table>
+<tr>
+<th>Command</th>
+<th>Category</th>
+<th>Purpose</th>
+</tr>
+<tr><td>pvcreate</td><td>PV</td><td>Initialize a PV</td></tr>
+<tr><td>pvs</td><td>PV</td><td>Display PV summary</td></tr>
+<tr><td>pvdisplay</td><td>PV</td><td>Detailed PV information</td></tr>
+<tr><td>vgcreate</td><td>VG</td><td>Create VG</td></tr>
+<tr><td>vgs</td><td>VG</td><td>Display VG summary</td></tr>
+<tr><td>vgextend</td><td>VG</td><td>Add a PV to a VG</td></tr>
+<tr><td>vgreduce</td><td>VG</td><td>Remove a PV from a VG</td></tr>
+<tr><td>lvcreate</td><td>LV</td><td>Create LV</td></tr>
+<tr><td>lvs</td><td>LV</td><td>Display LV summary</td></tr>
+<tr><td>lvextend</td><td>LV</td><td>Increase LV size</td></tr>
+<tr><td>lvremove</td><td>LV</td><td>Remove LV</td></tr>
+<tr><td>pvmove</td><td>PV</td><td>Move allocated extents</td></tr>
+</table>
+
+</div>
+
+<!-- SECTION 16 -->
+
+<div class="lesson" id="troubleshooting">
+
+<h2>16. LVM Troubleshooting</h2>
+
+<h3>Problem 1: Volume Group Has No Free Space</h3>
+
+<p>Inspect available VG capacity:</p>
+
+<pre><code>vgs
+vgdisplay</code></pre>
+
+<h3>Problem 2: Logical Volume Not Visible</h3>
+
+<p>Inspect LVM information:</p>
+
+<pre><code>pvs
+vgs
+lvs
+lsblk</code></pre>
+
+<h3>Problem 3: Filesystem Not Showing New Capacity</h3>
+
+<p>Compare block-device and filesystem capacity:</p>
+
+<pre><code>lsblk
+lvs
+df -hT</code></pre>
+
+<h3>Problem 4: Physical Volume Not Found</h3>
+
+<p>Inspect block devices and kernel messages:</p>
+
+<pre><code>lsblk
+blkid
+dmesg -T</code></pre>
+
+<h3>Problem 5: PV Contains Allocated Extents</h3>
+
+<p>Inspect allocation information:</p>
+
+<pre><code>pvs
+pvdisplay
+vgs</code></pre>
+
+<h3>Problem 6: LVM Configuration Problems</h3>
+
+<p>Inspect available LVM configuration:</p>
+
+<pre><code>lvm version
+pvs
+vgs
+lvs</code></pre>
+
+<h3>Common Troubleshooting Table</h3>
+
+<table>
+<tr>
+<th>Problem</th>
+<th>Useful Commands</th>
+</tr>
+<tr>
+<td>VG free space issue</td>
+<td>vgs, vgdisplay</td>
+</tr>
+<tr>
+<td>PV information issue</td>
+<td>pvs, pvdisplay</td>
+</tr>
+<tr>
+<td>LV information issue</td>
+<td>lvs, lvdisplay</td>
+</tr>
+<tr>
+<td>Disk not detected</td>
+<td>lsblk, dmesg</td>
+</tr>
+<tr>
+<td>Filesystem capacity issue</td>
+<td>df -hT, lsblk</td>
+</tr>
+<tr>
+<td>Mount problem</td>
+<td>findmnt, blkid</td>
+</tr>
+</table>
+
+</div>
+
+<!-- SECTION 17 -->
+
+<div class="lesson" id="labs">
+
+<h2>17. Practical LVM Labs</h2>
+
+<h3>Beginner Labs</h3>
+
+<ol>
+<li>Identify available storage devices using lsblk.</li>
+<li>Understand PV, VG and LV relationships.</li>
+<li>Inspect PV information using pvs.</li>
+<li>Inspect VG information using vgs.</li>
+<li>Inspect LV information using lvs.</li>
+<li>Compare LVM capacity with filesystem capacity.</li>
+</ol>
+
+<h3>Intermediate Labs</h3>
+
+<ol>
+<li>Study LVM metadata and Physical Extents.</li>
+<li>Study Volume Group free space.</li>
+<li>Practise identifying LV device paths.</li>
+<li>Study filesystem mounting on logical volumes.</li>
+<li>Practise checking UUID-based mount configuration.</li>
+<li>Study the difference between LV size and filesystem size.</li>
+</ol>
+
+<h3>Advanced Labs</h3>
+
+<ol>
+<li>Build an isolated LVM environment using disposable virtual disks.</li>
+<li>Study how PVs are combined into a VG.</li>
+<li>Practise creating and inspecting LVs.</li>
+<li>Study LV extension and filesystem growth.</li>
+<li>Study PV migration concepts using pvmove.</li>
+<li>Explore snapshot monitoring.</li>
+<li>Study thin provisioning and thin pool monitoring.</li>
+<li>Investigate simulated LVM capacity problems.</li>
+</ol>
+
+<div class="warning">
+<strong>Lab safety:</strong> Use disposable virtual disks in VMware.
+Do not experiment with PV initialization, formatting, reduction or
+removal on your primary operating-system disk.
+</div>
+
+</div>
+
+<!-- SECTION 18 -->
+
+<div class="lesson" id="interview">
+
+<h2>18. LVM Interview Questions</h2>
+
+<ol>
+
+<li>
+<strong>What is LVM?</strong>
+<p>LVM stands for Logical Volume Manager. It provides flexible storage management in Linux.</p>
+</li>
+
+<li>
+<strong>What are the three main LVM components?</strong>
+<p>Physical Volume, Volume Group and Logical Volume.</p>
+</li>
+
+<li>
+<strong>What is a Physical Volume?</strong>
+<p>A disk or partition initialized for LVM use.</p>
+</li>
+
+<li>
+<strong>What is a Volume Group?</strong>
+<p>A storage pool created by combining one or more Physical Volumes.</p>
+</li>
+
+<li>
+<strong>What is a Logical Volume?</strong>
+<p>A virtual block device created from a Volume Group.</p>
+</li>
+
+<li>
+<strong>What is a Physical Extent?</strong>
+<p>A unit of storage allocation inside a Physical Volume.</p>
+</li>
+
+<li>
+<strong>What does pvcreate do?</strong>
+<p>It initializes a device for LVM.</p>
+</li>
+
+<li>
+<strong>What does vgcreate do?</strong>
+<p>It creates a Volume Group from one or more Physical Volumes.</p>
+</li>
+
+<li>
+<strong>What does lvcreate do?</strong>
+<p>It creates a Logical Volume.</p>
+</li>
+
+<li>
+<strong>What is the difference between pvs and pvdisplay?</strong>
+<p>pvs provides a summary, while pvdisplay provides detailed PV information.</p>
+</li>
+
+<li>
+<strong>What is the difference between vgs and vgdisplay?</strong>
+<p>vgs displays a summary, while vgdisplay provides detailed VG information.</p>
+</li>
+
+<li>
+<strong>What is the difference between lvs and lvdisplay?</strong>
+<p>lvs provides a summary, while lvdisplay provides detailed LV information.</p>
+</li>
+
+<li>
+<strong>What does vgextend do?</strong>
+<p>It adds a Physical Volume to an existing Volume Group.</p>
+</li>
+
+<li>
+<strong>What does vgreduce do?</strong>
+<p>It removes a Physical Volume from a Volume Group when it is safe to do so.</p>
+</li>
+
+<li>
+<strong>What does lvextend do?</strong>
+<p>It increases the capacity of a Logical Volume.</p>
+</li>
+
+<li>
+<strong>What is pvmove?</strong>
+<p>It relocates allocated physical extents from one PV to another.</p>
+</li>
+
+<li>
+<strong>Can XFS be reduced?</strong>
+<p>No. XFS supports growth but not shrinking.</p>
+</li>
+
+<li>
+<strong>What is an LVM snapshot?</strong>
+<p>It records a point-in-time view of a Logical Volume.</p>
+</li>
+
+<li>
+<strong>What is thin provisioning?</strong>
+<p>It allocates physical storage as data is written rather than reserving all virtual capacity immediately.</p>
+</li>
+
+<li>
+<strong>Why should LVM storage be monitored?</strong>
+<p>To identify low free space, capacity problems and storage allocation issues.</p>
+</li>
+
+</ol>
+
+</div>
+
+<!-- SECTION 19 -->
+
+<div class="lesson" id="mcq">
+
+<h2>19. LVM Multiple Choice Questions</h2>
+
+<h3>Question 1</h3>
+
+<p>What is the full form of LVM?</p>
+
+<ol type="A">
+<li>Logical Virtual Memory</li>
+<li>Logical Volume Manager</li>
+<li>Linux Volume Management</li>
+<li>Local Volume Manager</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a1')">Show Answer</button>
+<div class="answer" id="a1">Correct Answer: B - Logical Volume Manager</div>
+
+<h3>Question 2</h3>
+
+<p>Which command initializes a Physical Volume?</p>
+
+<ol type="A">
+<li>vgcreate</li>
+<li>lvcreate</li>
+<li>pvcreate</li>
+<li>mkfs</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a2')">Show Answer</button>
+<div class="answer" id="a2">Correct Answer: C - pvcreate</div>
+
+<h3>Question 3</h3>
+
+<p>Which command displays Volume Groups?</p>
+
+<ol type="A">
+<li>pvs</li>
+<li>vgs</li>
+<li>lvs</li>
+<li>df</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a3')">Show Answer</button>
+<div class="answer" id="a3">Correct Answer: B - vgs</div>
+
+<h3>Question 4</h3>
+
+<p>What does LV stand for?</p>
+
+<ol type="A">
+<li>Logical Volume</li>
+<li>Local Volume</li>
+<li>Linux Variable</li>
+<li>Large Volume</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a4')">Show Answer</button>
+<div class="answer" id="a4">Correct Answer: A - Logical Volume</div>
+
+<h3>Question 5</h3>
+
+<p>Which command displays Logical Volumes?</p>
+
+<ol type="A">
+<li>pvs</li>
+<li>vgs</li>
+<li>lvs</li>
+<li>fdisk</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a5')">Show Answer</button>
+<div class="answer" id="a5">Correct Answer: C - lvs</div>
+
+<h3>Question 6</h3>
+
+<p>Which command adds a PV to an existing VG?</p>
+
+<ol type="A">
+<li>vgextend</li>
+<li>lvextend</li>
+<li>pvremove</li>
+<li>lvremove</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a6')">Show Answer</button>
+<div class="answer" id="a6">Correct Answer: A - vgextend</div>
+
+<h3>Question 7</h3>
+
+<p>Which command moves allocated extents between PVs?</p>
+
+<ol type="A">
+<li>vgscan</li>
+<li>pvmove</li>
+<li>lvscan</li>
+<li>pvscan</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a7')">Show Answer</button>
+<div class="answer" id="a7">Correct Answer: B - pvmove</div>
+
+<h3>Question 8</h3>
+
+<p>Which filesystem does not support shrinking?</p>
+
+<ol type="A">
+<li>EXT4</li>
+<li>XFS</li>
+<li>Both support shrinking</li>
+<li>VFAT</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a8')">Show Answer</button>
+<div class="answer" id="a8">Correct Answer: B - XFS</div>
+
+<h3>Question 9</h3>
+
+<p>What is a VG?</p>
+
+<ol type="A">
+<li>Virtual Gateway</li>
+<li>Volume Group</li>
+<li>Variable Group</li>
+<li>Virtual Graphics</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a9')">Show Answer</button>
+<div class="answer" id="a9">Correct Answer: B - Volume Group</div>
+
+<h3>Question 10</h3>
+
+<p>What is the purpose of an LVM snapshot?</p>
+
+<ol type="A">
+<li>Delete a PV</li>
+<li>Change filesystem type</li>
+<li>Capture a point-in-time view</li>
+<li>Increase RAM</li>
+</ol>
+
+<button type="button" onclick="toggleAnswer('a10')">Show Answer</button>
+<div class="answer" id="a10">Correct Answer: C - Capture a point-in-time view</div>
+
+</div>
+
+<a class="back" href="../index.html">← Back to TuxTrail Home</a>
+
+</div>
+
+<footer>
+<p>© 2026 TuxTrail | Learn Linux Step by Step 🐧</p>
+<p>Linux Administration | LVM | Storage Management</p>
+</footer>
+
+<script>
+
+function toggleAnswer(id) {
+
+    const answer = document.getElementById(id);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
