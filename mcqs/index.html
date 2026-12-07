@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux MCQ Practice | TuxTrail</title>
+
+<meta name="description" content="Practice 1000+ Linux MCQs from beginner to expert level. Test your Linux knowledge, evaluate your performance and review correct answers with explanations.">
+
+<meta name="theme-color" content="#0b1120">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/questions.js" defer></script>
+<script src="js/quiz-engine.js" defer></script>
+<script src="js/results.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-container">
+
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🐧</span>
+            <span>Tux<span class="highlight">Trail</span></span>
+        </a>
+
+        <nav class="navigation">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#modules">Learning Modules</a>
+            <a href="../practical-labs/index.html">Practical Labs</a>
+            <a href="../interview-questions/index.html">Interview Preparation</a>
+        </nav>
+
+        <a href="../index.html" class="back-button">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🧠 LINUX KNOWLEDGE ASSESSMENT
+        </div>
+
+        <h1>
+            Linux <span class="highlight">MCQ Practice</span>
+        </h1>
+
+        <p>
+            Test your Linux knowledge with 1000+ questions covering
+            Linux administration, networking, storage, security,
+            automation, DevOps and cloud technologies.
+        </p>
+
+        <div class="hero-stats">
+
+            <div class="hero-stat">
+                <strong id="totalQuestionCount">1000+</strong>
+                <span>Questions Target</span>
+            </div>
+
+            <div class="hero-stat">
+                <strong>20+</strong>
+                <span>Learning Topics</span>
+            </div>
+
+            <div class="hero-stat">
+                <strong>4</strong>
+                <span>Difficulty Levels</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<main class="main-container">
+
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">YOUR PROGRESS</span>
+            <h2>Practice Dashboard</h2>
+            <p>Track your learning and examination performance.</p>
+        </div>
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📚</div>
+            <div>
+                <span>Total Questions</span>
+                <h3 id="dashboardTotalQuestions">0</h3>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">✍️</div>
+            <div>
+                <span>Questions Attempted</span>
+                <h3 id="dashboardAttempted">0</h3>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">✅</div>
+            <div>
+                <span>Correct Answers</span>
+                <h3 id="dashboardCorrect">0</h3>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📊</div>
+            <div>
+                <span>Average Accuracy</span>
+                <h3 id="dashboardAccuracy">0%</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUIZ CONFIGURATION -->
+
+<section class="configuration" id="configuration">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">CUSTOMIZE YOUR TEST</span>
+            <h2>Configure Your Examination</h2>
+            <p>Select your preferred topics and examination difficulty.</p>
+        </div>
+
+    </div>
+
+
+    <div class="config-card">
+
+        <div class="form-grid">
+
+            <!-- CATEGORY -->
+
+            <div class="form-group">
+
+                <label for="topicSelect">
+                    📚 Select Topic
+                </label>
+
+                <select id="topicSelect">
+
+                    <option value="all">All Linux Topics</option>
+
+                    <option value="fundamentals">Linux Fundamentals</option>
+
+                    <option value="commands">Linux Commands</option>
+
+                    <option value="file-management">File Management</option>
+
+                    <option value="users-groups">User & Group Management</option>
+
+                    <option value="permissions">Permissions & ACL</option>
+
+                    <option value="storage">Storage & Partition Management</option>
+
+                    <option value="lvm">Logical Volume Management</option>
+
+                    <option value="raid">RAID Management</option>
+
+                    <option value="process-management">Process Management</option>
+
+                    <option value="system-administration">System Administration</option>
+
+                    <option value="networking">Linux Networking</option>
+
+                    <option value="network-administration">Network Administration</option>
+
+                    <option value="package-management">Package Management</option>
+
+                    <option value="repositories">Repository Management</option>
+
+                    <option value="job-scheduling">Job Scheduling</option>
+
+                    <option value="shell-scripting">Shell Scripting</option>
+
+                    <option value="automation">Linux Automation</option>
+
+                    <option value="server-administration">Server Administration</option>
+
+                    <option value="nfs-samba">NFS & Samba</option>
+
+                    <option value="security">Linux Security</option>
+
+                    <option value="backup-recovery">Backup & Recovery</option>
+
+                    <option value="troubleshooting">Linux Troubleshooting</option>
+
+                    <option value="python-linux">Python for Linux</option>
+
+                    <option value="git">Git & Version Control</option>
+
+                    <option value="docker">Docker</option>
+
+                    <option value="kubernetes">Kubernetes</option>
+
+                    <option value="ansible">Ansible</option>
+
+                    <option value="devops">DevOps Fundamentals</option>
+
+                    <option value="cloud">Cloud Technologies</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DIFFICULTY -->
+
+            <div class="form-group">
+
+                <label for="difficultySelect">
+                    🎯 Difficulty Level
+                </label>
+
+                <select id="difficultySelect">
+
+                    <option value="all">All Difficulty Levels</option>
+
+                    <option value="beginner">Beginner</option>
+
+                    <option value="intermediate">Intermediate</option>
+
+                    <option value="advanced">Advanced</option>
+
+                    <option value="expert">Expert</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- QUESTION COUNT -->
+
+            <div class="form-group">
+
+                <label for="questionCount">
+                    📝 Number of Questions
+                </label>
+
+                <select id="questionCount">
+
+                    <option value="10">10 Questions</option>
+
+                    <option value="25">25 Questions</option>
+
+                    <option value="50" selected>50 Questions</option>
+
+                    <option value="100">100 Questions</option>
+
+                    <option value="all">All Available Questions</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- QUESTION TYPE -->
+
+            <div class="form-group">
+
+                <label for="questionType">
+                    🔍 Question Format
+                </label>
+
+                <select id="questionType">
+
+                    <option value="all">All Question Types</option>
+
+                    <option value="single_select">Single Choice MCQ</option>
+
+                    <option value="multi_select">Multiple Select</option>
+
+                    <option value="true_false">True / False</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TIMER -->
+
+            <div class="form-group">
+
+                <label for="timerSelect">
+                    ⏱️ Examination Timer
+                </label>
+
+                <select id="timerSelect">
+
+                    <option value="0">No Time Limit</option>
+
+                    <option value="15">15 Minutes</option>
+
+                    <option value="30" selected>30 Minutes</option>
+
+                    <option value="60">60 Minutes</option>
+
+                    <option value="120">120 Minutes</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- MARKING -->
+
+            <div class="form-group">
+
+                <label for="markingSelect">
+                    🏆 Marking System
+                </label>
+
+                <select id="markingSelect">
+
+                    <option value="1" selected>1 Mark Per Correct Answer</option>
+
+                    <option value="2">2 Marks Per Correct Answer</option>
+
+                    <option value="5">5 Marks Per Correct Answer</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="exam-instructions">
+
+            <h3>📌 Examination Instructions</h3>
+
+            <ul>
+                <li>Each question has a predefined correct answer.</li>
+                <li>Answers remain hidden until you submit the examination.</li>
+                <li>You can navigate between questions.</li>
+                <li>You can mark difficult questions for review.</li>
+                <li>Correct answers receive positive marks.</li>
+                <li>Wrong and unattempted answers receive zero marks.</li>
+                <li>After submission, you can review every answer with its explanation.</li>
+            </ul>
+
+        </div>
+
+
+        <button type="button" class="start-button" id="startQuizBtn">
+
+            🚀 Start Examination
+
+        </button>
+
+        <p class="availability-message" id="availabilityMessage" aria-live="polite">
+            Select your examination preferences to begin.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- QUIZ SECTION -->
+
+<section class="quiz-section hidden" id="quizSection">
+
+    <div class="quiz-topbar">
+
+        <div>
+            <span class="section-label">EXAMINATION IN PROGRESS</span>
+            <h2 id="quizTitle">Linux Examination</h2>
+        </div>
+
+        <div class="timer-box" id="timerBox">
+
+            <span>⏱️ Time Remaining</span>
+
+            <strong id="timer">30:00</strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-container">
+
+        <div class="progress-info">
+
+            <span id="questionProgress">
+                Question 1 of 50
+            </span>
+
+            <span id="answeredProgress">
+                0 Answered
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div class="progress-bar" id="progressBar"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUESTION NAVIGATION -->
+
+    <div class="question-layout">
+
+
+        <div class="question-main">
+
+            <div class="question-card">
+
+                <div class="question-meta">
+
+                    <span id="questionDifficulty" class="difficulty-badge">
+                        Beginner
+                    </span>
+
+                    <span id="questionCategory">
+                        Linux Fundamentals
+                    </span>
+
+                </div>
+
+
+                <h3 id="questionText">
+                    Question will appear here.
+                </h3>
+
+
+                <p class="selection-instruction" id="selectionInstruction">
+                    Select the correct answer.
+                </p>
+
+
+                <div class="options-container" id="optionsContainer">
+
+                    <!-- Options generated using JavaScript -->
+
+                </div>
+
+
+                <div class="hint-container">
+
+                    <button type="button" id="hintBtn" class="hint-button">
+                        💡 Show Hint
+                    </button>
+
+                    <p id="hintText" class="hint-text hidden"></p>
+
+                </div>
+
+
+                <div class="question-actions">
+
+                    <button type="button" id="previousBtn" class="secondary-button">
+                        ← Previous
+                    </button>
+
+                    <button type="button" id="markReviewBtn" class="review-button">
+                        🔖 Mark for Review
+                    </button>
+
+                    <button type="button" id="nextBtn" class="primary-button">
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="submit-container">
+
+                <button type="button" id="submitQuizBtn" class="submit-button">
+                    Submit Examination
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION PALETTE -->
+
+        <aside class="question-sidebar">
+
+            <h3>Question Navigator</h3>
+
+            <div class="palette-legend">
+
+                <span><i class="legend answered"></i> Answered</span>
+
+                <span><i class="legend unanswered"></i> Not Answered</span>
+
+                <span><i class="legend marked"></i> Review</span>
+
+            </div>
+
+
+            <div class="question-palette" id="questionPalette">
+
+                <!-- Question numbers generated using JavaScript -->
+
+            </div>
+
+
+            <div class="sidebar-summary">
+
+                <p>
+                    Answered:
+                    <strong id="sidebarAnswered">0</strong>
+                </p>
+
+                <p>
+                    Remaining:
+                    <strong id="sidebarRemaining">0</strong>
+                </p>
+
+                <p>
+                    For Review:
+                    <strong id="sidebarReview">0</strong>
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- SUBMISSION CONFIRMATION -->
+
+<div class="modal-overlay hidden" id="submitModal">
+
+    <div class="modal-card">
+
+        <div class="modal-icon">📋</div>
+
+        <h2>Submit Examination?</h2>
+
+        <p>
+            Are you sure you want to submit your examination?
+            You will not be able to change your answers afterward.
+        </p>
+
+        <div class="modal-summary">
+
+            <p>
+                Answered:
+                <strong id="modalAnswered">0</strong>
+            </p>
+
+            <p>
+                Unanswered:
+                <strong id="modalUnanswered">0</strong>
+            </p>
+
+            <p>
+                Marked for Review:
+                <strong id="modalMarked">0</strong>
+            </p>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button type="button" id="cancelSubmitBtn" class="secondary-button">
+                Continue Test
+            </button>
+
+            <button type="button" id="confirmSubmitBtn" class="submit-button">
+                Confirm Submission
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RESULT SECTION -->
+
+<section class="results-section hidden" id="resultsSection">
+
+    <div class="result-header">
+
+        <span class="section-label">EXAMINATION COMPLETED</span>
+
+        <h2>Your Examination Results</h2>
+
+        <p>Here is your complete performance report.</p>
+
+    </div>
+
+
+    <!-- SCORE -->
+
+    <div class="score-card">
+
+        <div class="score-circle" id="scoreCircle">
+
+            <div>
+                <strong id="percentageScore">0%</strong>
+                <span>Accuracy</span>
+            </div>
+
+        </div>
+
+        <div class="score-details">
+
+            <h3 id="resultMessage">
+                Examination Completed!
+            </h3>
+
+            <p>
+                Your final score:
+                <strong id="finalMarks">0 / 50</strong>
+            </p>
+
+            <p>
+                Time Taken:
+                <strong id="timeTaken">00:00</strong>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT STATISTICS -->
+
+    <div class="result-grid">
+
+        <div class="result-stat">
+            <span>📝</span>
+            <p>Total Questions</p>
+            <h3 id="resultTotal">0</h3>
+        </div>
+
+        <div class="result-stat">
+            <span>✍️</span>
+            <p>Attempted</p>
+            <h3 id="resultAttempted">0</h3>
+        </div>
+
+        <div class="result-stat correct-stat">
+            <span>✅</span>
+            <p>Correct</p>
+            <h3 id="resultCorrect">0</h3>
+        </div>
+
+        <div class="result-stat wrong-stat">
+            <span>❌</span>
+            <p>Wrong</p>
+            <h3 id="resultWrong">0</h3>
+        </div>
+
+        <div class="result-stat">
+            <span>⭕</span>
+            <p>Unattempted</p>
+            <h3 id="resultUnattempted">0</h3>
+        </div>
+
+        <div class="result-stat">
+            <span>🏆</span>
+            <p>Total Marks</p>
+            <h3 id="resultMarks">0</h3>
+        </div>
+
+    </div>
+
+
+    <!-- PERFORMANCE -->
+
+    <div class="performance-card">
+
+        <h3>📊 Performance Analysis</h3>
+
+        <div class="performance-row">
+
+            <span>Correct Answers</span>
+
+            <div class="performance-track">
+                <div class="performance-fill correct-fill" id="correctFill"></div>
+            </div>
+
+            <strong id="correctPercentage">0%</strong>
+
+        </div>
+
+
+        <div class="performance-row">
+
+            <span>Wrong Answers</span>
+
+            <div class="performance-track">
+                <div class="performance-fill wrong-fill" id="wrongFill"></div>
+            </div>
+
+            <strong id="wrongPercentage">0%</strong>
+
+        </div>
+
+
+        <div class="performance-row">
+
+            <span>Unattempted</span>
+
+            <div class="performance-track">
+                <div class="performance-fill unanswered-fill" id="unansweredFill"></div>
+            </div>
+
+            <strong id="unansweredPercentage">0%</strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOPIC PERFORMANCE -->
+
+    <div class="topic-performance">
+
+        <h3>📚 Topic-wise Performance</h3>
+
+        <div id="topicPerformanceContainer">
+
+            <!-- Generated using JavaScript -->
+
+        </div>
+
+    </div>
+
+
+    <!-- REVIEW ANSWERS -->
+
+    <div class="answer-review">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">LEARN FROM YOUR MISTAKES</span>
+                <h2>Review All Answers</h2>
+                <p>Compare your answers with the correct answers and understand every explanation.</p>
+            </div>
+
+        </div>
+
+
+        <div class="review-filters">
+
+            <button type="button" class="filter-btn active" data-filter="all">
+                All Questions
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="correct">
+                Correct
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="wrong">
+                Wrong
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="unattempted">
+                Unattempted
+            </button>
+
+        </div>
+
+
+        <div id="answerReviewContainer">
+
+            <!-- Detailed answer review generated using JavaScript -->
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT ACTIONS -->
+
+    <div class="result-actions">
+
+        <button type="button" id="retakeQuizBtn" class="primary-button">
+            🔄 Retake Examination
+        </button>
+
+        <button type="button" id="newQuizBtn" class="secondary-button">
+            📚 Start New Examination
+        </button>
+
+        <a href="../index.html" class="home-button">
+            🏠 Back to Home
+        </a>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <a href="../index.html" class="logo">
+            🐧 Tux<span class="highlight">Trail</span>
+        </a>
+
+        <p>
+            Learn Linux. Practice Real Skills. Build Your Career.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="../index.html">Home</a>
+
+            <a href="../practical-labs/index.html">Practical Labs</a>
+
+            <a href="../interview-questions/index.html">Interview Preparation</a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 TuxTrail. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>
