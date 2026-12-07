@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Troubleshooting | TuxTrail</title>
+
+<meta name="description" content="Learn Linux troubleshooting, system diagnostics, log analysis, service failures, boot issues, network troubleshooting, disk problems and practical Linux administration labs.">
+
+<style>
+:root {
+    --bg: #0b1120;
+    --card: #111c30;
+    --card2: #17243a;
+    --text: #e5edf8;
+    --muted: #9aabc2;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --orange: #f59e0b;
+    --red: #ef4444;
+    --border: #263750;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: #101b2d;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 75px 7%;
+    background: linear-gradient(135deg, #101d32, #102c42);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 7px 16px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 12px;
+    color: var(--accent);
+}
+
+.section-desc {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--accent);
+    font-size: 19px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card ul {
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card li {
+    margin-bottom: 6px;
+}
+
+.codebox {
+    background: #070d18;
+    border: 1px solid #263750;
+    border-radius: 9px;
+    padding: 16px;
+    margin: 14px 0;
+    overflow-x: auto;
+    position: relative;
+}
+
+pre {
+    color: #a7f3d0;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    white-space: pre;
+    line-height: 1.8;
+}
+
+.copy-btn {
+    background: var(--accent);
+    color: #07111f;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.copy-btn:hover {
+    background: #7dd3fc;
+}
+
+.note {
+    background: #172c42;
+    border-left: 4px solid var(--accent);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 18px 0;
+    color: var(--muted);
+}
+
+.warning {
+    background: #332719;
+    border-left: 4px solid var(--orange);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 18px 0;
+    color: #fcd9a0;
+}
+
+.danger {
+    background: #351c25;
+    border-left: 4px solid var(--red);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 18px 0;
+    color: #fecaca;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    background: var(--card);
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border: 1px solid var(--border);
+}
+
+th {
+    background: var(--card2);
+    color: var(--accent);
+}
+
+td {
+    color: var(--muted);
+}
+
+h3.subheading {
+    color: var(--green);
+    margin: 25px 0 10px;
+}
+
+.lab {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.lab h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.lab p {
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: #101b2d;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    margin-top: 30px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .container {
+        padding: 35px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">🐧 TuxTrail</a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#fundamentals">Fundamentals</a>
+        <a href="#commands">Commands</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#labs">Labs</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Linux <span>Troubleshooting</span></h1>
+
+    <p>
+        Learn how to identify, analyze and resolve common Linux system
+        problems. Master diagnostic commands, log analysis, service
+        troubleshooting, network diagnostics and real-world administration.
+    </p>
+
+    <span class="badge">Advanced Linux Administration</span>
+</section>
+
+<main>
+
+<section class="container" id="fundamentals">
+
+    <h2 class="section-title">01. Troubleshooting Fundamentals</h2>
+
+    <p class="section-desc">
+        Linux troubleshooting is the process of identifying the root cause
+        of system problems and applying appropriate solutions.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Problem Identification</h3>
+            <p>
+                Understand the error message, identify affected services
+                and determine when the issue started.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Information Gathering</h3>
+            <p>
+                Collect system information using commands such as
+                top, free, df, journalctl and dmesg.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Root Cause Analysis</h3>
+            <p>
+                Analyze logs, configurations, resource usage and
+                service dependencies to find the actual problem.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Solution Verification</h3>
+            <p>
+                Apply a suitable fix and verify that the system or service
+                is operating correctly.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <strong>Important:</strong> Always investigate the root cause
+        instead of blindly restarting services or changing configurations.
+    </div>
+
+</section>
+
+<section class="container" id="commands">
+
+    <h2 class="section-title">02. Essential Troubleshooting Commands</h2>
+
+    <p class="section-desc">
+        Important Linux commands used by system administrators.
+    </p>
+
+    <h3 class="subheading">System Information</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Display system information
+uname -a
+
+# Display Linux distribution information
+cat /etc/os-release
+
+# Display hostname
+hostnamectl
+
+# Display system uptime
+uptime
+
+# Display current date and time
+date
+
+# Display running processes
+ps aux
+
+# Display kernel version
+uname -r
+</pre>
+    </div>
+
+    <h3 class="subheading">CPU and Memory Troubleshooting</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Display CPU and process usage
+top
+
+# Interactive process monitoring
+htop
+
+# Display memory usage
+free -h
+
+# Display memory information
+cat /proc/meminfo
+
+# Display CPU information
+lscpu
+
+# Display system load average
+uptime
+
+# Display process tree
+pstree
+</pre>
+    </div>
+
+    <h3 class="subheading">Disk and Storage Troubleshooting</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Display filesystem disk usage
+df -h
+
+# Display inode usage
+df -i
+
+# Display directory size
+du -sh /var/log
+
+# Display block devices
+lsblk
+
+# Display partition information
+fdisk -l
+
+# Display filesystem information
+blkid
+
+# Display mounted filesystems
+findmnt
+
+# Display disk usage by directory
+du -h --max-depth=1 /var
+</pre>
+    </div>
+
+    <h3 class="subheading">Process Troubleshooting</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Display all processes
+ps aux
+
+# Find a process by name
+pgrep sshd
+
+# Display process details
+ps -p 1234 -f
+
+# Display process tree
+pstree
+
+# Display open files by process
+lsof -p 1234
+
+# Display process resource usage
+top
+
+# Display process status
+ps -o pid,ppid,stat,cmd -p 1234
+</pre>
+    </div>
+
+    <h3 class="subheading">Network Troubleshooting</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Display IP addresses
+ip addr
+
+# Display routing table
+ip route
+
+# Test network connectivity
+ping -c 4 8.8.8.8
+
+# Check DNS resolution
+getent hosts google.com
+
+# Display listening TCP and UDP sockets
+ss -tulnp
+
+# Display network interfaces
+ip link
+
+# Display DNS configuration
+cat /etc/resolv.conf
+
+# Display network connections
+ss -tunap
+</pre>
+    </div>
+
+    <h3 class="subheading">Service Troubleshooting</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Check service status
+systemctl status sshd
+
+# Start a service
+sudo systemctl start sshd
+
+# Stop a service
+sudo systemctl stop sshd
+
+# Restart a service
+sudo systemctl restart sshd
+
+# Reload service configuration
+sudo systemctl reload sshd
+
+# Display failed services
+systemctl --failed
+
+# Check whether service is enabled
+systemctl is-enabled sshd
+
+# Display service dependencies
+systemctl list-dependencies sshd
+</pre>
+    </div>
+
+    <h3 class="subheading">Log Analysis</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Display system logs
+journalctl
+
+# Display recent logs
+journalctl -n 50
+
+# Follow logs in real time
+journalctl -f
+
+# Display logs for a service
+journalctl -u sshd
+
+# Display logs since today
+journalctl --since today
+
+# Display kernel messages
+dmesg
+
+# Display authentication logs on RHEL
+sudo tail -f /var/log/secure
+
+# Display system messages on RHEL
+sudo tail -f /var/log/messages
+</pre>
+    </div>
+
+    <h3 class="subheading">Permission Troubleshooting</h3>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Display file permissions
+ls -l filename
+
+# Display detailed file information
+stat filename
+
+# Display current user
+whoami
+
+# Display user and group IDs
+id
+
+# Display file ownership
+ls -l /path/to/file
+
+# Display ACL permissions
+getfacl filename
+
+# Display SELinux status
+getenforce
+
+# Display SELinux file context
+ls -Z filename
+</pre>
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">03. Important Log Files</h2>
+
+    <p class="section-desc">
+        Linux log files help administrators understand system events,
+        errors and security-related activities.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Log File</th>
+                    <th>Purpose</th>
+                    <th>Distribution</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>/var/log/messages</td>
+                    <td>General system messages</td>
+                    <td>RHEL-based</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/secure</td>
+                    <td>Authentication and security events</td>
+                    <td>RHEL-based</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/cron</td>
+                    <td>Cron job activity</td>
+                    <td>RHEL-based</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/boot.log</td>
+                    <td>Boot-related messages</td>
+                    <td>Varies</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/syslog</td>
+                    <td>General system messages</td>
+                    <td>Debian-based</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/auth.log</td>
+                    <td>Authentication events</td>
+                    <td>Debian-based</td>
+                </tr>
+
+                <tr>
+                    <td>/var/log/dmesg</td>
+                    <td>Kernel messages</td>
+                    <td>Varies</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note">
+        <strong>Remember:</strong> Log file locations can vary depending
+        on the Linux distribution and logging configuration. Some systems
+        primarily use systemd-journald.
+    </div>
+
+</section>
+
+<section class="container" id="scenarios">
+
+    <h2 class="section-title">04. Common Linux Troubleshooting Scenarios</h2>
+
+    <p class="section-desc">
+        Understand how to investigate frequently encountered Linux problems.
+    </p>
+
+    <div class="card" style="margin-bottom:20px;">
+        <h3>Scenario 1: Disk Space Full</h3>
+
+        <p><strong>Problem:</strong> The system reports that no space is left on the device.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy Commands</button>
+<pre>
+# Check filesystem usage
+df -h
+
+# Check inode usage
+df -i
+
+# Identify large directories
+sudo du -xhd1 /var
+
+# Identify large files
+sudo find /var -type f -size +100M -print
+</pre>
+        </div>
+
+        <p><strong>Investigation:</strong> Identify large files, application logs and unnecessary temporary data. Confirm the actual cause before removing anything.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+        <h3>Scenario 2: Service Not Starting</h3>
+
+        <p><strong>Problem:</strong> A service fails to start.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy Commands</button>
+<pre>
+# Check service status
+sudo systemctl status sshd
+
+# Check service logs
+sudo journalctl -u sshd -n 50
+
+# Check configuration syntax
+sudo sshd -t
+
+# Check whether the service is enabled
+systemctl is-enabled sshd
+</pre>
+        </div>
+
+        <p><strong>Investigation:</strong> Check configuration errors, missing dependencies, permissions and port conflicts.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+        <h3>Scenario 3: DNS Resolution Failure</h3>
+
+        <p><strong>Problem:</strong> Internet connectivity works through an IP address, but domain names cannot be resolved.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy Commands</button>
+<pre>
+# Test IP connectivity
+ping -c 4 8.8.8.8
+
+# Test DNS resolution
+getent hosts google.com
+
+# Check DNS configuration
+cat /etc/resolv.conf
+
+# Check resolver service
+systemctl status systemd-resolved
+</pre>
+        </div>
+
+        <p><strong>Investigation:</strong> Check DNS server configuration, network connectivity and resolver service status.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+        <h3>Scenario 4: High CPU Usage</h3>
+
+        <p><strong>Problem:</strong> The Linux system is running slowly because of high CPU utilization.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy Commands</button>
+<pre>
+# Monitor CPU usage
+top
+
+# Display processes sorted by CPU usage
+ps aux --sort=-%cpu | head
+
+# Display CPU information
+lscpu
+
+# Display system load
+uptime
+</pre>
+        </div>
+
+        <p><strong>Investigation:</strong> Identify resource-intensive processes and investigate whether the usage is expected.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+        <h3>Scenario 5: Memory Usage High</h3>
+
+        <p><strong>Problem:</strong> The system has limited available memory.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy Commands</button>
+<pre>
+# Check memory usage
+free -h
+
+# Display memory information
+cat /proc/meminfo
+
+# Find processes using the most memory
+ps aux --sort=-%mem | head
+
+# Check swap usage
+swapon --show
+</pre>
+        </div>
+
+        <p><strong>Investigation:</strong> Check memory-consuming processes, swap usage and whether the system is experiencing memory pressure.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+        <h3>Scenario 6: Permission Denied</h3>
+
+        <p><strong>Problem:</strong> A user cannot access a file or directory.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy Commands</button>
+<pre>
+# Check file permissions
+ls -l filename
+
+# Check file ownership
+stat filename
+
+# Check user groups
+id username
+
+# Check ACL
+getfacl filename
+
+# Check SELinux status
+getenforce
+</pre>
+        </div>
+
+        <p><strong>Investigation:</strong> Check ownership, directory traversal permissions, ACL entries and SELinux policies.</p>
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">05. Boot Troubleshooting</h2>
+
+    <p class="section-desc">
+        Understand how to investigate Linux boot failures.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Check Boot Logs</h3>
+
+            <div class="codebox">
+                <button class="copy-btn">Copy</button>
+<pre>
+journalctl -b
+
+journalctl -b -p err
+
+journalctl -b -1
+</pre>
+            </div>
+
+            <p>Inspect current and previous boot logs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Check Default Target</h3>
+
+            <div class="codebox">
+                <button class="copy-btn">Copy</button>
+<pre>
+systemctl get-default
+
+systemctl list-units --type=target
+</pre>
+            </div>
+
+            <p>Identify the default systemd boot target.</p>
+        </div>
+
+        <div class="card">
+            <h3>Check Failed Units</h3>
+
+            <div class="codebox">
+                <button class="copy-btn">Copy</button>
+<pre>
+systemctl --failed
+
+systemctl list-jobs
+</pre>
+            </div>
+
+            <p>Identify failed systemd units and pending jobs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Check Kernel Messages</h3>
+
+            <div class="codebox">
+                <button class="copy-btn">Copy</button>
+<pre>
+dmesg -T
+
+journalctl -k -b
+</pre>
+            </div>
+
+            <p>Investigate kernel-related errors and hardware messages.</p>
+        </div>
+
+    </div>
+
+    <div class="warning">
+        Boot recovery operations can affect system availability.
+        Investigate the failure and make sure important data is backed up
+        before modifying bootloader, filesystem or system configurations.
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">06. Network Diagnostic Tools</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>ping</td>
+                    <td>Test network reachability</td>
+                </tr>
+
+                <tr>
+                    <td>ip addr</td>
+                    <td>Display IP configuration</td>
+                </tr>
+
+                <tr>
+                    <td>ip route</td>
+                    <td>Display routing information</td>
+                </tr>
+
+                <tr>
+                    <td>ss -tulnp</td>
+                    <td>Display listening sockets</td>
+                </tr>
+
+                <tr>
+                    <td>traceroute</td>
+                    <td>Trace the network path</td>
+                </tr>
+
+                <tr>
+                    <td>dig</td>
+                    <td>Query DNS records</td>
+                </tr>
+
+                <tr>
+                    <td>nslookup</td>
+                    <td>DNS troubleshooting</td>
+                </tr>
+
+                <tr>
+                    <td>curl -I</td>
+                    <td>Inspect HTTP response headers</td>
+                </tr>
+
+                <tr>
+                    <td>nmcli</td>
+                    <td>Manage NetworkManager connections</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="codebox">
+        <button class="copy-btn">Copy Commands</button>
+<pre>
+# Check network interface status
+ip link
+
+# Check IP configuration
+ip addr
+
+# Check default gateway
+ip route
+
+# Check DNS resolution
+dig google.com
+
+# Check HTTP response
+curl -I https://example.com
+
+# Check listening ports
+sudo ss -tulnp
+
+# Check NetworkManager status
+systemctl status NetworkManager
+
+# Display NetworkManager connections
+nmcli connection show
+</pre>
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">07. Troubleshooting Tools</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>journalctl</h3>
+            <p>Used to inspect systemd journal logs and investigate system and service failures.</p>
+        </div>
+
+        <div class="card">
+            <h3>strace</h3>
+            <p>Used to observe system calls made by a process for debugging.</p>
+        </div>
+
+        <div class="card">
+            <h3>lsof</h3>
+            <p>Lists open files and helps identify processes using files or network sockets.</p>
+        </div>
+
+        <div class="card">
+            <h3>tcpdump</h3>
+            <p>Captures network packets for network troubleshooting and diagnostics.</p>
+        </div>
+
+        <div class="card">
+            <h3>vmstat</h3>
+            <p>Displays information about processes, memory, paging, block I/O and CPU activity.</p>
+        </div>
+
+        <div class="card">
+            <h3>iostat</h3>
+            <p>Provides CPU and disk I/O statistics.</p>
+        </div>
+
+        <div class="card">
+            <h3>sar</h3>
+            <p>Collects and reports historical system performance information when configured.</p>
+        </div>
+
+        <div class="card">
+            <h3>mtr</h3>
+            <p>Combines route tracing and network diagnostics to investigate connectivity problems.</p>
+        </div>
+
+    </div>
+
+    <div class="note">
+        Some tools such as htop, iostat, sar, strace, tcpdump, mtr and
+        sysstat may need to be installed separately.
+    </div>
+
+</section>
+
+<section class="container" id="labs">
+
+    <h2 class="section-title">08. Practical Troubleshooting Labs</h2>
+
+    <p class="section-desc">
+        Practice diagnosing common Linux administration problems.
+    </p>
+
+    <div class="lab">
+        <h3>Lab 1: Investigate Disk Usage</h3>
+
+        <p><strong>Objective:</strong> Identify which filesystem is running out of space.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy</button>
+<pre>
+df -h
+df -i
+sudo du -xhd1 /var
+</pre>
+        </div>
+
+        <p><strong>Task:</strong> Identify the filesystem with the highest usage and investigate its largest directories.</p>
+    </div>
+
+    <div class="lab">
+        <h3>Lab 2: Investigate a Failed Service</h3>
+
+        <p><strong>Objective:</strong> Understand why a systemd service is failing.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy</button>
+<pre>
+systemctl --failed
+systemctl status sshd
+journalctl -u sshd -n 50
+</pre>
+        </div>
+
+        <p><strong>Task:</strong> Find the error message and identify the reason for service failure.</p>
+    </div>
+
+    <div class="lab">
+        <h3>Lab 3: Investigate Network Connectivity</h3>
+
+        <p><strong>Objective:</strong> Identify whether a problem is related to IP connectivity or DNS.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy</button>
+<pre>
+ip addr
+ip route
+ping -c 4 8.8.8.8
+getent hosts google.com
+</pre>
+        </div>
+
+        <p><strong>Task:</strong> Check IP configuration, gateway connectivity and DNS resolution.</p>
+    </div>
+
+    <div class="lab">
+        <h3>Lab 4: Investigate High Memory Usage</h3>
+
+        <p><strong>Objective:</strong> Identify processes consuming memory.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy</button>
+<pre>
+free -h
+ps aux --sort=-%mem | head
+swapon --show
+</pre>
+        </div>
+
+        <p><strong>Task:</strong> Identify the highest memory-consuming processes and check swap usage.</p>
+    </div>
+
+    <div class="lab">
+        <h3>Lab 5: Investigate Boot Errors</h3>
+
+        <p><strong>Objective:</strong> Identify errors generated during the current boot.</p>
+
+        <div class="codebox">
+            <button class="copy-btn">Copy</button>
+<pre>
+journalctl -b -p err
+systemctl --failed
+dmesg -T
+</pre>
+        </div>
+
+        <p><strong>Task:</strong> Review boot errors and identify failed systemd units.</p>
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">09. Troubleshooting Best Practices</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>01. Understand the Error</h3>
+            <p>Read the complete error message before making changes.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Check Logs</h3>
+            <p>Use journalctl and relevant log files to identify the cause.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Avoid Guesswork</h3>
+            <p>Use diagnostic commands instead of randomly changing configurations.</p>
+        </div>
+
+        <div class="card">
+            <h3>04. Backup Configurations</h3>
+            <p>Keep backups before modifying important system files.</p>
+        </div>
+
+        <div class="card">
+            <h3>05. Verify Solutions</h3>
+            <p>Confirm that the issue is resolved after applying a fix.</p>
+        </div>
+
+        <div class="card">
+            <h3>06. Document Findings</h3>
+            <p>Record the issue, root cause, solution and verification results.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">10. Quick Revision</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Important Commands</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Disk Full</td>
+                    <td>df -h, df -i, du -sh</td>
+                </tr>
+
+                <tr>
+                    <td>High CPU</td>
+                    <td>top, ps, uptime</td>
+                </tr>
+
+                <tr>
+                    <td>High Memory</td>
+                    <td>free -h, vmstat, ps</td>
+                </tr>
+
+                <tr>
+                    <td>Service Failure</td>
+                    <td>systemctl status, journalctl</td>
+                </tr>
+
+                <tr>
+                    <td>Network Failure</td>
+                    <td>ip addr, ip route, ping, ss</td>
+                </tr>
+
+                <tr>
+                    <td>DNS Failure</td>
+                    <td>dig, nslookup, getent</td>
+                </tr>
+
+                <tr>
+                    <td>Permission Issue</td>
+                    <td>ls -l, stat, getfacl, id</td>
+                </tr>
+
+                <tr>
+                    <td>Boot Failure</td>
+                    <td>journalctl -b, dmesg, systemctl --failed</td>
+                </tr>
+
+                <tr>
+                    <td>Process Issue</td>
+                    <td>ps aux, pgrep, pstree, lsof</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="warning">
+        <strong>Important safety note:</strong> Commands that modify
+        permissions, restart services, change network settings or delete
+        files should only be executed after understanding their impact.
+        Avoid experimenting with destructive commands on production systems.
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>🐧 <strong>TuxTrail</strong> | Linux Learning Platform</p>
+    <p>Learn Linux. Practice Linux. Master Linux.</p>
+    <p style="margin-top:12px;">
+        <a href="../index.html">← Back to Main Homepage</a>
+    </p>
+    <p style="margin-top:12px;font-size:12px;">
+        © 2026 TuxTrail. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+document.querySelectorAll(".copy-btn").forEach(function(button) {
+
+    button.addEventListener("click", async function() {
+
+        const code = button.nextElementSibling.innerText;
+
+        try {
+            await navigator.clipboard.writeText(code);
+
+            const originalText = button.innerText;
+            button.innerText = "Copied!";
+
+            setTimeout(function() {
+                button.innerText = originalText;
+            }, 1500);
+
+        } catch (error) {
+            button.innerText = "Copy failed";
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
