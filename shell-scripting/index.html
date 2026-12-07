@@ -1,124 +1,1487 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shell Scripting | TuxTrail</title>
+
+<title>Linux Shell Scripting | TuxTrail</title>
+<meta name="description" content="Learn Linux Bash shell scripting from beginner to advanced. Explore variables, operators, conditions, loops, functions, arrays, arguments and practical automation labs.">
+
 <style>
-body { font-family: Arial; background: #f4f6f9; color: #222; line-height: 1.7; margin: 0; }
-header { background: #172554; color: white; padding: 25px 8%; }
-.container { max-width: 950px; margin: auto; padding: 35px 20px; }
-.lesson { background: white; padding: 25px; margin-bottom: 20px; border-radius: 10px; }
-h2 { color: #1e40af; }
-pre { background: #111827; color: #4ade80; padding: 15px; overflow-x: auto; }
-a { color: #1e40af; }
+:root {
+    --bg: #0b1120;
+    --card: #151f32;
+    --card2: #1b2940;
+    --text: #e5edf8;
+    --muted: #9aabc2;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --border: #293b55;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: #101b2d;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.logo span {
+    color: white;
+}
+
+header a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+header a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(135deg, #10223b, #101827);
+    border-bottom: 1px solid var(--border);
+}
+
+.badge {
+    display: inline-block;
+    background: #123b55;
+    color: #7dd3fc;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 750px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 30px;
+    padding: 35px 5%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.sidebar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 9px 10px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: var(--card2);
+    color: var(--accent);
+}
+
+.content {
+    min-width: 0;
+}
+
+section {
+    margin-bottom: 35px;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    font-size: 25px;
+    color: var(--accent);
+    margin-bottom: 15px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+h3 {
+    margin: 18px 0 10px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+pre {
+    background: #080e19;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 12px 0;
+    color: #a7f3d0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.inline {
+    background: #23344d;
+    color: #7dd3fc;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.note {
+    background: #132d3c;
+    border-left: 4px solid var(--accent);
+    padding: 15px;
+    margin: 15px 0;
+    color: #c7d9ec;
+    border-radius: 5px;
+}
+
+.warning {
+    background: #382b18;
+    border-left: 4px solid #f59e0b;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fcdba0;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: var(--card);
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: var(--card2);
+    color: var(--accent);
+}
+
+td {
+    color: var(--muted);
+}
+
+button {
+    background: var(--accent);
+    color: #06111e;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+input {
+    padding: 10px;
+    background: #080e19;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 5px;
+}
+
+.question {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.answer {
+    display: none;
+    color: var(--green);
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    header {
+        padding: 15px 5%;
+    }
+}
+
+@media(max-width: 500px) {
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .container {
+        padding: 25px 4%;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🐧 TuxTrail</h1>
-<p>Shell Scripting</p>
+    <div class="logo">🐧 Tux<span>Trail</span></div>
+    <a href="../index.html">← Back to Main Learning Hub</a>
 </header>
+
+<div class="hero">
+    <span class="badge">AUTOMATION & ADVANCED LINUX</span>
+    <h1>Linux <span>Shell Scripting</span></h1>
+    <p>
+        Learn Bash shell scripting from fundamentals to advanced concepts.
+        Automate Linux administration using variables, conditions,
+        loops, functions, arrays and command-line arguments.
+    </p>
+</div>
 
 <div class="container">
 
-<h1>Linux Shell Scripting Tutorial</h1>
+<aside class="sidebar">
+    <h3>📚 Course Contents</h3>
+    <a href="#introduction">Introduction</a>
+    <a href="#shell">Shell vs Script</a>
+    <a href="#creation">Creating Scripts</a>
+    <a href="#variables">Variables</a>
+    <a href="#special">Special Variables</a>
+    <a href="#input">Input and Output</a>
+    <a href="#operators">Operators</a>
+    <a href="#conditions">If Conditions</a>
+    <a href="#case">Case Statement</a>
+    <a href="#loops">Loops</a>
+    <a href="#control">Break and Continue</a>
+    <a href="#functions">Functions</a>
+    <a href="#arrays">Arrays</a>
+    <a href="#arguments">Command Arguments</a>
+    <a href="#exit">Exit Status</a>
+    <a href="#debugging">Debugging</a>
+    <a href="#automation">Automation Scripts</a>
+    <a href="#labs">Practical Labs</a>
+    <a href="#interview">Interview Questions</a>
+    <a href="#quiz">Knowledge Test</a>
+</aside>
 
-<div class="lesson">
+<main class="content">
+
+<section id="introduction">
 <h2>1. Introduction to Shell Scripting</h2>
-<p>Shell scripting automates Linux tasks using shell commands.</p>
-<pre>
-#!/bin/bash
+
+<p>
+Shell scripting is the process of writing multiple Linux commands
+inside a file so that they can execute automatically.
+</p>
+
+<div class="grid">
+    <div class="card">
+        <h3>Variables</h3>
+        <p>Store and reuse information.</p>
+    </div>
+
+    <div class="card">
+        <h3>Conditions</h3>
+        <p>Make decisions based on conditions.</p>
+    </div>
+
+    <div class="card">
+        <h3>Loops</h3>
+        <p>Repeat commands automatically.</p>
+    </div>
+
+    <div class="card">
+        <h3>Functions</h3>
+        <p>Reuse blocks of code.</p>
+    </div>
+</div>
+
+<h3>Why learn shell scripting?</h3>
+
+<ul>
+    <li>Automate repetitive administrative tasks.</li>
+    <li>Manage users and groups.</li>
+    <li>Monitor CPU, memory and disk usage.</li>
+    <li>Automate backup operations.</li>
+    <li>Manage services and processes.</li>
+    <li>Reduce manual work for Linux administrators.</li>
+</ul>
+</section>
+
+<section id="shell">
+<h2>2. Shell vs Shell Scripting</h2>
+
+<table>
+<tr><th>Shell</th><th>Shell Script</th></tr>
+<tr>
+<td>Interactive command interpreter.</td>
+<td>File containing multiple shell commands.</td>
+</tr>
+<tr>
+<td>Commands are entered directly.</td>
+<td>Commands execute from a script file.</td>
+</tr>
+<tr>
+<td>Useful for individual operations.</td>
+<td>Useful for automation.</td>
+</tr>
+</table>
+
+<h3>Popular Linux shells</h3>
+
+<pre><code>bash
+sh
+zsh
+ksh
+fish</code></pre>
+
+<h3>Check the current shell</h3>
+
+<pre><code>echo "$SHELL"
+ps -p $$</code></pre>
+</section>
+
+<section id="creation">
+<h2>3. Creating Your First Shell Script</h2>
+
+<p>Create a script:</p>
+
+<pre><code>vim first.sh</code></pre>
+
+<p>Write the following code:</p>
+
+<pre><code>#!/bin/bash
+
 echo "Welcome to TuxTrail"
-</pre>
-</div>
+echo "Learning Linux Shell Scripting"</code></pre>
 
-<div class="lesson">
-<h2>2. Variables</h2>
-<pre>
-#!/bin/bash
+<h3>Understanding the Shebang</h3>
+
+<p>
+The first line <code>#!/bin/bash</code> specifies the interpreter
+that should execute the script.
+</p>
+
+<h3>Give executable permission</h3>
+
+<pre><code>chmod +x first.sh</code></pre>
+
+<h3>Execute the script</h3>
+
+<pre><code>./first.sh
+
+# Alternative execution
+bash first.sh</code></pre>
+
+<div class="note">
+    The executable permission is needed when running a script
+    directly using ./script.sh. Running bash script.sh does not
+    require that executable permission.
+</div>
+</section>
+
+<section id="variables">
+<h2>4. Variables in Shell Scripting</h2>
+
+<p>
+Variables store values that can be reused throughout a script.
+</p>
+
+<h3>Creating variables</h3>
+
+<pre><code>#!/bin/bash
+
 name="Anjul"
-echo "Welcome $name"
-</pre>
+age=20
+course="Linux Administration"
+
+echo "$name"
+echo "$age"
+echo "$course"</code></pre>
+
+<div class="warning">
+    Do not put spaces around the equal sign when assigning
+    a shell variable.
 </div>
 
-<div class="lesson">
-<h2>3. User Input</h2>
-<pre>
-#!/bin/bash
+<h3>Types of variables</h3>
+
+<table>
+<tr><th>Type</th><th>Meaning</th></tr>
+<tr><td>User-defined</td><td>Created by the script author.</td></tr>
+<tr><td>Environment</td><td>Variables exported to child processes.</td></tr>
+<tr><td>Local</td><td>Variables local to a function.</td></tr>
+<tr><td>Shell variables</td><td>Variables maintained by the shell.</td></tr>
+</table>
+
+<h3>Command substitution</h3>
+
+<pre><code>#!/bin/bash
+
+today=$(date)
+current_user=$(whoami)
+hostname=$(hostname)
+
+echo "Date: $today"
+echo "User: $current_user"
+echo "Hostname: $hostname"</code></pre>
+
+<h3>Exporting variables</h3>
+
+<pre><code>NAME="Anjul"
+export NAME</code></pre>
+
+<p>Exported variables are available to child processes.</p>
+</section>
+
+<section id="special">
+<h2>5. Special Variables</h2>
+
+<table>
+<tr><th>Variable</th><th>Meaning</th></tr>
+<tr><td><code>$0</code></td><td>Script name or invocation path.</td></tr>
+<tr><td><code>$1</code></td><td>First positional argument.</td></tr>
+<tr><td><code>$2</code></td><td>Second positional argument.</td></tr>
+<tr><td><code>$#</code></td><td>Number of positional arguments.</td></tr>
+<tr><td><code>$@</code></td><td>All positional arguments as separate words when quoted.</td></tr>
+<tr><td><code>$*</code></td><td>All positional arguments; when quoted, joins them using the first character of IFS.</td></tr>
+<tr><td><code>$$</code></td><td>Process ID of the current shell.</td></tr>
+<tr><td><code>$?</code></td><td>Exit status of the last executed command.</td></tr>
+<tr><td><code>$!</code></td><td>Process ID of the most recent background command.</td></tr>
+</table>
+
+<h3>Example</h3>
+
+<pre><code>#!/bin/bash
+
+echo "Script name: $0"
+echo "First argument: $1"
+echo "Second argument: $2"
+echo "Total arguments: $#"
+echo "All arguments: $@"
+echo "Current PID: $$"</code></pre>
+
+<p>Execute:</p>
+
+<pre><code>bash example.sh Anjul Linux</code></pre>
+</section>
+
+<section id="input">
+<h2>6. Input and Output</h2>
+
+<h3>echo command</h3>
+
+<pre><code>echo "Welcome to Linux"</code></pre>
+
+<h3>read command</h3>
+
+<pre><code>#!/bin/bash
+
 echo "Enter your name:"
 read name
-echo "Hello $name"
-</pre>
-</div>
 
-<div class="lesson">
-<h2>4. Conditional Statements</h2>
-<pre>
-#!/bin/bash
+echo "Welcome $name"</code></pre>
 
-read -p "Enter a number: " num
+<h3>Using read with a prompt</h3>
 
-if [ "$num" -gt 10 ]; then
-    echo "Greater than 10"
+<pre><code>#!/bin/bash
+
+read -p "Enter username: " username
+
+echo "Username: $username"</code></pre>
+
+<h3>Silent input</h3>
+
+<pre><code>read -s -p "Enter password: " password
+echo
+echo "Input received."</code></pre>
+
+<p>
+The <code>-s</code> option prevents the entered text from being
+displayed on the terminal.
+</p>
+</section>
+
+<section id="operators">
+<h2>7. Operators in Shell Scripting</h2>
+
+<h3>Arithmetic operators</h3>
+
+<table>
+<tr><th>Operator</th><th>Purpose</th></tr>
+<tr><td>+</td><td>Addition</td></tr>
+<tr><td>-</td><td>Subtraction</td></tr>
+<tr><td>*</td><td>Multiplication</td></tr>
+<tr><td>/</td><td>Division</td></tr>
+<tr><td>%</td><td>Modulus</td></tr>
+</table>
+
+<pre><code>#!/bin/bash
+
+a=20
+b=10
+
+echo $((a+b))
+echo $((a-b))
+echo $((a*b))
+echo $((a/b))
+echo $((a%b))</code></pre>
+
+<h3>Comparison operators</h3>
+
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td><code>-eq</code></td><td>Equal</td></tr>
+<tr><td><code>-ne</code></td><td>Not equal</td></tr>
+<tr><td><code>-gt</code></td><td>Greater than</td></tr>
+<tr><td><code>-lt</code></td><td>Less than</td></tr>
+<tr><td><code>-ge</code></td><td>Greater than or equal</td></tr>
+<tr><td><code>-le</code></td><td>Less than or equal</td></tr>
+</table>
+
+<h3>String comparison</h3>
+
+<pre><code>[ "$a" = "$b" ]
+[ "$a" != "$b" ]
+[ -z "$a" ]
+[ -n "$a" ]</code></pre>
+
+<h3>Logical operators</h3>
+
+<pre><code>[ "$a" -gt 10 ] && [ "$b" -lt 20 ]
+
+[ "$a" -gt 10 ] || [ "$b" -lt 20 ]
+
+[ ! -f file.txt ]</code></pre>
+
+<p>
+<code>&&</code> means AND, <code>||</code> means OR and
+<code>!</code> means NOT.
+</p>
+
+<h3>File test operators</h3>
+
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td><code>-e</code></td><td>File or path exists.</td></tr>
+<tr><td><code>-f</code></td><td>Regular file exists.</td></tr>
+<tr><td><code>-d</code></td><td>Directory exists.</td></tr>
+<tr><td><code>-r</code></td><td>Readable.</td></tr>
+<tr><td><code>-w</code></td><td>Writable.</td></tr>
+<tr><td><code>-x</code></td><td>Executable.</td></tr>
+<tr><td><code>-s</code></td><td>File exists and has a size greater than zero.</td></tr>
+</table>
+</section>
+
+<section id="conditions">
+<h2>8. If, Else and Elif Conditions</h2>
+
+<h3>Simple if</h3>
+
+<pre><code>#!/bin/bash
+
+number=10
+
+if [ "$number" -gt 5 ]; then
+    echo "Number is greater than 5"
+fi</code></pre>
+
+<h3>If and else</h3>
+
+<pre><code>#!/bin/bash
+
+read -p "Enter a number: " number
+
+if [ "$number" -gt 0 ]; then
+    echo "Positive number"
 else
-    echo "10 or less"
-fi
-</pre>
-</div>
+    echo "Zero or negative number"
+fi</code></pre>
 
-<div class="lesson">
-<h2>5. Loops</h2>
-<pre>
-#!/bin/bash
+<h3>If, elif and else</h3>
 
-for i in {1..5}
+<pre><code>#!/bin/bash
+
+read -p "Enter marks: " marks
+
+if [ "$marks" -ge 80 ]; then
+    echo "Excellent"
+elif [ "$marks" -ge 60 ]; then
+    echo "Good"
+elif [ "$marks" -ge 40 ]; then
+    echo "Pass"
+else
+    echo "Below passing marks"
+fi</code></pre>
+
+<h3>Nested if</h3>
+
+<pre><code>#!/bin/bash
+
+number=15
+
+if [ "$number" -gt 0 ]; then
+    if [ "$number" -lt 20 ]; then
+        echo "Number is between 1 and 19"
+    fi
+fi</code></pre>
+</section>
+
+<section id="case">
+<h2>9. Case Statement</h2>
+
+<p>
+The case statement is useful when selecting between multiple
+possible options.
+</p>
+
+<pre><code>#!/bin/bash
+
+read -p "Enter choice (1-3): " choice
+
+case "$choice" in
+    1)
+        echo "Linux"
+        ;;
+    2)
+        echo "Networking"
+        ;;
+    3)
+        echo "Cloud Computing"
+        ;;
+    *)
+        echo "Invalid choice"
+        ;;
+esac</code></pre>
+
+<p>
+The <code>*)</code> pattern acts as the default option.
+</p>
+</section>
+
+<section id="loops">
+<h2>10. Loops in Shell Scripting</h2>
+
+<h3>For loop</h3>
+
+<pre><code>#!/bin/bash
+
+for i in 1 2 3 4 5
 do
     echo "$i"
-done
-</pre>
-</div>
+done</code></pre>
 
-<div class="lesson">
-<h2>6. While Loop</h2>
-<pre>
-#!/bin/bash
+<h3>For loop using range</h3>
+
+<pre><code>for i in {1..10}
+do
+    echo "$i"
+done</code></pre>
+
+<h3>While loop</h3>
+
+<pre><code>#!/bin/bash
 
 i=1
 
 while [ "$i" -le 5 ]
 do
     echo "$i"
-    ((i++))
-done
-</pre>
+    i=$((i+1))
+done</code></pre>
+
+<h3>Until loop</h3>
+
+<pre><code>#!/bin/bash
+
+i=1
+
+until [ "$i" -gt 5 ]
+do
+    echo "$i"
+    i=$((i+1))
+done</code></pre>
+
+<h3>Infinite loop</h3>
+
+<pre><code>#!/bin/bash
+
+while true
+do
+    echo "Running..."
+    sleep 2
+done</code></pre>
+
+<div class="warning">
+    Infinite loops continue until stopped. Test them carefully
+    and use Ctrl+C to interrupt a foreground terminal process.
 </div>
+</section>
 
-<div class="lesson">
-<h2>7. Functions</h2>
-<pre>
-#!/bin/bash
+<section id="control">
+<h2>11. Break and Continue</h2>
 
-greet() {
+<h3>Break</h3>
+
+<p>Break terminates the current loop.</p>
+
+<pre><code>#!/bin/bash
+
+for i in {1..10}
+do
+    if [ "$i" -eq 5 ]; then
+        break
+    fi
+
+    echo "$i"
+done</code></pre>
+
+<h3>Continue</h3>
+
+<p>Continue skips the remaining commands in the current iteration.</p>
+
+<pre><code>#!/bin/bash
+
+for i in {1..5}
+do
+    if [ "$i" -eq 3 ]; then
+        continue
+    fi
+
+    echo "$i"
+done</code></pre>
+</section>
+
+<section id="functions">
+<h2>12. Functions in Shell Scripting</h2>
+
+<p>
+Functions allow you to create reusable blocks of code.
+</p>
+
+<h3>Creating a function</h3>
+
+<pre><code>#!/bin/bash
+
+greeting() {
     echo "Welcome to TuxTrail"
 }
 
-greet
-</pre>
+greeting</code></pre>
+
+<h3>Function with arguments</h3>
+
+<pre><code>#!/bin/bash
+
+greeting() {
+    echo "Hello $1"
+}
+
+greeting "Anjul"</code></pre>
+
+<h3>Function with return status</h3>
+
+<pre><code>#!/bin/bash
+
+check_file() {
+    if [ -f "$1" ]; then
+        echo "File exists"
+        return 0
+    else
+        echo "File not found"
+        return 1
+    fi
+}
+
+check_file "/etc/passwd"
+
+echo "Exit status: $?"</code></pre>
+
+<div class="note">
+    A shell function's return value is an exit status from 0 to 255.
+    Use echo or another output method when returning ordinary data.
+</div>
+</section>
+
+<section id="arrays">
+<h2>13. Arrays in Shell Scripting</h2>
+
+<p>
+Arrays store multiple values inside a single variable.
+</p>
+
+<h3>Creating an array</h3>
+
+<pre><code>#!/bin/bash
+
+emp_info=("Anjul" "Arjun" "Sunny" "Vinay")
+
+echo "${emp_info[0]}"
+echo "${emp_info[1]}"
+echo "${emp_info[2]}"</code></pre>
+
+<h3>Display all values</h3>
+
+<pre><code>echo "${emp_info[@]}"</code></pre>
+
+<h3>Array length</h3>
+
+<pre><code>echo "${#emp_info[@]}"</code></pre>
+
+<h3>Display indexes</h3>
+
+<pre><code>echo "${!emp_info[@]}"</code></pre>
+
+<h3>Loop through array</h3>
+
+<pre><code>#!/bin/bash
+
+os_system=("Linux" "Windows" "Ubuntu" "Kali")
+
+for os in "${os_system[@]}"
+do
+    echo "$os"
+done</code></pre>
+
+<h3>Add a new element</h3>
+
+<pre><code>emp_info+=("Kuldeep")</code></pre>
+</section>
+
+<section id="arguments">
+<h2>14. Command-Line Arguments</h2>
+
+<p>
+Command-line arguments allow users to provide information
+when executing a script.
+</p>
+
+<pre><code>#!/bin/bash
+
+echo "Name: $1"
+echo "Course: $2"
+echo "Total arguments: $#"</code></pre>
+
+<p>Execute:</p>
+
+<pre><code>bash student.sh Anjul Linux</code></pre>
+
+<p>Output:</p>
+
+<pre><code>Name: Anjul
+Course: Linux
+Total arguments: 2</code></pre>
+
+<h3>Using shift</h3>
+
+<pre><code>#!/bin/bash
+
+echo "First: $1"
+
+shift
+
+echo "New first: $1"</code></pre>
+
+<p>
+The shift command moves positional parameters to the left.
+</p>
+</section>
+
+<section id="exit">
+<h2>15. Exit Status</h2>
+
+<p>
+Every command returns an exit status when it finishes.
+</p>
+
+<table>
+<tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>0</td><td>Success.</td></tr>
+<tr><td>Non-zero</td><td>Failure or another condition.</td></tr>
+</table>
+
+<h3>Example</h3>
+
+<pre><code>#!/bin/bash
+
+mkdir -p testdir
+
+if [ "$?" -eq 0 ]; then
+    echo "Command executed successfully"
+else
+    echo "Command failed"
+fi</code></pre>
+
+<h3>Using direct conditional execution</h3>
+
+<pre><code>if mkdir -p testdir; then
+    echo "Success"
+else
+    echo "Failed"
+fi</code></pre>
+
+<h3>Exit command</h3>
+
+<pre><code>#!/bin/bash
+
+echo "Script completed"
+
+exit 0</code></pre>
+
+<p>
+Use <code>exit 0</code> to indicate success and non-zero values
+to indicate failure.
+</p>
+</section>
+
+<section id="debugging">
+<h2>16. Shell Script Debugging</h2>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>bash -n script.sh</code></td><td>Check syntax without executing.</td></tr>
+<tr><td><code>bash -x script.sh</code></td><td>Display commands as they execute.</td></tr>
+<tr><td><code>bash -v script.sh</code></td><td>Display script input lines as they are read.</td></tr>
+<tr><td><code>shellcheck script.sh</code></td><td>Static analysis using ShellCheck, if installed.</td></tr>
+</table>
+
+<h3>Common mistakes</h3>
+
+<ul>
+    <li>Missing spaces inside test brackets.</li>
+    <li>Missing fi at the end of an if statement.</li>
+    <li>Missing done at the end of a loop.</li>
+    <li>Incorrect variable assignment.</li>
+    <li>Incorrect quotation marks.</li>
+    <li>Using undefined variables.</li>
+    <li>Incorrect file permissions.</li>
+</ul>
+
+<h3>Correct syntax example</h3>
+
+<pre><code>if [ "$a" -eq 10 ]; then
+    echo "Correct"
+fi</code></pre>
+
+<div class="note">
+    ShellCheck is a useful tool for identifying common shell
+    scripting mistakes and suggesting improvements.
+</div>
+</section>
+
+<section id="automation">
+<h2>17. Shell Scripting for Linux Administration</h2>
+
+<div class="card">
+<h3>Example 1: System information script</h3>
+
+<pre><code>#!/bin/bash
+
+echo "Hostname: $(hostname)"
+echo "Current User: $(whoami)"
+echo "Date: $(date)"
+echo "Uptime: $(uptime)"
+echo "Disk Usage:"
+df -h
+echo "Memory Usage:"
+free -h</code></pre>
 </div>
 
-<div class="lesson">
-<h2>8. Script Execution</h2>
-<pre>
-vim script.sh
-chmod +x script.sh
-./script.sh
-</pre>
+<div class="card">
+<h3>Example 2: Disk usage monitoring</h3>
+
+<pre><code>#!/bin/bash
+
+THRESHOLD=80
+
+USAGE=$(df -P / | awk 'NR==2 {gsub("%","",$5); print $5}')
+
+echo "Current root disk usage: ${USAGE}%"
+
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+    echo "WARNING: Disk usage is high"
+else
+    echo "Disk usage is normal"
+fi</code></pre>
 </div>
 
-<p><a href="../index.html">← Back to Home</a></p>
+<div class="card">
+<h3>Example 3: Check service status</h3>
 
+<pre><code>#!/bin/bash
+
+SERVICE="sshd"
+
+if systemctl is-active --quiet "$SERVICE"; then
+    echo "$SERVICE is running"
+else
+    echo "$SERVICE is not running"
+fi</code></pre>
+
+<p>On distributions using a different SSH service name, adjust the SERVICE variable accordingly.</p>
 </div>
+
+<div class="card">
+<h3>Example 4: Check file existence</h3>
+
+<pre><code>#!/bin/bash
+
+FILE="/etc/passwd"
+
+if [ -f "$FILE" ]; then
+    echo "File exists"
+else
+    echo "File does not exist"
+fi</code></pre>
+</div>
+
+</section>
+
+<section id="labs">
+<h2>18. Practical Shell Scripting Labs</h2>
+
+<div class="card">
+<h3>Lab 1: Addition of two numbers</h3>
+
+<pre><code>#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+sum=$((a+b))
+
+echo "Sum: $sum"</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 2: Check even or odd</h3>
+
+<pre><code>#!/bin/bash
+
+read -p "Enter a number: " number
+
+if (( number % 2 == 0 )); then
+    echo "Even number"
+else
+    echo "Odd number"
+fi</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 3: Find the largest of three numbers</h3>
+
+<pre><code>#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+read -p "Enter third number: " c
+
+if (( a >= b && a >= c )); then
+    echo "$a is largest"
+elif (( b >= a && b >= c )); then
+    echo "$b is largest"
+else
+    echo "$c is largest"
+fi</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 4: Create multiple directories</h3>
+
+<pre><code>#!/bin/bash
+
+for i in {1..5}
+do
+    mkdir -p "directory$i"
+done
+
+echo "Directories created"</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 5: User information</h3>
+
+<pre><code>#!/bin/bash
+
+read -p "Enter username: " username
+
+if id "$username" >/dev/null 2>&1; then
+    echo "User exists"
+    id "$username"
+else
+    echo "User does not exist"
+fi</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 6: Backup multiple files</h3>
+
+<pre><code>#!/bin/bash
+
+SOURCE="$HOME/Documents"
+DEST="$HOME/backups"
+
+mkdir -p "$DEST"
+
+tar -czf "$DEST/documents-$(date +%F).tar.gz" \
+-C "$SOURCE" .
+
+echo "Backup completed"</code></pre>
+
+<p>
+Ensure the source directory exists before running this example.
+</p>
+</div>
+</section>
+
+<section id="interview">
+<h2>19. Shell Scripting Interview Questions</h2>
+
+<div class="question">
+<strong>Q1. What is shell scripting?</strong>
+<p class="answer">Writing multiple shell commands in a file to automate tasks.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q2. What is a shebang?</strong>
+<p class="answer">A special first line that specifies the interpreter used to execute a script, such as #!/bin/bash.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q3. What is $?</strong>
+<p class="answer">It contains the exit status of the most recently executed command.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q4. Difference between $@ and $*?</strong>
+<p class="answer">When quoted, "$@" preserves each positional argument as a separate word, while "$*" combines them into one word using the first character of IFS.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q5. What is the purpose of shift?</strong>
+<p class="answer">It shifts positional parameters to the left, removing the first argument.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q6. Difference between while and until?</strong>
+<p class="answer">While executes while its condition is true. Until executes while its condition is false.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q7. What is an array?</strong>
+<p class="answer">An array stores multiple values under one variable name.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q8. What does break do?</strong>
+<p class="answer">It terminates the current loop.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q9. What does continue do?</strong>
+<p class="answer">It skips the remaining commands in the current loop iteration.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q10. How do you debug a Bash script?</strong>
+<p class="answer">Use bash -x script.sh to trace execution and bash -n script.sh to check syntax.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+</section>
+
+<section id="quiz">
+<h2>20. Shell Scripting Knowledge Test</h2>
+
+<p>Choose the correct answer for each question.</p>
+
+<div class="question">
+<p><strong>1. Which symbol is used to access a variable?</strong></p>
+<label><input type="radio" name="q1" value="a"> #</label><br>
+<label><input type="radio" name="q1" value="b"> $</label><br>
+<label><input type="radio" name="q1" value="c"> @</label>
+</div>
+
+<div class="question">
+<p><strong>2. Which variable stores the number of arguments?</strong></p>
+<label><input type="radio" name="q2" value="a"> $#</label><br>
+<label><input type="radio" name="q2" value="b"> $0</label><br>
+<label><input type="radio" name="q2" value="c"> $$</label>
+</div>
+
+<div class="question">
+<p><strong>3. Which keyword closes an if statement?</strong></p>
+<label><input type="radio" name="q3" value="a"> done</label><br>
+<label><input type="radio" name="q3" value="b"> fi</label><br>
+<label><input type="radio" name="q3" value="c"> esac</label>
+</div>
+
+<div class="question">
+<p><strong>4. Which command checks Bash syntax?</strong></p>
+<label><input type="radio" name="q4" value="a"> bash -n script.sh</label><br>
+<label><input type="radio" name="q4" value="b"> bash -r script.sh</label><br>
+<label><input type="radio" name="q4" value="c"> bash -p script.sh</label>
+</div>
+
+<div class="question">
+<p><strong>5. Which loop runs while its condition is false?</strong></p>
+<label><input type="radio" name="q5" value="a"> for</label><br>
+<label><input type="radio" name="q5" value="b"> while</label><br>
+<label><input type="radio" name="q5" value="c"> until</label>
+</div>
+
+<div class="question">
+<p><strong>6. Which command makes a script executable?</strong></p>
+<label><input type="radio" name="q6" value="a"> chmod +x</label><br>
+<label><input type="radio" name="q6" value="b"> chown +x</label><br>
+<label><input type="radio" name="q6" value="c"> useradd +x</label>
+</div>
+
+<div class="question">
+<p><strong>7. What does $$ represent?</strong></p>
+<label><input type="radio" name="q7" value="a"> Last exit status</label><br>
+<label><input type="radio" name="q7" value="b"> Current shell PID</label><br>
+<label><input type="radio" name="q7" value="c"> Number of arguments</label>
+</div>
+
+<div class="question">
+<p><strong>8. Which command displays all array values?</strong></p>
+<label><input type="radio" name="q8" value="a"> ${array[0]}</label><br>
+<label><input type="radio" name="q8" value="b"> ${#array[@]}</label><br>
+<label><input type="radio" name="q8" value="c"> ${array[@]}</label>
+</div>
+
+<div class="question">
+<p><strong>9. Which keyword skips the current loop iteration?</strong></p>
+<label><input type="radio" name="q9" value="a"> break</label><br>
+<label><input type="radio" name="q9" value="b"> continue</label><br>
+<label><input type="radio" name="q9" value="c"> exit</label>
+</div>
+
+<div class="question">
+<p><strong>10. What does exit 0 indicate?</strong></p>
+<label><input type="radio" name="q10" value="a"> Success</label><br>
+<label><input type="radio" name="q10" value="b"> Failure</label><br>
+<label><input type="radio" name="q10" value="c"> Infinite loop</label>
+</div>
+
+<button onclick="checkQuiz()">Submit Answers</button>
+
+<h3 id="result"></h3>
+
+</section>
+
+<section>
+<h2>21. Module Summary</h2>
+
+<ul>
+<li>Shell and Bash fundamentals.</li>
+<li>Variables and special variables.</li>
+<li>Input and output.</li>
+<li>Arithmetic, comparison and logical operators.</li>
+<li>If, elif, else and case.</li>
+<li>For, while and until loops.</li>
+<li>Break and continue.</li>
+<li>Functions and arrays.</li>
+<li>Command-line arguments.</li>
+<li>Exit statuses and debugging.</li>
+<li>Linux administration automation.</li>
+</ul>
+
+<div class="note">
+    Congratulations! You have completed the Shell Scripting module.
+    Practice the labs before moving to advanced automation.
+</div>
+
+<a href="../boot-management/index.html">
+<button>Next Module: Boot Management →</button>
+</a>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+<p>🐧 TuxTrail | Learn Linux. Practice Linux. Master Linux.</p>
+<p>© 2026 TuxTrail. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleAnswer(button) {
+    const answer = button.previousElementSibling;
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+        button.textContent = "Show Answer";
+    } else {
+        answer.style.display = "block";
+        button.textContent = "Hide Answer";
+    }
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "c",
+        q6: "a",
+        q7: "b",
+        q8: "c",
+        q9: "b",
+        q10: "a"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (unanswered > 0) {
+        result.textContent =
+            "Please answer all questions. " +
+            unanswered + " question(s) remaining.";
+
+        result.style.color = "#f59e0b";
+        return;
+    }
+
+    result.textContent =
+        "Your Score: " + score + "/10 " +
+        (score === 10 ? "Excellent work!" : "Keep practicing!");
+
+    result.style.color =
+        score === 10 ? "#22c55e" : "#38bdf8";
+}
+</script>
+
 </body>
 </html>
+```
