@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Docker Fundamentals | TuxTrail</title>
+
+<meta name="description" content="Learn Docker from fundamentals to advanced concepts. Explore containers, images, Dockerfiles, volumes, networks, Docker Compose and practical Docker administration labs.">
+
+<style>
+:root {
+    --bg: #0b1120;
+    --sidebar: #111b2e;
+    --card: #152238;
+    --card-hover: #1c2d47;
+    --text: #e5edf8;
+    --muted: #9aabc3;
+    --accent: #2496ed;
+    --border: #263750;
+    --code: #080f1c;
+    --green: #35d49a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11,17,32,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.hero {
+    padding: 85px 7%;
+    background:
+    radial-gradient(circle at 80% 20%, rgba(36,150,237,0.18), transparent 35%),
+    linear-gradient(135deg,#101c32,#0b1120);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.breadcrumb a {
+    color: var(--accent);
+}
+
+.hero h1 {
+    font-size: clamp(35px,5vw,58px);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(36,150,237,0.12);
+    color: #65baff;
+    border: 1px solid rgba(36,150,237,0.3);
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #137bc9;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: var(--card);
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 55px 5%;
+}
+
+.section {
+    margin-bottom: 65px;
+}
+
+.section-title {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.section-desc {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: var(--card-hover);
+    border-color: var(--accent);
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.info-box {
+    background: rgba(36,150,237,0.08);
+    border-left: 4px solid var(--accent);
+    padding: 18px;
+    border-radius: 7px;
+    margin: 20px 0;
+}
+
+.success-box {
+    background: rgba(53,212,154,0.08);
+    border-left: 4px solid var(--green);
+    padding: 18px;
+    border-radius: 7px;
+    margin: 20px 0;
+}
+
+.warning-box {
+    background: rgba(255,183,77,0.08);
+    border-left: 4px solid #ffb74d;
+    padding: 18px;
+    border-radius: 7px;
+    margin: 20px 0;
+}
+
+.topic {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.topic h3 {
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.topic p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 23px;
+    margin: 12px 0;
+}
+
+li {
+    margin-bottom: 7px;
+    color: var(--muted);
+}
+
+strong {
+    color: var(--text);
+}
+
+pre {
+    position: relative;
+    background: var(--code);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+code {
+    font-family: Consolas, Monaco, monospace;
+    color: #85d6ff;
+    font-size: 14px;
+    white-space: pre;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.copy-btn:hover {
+    background: var(--accent);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border: 1px solid var(--border);
+}
+
+th {
+    background: #1b304d;
+    color: white;
+}
+
+td {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+td code {
+    white-space: normal;
+}
+
+.step {
+    display: flex;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.step-number {
+    min-width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 17px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 17px 17px;
+    color: var(--muted);
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.module-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 15px;
+}
+
+.module-nav a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.module-nav a:hover {
+    border-color: var(--accent);
+    background: var(--card-hover);
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 5%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer strong {
+    color: var(--accent);
+}
+
+@media(max-width:850px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: var(--sidebar);
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+@media(max-width:600px) {
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .container {
+        padding: 40px 5%;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    pre {
+        padding: 17px 12px;
+    }
+
+    code {
+        font-size: 12px;
+    }
+
+    th,td {
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">Tux<span>Trail</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#fundamentals">Fundamentals</a>
+            <a href="#commands">Commands</a>
+            <a href="#labs">Practical Labs</a>
+            <a href="#troubleshooting">Troubleshooting</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="breadcrumb">
+            <a href="../index.html">Home</a> / DevOps & Cloud Technologies / Docker
+        </div>
+
+        <span class="badge">ADVANCED LEVEL</span>
+
+        <h1>🐳 Docker <span>Fundamentals</span></h1>
+
+        <p>
+            Master Docker containerization, images, containers, Dockerfiles,
+            volumes, networking and Docker Compose. Learn how modern
+            applications are packaged, deployed and managed using Docker.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#fundamentals" class="btn btn-primary">Start Learning →</a>
+            <a href="#labs" class="btn btn-secondary">Explore Practical Labs</a>
+        </div>
+
+    </div>
+</section>
+
+<main class="container">
+
+<section class="section" id="overview">
+
+    <h2 class="section-title">📘 Docker Learning Overview</h2>
+
+    <p class="section-desc">
+        Understand the complete Docker ecosystem and develop practical
+        container management skills.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Docker Images</h3>
+            <p>Learn image creation, pulling, tagging, listing and management.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Docker Containers</h3>
+            <p>Create, start, stop, inspect and manage containers.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📝</div>
+            <h3>Dockerfile</h3>
+            <p>Build custom images using Dockerfile instructions.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💾</div>
+            <h3>Docker Volumes</h3>
+            <p>Understand persistent storage and container data management.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Docker Networking</h3>
+            <p>Connect containers using bridge, host and custom networks.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>Docker Compose</h3>
+            <p>Manage multi-container applications using YAML files.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="fundamentals">
+
+    <h2 class="section-title">1. Introduction to Docker</h2>
+
+    <div class="topic">
+
+        <h3>What is Docker?</h3>
+
+        <p>
+            Docker is an open-source platform used to build, package,
+            distribute and run applications inside containers.
+        </p>
+
+        <p>
+            Containers provide isolated environments containing an
+            application and its required dependencies.
+        </p>
+
+        <div class="info-box">
+            <strong>Important:</strong> Docker containers share the host
+            operating system kernel but operate in isolated environments.
+            They are generally lighter than traditional virtual machines.
+        </div>
+
+        <h3>Why Docker?</h3>
+
+        <ul>
+            <li>Application portability.</li>
+            <li>Consistent development and production environments.</li>
+            <li>Faster application deployment.</li>
+            <li>Efficient resource utilization.</li>
+            <li>Application isolation.</li>
+            <li>Easy scaling and management.</li>
+        </ul>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Docker vs Virtual Machines</h3>
+
+        <table>
+            <tr>
+                <th>Feature</th>
+                <th>Docker Containers</th>
+                <th>Virtual Machines</th>
+            </tr>
+            <tr>
+                <td>Architecture</td>
+                <td>Share host kernel</td>
+                <td>Run separate guest OS kernels</td>
+            </tr>
+            <tr>
+                <td>Size</td>
+                <td>Generally smaller</td>
+                <td>Generally larger</td>
+            </tr>
+            <tr>
+                <td>Startup</td>
+                <td>Usually fast</td>
+                <td>Usually slower</td>
+            </tr>
+            <tr>
+                <td>Isolation</td>
+                <td>Process-level isolation</td>
+                <td>Hardware virtualization</td>
+            </tr>
+            <tr>
+                <td>Resource Usage</td>
+                <td>Generally lower</td>
+                <td>Generally higher</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Docker Architecture</h3>
+
+        <p>Docker uses a client-server architecture.</p>
+
+        <ul>
+            <li><strong>Docker Client:</strong> Sends commands to the Docker daemon.</li>
+            <li><strong>Docker Daemon:</strong> Manages Docker objects such as containers, images, networks and volumes.</li>
+            <li><strong>Docker Host:</strong> The machine where Docker services run.</li>
+            <li><strong>Docker Registry:</strong> Stores and distributes Docker images.</li>
+            <li><strong>Docker Objects:</strong> Images, containers, networks and volumes.</li>
+        </ul>
+
+        <div class="info-box">
+            The Docker CLI communicates with the Docker Engine API,
+            which is handled by the Docker daemon.
+        </div>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Important Docker Components</h3>
+
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>Image</td>
+                <td>Read-only template used to create containers.</td>
+            </tr>
+            <tr>
+                <td>Container</td>
+                <td>Runnable instance of an image.</td>
+            </tr>
+            <tr>
+                <td>Dockerfile</td>
+                <td>Instructions used to build an image.</td>
+            </tr>
+            <tr>
+                <td>Volume</td>
+                <td>Persistent storage managed by Docker.</td>
+            </tr>
+            <tr>
+                <td>Network</td>
+                <td>Enables communication between containers and other endpoints.</td>
+            </tr>
+            <tr>
+                <td>Registry</td>
+                <td>Stores and distributes Docker images.</td>
+            </tr>
+        </table>
+
+    </div>
+
+</section>
+
+<section class="section" id="installation">
+
+    <h2 class="section-title">2. Docker Installation</h2>
+
+    <p class="section-desc">
+        Install Docker Engine on a supported Linux system.
+        The following example uses RHEL-based Linux distributions.
+    </p>
+
+    <div class="topic">
+
+        <h3>Step 1: Remove conflicting packages</h3>
+
+        <pre><code>sudo dnf remove docker \
+    docker-client \
+    docker-client-latest \
+    docker-common \
+    docker-latest \
+    docker-latest-logrotate \
+    docker-logrotate \
+    docker-engine</code></pre>
+
+        <h3>Step 2: Install required utilities</h3>
+
+        <pre><code>sudo dnf install -y dnf-plugins-core</code></pre>
+
+        <h3>Step 3: Add the official Docker repository</h3>
+
+        <pre><code>sudo dnf config-manager --add-repo \
+https://download.docker.com/linux/rhel/docker-ce.repo</code></pre>
+
+        <h3>Step 4: Install Docker Engine</h3>
+
+        <pre><code>sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</code></pre>
+
+        <h3>Step 5: Start Docker service</h3>
+
+        <pre><code>sudo systemctl enable --now docker</code></pre>
+
+        <h3>Step 6: Verify installation</h3>
+
+        <pre><code>sudo systemctl status docker
+docker --version
+sudo docker info</code></pre>
+
+        <div class="success-box">
+            <strong>Success:</strong> Docker Engine is installed and
+            running when the service starts successfully.
+        </div>
+
+        <div class="warning-box">
+            Installation commands can vary by Linux distribution and
+            release. Check Docker's official documentation before
+            installing on production systems.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="commands">
+
+    <h2 class="section-title">3. Essential Docker Commands</h2>
+
+    <p class="section-desc">
+        These commands are important for Linux administrators and DevOps engineers.
+    </p>
+
+    <div class="topic">
+
+        <h3>Docker Version and Information</h3>
+
+        <pre><code>docker --version
+docker version
+docker info</code></pre>
+
+        <h3>Image Management</h3>
+
+        <pre><code>docker images
+docker pull nginx
+docker pull ubuntu
+docker image inspect nginx
+docker image history nginx
+docker rmi nginx</code></pre>
+
+        <h3>Container Management</h3>
+
+        <pre><code>docker ps
+docker ps -a
+docker run nginx
+docker run -d nginx
+docker run -it ubuntu bash
+docker stop CONTAINER_ID
+docker start CONTAINER_ID
+docker restart CONTAINER_ID
+docker pause CONTAINER_ID
+docker unpause CONTAINER_ID
+docker rm CONTAINER_ID</code></pre>
+
+        <h3>Container Inspection and Logs</h3>
+
+        <pre><code>docker inspect CONTAINER_ID
+docker logs CONTAINER_ID
+docker logs -f CONTAINER_ID
+docker top CONTAINER_ID
+docker stats
+docker exec -it CONTAINER_ID bash</code></pre>
+
+        <h3>Container Resource and Port Management</h3>
+
+        <pre><code>docker run -d --name webserver -p 8080:80 nginx
+docker run -d --memory=512m nginx
+docker run -d --cpus=1 nginx</code></pre>
+
+        <div class="info-box">
+            <strong>Port mapping:</strong> In
+            <code>-p 8080:80</code>, port 8080 is the host port and
+            port 80 is the container port.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="dockerfile">
+
+    <h2 class="section-title">4. Dockerfile</h2>
+
+    <div class="topic">
+
+        <h3>What is a Dockerfile?</h3>
+
+        <p>
+            A Dockerfile is a text file containing instructions
+            used to build a custom Docker image.
+        </p>
+
+        <h3>Important Dockerfile Instructions</h3>
+
+        <table>
+            <tr>
+                <th>Instruction</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>FROM</td>
+                <td>Defines the base image.</td>
+            </tr>
+            <tr>
+                <td>RUN</td>
+                <td>Executes commands during image building.</td>
+            </tr>
+            <tr>
+                <td>CMD</td>
+                <td>Provides the default command for a container.</td>
+            </tr>
+            <tr>
+                <td>ENTRYPOINT</td>
+                <td>Defines the main executable.</td>
+            </tr>
+            <tr>
+                <td>COPY</td>
+                <td>Copies files from build context into the image.</td>
+            </tr>
+            <tr>
+                <td>ADD</td>
+                <td>Copies files and supports additional features such as local archive extraction.</td>
+            </tr>
+            <tr>
+                <td>WORKDIR</td>
+                <td>Sets the working directory.</td>
+            </tr>
+            <tr>
+                <td>EXPOSE</td>
+                <td>Documents the container port.</td>
+            </tr>
+            <tr>
+                <td>ENV</td>
+                <td>Sets environment variables.</td>
+            </tr>
+            <tr>
+                <td>USER</td>
+                <td>Sets the user for subsequent instructions and the runtime default.</td>
+            </tr>
+        </table>
+
+        <h3>Example Dockerfile</h3>
+
+        <pre><code>FROM nginx:alpine
+
+LABEL maintainer="TuxTrail"
+
+WORKDIR /usr/share/nginx/html
+
+COPY index.html .
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]</code></pre>
+
+        <h3>Build a Custom Image</h3>
+
+        <pre><code>docker build -t my-nginx:v1 .
+
+docker images</code></pre>
+
+        <h3>Run the Custom Image</h3>
+
+        <pre><code>docker run -d \
+--name mywebsite 
+-p 8080:80 
+my-nginx:v1</code></pre>
+
+        <h3>Verify the Container</h3>
+
+        <pre><code>docker ps
+docker logs mywebsite</code></pre>
+
+        <div class="success-box">
+            Open port 8080 on the Docker host in a browser
+            to test the website. For a local machine, use
+            <code>http://localhost:8080</code>.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="volumes">
+
+    <h2 class="section-title">5. Docker Volumes</h2>
+
+    <div class="topic">
+
+        <h3>What are Docker Volumes?</h3>
+
+        <p>
+            Docker volumes provide persistent storage for container data.
+            Data stored in a volume can remain available even after
+            the container using it is removed.
+        </p>
+
+        <h3>Volume Commands</h3>
+
+        <pre><code>docker volume create myvolume
+docker volume ls
+docker volume inspect myvolume
+docker volume rm myvolume
+docker volume prune</code></pre>
+
+        <h3>Run Container with a Volume</h3>
+
+        <pre><code>docker run -d \
+--name database 
+--mount source=myvolume,target=/data 
+ubuntu sleep infinity</code></pre>
+
+        <h3>Verify the Volume</h3>
+
+        <pre><code>docker inspect database
+docker volume inspect myvolume</code></pre>
+
+        <h3>Bind Mount Example</h3>
+
+        <pre><code>docker run -d \
+--name webserver 
+-p 8080:80 
+--mount type=bind,source=/opt/website,target=/usr/share/nginx/html,readonly 
+nginx</code></pre>
+
+        <div class="info-box">
+            <strong>Volume vs Bind Mount:</strong>
+            Volumes are managed by Docker, whereas bind mounts
+            directly reference a path on the host filesystem.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="networking">
+
+    <h2 class="section-title">6. Docker Networking</h2>
+
+    <div class="topic">
+
+        <h3>What is Docker Networking?</h3>
+
+        <p>
+            Docker networking allows containers to communicate with
+            one another, the host system and external networks.
+        </p>
+
+        <h3>Common Docker Network Drivers</h3>
+
+        <table>
+            <tr>
+                <th>Driver</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>Bridge</td>
+                <td>Default network driver for standalone containers.</td>
+            </tr>
+            <tr>
+                <td>Host</td>
+                <td>Removes network isolation between the container and host.</td>
+            </tr>
+            <tr>
+                <td>None</td>
+                <td>Disables container networking.</td>
+            </tr>
+            <tr>
+                <td>Overlay</td>
+                <td>Connects containers across multiple Docker hosts.</td>
+            </tr>
+            <tr>
+                <td>Macvlan</td>
+                <td>Assigns containers MAC addresses on a network.</td>
+            </tr>
+        </table>
+
+        <h3>Network Commands</h3>
+
+        <pre><code>docker network ls
+docker network create mynetwork
+docker network inspect mynetwork
+docker network connect mynetwork CONTAINER_ID
+docker network disconnect mynetwork CONTAINER_ID
+docker network rm mynetwork</code></pre>
+
+        <h3>Run Containers on a Custom Network</h3>
+
+        <pre><code>docker network create app-network
+
+docker run -d 
+--name web 
+--network app-network 
+nginx
+
+docker run -d 
+--name test 
+--network app-network 
+ubuntu sleep infinity</code></pre>
+
+        <h3>Test Container Communication</h3>
+
+        <pre><code>docker exec test getent hosts web</code></pre>
+
+        <div class="info-box">
+            Containers connected to the same user-defined bridge
+            network can communicate using their container names.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="compose">
+
+    <h2 class="section-title">7. Docker Compose</h2>
+
+    <div class="topic">
+
+        <h3>What is Docker Compose?</h3>
+
+        <p>
+            Docker Compose is a tool for defining and managing
+            multi-container applications using YAML configuration files.
+        </p>
+
+        <h3>Important Commands</h3>
+
+        <pre><code>docker compose version
+docker compose up
+docker compose up -d
+docker compose ps
+docker compose logs
+docker compose down
+docker compose pull
+docker compose build</code></pre>
+
+        <h3>Example compose.yaml</h3>
+
+        <pre><code>services:
+
+  web:
+    image: nginx:alpine
+    container_name: compose-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  app:
+    image: ubuntu:24.04
+    container_name: compose-app
+    command: ["sleep", "infinity"]
+    restart: unless-stopped</code></pre>
+
+        <h3>Start the Application</h3>
+
+        <pre><code>docker compose up -d</code></pre>
+
+        <h3>Check Running Services</h3>
+
+        <pre><code>docker compose ps</code></pre>
+
+        <h3>View Logs</h3>
+
+        <pre><code>docker compose logs</code></pre>
+
+        <h3>Stop and Remove Resources</h3>
+
+        <pre><code>docker compose down</code></pre>
+
+        <div class="success-box">
+            Docker Compose simplifies the management of applications
+            containing multiple services.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="labs">
+
+    <h2 class="section-title">8. Practical Docker Labs</h2>
+
+    <p class="section-desc">
+        Practice these tasks to develop real-world Docker administration skills.
+    </p>
+
+    <div class="topic">
+
+        <h3>Lab 1: Run an Nginx Container</h3>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <strong>Download the image</strong>
+                <pre><code>docker pull nginx</code></pre>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <strong>Run the container</strong>
+                <pre><code>docker run -d --name webserver -p 8080:80 nginx</code></pre>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <strong>Verify the container</strong>
+                <pre><code>docker ps</code></pre>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <strong>Test the website</strong>
+                <pre><code>curl http://localhost:8080</code></pre>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <strong>Remove the container</strong>
+                <pre><code>docker stop webserver
+docker rm webserver</code></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Lab 2: Create a Custom Docker Image</h3>
+
+        <ol>
+            <li>Create a directory named <strong>docker-lab</strong>.</li>
+            <li>Navigate into the directory.</li>
+            <li>Create an HTML file named <strong>index.html</strong>.</li>
+            <li>Create a Dockerfile.</li>
+            <li>Build a custom image.</li>
+            <li>Run a container using the image.</li>
+            <li>Verify the website through a browser.</li>
+        </ol>
+
+        <pre><code>mkdir docker-lab
+cd docker-lab
+
+echo "&lt;h1&gt;Welcome to TuxTrail&lt;/h1&gt;" > index.html</code></pre>
+
+        <p>Create a Dockerfile:</p>
+
+        <pre><code>FROM nginx:alpine
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80</code></pre>
+
+        <p>Build and run:</p>
+
+        <pre><code>docker build -t tuxtrail:v1 .
+
+docker run -d 
+--name tuxtrail-web 
+-p 8081:80 
+tuxtrail:v1</code></pre>
+
+        <p>Test:</p>
+
+        <pre><code>curl http://localhost:8081</code></pre>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Lab 3: Persistent Storage</h3>
+
+        <ol>
+            <li>Create a Docker volume.</li>
+            <li>Run a container with that volume.</li>
+            <li>Create a file inside the mounted directory.</li>
+            <li>Remove the container.</li>
+            <li>Create another container using the same volume.</li>
+            <li>Verify that the file still exists.</li>
+        </ol>
+
+        <pre><code>docker volume create labdata
+
+docker run --name storage1 
+--mount source=labdata,target=/data 
+ubuntu sh -c "echo 'Docker Storage Lab' > /data/test.txt"
+
+docker rm storage1
+
+docker run --rm 
+--mount source=labdata,target=/data 
+ubuntu cat /data/test.txt</code></pre>
+
+        <div class="success-box">
+            Expected output:
+            <pre><code>Docker Storage Lab</code></pre>
+        </div>
+
+    </div>
+
+    <div class="topic">
+
+        <h3>Lab 4: Docker Networking</h3>
+
+        <ol>
+            <li>Create a custom bridge network.</li>
+            <li>Run two containers on that network.</li>
+            <li>Test communication using container names.</li>
+            <li>Inspect the network.</li>
+            <li>Remove the containers and network.</li>
+        </ol>
+
+        <pre><code>docker network create lab-network
+
+docker run -d --name web1 
+--network lab-network nginx
+
+docker run -d --name test1 
+--network lab-network ubuntu sleep infinity
+
+docker exec test1 getent hosts web1
+
+docker network inspect lab-network</code></pre>
+
+    </div>
+
+</section>
+
+<section class="section" id="troubleshooting">
+
+    <h2 class="section-title">9. Docker Troubleshooting</h2>
+
+    <p class="section-desc">
+        Common problems faced by Linux and DevOps administrators.
+    </p>
+
+    <div class="topic">
+
+        <h3>Problem 1: Docker Service Not Running</h3>
+
+        <pre><code>sudo systemctl status docker
+sudo systemctl start docker
+sudo journalctl -u docker -n 50</code></pre>
+
+        <h3>Problem 2: Container Exits Immediately</h3>
+
+        <pre><code>docker ps -a
+docker logs CONTAINER_ID
+docker inspect CONTAINER_ID</code></pre>
+
+        <p>
+            Check the container logs, configured command and exit status.
+        </p>
+
+        <h3>Problem 3: Port Already in Use</h3>
+
+        <pre><code>sudo ss -tulpn</code></pre>
+
+        <p>
+            Identify the process using the required host port and
+            resolve the conflict before starting the container.
+        </p>
+
+        <h3>Problem 4: Image Not Found</h3>
+
+        <pre><code>docker images
+docker pull nginx</code></pre>
+
+        <p>
+            Check the image name, tag, registry access and network connectivity.
+        </p>
+
+        <h3>Problem 5: Permission Denied</h3>
+
+        <pre><code>sudo docker ps</code></pre>
+
+        <p>
+            Check Docker service status and user permissions.
+        </p>
+
+        <div class="warning-box">
+            Adding a user to the Docker group grants highly privileged
+            access that can effectively provide root-level control over
+            the host. Use this only when the security implications are understood.
+        </div>
+
+        <h3>Problem 6: Container Cannot Communicate</h3>
+
+        <pre><code>docker network ls
+docker network inspect NETWORK_NAME
+docker inspect CONTAINER_ID</code></pre>
+
+        <p>
+            Check network membership, DNS resolution, firewall rules
+            and application listening ports.
+        </p>
+
+        <h3>Problem 7: Disk Space Issues</h3>
+
+        <pre><code>docker system df
+docker system df -v
+docker image ls
+docker container ls -a
+docker volume ls</code></pre>
+
+        <p>
+            Review Docker storage usage before removing unused resources.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section" id="security">
+
+    <h2 class="section-title">10. Docker Security Best Practices</h2>
+
+    <div class="topic">
+
+        <ul>
+            <li>Use trusted and official base images.</li>
+            <li>Prefer minimal images where appropriate.</li>
+            <li>Do not run applications as root unless necessary.</li>
+            <li>Keep Docker Engine and images updated.</li>
+            <li>Use image scanning tools to identify vulnerabilities.</li>
+            <li>Never store passwords or secrets directly in Dockerfiles.</li>
+            <li>Apply CPU and memory limits where appropriate.</li>
+            <li>Use read-only filesystems when practical.</li>
+            <li>Limit exposed ports and network access.</li>
+            <li>Use Docker secrets or an appropriate secret-management system.</li>
+            <li>Monitor containers and review logs regularly.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<section class="section" id="interview">
+
+    <h2 class="section-title">11. Docker Interview Questions</h2>
+
+    <div class="faq-item">
+        <button class="faq-question">1. What is Docker?</button>
+        <div class="faq-answer">
+            Docker is a containerization platform used to package and
+            run applications with their dependencies in isolated containers.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">2. What is the difference between an image and a container?</button>
+        <div class="faq-answer">
+            An image is a read-only template. A container is a runnable
+            instance created from an image.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">3. What is a Dockerfile?</button>
+        <div class="faq-answer">
+            A Dockerfile contains instructions used to build a custom Docker image.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">4. What is Docker Hub?</button>
+        <div class="faq-answer">
+            Docker Hub is a cloud-based registry used to store and distribute
+            container images.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">5. What is Docker Compose?</button>
+        <div class="faq-answer">
+            Docker Compose is a tool used to define and manage
+            multi-container applications through YAML configuration.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">6. What is a Docker volume?</button>
+        <div class="faq-answer">
+            A Docker volume provides persistent storage that can exist
+            independently of a container's lifecycle.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">7. What is the difference between CMD and ENTRYPOINT?</button>
+        <div class="faq-answer">
+            CMD provides default command or arguments. ENTRYPOINT defines
+            the main executable that runs when a container starts.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">8. What is port mapping?</button>
+        <div class="faq-answer">
+            Port mapping connects a host port to a container port so
+            services inside the container can be accessed through the host.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">9. What is the default Docker network?</button>
+        <div class="faq-answer">
+            The default network driver for standalone containers is bridge.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">10. What happens when a container is deleted?</button>
+        <div class="faq-answer">
+            Its writable container layer is removed. Data stored in
+            persistent Docker volumes generally remains available.
+        </div>
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">12. Docker Command Quick Reference</h2>
+
+    <table>
+        <tr>
+            <th>Task</th>
+            <th>Command</th>
+        </tr>
+        <tr>
+            <td>List images</td>
+            <td><code>docker images</code></td>
+        </tr>
+        <tr>
+            <td>List running containers</td>
+            <td><code>docker ps</code></td>
+        </tr>
+        <tr>
+            <td>List all containers</td>
+            <td><code>docker ps -a</code></td>
+        </tr>
+        <tr>
+            <td>Download image</td>
+            <td><code>docker pull nginx</code></td>
+        </tr>
+        <tr>
+            <td>Run container</td>
+            <td><code>docker run nginx</code></td>
+        </tr>
+        <tr>
+            <td>Stop container</td>
+            <td><code>docker stop ID</code></td>
+        </tr>
+        <tr>
+            <td>Remove container</td>
+            <td><code>docker rm ID</code></td>
+        </tr>
+        <tr>
+            <td>Remove image</td>
+            <td><code>docker rmi IMAGE</code></td>
+        </tr>
+        <tr>
+            <td>View logs</td>
+            <td><code>docker logs ID</code></td>
+        </tr>
+        <tr>
+            <td>Execute command</td>
+            <td><code>docker exec -it ID bash</code></td>
+        </tr>
+        <tr>
+            <td>List networks</td>
+            <td><code>docker network ls</code></td>
+        </tr>
+        <tr>
+            <td>List volumes</td>
+            <td><code>docker volume ls</code></td>
+        </tr>
+        <tr>
+            <td>Disk usage</td>
+            <td><code>docker system df</code></td>
+        </tr>
+        <tr>
+            <td>System information</td>
+            <td><code>docker info</code></td>
+        </tr>
+    </table>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">13. Continue Your DevOps Journey</h2>
+
+    <p class="section-desc">
+        Explore the remaining modules in the TuxTrail DevOps and Cloud Technologies section.
+    </p>
+
+    <div class="module-nav">
+
+        <a href="../kubernetes/index.html">
+            <strong>☸️ Kubernetes Basics</strong>
+            <p>Container orchestration and cluster management →</p>
+        </a>
+
+        <a href="../ansible/index.html">
+            <strong>🔗 Ansible</strong>
+            <p>Configuration management and automation →</p>
+        </a>
+
+        <a href="../cloud/index.html">
+            <strong>☁️ Linux Cloud Administration</strong>
+            <p>Cloud infrastructure and server administration →</p>
+        </a>
+
+        <a href="../server-administration/index.html">
+            <strong>🖥️ Linux Server Administration</strong>
+            <p>Server configuration and maintenance →</p>
+        </a>
+
+        <a href="../index.html">
+            <strong>🏠 Back to TuxTrail Home</strong>
+            <p>Explore all Linux learning modules →</p>
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 <strong>TuxTrail</strong> | Learn Linux. Master DevOps. Build Your Future.</p>
+    <p>Designed for Linux learners, system administrators and aspiring DevOps engineers.</p>
+</footer>
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    const isActive = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", String(isActive));
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+
+document.querySelectorAll(".faq-question").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const item = button.parentElement;
+        item.classList.toggle("active");
+    });
+});
+
+document.querySelectorAll("pre").forEach(function(pre) {
+
+    const code = pre.querySelector("code");
+
+    if (!code) return;
+
+    const button = document.createElement("button");
+
+    button.className = "copy-btn";
+    button.type = "button";
+    button.textContent = "Copy";
+
+    button.addEventListener("click", async function() {
+
+        try {
+            await navigator.clipboard.writeText(code.innerText);
+            button.textContent = "Copied!";
+
+            setTimeout(function() {
+                button.textContent = "Copy";
+            }, 1500);
+
+        } catch (error) {
+            button.textContent = "Copy failed";
+        }
+
+    });
+
+    pre.appendChild(button);
+
+});
+
+</script>
+
+</body>
+</html>
