@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Firewall Management | TuxTrail</title>
+
+<meta name="description" content="Learn Linux firewall management using firewalld. Understand firewall zones, services, ports, rich rules, permanent configurations, troubleshooting and practical Linux firewall labs.">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fc;
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: #101b35;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+.hero {
+    background: linear-gradient(135deg, #101b35, #1e40af);
+    color: white;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: #dbeafe;
+    font-size: 17px;
+}
+
+.badge {
+    display: inline-block;
+    background: #2563eb;
+    padding: 7px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.btn {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.section-title {
+    font-size: 29px;
+    color: #101b35;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #555;
+    font-size: 14px;
+}
+
+.card-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.content-box {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.content-box h3 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+.content-box ul,
+.content-box ol {
+    padding-left: 22px;
+}
+
+.content-box li {
+    margin-bottom: 8px;
+}
+
+pre {
+    background: #101b35;
+    color: #93c5fd;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: Consolas, Monaco, monospace;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #101b35;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+.notice {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 6px;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left: 5px solid #f97316;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 6px;
+}
+
+footer {
+    background: #101b35;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+}
+
+footer a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🐧 TuxTrail</div>
+
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#topics">Topics</a>
+        <a href="#commands">Commands</a>
+        <a href="#labs">Labs</a>
+        <a href="#interview">Interview</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <span class="badge">Intermediate to Advanced</span>
+
+    <h1>🔥 Linux Firewall Management</h1>
+
+    <p>
+        Master Linux firewall administration using firewalld.
+        Learn zones, services, ports, permanent rules,
+        rich rules, troubleshooting and security practices.
+    </p>
+
+    <a href="#topics" class="btn">Explore Firewall Management →</a>
+
+</section>
+
+
+<!-- OVERVIEW -->
+
+<section class="container" id="overview">
+
+    <h2 class="section-title">About Firewall Management</h2>
+
+    <p class="section-description">
+        A firewall controls network traffic entering and leaving
+        a Linux system according to configured security rules.
+    </p>
+
+    <div class="content-box">
+
+        <h3>Why is a Firewall Important?</h3>
+
+        <ul>
+            <li>Controls incoming network connections.</li>
+            <li>Restricts unauthorized network access.</li>
+            <li>Allows required network services.</li>
+            <li>Helps protect Linux servers.</li>
+            <li>Provides network traffic filtering.</li>
+            <li>Supports server security policies.</li>
+        </ul>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>What is Firewalld?</h3>
+
+        <p>
+            Firewalld is a dynamic firewall management service
+            commonly used in RHEL-based Linux distributions.
+            It manages firewall rules through zones, services,
+            ports and other configuration options.
+        </p>
+
+        <p>
+            Firewalld uses firewall backends such as nftables
+            to implement network filtering.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TOPICS -->
+
+<section class="container" id="topics">
+
+    <h2 class="section-title">Firewall Management Topics</h2>
+
+    <p class="section-description">
+        Learn firewall administration step by step.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">🔥</div>
+            <h3>1. Firewall Fundamentals</h3>
+            <p>Understand firewalls, packet filtering, network security and firewall architecture.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>2. Firewalld Installation</h3>
+            <p>Install, start, stop, enable and manage the firewalld service.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>3. Firewall Zones</h3>
+            <p>Understand public, trusted, home, work, internal, external and other zones.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔌</div>
+            <h3>4. Ports & Services</h3>
+            <p>Understand predefined services, TCP ports, UDP ports and firewall rules.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>5. Permanent & Runtime Rules</h3>
+            <p>Understand temporary and permanent firewall configurations.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>6. Rich Rules</h3>
+            <p>Learn advanced firewall rules using source addresses, services and actions.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>7. Firewall Troubleshooting</h3>
+            <p>Investigate blocked connections, service problems and incorrect configurations.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>8. Firewall Monitoring</h3>
+            <p>Inspect firewall configuration, network connections and system logs.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FUNDAMENTALS -->
+
+<section class="container">
+
+    <h2 class="section-title">1. Firewall Fundamentals</h2>
+
+    <div class="content-box">
+
+        <h3>What is a Firewall?</h3>
+
+        <p>
+            A firewall is a security mechanism that filters
+            network traffic based on predefined rules.
+        </p>
+
+        <h3>Types of Firewalls</h3>
+
+        <ul>
+            <li>Packet Filtering Firewall</li>
+            <li>Stateful Firewall</li>
+            <li>Application Layer Firewall</li>
+            <li>Host-Based Firewall</li>
+            <li>Network-Based Firewall</li>
+        </ul>
+
+        <h3>Important Network Protocols</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Protocol</th>
+                    <th>Port</th>
+                    <th>Purpose</th>
+                </tr>
+
+                <tr>
+                    <td>SSH</td>
+                    <td>22/TCP</td>
+                    <td>Secure remote access</td>
+                </tr>
+
+                <tr>
+                    <td>HTTP</td>
+                    <td>80/TCP</td>
+                    <td>Web communication</td>
+                </tr>
+
+                <tr>
+                    <td>HTTPS</td>
+                    <td>443/TCP</td>
+                    <td>Encrypted web communication</td>
+                </tr>
+
+                <tr>
+                    <td>DNS</td>
+                    <td>53/TCP and UDP</td>
+                    <td>Domain name resolution</td>
+                </tr>
+
+                <tr>
+                    <td>FTP</td>
+                    <td>21/TCP</td>
+                    <td>File transfer control</td>
+                </tr>
+
+                <tr>
+                    <td>SMTP</td>
+                    <td>25/TCP</td>
+                    <td>Email transmission</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INSTALLATION -->
+
+<section class="container">
+
+    <h2 class="section-title">2. Firewalld Installation & Service Management</h2>
+
+    <div class="content-box">
+
+        <h3>Install Firewalld on RHEL-Based Systems</h3>
+
+        <pre><code># Install firewalld
+sudo dnf install firewalld -y
+
+# Start firewalld
+sudo systemctl start firewalld
+
+# Enable firewalld at boot
+sudo systemctl enable firewalld
+
+# Check service status
+sudo systemctl status firewalld
+
+# Check firewall state
+sudo firewall-cmd --state
+
+# Restart firewalld
+sudo systemctl restart firewalld</code></pre>
+
+        <h3>Important Service Commands</h3>
+
+        <pre><code># Stop firewalld
+sudo systemctl stop firewalld
+
+# Start firewalld
+sudo systemctl start firewalld
+
+# Reload firewall rules
+sudo firewall-cmd --reload
+
+# Check whether firewalld is enabled
+sudo systemctl is-enabled firewalld
+
+# Check whether firewalld is active
+sudo systemctl is-active firewalld</code></pre>
+
+        <div class="notice">
+            Reloading firewalld applies permanent configuration
+            changes without requiring a complete system restart.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ZONES -->
+
+<section class="container">
+
+    <h2 class="section-title">3. Firewall Zones</h2>
+
+    <div class="content-box">
+
+        <h3>What are Firewall Zones?</h3>
+
+        <p>
+            Firewall zones define different levels of trust
+            for network connections. Each zone has its own
+            firewall rules and policies.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Zone</th>
+                    <th>Description</th>
+                </tr>
+
+                <tr>
+                    <td>Drop</td>
+                    <td>Incoming packets are dropped without a reply.</td>
+                </tr>
+
+                <tr>
+                    <td>Block</td>
+                    <td>Incoming connections are rejected.</td>
+                </tr>
+
+                <tr>
+                    <td>Public</td>
+                    <td>Used for untrusted public networks.</td>
+                </tr>
+
+                <tr>
+                    <td>External</td>
+                    <td>Used for external networks, often with masquerading.</td>
+                </tr>
+
+                <tr>
+                    <td>Internal</td>
+                    <td>Used for internal network connections.</td>
+                </tr>
+
+                <tr>
+                    <td>Home</td>
+                    <td>Used for home network environments.</td>
+                </tr>
+
+                <tr>
+                    <td>Work</td>
+                    <td>Used for work network environments.</td>
+                </tr>
+
+                <tr>
+                    <td>Trusted</td>
+                    <td>Allows all network connections.</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <h3>Zone Management Commands</h3>
+
+        <pre><code># Display available zones
+sudo firewall-cmd --get-zones
+
+# Display active zones
+sudo firewall-cmd --get-active-zones
+
+# Display default zone
+sudo firewall-cmd --get-default-zone
+
+# Change default zone
+sudo firewall-cmd --set-default-zone=public
+
+# Display configuration of public zone
+sudo firewall-cmd --zone=public --list-all
+
+# Display all zone configurations
+sudo firewall-cmd --list-all-zones</code></pre>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="container">
+
+    <h2 class="section-title">4. Firewall Services & Port Management</h2>
+
+    <div class="content-box">
+
+        <h3>What are Firewall Services?</h3>
+
+        <p>
+            Firewall services are predefined configurations
+            that represent commonly used network services
+            and their required ports and protocols.
+        </p>
+
+        <h3>Service Management Commands</h3>
+
+        <pre><code># Display available services
+sudo firewall-cmd --get-services
+
+# Display allowed services
+sudo firewall-cmd --list-services
+
+# Add HTTP service permanently
+sudo firewall-cmd --permanent --add-service=http
+
+# Add HTTPS service permanently
+sudo firewall-cmd --permanent --add-service=https
+
+# Remove HTTP service permanently
+sudo firewall-cmd --permanent --remove-service=http
+
+# Reload configuration
+sudo firewall-cmd --reload
+
+# Display services in public zone
+sudo firewall-cmd --zone=public --list-services</code></pre>
+
+        <h3>Port Management Commands</h3>
+
+        <pre><code># Add TCP port 8080 permanently
+sudo firewall-cmd --permanent --add-port=8080/tcp
+
+# Add UDP port 5353 permanently
+sudo firewall-cmd --permanent --add-port=5353/udp
+
+# Remove TCP port 8080
+sudo firewall-cmd --permanent --remove-port=8080/tcp
+
+# Reload firewall configuration
+sudo firewall-cmd --reload
+
+# Display allowed ports
+sudo firewall-cmd --list-ports</code></pre>
+
+        <div class="notice">
+            Services and ports can be configured in a specific
+            zone using the --zone option.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RUNTIME AND PERMANENT -->
+
+<section class="container">
+
+    <h2 class="section-title">5. Runtime vs Permanent Configuration</h2>
+
+    <div class="content-box">
+
+        <h3>Runtime Configuration</h3>
+
+        <p>
+            Runtime rules are active in the current firewall
+            configuration but are not saved as permanent rules.
+        </p>
+
+        <h3>Permanent Configuration</h3>
+
+        <p>
+            Permanent rules are saved in the firewall configuration
+            and become active after a reload or restart.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Feature</th>
+                    <th>Runtime</th>
+                    <th>Permanent</th>
+                </tr>
+
+                <tr>
+                    <td>Active immediately</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                </tr>
+
+                <tr>
+                    <td>Saved to permanent configuration</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+
+                <tr>
+                    <td>Survives firewall reload</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <h3>Examples</h3>
+
+        <pre><code># Add runtime HTTP service
+sudo firewall-cmd --add-service=http
+
+# Add permanent HTTP service
+sudo firewall-cmd --permanent --add-service=http
+
+# Reload permanent configuration
+sudo firewall-cmd --reload
+
+# Display runtime configuration
+sudo firewall-cmd --list-all
+
+# Display permanent configuration
+sudo firewall-cmd --permanent --list-all</code></pre>
+
+    </div>
+
+</section>
+
+
+<!-- RICH RULES -->
+
+<section class="container">
+
+    <h2 class="section-title">6. Firewall Rich Rules</h2>
+
+    <div class="content-box">
+
+        <h3>What are Rich Rules?</h3>
+
+        <p>
+            Rich rules provide advanced firewall configuration
+            options using source addresses, destinations,
+            services, ports and actions.
+        </p>
+
+        <h3>Rich Rule Example</h3>
+
+        <pre><code># Add a rich rule to allow SSH from a trusted example IP
+sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.0.2.10" service name="ssh" accept'
+
+# Reload firewall
+sudo firewall-cmd --reload
+
+# Display rich rules
+sudo firewall-cmd --list-rich-rules</code></pre>
+
+        <div class="notice">
+            The address 192.0.2.10 is an example documentation
+            address. Replace it with an authorized source IP
+            when performing a real configuration.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MONITORING -->
+
+<section class="container">
+
+    <h2 class="section-title">7. Firewall Monitoring & Troubleshooting</h2>
+
+    <div class="content-box">
+
+        <h3>Useful Monitoring Commands</h3>
+
+        <pre><code># Check firewall status
+sudo firewall-cmd --state
+
+# Display active zones
+sudo firewall-cmd --get-active-zones
+
+# Display complete firewall configuration
+sudo firewall-cmd --list-all
+
+# Display all firewall zones
+sudo firewall-cmd --list-all-zones
+
+# Check listening network ports
+sudo ss -tulnp
+
+# Check firewalld service logs
+sudo journalctl -u firewalld
+
+# Display recent firewalld logs
+sudo journalctl -u firewalld -n 50
+
+# Check system service failures
+systemctl --failed</code></pre>
+
+        <h3>Common Troubleshooting Scenarios</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Problem</th>
+                    <th>What to Check</th>
+                </tr>
+
+                <tr>
+                    <td>Application not accessible</td>
+                    <td>Firewall rules, listening ports and application status.</td>
+                </tr>
+
+                <tr>
+                    <td>SSH connection failure</td>
+                    <td>SSH service, firewall rules and network connectivity.</td>
+                </tr>
+
+                <tr>
+                    <td>Permanent rule not working</td>
+                    <td>Verify the zone and reload firewall configuration.</td>
+                </tr>
+
+                <tr>
+                    <td>Incorrect firewall zone</td>
+                    <td>Check active zones and interface assignments.</td>
+                </tr>
+
+                <tr>
+                    <td>Firewall service inactive</td>
+                    <td>Check systemctl status and service logs.</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMMAND REFERENCE -->
+
+<section class="container" id="commands">
+
+    <h2 class="section-title">Important Firewalld Commands</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <tr>
+                <th>Command</th>
+                <th>Purpose</th>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --state</td>
+                <td>Check firewall state.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --get-zones</td>
+                <td>Display available zones.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --get-active-zones</td>
+                <td>Display active zones.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --get-default-zone</td>
+                <td>Display default zone.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --list-all</td>
+                <td>Display current zone configuration.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --get-services</td>
+                <td>Display available services.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --add-service=http</td>
+                <td>Add HTTP runtime service.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --add-port=8080/tcp</td>
+                <td>Add TCP port 8080 at runtime.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --reload</td>
+                <td>Reload permanent firewall rules.</td>
+            </tr>
+
+            <tr>
+                <td>firewall-cmd --list-rich-rules</td>
+                <td>Display rich rules.</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- PRACTICAL LABS -->
+
+<section class="container" id="labs">
+
+    <h2 class="section-title">Firewall Management Practical Labs</h2>
+
+    <div class="content-box">
+
+        <h3>Lab 1: Install & Configure Firewalld</h3>
+
+        <ol>
+            <li>Install firewalld.</li>
+            <li>Start the firewall service.</li>
+            <li>Enable it at system boot.</li>
+            <li>Verify its running status.</li>
+            <li>Display the default firewall zone.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 2: Firewall Zone Management</h3>
+
+        <ol>
+            <li>Display available firewall zones.</li>
+            <li>Identify active zones.</li>
+            <li>Display the public zone configuration.</li>
+            <li>Inspect the default zone.</li>
+            <li>Explore interface-to-zone assignments.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 3: Service Management</h3>
+
+        <ol>
+            <li>Display available firewall services.</li>
+            <li>Add HTTP permanently to a test zone.</li>
+            <li>Reload the firewall.</li>
+            <li>Verify the allowed service.</li>
+            <li>Remove the test service.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 4: Port Management</h3>
+
+        <ol>
+            <li>Add TCP port 8080 permanently.</li>
+            <li>Reload the firewall.</li>
+            <li>Verify the configured port.</li>
+            <li>Remove the port.</li>
+            <li>Verify its removal.</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Lab 5: Firewall Troubleshooting</h3>
+
+        <ol>
+            <li>Check the firewalld service.</li>
+            <li>Display active zones.</li>
+            <li>Inspect allowed services and ports.</li>
+            <li>Check listening ports using ss.</li>
+            <li>Review firewalld logs.</li>
+        </ol>
+
+    </div>
+
+    <div class="warning">
+        Practice on a test virtual machine. Before changing
+        firewall rules remotely, confirm that your SSH
+        connection will not be blocked. Do not experiment
+        with broad allow or deny rules on production systems.
+    </div>
+
+</section>
+
+
+<!-- INTERVIEW -->
+
+<section class="container" id="interview">
+
+    <h2 class="section-title">Firewall Management Interview Questions</h2>
+
+    <div class="content-box">
+
+        <h3>Beginner Level</h3>
+
+        <ol>
+            <li>What is a firewall?</li>
+            <li>What is firewalld?</li>
+            <li>What is the purpose of firewall-cmd?</li>
+            <li>How do you check firewall status?</li>
+            <li>What is a firewall zone?</li>
+            <li>What is the difference between TCP and UDP?</li>
+            <li>How do you allow HTTP traffic?</li>
+            <li>What is the default SSH port?</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Intermediate Level</h3>
+
+        <ol>
+            <li>Explain runtime and permanent configurations.</li>
+            <li>What is the purpose of firewall zones?</li>
+            <li>What is the difference between a service and a port?</li>
+            <li>How do you display active firewall zones?</li>
+            <li>How do you remove an allowed service?</li>
+            <li>What are rich rules?</li>
+            <li>What happens when firewalld is reloaded?</li>
+            <li>How do you check listening ports?</li>
+        </ol>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>Advanced Level</h3>
+
+        <ol>
+            <li>Explain how firewalld manages network traffic.</li>
+            <li>What is the relationship between firewalld and nftables?</li>
+            <li>How would you troubleshoot a blocked application port?</li>
+            <li>How do you configure different rules for different zones?</li>
+            <li>What is the purpose of rich language rules?</li>
+            <li>How would you investigate an inaccessible SSH service?</li>
+            <li>How do you verify permanent firewall configurations?</li>
+            <li>How would you plan firewall rules for a production server?</li>
+        </ol>
+
+    </div>
+
+</section>
+
+
+<!-- BEST PRACTICES -->
+
+<section class="container">
+
+    <h2 class="section-title">Firewall Security Best Practices</h2>
+
+    <div class="content-box">
+
+        <ul>
+            <li>Allow only required network services.</li>
+            <li>Use appropriate firewall zones.</li>
+            <li>Review firewall rules regularly.</li>
+            <li>Understand runtime and permanent configurations.</li>
+            <li>Protect remote administration access.</li>
+            <li>Remove unnecessary firewall exceptions.</li>
+            <li>Monitor firewall service logs.</li>
+            <li>Test firewall changes before production deployment.</li>
+            <li>Document important firewall configurations.</li>
+            <li>Keep the operating system and firewall software updated.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>TuxTrail 🐧</h2>
+
+    <p>Learn Linux. Build Skills. Become a Better Administrator.</p>
+
+    <br>
+
+    <p>
+        <a href="../../index.html">← Back to TuxTrail Homepage</a>
+    </p>
+
+    <br>
+
+    <p>© 2026 TuxTrail. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
