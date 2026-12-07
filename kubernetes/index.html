@@ -1,0 +1,1495 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kubernetes Basics | TuxTrail</title>
+
+<meta name="description" content="Learn Kubernetes from beginner to advanced. Explore Kubernetes architecture, pods, deployments, services, networking, storage, YAML configurations and practical labs.">
+
+<style>
+:root {
+    --bg: #0b1120;
+    --card: #111c30;
+    --card2: #17243b;
+    --text: #e5edf8;
+    --muted: #9aabc2;
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --border: rgba(148,163,184,0.18);
+    --green: #34d399;
+    --yellow: #fbbf24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11,17,32,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 22px;
+}
+
+.hero {
+    padding: 65px 30px;
+    text-align: center;
+    background: linear-gradient(135deg,#102747,#172554,#111c30);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 35px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 30px;
+    background: rgba(56,189,248,0.12);
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(32px,5vw,48px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 21px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #07111f;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.section {
+    margin: 45px 0;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.content-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 13px;
+    margin-top: 18px;
+}
+
+.content-box h3 {
+    color: var(--primary);
+    margin: 15px 0 8px;
+}
+
+.content-box h3:first-child {
+    margin-top: 0;
+}
+
+.content-box p,
+.content-box li {
+    color: var(--muted);
+}
+
+.content-box ul,
+.content-box ol {
+    padding-left: 22px;
+    margin: 10px 0;
+}
+
+pre {
+    background: #070d18;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 15px 0;
+    color: #a5f3fc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: Consolas, Monaco, monospace;
+}
+
+.inline-code {
+    color: var(--green);
+    background: rgba(52,211,153,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.note {
+    background: rgba(56,189,248,0.08);
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 6px;
+    margin: 18px 0;
+    color: var(--muted);
+}
+
+.warning {
+    background: rgba(251,191,36,0.08);
+    border-left: 4px solid var(--yellow);
+    padding: 15px;
+    border-radius: 6px;
+    margin: 18px 0;
+    color: var(--muted);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 550px;
+}
+
+th,td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    color: var(--primary);
+    background: var(--card2);
+}
+
+td {
+    color: var(--muted);
+}
+
+.command {
+    margin-bottom: 20px;
+}
+
+.command p {
+    margin-bottom: 5px;
+}
+
+.toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 10px;
+}
+
+.toc a {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.toc a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.quiz-question {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.quiz-question p {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.quiz-question label {
+    display: block;
+    color: var(--muted);
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 8px;
+}
+
+.quiz-button {
+    background: var(--primary);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#quiz-result {
+    margin-top: 18px;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.module-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 45px 0;
+}
+
+.module-navigation a {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 15px 20px;
+    border-radius: 9px;
+    color: var(--primary);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+}
+
+footer a {
+    color: var(--primary);
+}
+
+@media(max-width:650px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        padding: 45px 18px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .module-navigation {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">🐧 TuxTrail</a>
+
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#topics">Topics</a>
+            <a href="#commands">Commands</a>
+            <a href="#labs">Labs</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+
+<!-- HERO -->
+
+<section class="hero">
+    <span class="badge">ADVANCED • DEVOPS & CLOUD TECHNOLOGIES</span>
+
+    <h1>Kubernetes <span>Fundamentals</span></h1>
+
+    <p>
+        Learn container orchestration with Kubernetes.
+        Understand clusters, nodes, pods, deployments, services,
+        networking, storage and real-world container management.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#overview" class="btn">Start Learning →</a>
+        <a href="#labs" class="btn btn-outline">Practical Labs</a>
+    </div>
+</section>
+
+<!-- OVERVIEW -->
+
+<section class="section" id="overview">
+
+    <h2 class="section-title">📘 What is Kubernetes?</h2>
+
+    <p class="section-desc">
+        Understanding container orchestration and why Kubernetes is important.
+    </p>
+
+    <div class="content-box">
+
+        <p>
+            <strong>Kubernetes (K8s)</strong> is an open-source container
+            orchestration platform used to deploy, manage, scale and
+            maintain containerized applications.
+        </p>
+
+        <h3>Why Kubernetes?</h3>
+
+        <ul>
+            <li>Automates container deployment.</li>
+            <li>Manages container scaling.</li>
+            <li>Provides service discovery and load balancing.</li>
+            <li>Supports automatic recovery of failed workloads.</li>
+            <li>Manages application updates and rollbacks.</li>
+            <li>Helps manage applications across multiple machines.</li>
+        </ul>
+
+        <h3>What is Container Orchestration?</h3>
+
+        <p>
+            Container orchestration is the automated management of
+            containerized applications, including deployment,
+            scaling, networking and availability.
+        </p>
+
+        <div class="note">
+            <strong>Remember:</strong> Docker is commonly used to build
+            and run containers, while Kubernetes manages containerized
+            applications across a cluster.
+        </div>
+
+    </div>
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section class="section" id="architecture">
+
+    <h2 class="section-title">🏗️ Kubernetes Architecture</h2>
+
+    <p class="section-desc">
+        A Kubernetes cluster consists of a Control Plane and Worker Nodes.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Control Plane</h3>
+            <p>
+                Controls the Kubernetes cluster and manages
+                scheduling, API requests and cluster state.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>Worker Nodes</h3>
+            <p>
+                Machines responsible for running application
+                workloads inside containers.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="content-box">
+
+        <h3>1. API Server</h3>
+
+        <p>
+            The API Server is the main communication interface
+            of Kubernetes. All cluster operations are processed
+            through the Kubernetes API.
+        </p>
+
+        <h3>2. etcd</h3>
+
+        <p>
+            etcd is a distributed key-value store that maintains
+            Kubernetes cluster configuration and state.
+        </p>
+
+        <h3>3. Scheduler</h3>
+
+        <p>
+            The Scheduler selects suitable Worker Nodes for
+            newly created Pods based on resource availability
+            and scheduling requirements.
+        </p>
+
+        <h3>4. Controller Manager</h3>
+
+        <p>
+            Runs controllers that monitor cluster resources
+            and work to maintain the desired state.
+        </p>
+
+        <h3>5. Kubelet</h3>
+
+        <p>
+            Kubelet runs on each Worker Node and ensures that
+            the containers described by assigned Pod specifications
+            are running properly.
+        </p>
+
+        <h3>6. Kube-proxy</h3>
+
+        <p>
+            Kube-proxy maintains network rules on nodes to
+            implement Kubernetes Service networking.
+            Some Kubernetes networking implementations use
+            alternatives to kube-proxy.
+        </p>
+
+        <h3>7. Container Runtime</h3>
+
+        <p>
+            Responsible for running containers. Examples include
+            containerd and CRI-O.
+        </p>
+
+    </div>
+</section>
+
+<!-- TOPICS -->
+
+<section class="section" id="topics">
+
+    <h2 class="section-title">📚 Kubernetes Core Topics</h2>
+
+    <p class="section-desc">
+        Important concepts every Kubernetes learner should understand.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Pods</h3>
+            <p>
+                The smallest deployable units in Kubernetes.
+                A Pod contains one or more containers sharing
+                networking and storage resources.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>ReplicaSets</h3>
+            <p>
+                Maintain a specified number of identical
+                Pod replicas.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Deployments</h3>
+            <p>
+                Manage application updates, scaling,
+                ReplicaSets and rollbacks.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Services</h3>
+            <p>
+                Provide stable network access to a group
+                of Pods.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>ConfigMaps</h3>
+            <p>
+                Store non-sensitive configuration data
+                separately from application containers.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>Secrets</h3>
+            <p>
+                Store sensitive configuration values.
+                Apply appropriate access controls and encryption.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🗂️</div>
+            <h3>Namespaces</h3>
+            <p>
+                Organize cluster resources into logical
+                groups.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💾</div>
+            <h3>Persistent Volumes</h3>
+            <p>
+                Provide persistent storage for applications
+                running inside Pods.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PODS -->
+
+<section class="section" id="pods">
+
+    <h2 class="section-title">📦 Understanding Pods</h2>
+
+    <div class="content-box">
+
+        <p>
+            A Pod is the smallest deployable object in Kubernetes.
+            It can contain one or multiple closely related containers.
+        </p>
+
+        <h3>Creating a Pod using YAML</h3>
+
+<pre><code>apiVersion: v1
+kind: Pod
+
+metadata:
+  name: nginx-pod
+
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80</code></pre>
+
+        <h3>Deploy the Pod</h3>
+
+<pre><code>kubectl apply -f pod.yaml</code></pre>
+
+        <h3>Verify the Pod</h3>
+
+<pre><code>kubectl get pods
+kubectl describe pod nginx-pod
+kubectl logs nginx-pod</code></pre>
+
+        <div class="note">
+            Pods are designed to be replaceable. Applications
+            that require reliable replicas are commonly managed
+            through Deployments.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DEPLOYMENTS -->
+
+<section class="section" id="deployments">
+
+    <h2 class="section-title">🚀 Deployments</h2>
+
+    <div class="content-box">
+
+        <p>
+            A Deployment manages ReplicaSets and ensures that
+            the desired number of application Pods are running.
+        </p>
+
+        <h3>Deployment YAML Example</h3>
+
+<pre><code>apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nginx-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: nginx
+
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80</code></pre>
+
+        <h3>Apply Deployment</h3>
+
+<pre><code>kubectl apply -f deployment.yaml</code></pre>
+
+        <h3>Check Deployment</h3>
+
+<pre><code>kubectl get deployments
+kubectl get replicasets
+kubectl get pods</code></pre>
+
+        <h3>Scale Deployment</h3>
+
+<pre><code>kubectl scale deployment nginx-deployment --replicas=5</code></pre>
+
+        <h3>Update Container Image</h3>
+
+<pre><code>kubectl set image deployment/nginx-deployment nginx=nginx:1.27</code></pre>
+
+        <h3>Check Rollout Status</h3>
+
+<pre><code>kubectl rollout status deployment/nginx-deployment</code></pre>
+
+        <h3>Rollback Deployment</h3>
+
+<pre><code>kubectl rollout undo deployment/nginx-deployment</code></pre>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+    <h2 class="section-title">🌐 Kubernetes Services</h2>
+
+    <div class="content-box">
+
+        <p>
+            A Service provides a stable way to access a changing
+            group of Pods using labels and selectors.
+        </p>
+
+        <h3>1. ClusterIP</h3>
+
+        <p>
+            Exposes an application internally within the cluster.
+            This is the default Service type.
+        </p>
+
+        <h3>2. NodePort</h3>
+
+        <p>
+            Exposes a Service on a port across the cluster nodes,
+            subject to the configured network access.
+        </p>
+
+        <h3>3. LoadBalancer</h3>
+
+        <p>
+            Integrates with supported infrastructure to provision
+            an external load balancer.
+        </p>
+
+        <h3>ClusterIP YAML Example</h3>
+
+<pre><code>apiVersion: v1
+kind: Service
+
+metadata:
+  name: nginx-service
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: nginx
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80</code></pre>
+
+        <h3>Check Services</h3>
+
+<pre><code>kubectl get services
+kubectl describe service nginx-service</code></pre>
+
+    </div>
+
+</section>
+
+<!-- CONFIGMAP -->
+
+<section class="section" id="configmaps">
+
+    <h2 class="section-title">⚙️ ConfigMaps and Secrets</h2>
+
+    <div class="content-box">
+
+        <h3>ConfigMap</h3>
+
+        <p>
+            ConfigMaps store non-sensitive configuration data.
+        </p>
+
+<pre><code>kubectl create configmap app-config \
+  --from-literal=APP_ENV=production</code></pre>
+
+        <h3>View ConfigMap</h3>
+
+<pre><code>kubectl get configmaps
+kubectl describe configmap app-config</code></pre>
+
+        <h3>Secret</h3>
+
+        <p>
+            Kubernetes Secrets store sensitive configuration
+            information such as passwords and tokens.
+        </p>
+
+<pre><code>kubectl create secret generic app-secret \
+  --from-literal=username=admin</code></pre>
+
+        <div class="warning">
+            Kubernetes Secret values are base64-encoded by default,
+            not automatically encrypted just because they are stored
+            as Secrets. Configure encryption at rest and appropriate
+            RBAC permissions.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NAMESPACES -->
+
+<section class="section" id="namespaces">
+
+    <h2 class="section-title">🗂️ Namespaces</h2>
+
+    <div class="content-box">
+
+        <p>
+            Namespaces divide cluster resources into logical
+            groups and help organize workloads.
+        </p>
+
+        <h3>Create Namespace</h3>
+
+<pre><code>kubectl create namespace development</code></pre>
+
+        <h3>List Namespaces</h3>
+
+<pre><code>kubectl get namespaces</code></pre>
+
+        <h3>Run Pod in Namespace</h3>
+
+<pre><code>kubectl run nginx \
+  --image=nginx \
+  --namespace=development</code></pre>
+
+        <h3>View Resources</h3>
+
+<pre><code>kubectl get all -n development</code></pre>
+
+    </div>
+
+</section>
+
+<!-- STORAGE -->
+
+<section class="section" id="storage">
+
+    <h2 class="section-title">💾 Kubernetes Storage</h2>
+
+    <div class="content-box">
+
+        <h3>Persistent Volume (PV)</h3>
+
+        <p>
+            A Persistent Volume is a cluster storage resource
+            provisioned by an administrator or dynamically
+            through a StorageClass.
+        </p>
+
+        <h3>Persistent Volume Claim (PVC)</h3>
+
+        <p>
+            A PVC is a request for storage made by an application.
+        </p>
+
+        <h3>StorageClass</h3>
+
+        <p>
+            A StorageClass defines storage types and supports
+            dynamic provisioning when a compatible provisioner
+            is available.
+        </p>
+
+        <h3>Check Storage Resources</h3>
+
+<pre><code>kubectl get pv
+kubectl get pvc
+kubectl get storageclass</code></pre>
+
+        <h3>PVC YAML Example</h3>
+
+<pre><code>apiVersion: v1
+kind: PersistentVolumeClaim
+
+metadata:
+  name: nginx-pvc
+
+spec:
+  accessModes:
+    - ReadWriteOnce
+
+  resources:
+    requests:
+      storage: 1Gi
+
+  storageClassName: standard</code></pre>
+
+        <div class="note">
+            The StorageClass name must exist in your cluster.
+            If your cluster uses another StorageClass, replace
+            "standard" with its actual name.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMMANDS -->
+
+<section class="section" id="commands">
+
+    <h2 class="section-title">⌨️ Essential kubectl Commands</h2>
+
+    <p class="section-desc">
+        Important commands for Kubernetes administration and troubleshooting.
+    </p>
+
+    <div class="content-box">
+
+        <div class="command">
+            <h3>Cluster Information</h3>
+<pre><code>kubectl version
+kubectl cluster-info
+kubectl get nodes
+kubectl describe node &lt;node-name&gt;</code></pre>
+        </div>
+
+        <div class="command">
+            <h3>Pod Management</h3>
+<pre><code>kubectl get pods
+kubectl get pods -A
+kubectl get pods -o wide
+kubectl describe pod &lt;pod-name&gt;
+kubectl logs &lt;pod-name&gt;
+kubectl delete pod &lt;pod-name&gt;</code></pre>
+        </div>
+
+        <div class="command">
+            <h3>Deployment Management</h3>
+<pre><code>kubectl get deployments
+kubectl describe deployment &lt;deployment-name&gt;
+kubectl scale deployment &lt;deployment-name&gt; --replicas=3
+kubectl rollout history deployment &lt;deployment-name&gt;
+kubectl rollout status deployment &lt;deployment-name&gt;</code></pre>
+        </div>
+
+        <div class="command">
+            <h3>Service Management</h3>
+<pre><code>kubectl get services
+kubectl get endpoints
+kubectl describe service &lt;service-name&gt;</code></pre>
+        </div>
+
+        <div class="command">
+            <h3>Resource Management</h3>
+<pre><code>kubectl get all
+kubectl get configmaps
+kubectl get secrets
+kubectl get namespaces
+kubectl get events
+kubectl top nodes
+kubectl top pods</code></pre>
+        </div>
+
+        <div class="command">
+            <h3>YAML Management</h3>
+<pre><code>kubectl apply -f file.yaml
+kubectl get pods -o yaml
+kubectl get deployment -o yaml
+kubectl delete -f file.yaml</code></pre>
+        </div>
+
+        <div class="command">
+            <h3>Container Access</h3>
+<pre><code>kubectl exec -it &lt;pod-name&gt; -- /bin/sh</code></pre>
+        </div>
+
+        <div class="command">
+            <h3>Resource Editing</h3>
+<pre><code>kubectl edit deployment &lt;deployment-name&gt;</code></pre>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LABS -->
+
+<section class="section" id="labs">
+
+    <h2 class="section-title">🧪 Practical Kubernetes Labs</h2>
+
+    <p class="section-desc">
+        Practice these tasks in a local Kubernetes cluster.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Lab 01: Cluster Setup</h3>
+            <p>
+                Install Minikube or configure another Kubernetes
+                learning environment and verify cluster nodes.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Lab 02: Pod Creation</h3>
+            <p>
+                Create an Nginx Pod using YAML and inspect
+                its status and logs.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Lab 03: Deployment</h3>
+            <p>
+                Deploy an application with three replicas
+                and verify the running Pods.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Lab 04: Scaling</h3>
+            <p>
+                Scale a Deployment from three replicas
+                to five replicas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Lab 05: Services</h3>
+            <p>
+                Create a ClusterIP Service and access
+                the application from inside the cluster.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Lab 06: ConfigMaps</h3>
+            <p>
+                Create a ConfigMap and make its values
+                available to a container.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Lab 07: Namespaces</h3>
+            <p>
+                Create development and production namespaces
+                and deploy applications separately.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Lab 08: Persistent Storage</h3>
+            <p>
+                Create a PVC using an available StorageClass
+                and mount it into a Pod.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TROUBLESHOOTING -->
+
+<section class="section" id="troubleshooting">
+
+    <h2 class="section-title">🔧 Kubernetes Troubleshooting</h2>
+
+    <div class="content-box">
+
+        <h3>1. Pod Stuck in Pending</h3>
+
+        <p>Possible causes:</p>
+
+        <ul>
+            <li>Insufficient CPU or memory.</li>
+            <li>Unbound PersistentVolumeClaim.</li>
+            <li>Node scheduling restrictions.</li>
+        </ul>
+
+        <pre><code>kubectl describe pod &lt;pod-name&gt;
+kubectl get events --sort-by=.metadata.creationTimestamp</code></pre>
+
+        <h3>2. ImagePullBackOff</h3>
+
+        <p>Possible causes:</p>
+
+        <ul>
+            <li>Incorrect container image name.</li>
+            <li>Unavailable image tag.</li>
+            <li>Private registry authentication issues.</li>
+        </ul>
+
+        <pre><code>kubectl describe pod &lt;pod-name&gt;</code></pre>
+
+        <h3>3. CrashLoopBackOff</h3>
+
+        <p>
+            The container repeatedly exits and Kubernetes
+            attempts to restart it.
+        </p>
+
+        <pre><code>kubectl logs &lt;pod-name&gt;
+kubectl logs &lt;pod-name&gt; --previous
+kubectl describe pod &lt;pod-name&gt;</code></pre>
+
+        <h3>4. Service Not Accessible</h3>
+
+        <p>Check the Service selector, Pod labels and endpoints.</p>
+
+        <pre><code>kubectl get services
+kubectl get pods --show-labels
+kubectl get endpoints</code></pre>
+
+        <div class="note">
+            Always investigate Pod events, container logs,
+            resource availability and configuration before
+            making changes to a cluster.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTERVIEW -->
+
+<section class="section" id="interview">
+
+    <h2 class="section-title">🎯 Kubernetes Interview Questions</h2>
+
+    <div class="content-box">
+
+        <h3>1. What is Kubernetes?</h3>
+        <p>
+            Kubernetes is an open-source container orchestration
+            platform used to deploy, scale and manage containerized applications.
+        </p>
+
+        <h3>2. What is a Pod?</h3>
+        <p>
+            A Pod is the smallest deployable unit in Kubernetes.
+        </p>
+
+        <h3>3. What is a Deployment?</h3>
+        <p>
+            A Deployment manages application Pods and their
+            desired replica count through ReplicaSets.
+        </p>
+
+        <h3>4. What is a ReplicaSet?</h3>
+        <p>
+            A ReplicaSet ensures that a specified number
+            of matching Pods are running.
+        </p>
+
+        <h3>5. What is a Namespace?</h3>
+        <p>
+            A Namespace provides logical separation
+            and organization of cluster resources.
+        </p>
+
+        <h3>6. What is the role of etcd?</h3>
+        <p>
+            etcd stores Kubernetes cluster configuration
+            and state information.
+        </p>
+
+        <h3>7. What is kubelet?</h3>
+        <p>
+            Kubelet is an agent running on each Worker Node
+            that manages assigned Pods.
+        </p>
+
+        <h3>8. What is a Service?</h3>
+        <p>
+            A Service provides stable network access
+            to a group of Pods.
+        </p>
+
+        <h3>9. What is a Persistent Volume?</h3>
+        <p>
+            A Persistent Volume represents storage
+            available to Kubernetes workloads.
+        </p>
+
+        <h3>10. What is kubectl?</h3>
+        <p>
+            kubectl is the command-line tool used
+            to communicate with the Kubernetes API.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+    <h2 class="section-title">📝 Test Your Kubernetes Knowledge</h2>
+
+    <p class="section-desc">
+        Answer these questions to check your understanding.
+    </p>
+
+    <form id="kubernetes-quiz">
+
+        <div class="quiz-question">
+            <p>1. What is the smallest deployable unit in Kubernetes?</p>
+
+            <label><input type="radio" name="q1" value="a"> Container</label>
+            <label><input type="radio" name="q1" value="b"> Pod</label>
+            <label><input type="radio" name="q1" value="c"> Node</label>
+            <label><input type="radio" name="q1" value="d"> Cluster</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>2. Which component stores cluster state?</p>
+
+            <label><input type="radio" name="q2" value="a"> Scheduler</label>
+            <label><input type="radio" name="q2" value="b"> Kubelet</label>
+            <label><input type="radio" name="q2" value="c"> etcd</label>
+            <label><input type="radio" name="q2" value="d"> Kube-proxy</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>3. Which component selects nodes for new Pods?</p>
+
+            <label><input type="radio" name="q3" value="a"> Scheduler</label>
+            <label><input type="radio" name="q3" value="b"> etcd</label>
+            <label><input type="radio" name="q3" value="c"> Kubelet</label>
+            <label><input type="radio" name="q3" value="d"> API Server</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>4. Which Service type is internal by default?</p>
+
+            <label><input type="radio" name="q4" value="a"> NodePort</label>
+            <label><input type="radio" name="q4" value="b"> LoadBalancer</label>
+            <label><input type="radio" name="q4" value="c"> ExternalName</label>
+            <label><input type="radio" name="q4" value="d"> ClusterIP</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>5. Which command displays Kubernetes nodes?</p>
+
+            <label><input type="radio" name="q5" value="a"> kubectl show nodes</label>
+            <label><input type="radio" name="q5" value="b"> kubectl get nodes</label>
+            <label><input type="radio" name="q5" value="c"> kubectl list nodes</label>
+            <label><input type="radio" name="q5" value="d"> kubectl nodes</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>6. Which object manages ReplicaSets?</p>
+
+            <label><input type="radio" name="q6" value="a"> ConfigMap</label>
+            <label><input type="radio" name="q6" value="b"> Service</label>
+            <label><input type="radio" name="q6" value="c"> Deployment</label>
+            <label><input type="radio" name="q6" value="d"> Namespace</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>7. Which resource requests persistent storage?</p>
+
+            <label><input type="radio" name="q7" value="a"> PVC</label>
+            <label><input type="radio" name="q7" value="b"> Pod</label>
+            <label><input type="radio" name="q7" value="c"> ConfigMap</label>
+            <label><input type="radio" name="q7" value="d"> ReplicaSet</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>8. Which command applies a YAML configuration?</p>
+
+            <label><input type="radio" name="q8" value="a"> kubectl start -f</label>
+            <label><input type="radio" name="q8" value="b"> kubectl run -f</label>
+            <label><input type="radio" name="q8" value="c"> kubectl execute -f</label>
+            <label><input type="radio" name="q8" value="d"> kubectl apply -f</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>9. Which component runs on Worker Nodes?</p>
+
+            <label><input type="radio" name="q9" value="a"> etcd</label>
+            <label><input type="radio" name="q9" value="b"> Kubelet</label>
+            <label><input type="radio" name="q9" value="c"> Scheduler</label>
+            <label><input type="radio" name="q9" value="d"> Controller Manager</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>10. Which command scales a Deployment?</p>
+
+            <label><input type="radio" name="q10" value="a"> kubectl resize</label>
+            <label><input type="radio" name="q10" value="b"> kubectl update</label>
+            <label><input type="radio" name="q10" value="c"> kubectl scale</label>
+            <label><input type="radio" name="q10" value="d"> kubectl replicate</label>
+        </div>
+
+        <button type="submit" class="quiz-button">Submit Answers</button>
+
+        <div id="quiz-result" aria-live="polite"></div>
+
+    </form>
+
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="module-navigation">
+
+    <a href="../docker/index.html">
+        ← Previous: Docker Fundamentals
+    </a>
+
+    <a href="../index.html">
+        🏠 Back to TuxTrail Home
+    </a>
+
+</div>
+
+</main>
+
+<footer>
+
+    <p>
+        🐧 <a href="../index.html">TuxTrail</a>
+        | Learn Linux, Cloud and DevOps.
+    </p>
+
+    <p style="margin-top:8px;font-size:13px;">
+        © 2026 TuxTrail. All rights reserved.
+    </p>
+
+</footer>
+
+<script>
+
+document.getElementById("kubernetes-quiz").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "d",
+        q5: "b",
+        q6: "c",
+        q7: "a",
+        q8: "d",
+        q9: "b",
+        q10: "c"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const question in answers) {
+
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+            continue;
+        }
+
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quiz-result");
+
+    if (unanswered > 0) {
+        result.textContent =
+            "Please answer all 10 questions. Unanswered: " + unanswered;
+        return;
+    }
+
+    result.textContent =
+        "Your Score: " + score + "/10 | " +
+        (score >= 8 ? "Excellent work!" :
+        score >= 5 ? "Good effort! Keep practicing." :
+        "Keep learning and try again!");
+
+});
+
+</script>
+
+</body>
+</html>
+```
