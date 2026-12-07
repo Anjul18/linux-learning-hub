@@ -1,0 +1,1140 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Linux Job Scheduling | TuxTrail</title>
+
+<meta name="description" content="Learn Linux job scheduling with cron, crontab, anacron, systemd timers, practical examples and troubleshooting labs.">
+
+<style>
+:root {
+    --bg: #0b1120;
+    --card: #151f32;
+    --card2: #1b2940;
+    --text: #e5edf8;
+    --muted: #9aabc2;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --border: #293b55;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: #101b2d;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.logo span {
+    color: white;
+}
+
+header a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+header a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(135deg, #10223b, #101827);
+    border-bottom: 1px solid var(--border);
+}
+
+.badge {
+    display: inline-block;
+    background: #123b55;
+    color: #7dd3fc;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 750px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 30px;
+    padding: 35px 5%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.sidebar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 9px 10px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: var(--card2);
+    color: var(--accent);
+}
+
+.content {
+    min-width: 0;
+}
+
+section {
+    margin-bottom: 35px;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    font-size: 25px;
+    color: var(--accent);
+    margin-bottom: 15px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+h3 {
+    margin: 18px 0 10px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+pre {
+    background: #080e19;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 12px 0;
+    color: #a7f3d0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.inline {
+    background: #23344d;
+    color: #7dd3fc;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.note {
+    background: #132d3c;
+    border-left: 4px solid var(--accent);
+    padding: 15px;
+    margin: 15px 0;
+    color: #c7d9ec;
+    border-radius: 5px;
+}
+
+.warning {
+    background: #382b18;
+    border-left: 4px solid #f59e0b;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fcdba0;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: var(--card);
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: var(--card2);
+    color: var(--accent);
+}
+
+td {
+    color: var(--muted);
+}
+
+button {
+    background: var(--accent);
+    color: #06111e;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+input, select {
+    padding: 10px;
+    background: #080e19;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 5px;
+}
+
+.question {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.answer {
+    display: none;
+    color: var(--green);
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    header {
+        padding: 15px 5%;
+    }
+}
+
+@media(max-width: 500px) {
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .container {
+        padding: 25px 4%;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🐧 Tux<span>Trail</span></div>
+    <a href="../index.html">← Back to Main Learning Hub</a>
+</header>
+
+<div class="hero">
+    <span class="badge">AUTOMATION & ADVANCED LINUX</span>
+    <h1>Linux <span>Job Scheduling</span></h1>
+    <p>
+        Master cron, crontab, anacron and systemd timers.
+        Learn how Linux administrators schedule recurring tasks,
+        automate maintenance and manage background jobs.
+    </p>
+</div>
+
+<div class="container">
+
+<aside class="sidebar">
+    <h3>📚 Course Contents</h3>
+    <a href="#introduction">Introduction</a>
+    <a href="#cron">Cron</a>
+    <a href="#crontab">Crontab Commands</a>
+    <a href="#syntax">Cron Syntax</a>
+    <a href="#examples">Practical Examples</a>
+    <a href="#special">Special Characters</a>
+    <a href="#directories">Cron Directories</a>
+    <a href="#anacron">Anacron</a>
+    <a href="#systemd">Systemd Timers</a>
+    <a href="#comparison">Comparison</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#labs">Practical Labs</a>
+    <a href="#interview">Interview Questions</a>
+    <a href="#quiz">Knowledge Test</a>
+</aside>
+
+<main class="content">
+
+<section id="introduction">
+<h2>1. Introduction to Job Scheduling</h2>
+
+<p>
+Job scheduling is the process of automatically executing commands,
+scripts or programs at predefined times or intervals.
+</p>
+
+<div class="grid">
+    <div class="card">
+        <h3>⏰ Cron</h3>
+        <p>Schedules recurring tasks based on time.</p>
+    </div>
+
+    <div class="card">
+        <h3>📋 Crontab</h3>
+        <p>Stores and manages cron scheduling entries.</p>
+    </div>
+
+    <div class="card">
+        <h3>📅 Anacron</h3>
+        <p>Runs scheduled periodic jobs even if the system was previously powered off.</p>
+    </div>
+
+    <div class="card">
+        <h3>⚙️ Systemd Timers</h3>
+        <p>Schedules services and commands using systemd.</p>
+    </div>
+</div>
+
+<h3>Why is job scheduling important?</h3>
+<ul>
+    <li>Automated backups.</li>
+    <li>Log rotation and cleanup.</li>
+    <li>System monitoring.</li>
+    <li>Database maintenance.</li>
+    <li>Scheduled report generation.</li>
+    <li>Regular administrative tasks.</li>
+</ul>
+</section>
+
+<section id="cron">
+<h2>2. What is Cron?</h2>
+
+<p>
+Cron is a time-based job scheduler available on Unix-like operating
+systems. It executes scheduled commands automatically.
+</p>
+
+<h3>Check cron service</h3>
+
+<pre><code># RHEL / Fedora / SUSE
+systemctl status crond
+
+# Debian / Ubuntu
+systemctl status cron</code></pre>
+
+<h3>Start and enable cron</h3>
+
+<pre><code># RHEL / Fedora / SUSE
+sudo systemctl start crond
+sudo systemctl enable crond
+
+# Debian / Ubuntu
+sudo systemctl start cron
+sudo systemctl enable cron</code></pre>
+
+<h3>Check cron service logs</h3>
+
+<pre><code># RHEL-based systems
+sudo journalctl -u crond
+
+# Debian / Ubuntu
+sudo journalctl -u cron</code></pre>
+
+<div class="note">
+    Remember: RHEL-based systems commonly use the service name
+    <strong>crond</strong>, while Debian and Ubuntu commonly use
+    <strong>cron</strong>.
+</div>
+</section>
+
+<section id="crontab">
+<h2>3. Crontab Commands</h2>
+
+<p>
+Crontab means cron table. It contains the scheduled commands
+that cron executes.
+</p>
+
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>crontab -e</code></td><td>Edit current user's crontab.</td></tr>
+<tr><td><code>crontab -l</code></td><td>List current user's scheduled jobs.</td></tr>
+<tr><td><code>crontab -r</code></td><td>Remove current user's crontab.</td></tr>
+<tr><td><code>crontab -u user -l</code></td><td>List another user's crontab as an authorized administrator.</td></tr>
+<tr><td><code>crontab -u user -e</code></td><td>Edit another user's crontab as an authorized administrator.</td></tr>
+</table>
+
+<div class="warning">
+    Be careful with <code>crontab -r</code>. It removes the entire
+    current user's crontab.
+</div>
+
+<h3>Example</h3>
+
+<pre><code>crontab -e</code></pre>
+
+<p>Add the following entry:</p>
+
+<pre><code>30 23 * * 1-5 /usr/bin/echo "Linux practice completed"</code></pre>
+
+<p>This runs Monday through Friday at 11:30 PM.</p>
+</section>
+
+<section id="syntax">
+<h2>4. Cron Syntax</h2>
+
+<p>A standard user crontab entry contains five time fields followed by a command.</p>
+
+<pre><code>┌───────────── minute (0-59)
+│ ┌─────────── hour (0-23)
+│ │ ┌───────── day of month (1-31)
+│ │ │ ┌─────── month (1-12)
+│ │ │ │ ┌───── day of week (0-7)
+│ │ │ │ │
+* * * * * command</code></pre>
+
+<table>
+<tr><th>Field</th><th>Allowed Values</th></tr>
+<tr><td>Minute</td><td>0-59</td></tr>
+<tr><td>Hour</td><td>0-23</td></tr>
+<tr><td>Day of month</td><td>1-31</td></tr>
+<tr><td>Month</td><td>1-12</td></tr>
+<tr><td>Day of week</td><td>0-7 (Sunday is 0 or 7)</td></tr>
+</table>
+
+<h3>Understand this example</h3>
+
+<pre><code>0 9 * * 1 /usr/bin/echo "Monday task"</code></pre>
+
+<ul>
+    <li>Minute: 0</li>
+    <li>Hour: 9</li>
+    <li>Day: Every day of the month.</li>
+    <li>Month: Every month.</li>
+    <li>Weekday: Monday.</li>
+</ul>
+
+<p>Result: Executes every Monday at 9:00 AM.</p>
+</section>
+
+<section id="examples">
+<h2>5. Practical Cron Examples</h2>
+
+<table>
+<tr><th>Cron Expression</th><th>Execution Time</th></tr>
+<tr><td><code>* * * * *</code></td><td>Every minute</td></tr>
+<tr><td><code>0 * * * *</code></td><td>Every hour</td></tr>
+<tr><td><code>0 0 * * *</code></td><td>Every day at midnight</td></tr>
+<tr><td><code>30 8 * * *</code></td><td>Every day at 8:30 AM</td></tr>
+<tr><td><code>0 18 * * 1-5</code></td><td>Monday to Friday at 6 PM</td></tr>
+<tr><td><code>0 9 * * 0</code></td><td>Every Sunday at 9 AM</td></tr>
+<tr><td><code>0 0 1 * *</code></td><td>First day of every month</td></tr>
+<tr><td><code>*/5 * * * *</code></td><td>Every 5 minutes</td></tr>
+<tr><td><code>0 */2 * * *</code></td><td>Every 2 hours</td></tr>
+<tr><td><code>0 22 * * 1-5</code></td><td>Weekdays at 10 PM</td></tr>
+</table>
+
+<h3>Example: Schedule a backup script</h3>
+
+<pre><code>0 2 * * * /usr/local/bin/backup.sh</code></pre>
+
+<p>Runs the backup script daily at 2:00 AM.</p>
+
+<h3>Example: Save output in a log file</h3>
+
+<pre><code>0 3 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1</code></pre>
+
+<p>
+The output and errors are appended to the log file.
+</p>
+
+<h3>Example: Run a command as root</h3>
+
+<p>Open the root user's crontab:</p>
+
+<pre><code>sudo crontab -e</code></pre>
+
+<p>Example entry:</p>
+
+<pre><code>0 1 * * * /usr/bin/df -h >> /var/log/disk-report.log 2>&1</code></pre>
+
+</section>
+
+<section id="special">
+<h2>6. Special Characters in Cron</h2>
+
+<table>
+<tr><th>Character</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>*</code></td><td>Every possible value</td><td><code>* * * * *</code></td></tr>
+<tr><td><code>,</code></td><td>Multiple values</td><td><code>0 9,17 * * *</code></td></tr>
+<tr><td><code>-</code></td><td>Range of values</td><td><code>0 9 * * 1-5</code></td></tr>
+<tr><td><code>/</code></td><td>Step values</td><td><code>*/10 * * * *</code></td></tr>
+</table>
+
+<h3>Special time strings</h3>
+
+<table>
+<tr><th>String</th><th>Meaning</th></tr>
+<tr><td><code>@reboot</code></td><td>Run when cron starts after system boot.</td></tr>
+<tr><td><code>@hourly</code></td><td>Once every hour.</td></tr>
+<tr><td><code>@daily</code></td><td>Once every day.</td></tr>
+<tr><td><code>@weekly</code></td><td>Once every week.</td></tr>
+<tr><td><code>@monthly</code></td><td>Once every month.</td></tr>
+<tr><td><code>@yearly</code></td><td>Once every year.</td></tr>
+</table>
+
+<pre><code>@reboot /usr/local/bin/startup.sh
+@daily /usr/local/bin/backup.sh</code></pre>
+
+<div class="note">
+    @reboot runs when the cron daemon starts, not necessarily once
+    per user login. Jobs may run before other services are ready.
+</div>
+</section>
+
+<section id="directories">
+<h2>7. Cron Directories and Configuration</h2>
+
+<table>
+<tr><th>Path</th><th>Purpose</th></tr>
+<tr><td><code>/etc/crontab</code></td><td>System-wide cron configuration.</td></tr>
+<tr><td><code>/etc/cron.d/</code></td><td>Additional system cron entries.</td></tr>
+<tr><td><code>/etc/cron.hourly/</code></td><td>Hourly scheduled scripts.</td></tr>
+<tr><td><code>/etc/cron.daily/</code></td><td>Daily scheduled scripts.</td></tr>
+<tr><td><code>/etc/cron.weekly/</code></td><td>Weekly scheduled scripts.</td></tr>
+<tr><td><code>/etc/cron.monthly/</code></td><td>Monthly scheduled scripts.</td></tr>
+<tr><td><code>/var/spool/cron/</code></td><td>Location commonly used for user crontabs.</td></tr>
+</table>
+
+<h3>Difference between user crontab and /etc/crontab</h3>
+
+<p>User crontab:</p>
+
+<pre><code>30 23 * * 1-5 /usr/bin/echo "Task"</code></pre>
+
+<p>System crontab:</p>
+
+<pre><code>30 23 * * 1-5 root /usr/bin/echo "Task"</code></pre>
+
+<div class="note">
+    System crontab entries include an additional username field.
+    User crontab entries do not.
+</div>
+</section>
+
+<section id="anacron">
+<h2>8. Anacron</h2>
+
+<p>
+Anacron is a periodic job scheduler designed to handle systems
+that may not be running continuously.
+</p>
+
+<h3>Why do we need Anacron?</h3>
+
+<p>
+Suppose a laptop is powered off when a daily scheduled maintenance
+task is supposed to run. A conventional cron schedule does not
+automatically replay that missed execution.
+</p>
+
+<p>
+Anacron can detect that a periodic job is overdue and execute it
+when the system becomes available.
+</p>
+
+<h3>Check Anacron</h3>
+
+<pre><code>anacron -V
+
+# Check configuration
+cat /etc/anacrontab
+
+# Check installed package
+rpm -q cronie-anacron</code></pre>
+
+<h3>Anacron syntax</h3>
+
+<pre><code>period  delay  job-identifier  command</code></pre>
+
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>Period</td><td>Interval in days.</td></tr>
+<tr><td>Delay</td><td>Delay in minutes before execution.</td></tr>
+<tr><td>Job identifier</td><td>Unique name for the scheduled job.</td></tr>
+<tr><td>Command</td><td>Command or script to execute.</td></tr>
+</table>
+
+<h3>Example</h3>
+
+<pre><code>1  5  daily-backup  /usr/local/bin/backup.sh
+7  10 weekly-report /usr/local/bin/report.sh</code></pre>
+
+<ul>
+    <li>First job: Daily, with a 5-minute delay.</li>
+    <li>Second job: Every 7 days, with a 10-minute delay.</li>
+</ul>
+
+<h3>Important Anacron options</h3>
+
+<table>
+<tr><th>Option</th><th>Purpose</th></tr>
+<tr><td><code>-n</code></td><td>Run overdue jobs immediately without waiting for their configured delay.</td></tr>
+<tr><td><code>-f</code></td><td>Force execution regardless of timestamps.</td></tr>
+<tr><td><code>-u</code></td><td>Update timestamps without running jobs.</td></tr>
+<tr><td><code>-T</code></td><td>Test configuration syntax.</td></tr>
+</table>
+
+<div class="warning">
+    Anacron availability and scheduling integration vary between
+    distributions. Check whether cronie-anacron or an equivalent
+    implementation is installed.
+</div>
+</section>
+
+<section id="systemd">
+<h2>9. Systemd Timers</h2>
+
+<p>
+Systemd timers provide another way to schedule tasks in Linux.
+They work with systemd service units.
+</p>
+
+<h3>Check systemd timers</h3>
+
+<pre><code>systemctl list-timers --all</code></pre>
+
+<h3>Important commands</h3>
+
+<pre><code># List active timers
+systemctl list-timers
+
+# Show all timers
+systemctl list-timers --all
+
+# Check a particular timer
+systemctl status example.timer
+
+# Enable a timer
+sudo systemctl enable --now example.timer
+
+# Stop a timer
+sudo systemctl stop example.timer</code></pre>
+
+<h3>Example: Create a systemd timer</h3>
+
+<p>Create a service file:</p>
+
+<pre><code>sudo vim /etc/systemd/system/hello.service</code></pre>
+
+<p>Service configuration:</p>
+
+<pre><code>[Unit]
+Description=Example Scheduled Task
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/echo "Hello from TuxTrail"</code></pre>
+
+<p>Create the timer file:</p>
+
+<pre><code>sudo vim /etc/systemd/system/hello.timer</code></pre>
+
+<p>Timer configuration:</p>
+
+<pre><code>[Unit]
+Description=Run Hello Service Every Day
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+Unit=hello.service
+
+[Install]
+WantedBy=timers.target</code></pre>
+
+<p>Reload systemd and enable the timer:</p>
+
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now hello.timer
+
+# Check timer
+systemctl list-timers --all
+
+# Check service execution
+systemctl status hello.service</code></pre>
+
+<div class="note">
+    Persistent=true allows a missed calendar-based activation to
+    be triggered after the system becomes active again.
+</div>
+</section>
+
+<section id="comparison">
+<h2>10. Cron vs Anacron vs Systemd Timers</h2>
+
+<table>
+<tr>
+<th>Feature</th>
+<th>Cron</th>
+<th>Anacron</th>
+<th>Systemd Timers</th>
+</tr>
+<tr>
+<td>Scheduling</td>
+<td>Time-based</td>
+<td>Periodic</td>
+<td>Calendar or monotonic</td>
+</tr>
+<tr>
+<td>Missed jobs</td>
+<td>Not normally replayed</td>
+<td>Can catch up</td>
+<td>Persistent option available</td>
+</tr>
+<tr>
+<td>Best use</td>
+<td>Recurring tasks</td>
+<td>Periodic maintenance</td>
+<td>Service scheduling</td>
+</tr>
+<tr>
+<td>Service integration</td>
+<td>Limited</td>
+<td>Limited</td>
+<td>Strong systemd integration</td>
+</tr>
+</table>
+</section>
+
+<section id="troubleshooting">
+<h2>11. Job Scheduling Troubleshooting</h2>
+
+<div class="card">
+<h3>Problem 1: Cron job is not executing</h3>
+
+<p>Check the cron service:</p>
+
+<pre><code>systemctl status crond
+systemctl status cron</code></pre>
+
+<p>Check the crontab:</p>
+
+<pre><code>crontab -l</code></pre>
+
+<p>Check logs:</p>
+
+<pre><code>sudo journalctl -u crond
+sudo journalctl -u cron</code></pre>
+</div>
+
+<div class="card">
+<h3>Problem 2: Script works manually but not through cron</h3>
+
+<ul>
+<li>Use absolute paths.</li>
+<li>Check script permissions.</li>
+<li>Check the execution user's permissions.</li>
+<li>Define required environment variables.</li>
+<li>Redirect output and errors to a log file.</li>
+</ul>
+
+<pre><code>0 2 * * * /bin/bash /home/user/backup.sh >> /tmp/backup.log 2>&1</code></pre>
+</div>
+
+<div class="card">
+<h3>Problem 3: Permission denied</h3>
+
+<p>Check permissions:</p>
+
+<pre><code>ls -l /home/user/backup.sh</code></pre>
+
+<p>Check which user owns the file:</p>
+
+<pre><code>ls -l /home/user/</code></pre>
+</div>
+
+<div class="card">
+<h3>Problem 4: Incorrect execution time</h3>
+
+<p>Check the system timezone:</p>
+
+<pre><code>timedatectl</code></pre>
+
+<p>Check the system clock:</p>
+
+<pre><code>date</code></pre>
+</div>
+</section>
+
+<section id="labs">
+<h2>12. Practical Linux Labs</h2>
+
+<div class="card">
+<h3>Lab 1: Schedule a weekday task</h3>
+<p>Requirement: Execute a command Monday to Friday at 11:30 PM.</p>
+
+<pre><code>crontab -e
+
+30 23 * * 1-5 /usr/bin/echo "Weekday task"</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 2: Run a task every five minutes</h3>
+
+<pre><code>crontab -e
+
+*/5 * * * * /usr/bin/date >> /tmp/time.log</code></pre>
+</div>
+
+<div class="card">
+<h3>Lab 3: Create a daily backup script</h3>
+
+<p>Create a practice directory:</p>
+
+<pre><code>mkdir -p ~/cron-lab/source
+echo "TuxTrail backup practice" > ~/cron-lab/source/data.txt</code></pre>
+
+<p>Create a script:</p>
+
+<pre><code>vim ~/cron-lab/backup.sh</code></pre>
+
+<p>Script contents:</p>
+
+<pre><code>#!/bin/bash
+
+SOURCE="$HOME/cron-lab/source"
+DEST="$HOME/cron-lab/backups"
+
+mkdir -p "$DEST"
+
+tar -czf "$DEST/backup-$(date +%F).tar.gz" \
+-C "$SOURCE" .
+
+echo "Backup completed: $(date)"</code></pre>
+
+<p>Make it executable:</p>
+
+<pre><code>chmod +x ~/cron-lab/backup.sh</code></pre>
+
+<p>Test it manually:</p>
+
+<pre><code>~/cron-lab/backup.sh
+
+ls -lh ~/cron-lab/backups/</code></pre>
+
+<p>Schedule it daily at 10 PM:</p>
+
+<pre><code>crontab -e
+
+0 22 * * * /bin/bash /home/YOUR_USERNAME/cron-lab/backup.sh</code></pre>
+
+<p>Replace YOUR_USERNAME with your actual Linux username.</p>
+</div>
+
+<div class="warning">
+    These labs create files only inside your home directory.
+    Test scheduled jobs in a practice environment before using
+    them for production administration.
+</div>
+</section>
+
+<section id="interview">
+<h2>13. Linux Job Scheduling Interview Questions</h2>
+
+<div class="question">
+<strong>Q1. What is cron?</strong>
+<p class="answer">Cron is a time-based scheduler used to execute recurring tasks automatically.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q2. What is crontab?</strong>
+<p class="answer">Crontab is a file containing scheduled commands for the cron daemon.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q3. Difference between cron and anacron?</strong>
+<p class="answer">Cron schedules tasks at specified times. Anacron handles periodic jobs that may have been missed while a system was powered off.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q4. What does */5 mean in cron?</strong>
+<p class="answer">It means every five units in the specified field. In the minute field, it means every five minutes.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q5. What is @reboot?</strong>
+<p class="answer">It schedules a command to run when the cron daemon starts.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q6. How do you list scheduled jobs?</strong>
+<p class="answer">Use crontab -l to list the current user's scheduled jobs.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q7. What is /etc/crontab?</strong>
+<p class="answer">It is the system-wide crontab configuration file, which includes a username field.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q8. What is the purpose of systemd timers?</strong>
+<p class="answer">They schedule systemd services to execute at specified calendar times or intervals.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q9. How do you check scheduled systemd timers?</strong>
+<p class="answer">Use systemctl list-timers --all.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+
+<div class="question">
+<strong>Q10. Why should absolute paths be used in cron jobs?</strong>
+<p class="answer">Cron jobs often run with a limited environment and PATH, so absolute paths avoid command-location problems.</p>
+<button onclick="toggleAnswer(this)">Show Answer</button>
+</div>
+</section>
+
+<section id="quiz">
+<h2>14. Knowledge Test</h2>
+
+<p>Test your understanding of Linux job scheduling.</p>
+
+<div class="question">
+<p><strong>1. Which command edits the current user's crontab?</strong></p>
+<label><input type="radio" name="q1" value="a"> crontab -l</label><br>
+<label><input type="radio" name="q1" value="b"> crontab -e</label><br>
+<label><input type="radio" name="q1" value="c"> crontab -r</label>
+</div>
+
+<div class="question">
+<p><strong>2. What does */10 mean in the minute field?</strong></p>
+<label><input type="radio" name="q2" value="a"> Every 10 minutes</label><br>
+<label><input type="radio" name="q2" value="b"> Every 10 hours</label><br>
+<label><input type="radio" name="q2" value="c"> Every 10 days</label>
+</div>
+
+<div class="question">
+<p><strong>3. Which scheduler can catch up on missed periodic jobs?</strong></p>
+<label><input type="radio" name="q3" value="a"> Cron only</label><br>
+<label><input type="radio" name="q3" value="b"> Anacron</label><br>
+<label><input type="radio" name="q3" value="c"> Grep</label>
+</div>
+
+<div class="question">
+<p><strong>4. What is the cron expression for every Sunday at midnight?</strong></p>
+<label><input type="radio" name="q4" value="a"> 0 0 * * 0</label><br>
+<label><input type="radio" name="q4" value="b"> * * * * 0</label><br>
+<label><input type="radio" name="q4" value="c"> 0 12 * * *</label>
+</div>
+
+<div class="question">
+<p><strong>5. Which command lists all systemd timers?</strong></p>
+<label><input type="radio" name="q5" value="a"> systemctl list-services</label><br>
+<label><input type="radio" name="q5" value="b"> systemctl list-timers --all</label><br>
+<label><input type="radio" name="q5" value="c"> crontab -l</label>
+</div>
+
+<button onclick="checkQuiz()">Submit Answers</button>
+
+<h3 id="result"></h3>
+</section>
+
+<section>
+<h2>15. Module Summary</h2>
+
+<ul>
+<li>Cron schedules recurring commands.</li>
+<li>Crontab manages scheduled jobs.</li>
+<li>Anacron handles missed periodic jobs.</li>
+<li>Systemd timers schedule systemd services.</li>
+<li>Absolute paths improve cron reliability.</li>
+<li>Logs help troubleshoot failed jobs.</li>
+</ul>
+
+<div class="note">
+    Congratulations! You have completed the Linux Job Scheduling
+    learning module.
+</div>
+
+<a href="../shell-scripting/index.html">
+<button>Next Module: Shell Scripting →</button>
+</a>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+    <p>🐧 TuxTrail | Learn Linux. Practice Linux. Master Linux.</p>
+    <p>© 2026 TuxTrail. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleAnswer(button) {
+    const answer = button.previousElementSibling;
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+        button.textContent = "Show Answer";
+    } else {
+        answer.style.display = "block";
+        button.textContent = "Hide Answer";
+    }
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "b"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (unanswered > 0) {
+        result.textContent =
+            "Please answer all questions. " + unanswered +
+            " question(s) remaining.";
+        result.style.color = "#f59e0b";
+        return;
+    }
+
+    result.textContent =
+        "Your Score: " + score + "/5 " +
+        (score === 5 ? "Excellent work!" : "Keep practicing!");
+
+    result.style.color = score === 5 ? "#22c55e" : "#38bdf8";
+}
+</script>
+
+</body>
+</html>
+```
