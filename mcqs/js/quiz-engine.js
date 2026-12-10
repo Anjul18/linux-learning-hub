@@ -1,15 +1,16 @@
 /* =====================================================
-   TuxTrail - Quiz Engine
+   TuxTrail - Compatible Quiz Engine
    File: mcqs/js/quiz-engine.js
 ===================================================== */
 
 const QuizEngine = (() => {
-    let questions = [];
-    let currentQuestionIndex = 0;
-    let userAnswers = {};
-    let markedQuestions = new Set();
-    let quizFinished = false;
 
+    let questions = [];
+    let currentIndex = 0;
+    let answers = {};
+    let markedQuestions = new Set();
+
+    let finished = false;
     let startTime = null;
     let endTime = null;
 
@@ -21,19 +22,20 @@ const QuizEngine = (() => {
     };
 
     function shuffleArray(array) {
-        const shuffled = [...array];
+        const result = [...array];
 
-        for (let i = shuffled.length - 1; i > 0; i--) {
+        for (let i = result.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            [result[i], result[j]] = [result[j], result[i]];
         }
 
-        return shuffled;
+        return result;
     }
 
-    function init(questionList, options = 20) {
+    function init(questionList, options = {}) {
+
         if (!Array.isArray(questionList)) {
-            throw new Error("Questions must be provided as an array.");
+            throw new Error("Question bank must be an array.");
         }
 
         if (typeof options === "number") {
@@ -45,21 +47,24 @@ const QuizEngine = (() => {
             };
         }
 
-        let preparedQuestions = [...questionList];
+        let prepared = [...questionList];
 
         if (settings.shuffle) {
-            preparedQuestions = shuffleArray(preparedQuestions);
+            prepared = shuffleArray(prepared);
         }
 
-        const limit = Number(settings.questionLimit) || preparedQuestions.length;
+        const limit = Number(settings.questionLimit);
 
-        questions = preparedQuestions.slice(0, limit);
+        questions = prepared.slice(
+            0,
+            limit > 0 ? limit : prepared.length
+        );
 
-        currentQuestionIndex = 0;
-        userAnswers = {};
+        currentIndex = 0;
+        answers = {};
         markedQuestions = new Set();
-        quizFinished = false;
 
+        finished = false;
         startTime = Date.now();
         endTime = null;
 
@@ -67,42 +72,45 @@ const QuizEngine = (() => {
     }
 
     function getCurrentQuestion() {
-        if (questions.length === 0) {
-            return null;
-        }
 
-        const question = questions[currentQuestionIndex];
+        if (!questions.length) return null;
+
+        const question = questions[currentIndex];
 
         return {
             ...question,
-            questionNumber: currentQuestionIndex + 1,
+            questionNumber: currentIndex + 1,
             totalQuestions: questions.length,
-            progress: ((currentQuestionIndex + 1) / questions.length) * 100,
-            userAnswer: userAnswers[question.id] ?? null,
+            progress: ((currentIndex + 1) / questions.length) * 100,
+            userAnswer: answers[question.id] ?? null,
             isMarked: markedQuestions.has(question.id)
         };
     }
 
     function submitAnswer(answer) {
-        if (quizFinished || questions.length === 0) {
+
+        if (finished || !questions.length) {
             return false;
         }
 
-        const question = questions[currentQuestionIndex];
+        const question = questions[currentIndex];
 
-        if (!question) {
-            return false;
+        if (question.type === "multi_select") {
+            if (!Array.isArray(answer)) return false;
+            answers[question.id] = [...answer];
+        } else {
+            answers[question.id] = answer;
         }
 
-        userAnswers[question.id] = answer;
         return true;
     }
 
     function nextQuestion() {
-        if (quizFinished) return null;
 
-        if (currentQuestionIndex < questions.length - 1) {
-            currentQuestionIndex++;
+        if (finished) return null;
+
+        if (currentIndex < questions.length - 1) {
+            currentIndex++;
             return getCurrentQuestion();
         }
 
@@ -110,93 +118,114 @@ const QuizEngine = (() => {
     }
 
     function previousQuestion() {
-        if (currentQuestionIndex > 0 && !quizFinished) {
-            currentQuestionIndex--;
-            return getCurrentQuestion();
+
+        if (finished || currentIndex <= 0) {
+            return null;
         }
 
-        return null;
+        currentIndex--;
+        return getCurrentQuestion();
     }
 
     function goToQuestion(index) {
+
         if (
-            !quizFinished &&
-            Number.isInteger(index) &&
-            index >= 0 &&
-            index < questions.length
+            finished ||
+            !Number.isInteger(index) ||
+            index < 0 ||
+            index >= questions.length
         ) {
-            currentQuestionIndex = index;
-            return getCurrentQuestion();
+            return null;
         }
 
-        return null;
+        currentIndex = index;
+
+        return getCurrentQuestion();
     }
 
     function toggleMarkForReview() {
-        if (quizFinished || questions.length === 0) {
+
+        if (finished || !questions.length) {
             return false;
         }
 
-        const questionId = questions[currentQuestionIndex].id;
+        const id = questions[currentIndex].id;
 
-        if (markedQuestions.has(questionId)) {
-            markedQuestions.delete(questionId);
+        if (markedQuestions.has(id)) {
+            markedQuestions.delete(id);
             return false;
         }
 
-        markedQuestions.add(questionId);
+        markedQuestions.add(id);
         return true;
     }
 
+    function hasAnswer(answer) {
+
+        if (Array.isArray(answer)) {
+            return answer.length > 0;
+        }
+
+        return (
+            answer !== null &&
+            answer !== undefined &&
+            String(answer).trim() !== ""
+        );
+    }
+
     function normalizeAnswer(answer) {
+
         if (Array.isArray(answer)) {
             return answer.map(String).sort();
         }
 
-        return String(answer ?? "").trim();
+        return [String(answer ?? "")];
     }
 
-    function isCorrect(userAnswer, correctAnswer) {
+    function checkAnswer(userAnswer, correctAnswer) {
+
         const user = normalizeAnswer(userAnswer);
         const correct = normalizeAnswer(correctAnswer);
 
-        if (Array.isArray(user) && Array.isArray(correct)) {
-            return JSON.stringify(user) === JSON.stringify(correct);
-        }
-
-        return user === correct;
+        return (
+            JSON.stringify(user) === JSON.stringify(correct)
+        );
     }
 
     function getResults() {
-        const totalQuestions = questions.length;
+
         let attempted = 0;
         let correct = 0;
         let wrong = 0;
         let marks = 0;
 
         const review = questions.map(question => {
-            const userAnswer = userAnswers[question.id] ?? null;
 
-            const hasAnswer =
-                userAnswer !== null &&
-                userAnswer !== undefined &&
-                (Array.isArray(userAnswer)
-                    ? userAnswer.length > 0
-                    : String(userAnswer).trim() !== "");
+            const userAnswer = answers[question.id] ?? null;
 
             let status = "unattempted";
 
-            if (hasAnswer) {
+            if (hasAnswer(userAnswer)) {
+
                 attempted++;
 
-                if (isCorrect(userAnswer, question.answer)) {
+                if (
+                    checkAnswer(
+                        userAnswer,
+                        question.correctAnswer
+                    )
+                ) {
+
                     correct++;
                     marks += Number(settings.marksPerQuestion) || 1;
                     status = "correct";
+
                 } else {
+
                     wrong++;
                     marks -= Number(settings.negativeMarks) || 0;
                     status = "wrong";
+
                 }
             }
 
@@ -206,22 +235,28 @@ const QuizEngine = (() => {
                 questionText: question.question,
                 options: question.options || [],
                 userAnswer: userAnswer,
-                correctAnswer: question.answer,
+                correctAnswer: question.correctAnswer,
                 explanation: question.explanation || "",
-                topic: question.topic || "General",
-                difficulty: question.difficulty || "Beginner",
+                topic: question.category || question.topic || "General",
+                difficulty: question.difficulty || "beginner",
+                type: question.type || "single_select",
                 status: status,
                 isMarked: markedQuestions.has(question.id)
             };
         });
 
+        const totalQuestions = questions.length;
         const unattempted = totalQuestions - attempted;
-        const maximumMarks =
-            totalQuestions * (Number(settings.marksPerQuestion) || 1);
 
-        const timeTaken = endTime
-            ? Math.floor((endTime - startTime) / 1000)
-            : Math.floor((Date.now() - startTime) / 1000);
+        const maximumMarks =
+            totalQuestions *
+            (Number(settings.marksPerQuestion) || 1);
+
+        const timeTaken = startTime
+            ? Math.floor(
+                ((endTime || Date.now()) - startTime) / 1000
+            )
+            : 0;
 
         return {
             totalQuestions,
@@ -237,48 +272,47 @@ const QuizEngine = (() => {
     }
 
     function finishQuiz() {
-        if (quizFinished) {
-            return getResults();
-        }
 
-        quizFinished = true;
-        endTime = Date.now();
+        if (!finished) {
+            finished = true;
+            endTime = Date.now();
+        }
 
         return getResults();
     }
 
     function getProgress() {
-        const total = questions.length;
-        const answered = Object.keys(userAnswers).filter(id => {
-            const answer = userAnswers[id];
 
-            return Array.isArray(answer)
-                ? answer.length > 0
-                : answer !== null &&
-                  answer !== undefined &&
-                  String(answer).trim() !== "";
-        }).length;
+        const total = questions.length;
+
+        const answered = Object.values(answers).filter(
+            hasAnswer
+        ).length;
 
         return {
-            current: currentQuestionIndex + 1,
+            current: currentIndex + 1,
             total,
             answered,
             unanswered: total - answered,
-            percentage: total ? (answered / total) * 100 : 0
+            percentage: total
+                ? (answered / total) * 100
+                : 0
         };
     }
 
     function getQuestionStatus() {
+
         return questions.map((question, index) => ({
             id: question.id,
             number: index + 1,
-            answered: userAnswers[question.id] !== undefined,
+            answered: hasAnswer(answers[question.id]),
             marked: markedQuestions.has(question.id),
-            current: index === currentQuestionIndex
+            current: index === currentIndex
         }));
     }
 
     function restart() {
+
         return init(questions, {
             ...settings,
             shuffle: false
@@ -299,6 +333,7 @@ const QuizEngine = (() => {
         getQuestionStatus,
         restart
     };
+
 })();
 
 window.QuizEngine = QuizEngine;
